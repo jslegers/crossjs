@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T10:43:35.652Z",
+  "updated_at": "2027-01-02T10:47:08.276Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -8582,7 +8582,7 @@
       ],
       "recorded_at": "2027-01-02T08:47:35.195Z",
       "lease": null,
-      "notes": "Manually added because the default-branch queue workflow did not record this CI failure. Root cause was corrected in DOC-PACKAGE-BOUNDARY-001 (`machine_registry_and_ci` / `mixed_machine_and_ci_evidence`) and generated architecture/inventory were refreshed. Keep open until a full exact-head CI run passes on the corrected shared development head."
+      "notes": "Manually added because the default-branch queue workflow did not record this CI failure. Root cause was corrected in DOC-PACKAGE-BOUNDARY-001 (`machine_registry_and_ci` / `mixed_machine_and_ci_evidence`) and generated architecture/inventory were refreshed. Keep open until a full exact-head CI run passes on the corrected shared development head. Follow-up diagnosis: stale generated documentation inventory and roadmap-derived package release artifacts were repaired. Documentation architecture integrity on exact branch head c06afcacf86f7cd0021f2e6155556e4f3e8f2079 passed (run 53285937172/job 165019404231) and `release:status:check` reported experimental 0.1.0-0.dev.0. Keep this CI failure open until the latest full Node/browser/vendor matrix and test-run ledger complete successfully on a current exact head."
     },
     {
       "id": "CI-FAIL-53273019870",
@@ -8763,7 +8763,7 @@
     },
     {
       "id": "CI-FAIL-53285088574",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53285088574,
@@ -8777,11 +8777,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:34:29.210Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285228741",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53285228741,
@@ -8795,7 +8798,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:35:30.289Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285221984",
@@ -8865,11 +8871,11 @@
       ],
       "recorded_at": "2027-01-02T10:37:58.875Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up diagnosis: full run 53285221984/job 165017360120 found stale generated feature-registry legacy outputs; fixed by generator newline correction commit 9a5a53e5e8d168fc9b1ea2018548341a5362dfd2. Vendor provenance job 165017360097 produced fresh npm pack evidence (60,389,466 bytes, SHA-256 f2e0a1f690a456be8b74e5ddd12c77e084495cbb0d96da54653ddefd735b8d5a, 1,510 files; CJS/ESM consumer install succeeded); recorded evidence refreshed in commit 5e2ac658844e183bba13c48b19ad55c4fb3d95af. The test-run ledger gate failed only because documentation, node and vendor-provenance jobs were red. Keep open until a later exact-head full CI run and ledger pass."
     },
     {
       "id": "CI-FAIL-53285761333",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53285761333,
@@ -8883,11 +8889,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:38:55.585Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285761352",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53285761352,
@@ -8901,11 +8910,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:38:57.548Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285928867",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53285928867,
@@ -8919,11 +8931,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:41:40.238Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285928853",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Architecture layer audit",
       "conclusion": "cancelled",
       "run_id": 53285928853,
@@ -8937,11 +8952,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:41:42.972Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285928897",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53285928897,
@@ -8955,11 +8973,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:41:41.517Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285937133",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53285937133,
@@ -8973,11 +8994,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:42:45.752Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53285937118",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53285937118,
@@ -8991,11 +9015,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:42:47.997Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53286176764",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53286176764,
@@ -9009,11 +9036,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:43:13.096Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53286176742",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53286176742,
@@ -9027,11 +9057,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:43:14.431Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53286251901",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53286251901,
@@ -9045,11 +9078,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:43:34.514Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     },
     {
       "id": "CI-FAIL-53286251946",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53286251946,
@@ -9063,7 +9099,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:43:35.652Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before validation produced a result. Cancellation is not recorded as pass or failure; later current-head runs supersede this event.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f00c7a5e36c9d73094f754107e2089904d219244",
+      "classified_at": "2027-01-02T10:47:08.276Z"
     }
   ]
 }
