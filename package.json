@@ -137,7 +137,7 @@
     "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit",
     "audit:integrity": "node scripts/audit-audit-integrity.cjs",
     "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs",
-    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs && node scripts/test-earth-typescript-contracts.cjs && node --test test/earth/earth-ecosystem-contracts.test.cjs && node scripts/test-earth-ecosystem-contracts.cjs && node --test test/earth/earth-scene-terrain-contracts.test.cjs && node scripts/test-earth-scene-terrain-contracts.cjs && node --test test/earth/earth-adapter-profiles.test.cjs && node scripts/test-earth-adapter-profiles.cjs",
+    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs && node scripts/test-earth-typescript-contracts.cjs && node --test test/earth/earth-ecosystem-contracts.test.cjs && node scripts/test-earth-ecosystem-contracts.cjs && node --test test/earth/earth-scene-terrain-contracts.test.cjs && node scripts/test-earth-scene-terrain-contracts.cjs && node --test test/earth/earth-adapter-profiles.test.cjs && node scripts/test-earth-adapter-profiles.cjs && node --test test/earth/ogc-3d-tiles-adapter.test.cjs",
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
     "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
     "release:status": "node scripts/update-release-status.cjs",
