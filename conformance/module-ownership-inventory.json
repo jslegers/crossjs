@@ -9404,17 +9404,29 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides audio file/URL decoding, waveform conversion and RawAudio wrapping for audio/ML pipelines through the selected AudioContext and utility providers.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/audio.js",
         "src/util/audio_context.js",
         "src/util/math.js",
         "src/util/tensor.js",
-        "src/util/io.js"
+        "src/util/io.js",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained audio-domain implementation.",
-      "note": "Browser audio provider and model/tensor dependencies are explicit; keep AudioContext capability checks at the environment boundary."
+      "generatedSourceOutputRelationship": "Canonical JavaScript source input to scripts/build-util-vendor.cjs; selected functions are bundled into src/util/ml.cjs and src/util/ml.mjs.",
+      "note": "Browser audio provider and model/tensor dependencies are explicit; keep AudioContext capability checks at the environment boundary.",
+      "consumers": "Canonical Transformers.js-derived audio helper source consumed by scripts/build-util-vendor.cjs to select mel_filter_bank/window_function/hanning/hamming into the generated ML utility bundle; its other imports are stubbed/tree-shaken by the build.",
+      "publicExposure": "No direct package export for audio.js. Selected audio-domain helpers are indirectly exposed through public ./util/ml and ./util/tensor bundles.",
+      "hostPlatform": "Audio-domain source requiring host AudioContext/Web Audio for decoding, Blob/URL and injected/selected I/O helpers. It is not a host-neutral codec or audio device provider; provider availability is runtime-specific.",
+      "vendorProvenanceLicense": "Selected source adapted from Hugging Face Transformers.js under Apache-2.0; license retained at src/util/licenses/transformers-apache-2.0.txt."
     },
     {
       "path": "src/util/bigeasy/destructible/destructible.cjs",
@@ -12793,15 +12805,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the generated public utility export-to-module map used by the lazy CommonJS aggregator.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/export-map.cjs",
         "scripts/generate-util-export-map.cjs",
-        "src/util/index.cjs"
+        "src/util/index.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Generated metadata from scripts/generate-util-export-map.cjs.",
-      "note": "Treat as generated API metadata, not an independent implementation."
+      "generatedSourceOutputRelationship": "Generated metadata from scripts/generate-util-export-map.cjs; canonical module order is src/util/modules.cjs.",
+      "note": "Treat as generated API metadata, not an independent implementation.",
+      "consumers": "Generated map consumed by src/util/index.cjs to map public named exports to their canonical local utility module identifiers; generated from src/util/modules.cjs and each module's export keys.",
+      "publicExposure": "No direct package export. Internal aggregation metadata only, indirectly affecting the public ./util namespace.",
+      "hostPlatform": "CommonJS metadata object with no host/provider behavior.",
+      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; it contains local module identifiers/export names, not third-party implementation code."
     },
     {
       "path": "src/util/function.cjs",
@@ -13103,18 +13125,26 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the browser-conditioned ESM utility namespace, substituting browser-safe random and protobuf providers while aggregating shared utilities.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/index-browser.mjs",
         "src/util/random-browser.mjs",
         "src/util/protobufjs.browser.mjs",
         "scripts/generate-esm.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Generated browser-specific ESM aggregate from the utility CommonJS entry by the repository's ESM generator.",
-      "note": "Browser provider substitutions are explicit; do not infer Node-only utility modules are browser-safe."
+      "generatedSourceOutputRelationship": "Generated browser-specific ESM aggregate from index.cjs by scripts/generate-esm.cjs with browser-specific substitutions.",
+      "note": "Browser provider substitutions are explicit; do not infer Node-only utility modules are browser-safe.",
+      "consumers": "Public ./util package root browser/default import condition; composes browser-safe utility variants and omits Node-only WebGPU/GPU/NDArray or other Node-specific entries from this aggregate.",
+      "publicExposure": "Explicit package export ./util: browser.default and default import -> ./src/util/index-browser.mjs; Node import/require select index.mjs/index.cjs.",
+      "hostPlatform": "Browser/edge ESM composition root. Uses browser secure-random and protobuf browser variants; does not load node:crypto or Node-only providers.",
+      "vendorProvenanceLicense": "Generated CrossJS browser aggregation output under repository MIT license; upstream module provenance remains on the individual imported modules."
     },
     {
       "path": "src/util/index.cjs",
@@ -13130,17 +13160,26 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the lazy CommonJS public utility namespace using export-map.cjs and per-module require caching.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/export-map.cjs",
         "src/util/modules.cjs",
         "package.json",
-        "test/util"
+        "test/util",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index-browser.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS utility aggregator; adjacent ESM/browser entries are generated or condition-specific.",
-      "note": "Shared public utility aggregation boundary; module semantics remain in their owning utility modules."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS utility aggregator. export-map.cjs is separately generated by generate-util-export-map.cjs; ESM aggregate is generated by generate-esm.cjs.",
+      "note": "Shared public utility aggregation boundary; module semantics remain in their owning utility modules.",
+      "consumers": "Public ./util package root CommonJS condition; lazy namespace reads generated export-map.cjs and requires utility modules on first property access.",
+      "publicExposure": "Explicit package export ./util: node.require -> ./src/util/index.cjs; browser and ESM conditions select index-browser.mjs or index.mjs.",
+      "hostPlatform": "CommonJS package aggregation root using require and lazy property getters; it does not own utility semantics or provide host/hardware capabilities.",
+      "vendorProvenanceLicense": "CrossJS-authored utility composition facade under repository MIT license. It composes separately licensed/provenanced modules without absorbing their ownership."
     },
     {
       "path": "src/util/index.mjs",
@@ -13156,16 +13195,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the generated ESM public utility namespace with static imports and the same export aggregation precedence as index.cjs.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/index.mjs",
         "scripts/generate-esm.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of index.cjs by scripts/generate-esm.cjs.",
-      "note": "Keep CJS/ESM export parity enforced."
+      "note": "Keep CJS/ESM export parity enforced.",
+      "consumers": "Public ./util package root Node ESM condition; statically aggregates the same utility module families as index.cjs.",
+      "publicExposure": "Explicit package export ./util: node.import -> ./src/util/index.mjs; browser/default import selects index-browser.mjs.",
+      "hostPlatform": "Node ESM aggregate generated from the CommonJS namespace and imports the Node random variant; it is not the browser aggregate.",
+      "vendorProvenanceLicense": "Generated CrossJS utility composition output under repository MIT license; each imported utility retains its own source provenance."
     },
     {
       "path": "src/util/io/bzip2.cjs",
@@ -16030,15 +16078,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides lazy CommonJS loading of named utility modules with memoized success and retryable failures.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/lazy.cjs",
         "src/util/modules.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CommonJS lazy loader; ESM counterpart is separately maintained.",
-      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Public ./util/lazy CommonJS package subpath; loads only selected utility modules using canonical modules.cjs list and caches successful module loads.",
+      "publicExposure": "Explicit package export ./util/lazy: require -> ./src/util/lazy.cjs; import/browser conditions use lazy.mjs.",
+      "hostPlatform": "CommonJS lazy module loader using require and Promise; it does not implement host APIs or resolve arbitrary package dependencies beyond the fixed local module allowlist.",
+      "vendorProvenanceLicense": "CrossJS-authored lazy aggregation helper under repository MIT license."
     },
     {
       "path": "src/util/lazy.mjs",
@@ -16054,15 +16112,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides lazy ESM loading of named utility modules without evaluating unrelated modules.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/lazy.mjs",
         "src/util/modules.cjs",
-        "package.json"
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM dynamic-import loader; no CJS-to-ESM generator mapping is claimed.",
-      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Public ./util/lazy ESM/browser package subpath; dynamic-imports only named utility modules through an explicit allowlisted loader table.",
+      "publicExposure": "Explicit package export ./util/lazy: import/browser -> ./src/util/lazy.mjs; require selects lazy.cjs.",
+      "hostPlatform": "Host-neutral ESM dynamic-import aggregator over a fixed local module allowlist; no arbitrary package resolution or host I/O.",
+      "vendorProvenanceLicense": "CrossJS-authored ESM lazy aggregation helper under repository MIT license."
     },
     {
       "path": "src/util/math.js",
@@ -16078,15 +16146,26 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides numerical and typed-array helpers for interpolation, FFT, vector operations and model pipelines.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/math.js",
         "src/util/ml.cjs",
-        "scripts/build-util-vendor.cjs"
+        "scripts/build-util-vendor.cjs",
+        "package.json",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical numerical source; selected functions are bundled into the Transformers-derived ml.cjs/mjs outputs.",
-      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
+      "generatedSourceOutputRelationship": "Canonical JavaScript source; scripts/build-util-vendor.cjs bundles selected functions into src/util/ml.cjs and src/util/ml.mjs.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Canonical Transformers.js-derived numerical source consumed by scripts/build-util-vendor.cjs for selected ML exports; other CrossJS numerical helpers may also use its operations where explicitly imported.",
+      "publicExposure": "No direct package export for math.js. Selected functions are indirectly exposed through public ./util/ml; other reusable numeric helper APIs have separate CrossJS utility modules.",
+      "hostPlatform": "Portable JavaScript numerical algorithms over typed arrays and standard ECMAScript math; no native/GPU provider is required by this source. GPU acceleration is a separate optional provider.",
+      "vendorProvenanceLicense": "Selected source adapted from Hugging Face Transformers.js under Apache-2.0; license retained at src/util/licenses/transformers-apache-2.0.txt."
     },
     {
       "path": "src/util/ml.cjs",
@@ -16608,15 +16687,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Defines the canonical CommonJS utility aggregation order and module-name allowlist used by lazy loading.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/modules.cjs",
         "src/util/index.cjs",
-        "src/util/lazy.cjs"
+        "src/util/lazy.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index-browser.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained canonical module order metadata.",
-      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries."
+      "generatedSourceOutputRelationship": "Hand-maintained canonical module order metadata; scripts/generate-util-export-map.cjs derives export-map.cjs from it.",
+      "note": "Provisional shared ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Canonical allowlist/order consumed by src/util/lazy.cjs and scripts/generate-util-export-map.cjs; also defines utility aggregation precedence.",
+      "publicExposure": "No direct package export. Internal aggregation metadata used by public ./util and ./util/lazy.",
+      "hostPlatform": "Host-neutral CommonJS metadata; no host API or provider behavior.",
+      "vendorProvenanceLicense": "CrossJS-authored module-order metadata under repository MIT license."
     },
     {
       "path": "src/util/nd-array.cjs",
@@ -19386,16 +19475,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides browser/edge random utilities backed by secure Web Crypto random bytes from util.crypto.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/random-browser.mjs",
         "src/util/crypto.mjs",
         "src/util/index-browser.mjs",
-        "package.json"
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Browser-specific provider implementation; not generated from the Node random module.",
-      "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries."
+      "generatedSourceOutputRelationship": "Hand-maintained browser-specific implementation; not generated from the Node random module because its secure entropy provider boundary differs.",
+      "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Public ./util/random browser/default ESM condition and the browser utility aggregate src/util/index-browser.mjs; delegates secure entropy to util.crypto.",
+      "publicExposure": "Explicit package export ./util/random: browser/default import -> ./src/util/random-browser.mjs; Node require/import select separate targets.",
+      "hostPlatform": "Browser/edge ECMAScript environment using secure Web Crypto through util.crypto. No node:crypto fallback or insecure PRNG is used.",
+      "vendorProvenanceLicense": "CrossJS-authored browser provider facade under repository MIT license; cryptographic primitives are delegated to host Web Crypto."
     },
     {
       "path": "src/util/random.cjs",
@@ -19412,8 +19511,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
-      "confidence": "Medium. Separate seeded/pseudo-random algorithms from secure entropy acquisition; never silently downgrade secure randomness.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -19424,9 +19523,22 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/random.cjs"
+        "src/util/random.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "reviewedSourceBlobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66"
+      "reviewedSourceBlobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66",
+      "consumers": "Public ./util/random Node/default require target and aggregate util namespace; resolves secure entropy through util.crypto and Node crypto fallback.",
+      "publicExposure": "Explicit package export ./util/random: require -> ./src/util/random.cjs; browser and ESM conditions select random-browser.mjs or random.mjs according to the package condition map.",
+      "hostPlatform": "Split host behavior: prefers target/global Web Crypto secure random; Node CJS may use node:crypto.randomBytes fallback. Secure entropy is provider-owned, while alphabet/ID shaping is portable logic.",
+      "vendorProvenanceLicense": "CrossJS-authored random-ID helper under repository MIT license; cryptographic bytes come from host Web Crypto or Node crypto, not bundled third-party code.",
+      "generatedSourceOutputRelationship": "Canonical CommonJS secure random/nanoid helper; scripts/generate-esm.cjs emits random.mjs. Browser implementation is separately maintained in random-browser.mjs."
     },
     {
       "path": "src/util/random.js",
@@ -19442,16 +19554,27 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides deterministic Mersenne Twister 19937 random generation matching Python's random.Random sequence for reproducible ML/data workflows.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/random.js",
         "src/util/env.js",
         "src/util/ml.cjs",
-        "scripts/build-util-vendor.cjs"
+        "scripts/build-util-vendor.cjs",
+        "package.json",
+        "scripts/generate-esm.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical deterministic PRNG source; selected code may be bundled into the ML package output.",
-      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
+      "generatedSourceOutputRelationship": "Canonical JavaScript source; selected Random exports are bundled into src/util/ml.cjs and src/util/ml.mjs by scripts/build-util-vendor.cjs.",
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Canonical Transformers.js-derived deterministic Mersenne Twister implementation consumed by scripts/build-util-vendor.cjs and bundled into public util.ml exports.",
+      "publicExposure": "No direct package export for this source file. The deterministic Random API is indirectly exposed through public ./util/ml; the independent secure-ID helpers are in ./util/random.",
+      "hostPlatform": "Portable deterministic ECMAScript PRNG source; does not provide cryptographic entropy and must not be used as a secure random provider.",
+      "vendorProvenanceLicense": "Selected source adapted from Hugging Face Transformers.js under Apache-2.0; license retained at src/util/licenses/transformers-apache-2.0.txt."
     },
     {
       "path": "src/util/random.mjs",
@@ -19467,14 +19590,25 @@
       ],
       "targetLayer": null,
       "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
-      "confidence": "Medium. Separate seeded/pseudo-random algorithms from secure entropy acquisition; never silently downgrade secure randomness.",
+      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "scripts/generate-util-export-map.cjs",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/index.cjs",
+        "src/util/index-browser.mjs",
+        "src/util/modules.cjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "generatedSourceOutputRelationship": "Generated ESM sibling from random.cjs by scripts/generate-esm.cjs.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Public ./util/random Node ESM condition target; generated counterpart of random.cjs. Browser default import uses random-browser.mjs instead.",
+      "publicExposure": "Explicit package export ./util/random: node.import -> ./src/util/random.mjs; default browser import -> ./src/util/random-browser.mjs.",
+      "hostPlatform": "Node ESM facade generated from CJS and statically references node:crypto as secure fallback; not browser portable. Browser/edge provider resolution is isolated in random-browser.mjs.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored random.cjs under repository MIT license; delegates entropy to host node:crypto or Web Crypto."
     },
     {
       "path": "src/util/rtree.cjs",
@@ -33264,9 +33398,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 783,
-      "remainingRuntimeModules": 210,
-      "newlyReconciledFamily": "14 util CJS/ESM modules plus GPU.js internal vendor bundle",
+      "fullyReconciledRuntimeModules": 796,
+      "remainingRuntimeModules": 197,
+      "newlyReconciledFamily": "14 util aggregator, lazy-loading and Transformers.js source/PRNG modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -33647,8 +33781,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 783,
-      "remainingRuntimeModules": 210,
+      "fullyReconciledRuntimeModules": 796,
+      "remainingRuntimeModules": 197,
       "fields": [
         "consumers",
         "publicExposure",
@@ -33905,6 +34039,26 @@
       "openFindings": [
         "GPU.js 2.24.2 full MIT license text and immutable upstream revision are not retained/recorded; do not close dependency provenance acceptance until resolved."
       ]
+    },
+    "utilAggregatorsAndTransformersSourceReview": {
+      "reviewed": 13,
+      "modules": [
+        "src/util/audio.js",
+        "src/util/math.js",
+        "src/util/random.js",
+        "src/util/random.cjs",
+        "src/util/random.mjs",
+        "src/util/random-browser.mjs",
+        "src/util/index.cjs",
+        "src/util/index.mjs",
+        "src/util/index-browser.mjs",
+        "src/util/lazy.cjs",
+        "src/util/lazy.mjs",
+        "src/util/export-map.cjs",
+        "src/util/modules.cjs"
+      ],
+      "finding": "Reconciled public utility aggregate, browser/default condition routing, lazy loader and generated export map. Transformers.js-derived audio/math/random sources are Apache-2.0 build inputs for util.ml; deterministic PRNG is explicitly distinguished from secure entropy.",
+      "limitations": "This review does not claim Transformers.js full API parity or that the build outputs are currently fresh; generated-output CI remains required."
     }
   },
   "topDownBottomUpConflicts": [
