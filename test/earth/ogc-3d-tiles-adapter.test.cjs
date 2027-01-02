@@ -58,12 +58,10 @@ test('OGC multiple content resources remain separate with their own media types 
   assert.equal(calls[0].context.scope, 'content');
 });
 
-test('OGC viewer request volumes and implicit tiling fail explicitly', () => {
+test('OGC viewer request volumes fail explicitly', () => {
   const adapter = makeAdapter();
   assert.throws(() => adapter.normalizeRoot({ root: tile({ viewerRequestVolume: { sphere: [0, 0, 0, 2] } }) }),
     error => error.code === 'EARTH_3DTILES_UNSUPPORTED_VIEWER_REQUEST_VOLUME');
-  assert.throws(() => adapter.normalizeRoot({ root: tile({ implicitTiling: { subdivisionScheme: 'QUADTREE' } }) }),
-    error => error.code === 'EARTH_3DTILES_UNSUPPORTED_IMPLICIT_TILING');
 });
 
 test('OGC malformed geometric error, refinement, contents and volumes are rejected', () => {
@@ -241,4 +239,31 @@ test('OGC malformed tile transforms fail without truncation or coercion', () => 
     error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
   assert.throws(() => adapter.normalizeRoot({ root: tile({ transform: Array(16).fill(0).map((v, i) => i === 3 ? NaN : 0) }) }),
     error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
+});
+
+test('OGC implicit tiling root descriptor preserves scheme, levels and URI templates', () => {
+  const adapter = makeAdapter();
+  const root = adapter.normalizeRoot({ root: tile({
+    content: { uri: 'content/{level}/{x}/{y}.glb' },
+    implicitTiling: {
+      subdivisionScheme: 'QUADTREE', subtreeLevels: 4, availableLevels: 12,
+      subtrees: { uri: 'subtrees/{level}/{x}/{y}.subtree' }
+    }
+  }) });
+  assert.deepEqual(root.implicitTiling, {
+    subdivisionScheme: 'quadtree',
+    subtreeLevels: 4,
+    availableLevels: 12,
+    subtreeUriTemplate: 'subtrees/{level}/{x}/{y}.subtree',
+    contentUriTemplates: ['content/{level}/{x}/{y}.glb']
+  });
+  assert.throws(() => adapter.getContent(root.id, root.contents[0].id),
+    error => error.code === 'EARTH_3DTILES_IMPLICIT_CONTENT_ADDRESS_REQUIRED');
+});
+
+test('OGC implicit tiling rejects malformed subdivision and level metadata', () => {
+  const adapter = makeAdapter();
+  assert.throws(() => adapter.normalizeRoot({ root: tile({
+    implicitTiling: { subdivisionScheme: 'TRIANGLE', subtreeLevels: 0, availableLevels: 2, subtrees: { uri: 's/{level}.subtree' } }
+  }) }), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_TILING');
 });
