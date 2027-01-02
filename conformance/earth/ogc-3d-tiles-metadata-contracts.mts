@@ -2,7 +2,7 @@ import type {
   Earth3DTilesMetadataContext, EarthFeatureIdSetDescriptor,
   EarthFeatureMetadataRecord, EarthFeatureIdentityResolver
 } from './ogc-3d-tiles-metadata-contracts.js';
-import type { EarthSceneTileContentId } from './scene-terrain-contracts.js';
+import type { EarthSceneTileContentId, EarthFeatureIdentity } from './scene-terrain-contracts.js';
 
 declare const contentId: EarthSceneTileContentId;
 const metadata: Earth3DTilesMetadataContext = {
@@ -20,5 +20,5 @@ const feature: EarthFeatureMetadataRecord = {
 declare const resolver: EarthFeatureIdentityResolver;
 const identity = resolver.resolve(contentId, featureSet.id, 7);
 // @ts-expect-error feature identity requires a stable content-local set identifier
-const invalid = { contentId, featureId: 7 };
+const invalid: EarthFeatureIdentity = { contentId, featureId: 7 };
 void [metadata, featureSet, feature, identity, invalid];
