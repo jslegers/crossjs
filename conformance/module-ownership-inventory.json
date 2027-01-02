@@ -21099,10 +21099,10 @@
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 275,
+          "line": 277,
           "owner": "Split: compat Fetch-facing facade, env runtime/provider resolution",
-          "summary": "Resolves host-native Fetch first, then calls the Undici adapter on Node; installs compatible Headers and exposes Request/Response/FormData/WebSocket provider values.",
-          "confidence": "Medium. Its current Undici fallback path imports a file under vendor/node_modules; this is a runtime dependency boundary requiring explicit internalization, licensing, package-tarball and no-vendor-runtime review."
+          "summary": "Resolves host-native Fetch only; installs compatible Headers and exposes host Request/Response/FormData/WebSocket provider values. Missing host Fetch fails explicitly; no external Undici fallback is loaded.",
+          "confidence": "High. Current source and package exports show host-native Fetch only; the deprecated Undici stub is not in the resolver path."
         }
       ],
       "sourceEvidence": [
@@ -21267,10 +21267,10 @@
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 277,
-          "owner": "Split: env module/provider resolution and compat Fetch/WebSocket adapter",
-          "summary": "Uses Node detection and an optional loader to dynamically import ../../vendor/node_modules/undici/index.js; exports Fetch and WebSocket provider adapters.",
-          "confidence": "High confidence in the boundary finding. vendor/manifest.json claims Undici 6.21.3 is vendored-and-loaded, but vendor/package.json and vendor/package-lock.json do not declare or lock Undici, and the tracked vendor/node_modules tree has no Undici pack"
+          "line": 279,
+          "owner": "compat deprecated compatibility stub",
+          "summary": "Retains historical Undici adapter names as an explicit unavailable stub; getters reject and no package resolution occurs.",
+          "confidence": "High. Source contains no dynamic import or external package lookup; the public deprecated alias re-exports this stub."
         }
       ],
       "sourceEvidence": [
@@ -22857,10 +22857,10 @@
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 297,
+          "line": 299,
           "owner": "compat deprecated alias",
-          "summary": "Re-exports historical Undici adapter names from http-adapters.js.",
-          "confidence": "High. Preserve deprecated aliases only as required by public API; this does not remove the runtime vendor import in the underlying adapter."
+          "summary": "Re-exports historical Undici adapter names from the disabled compatibility stub; no Undici runtime implementation is loaded.",
+          "confidence": "High. Public package export points to this alias and the disabled stub, not an external package."
         }
       ],
       "sourceEvidence": [
