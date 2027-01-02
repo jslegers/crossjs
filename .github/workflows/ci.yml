@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   workflow_dispatch:
 
 # Pull-request runs analyse the cumulative branch diff. A new PR update supersedes
