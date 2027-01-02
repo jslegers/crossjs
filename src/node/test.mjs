@@ -3,6 +3,6 @@
  * @module node.test
  * @publicApi
  */
-export * from 'node:test';
-import nativeModule from 'node:test';
+export * from '../env/node/test.mjs';
+import nativeModule from '../env/node/test.mjs';
 export default nativeModule;

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 262,
-  "owned_count": 247,
+  "candidate_count": 264,
+  "owned_count": 249,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -741,6 +741,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/typescript-contracts/runtime-signature-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-TS-CONTRACT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/v1-scope-candidates.json",
       "owners": [
         "DOC-STANDARDS-001"
@@ -1414,6 +1422,13 @@
       "path": "docs/TEST-RUN-LEDGER.md",
       "owners": [
         "DOC-TESTEVIDENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+      "owners": [
+        "DOC-TS-CONTRACT-001"
       ],
       "disposition": "owned"
     },

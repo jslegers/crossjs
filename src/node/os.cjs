@@ -8,4 +8,4 @@
 'use strict';
 
 // OS facts and capabilities must come from the actual host, never guessed fallbacks.
-module.exports = require('node:os');
+module.exports = require('../env/node/os.cjs');

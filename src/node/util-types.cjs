@@ -5,4 +5,4 @@
  * @publicApi
  */
 'use strict';
-module.exports = require('node:util/types');
+module.exports = require('../env/node/util-types.cjs');

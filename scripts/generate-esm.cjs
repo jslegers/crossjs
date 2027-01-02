@@ -73,11 +73,18 @@ export default nativeCrypto;
 `);
     continue;
   }
-  if (id === 'node/path' || id === 'node/os') {
-    const builtin = id === 'node/path' ? 'node:path' : 'node:os';
-    emit(path.join(root, 'src', id + '.mjs'), `// GENERATED from src/${id}.cjs by scripts/generate-esm.cjs. Do not edit.
-export * from '${builtin}';
-import nativeModule from '${builtin}';
+  if (id === 'node/os') {
+    emit(path.join(root, 'src/node/os.mjs'), `// GENERATED from src/node/os.cjs by scripts/generate-esm.cjs. Do not edit.
+export * from '../env/node/os.mjs';
+import nativeModule from '../env/node/os.mjs';
+export default nativeModule;
+`);
+    continue;
+  }
+  if (id === 'node/path') {
+    emit(path.join(root, 'src/node/path.mjs'), `// GENERATED from src/node/path.cjs by scripts/generate-esm.cjs. Do not edit.
+export * from '../env/node/path.mjs';
+import nativeModule from '../env/node/path.mjs';
 export default nativeModule;
 `);
     continue;

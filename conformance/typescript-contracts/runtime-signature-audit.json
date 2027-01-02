@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "id": "TS-022-runtime-signature-audit",
+  "status": "complete",
+  "updated_at": "2027-01-02T03:42:54.418Z",
+  "scope": {
+    "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
+    "declaration_surfaces": [
+      "types/util.d.ts",
+      "types/util-foundation.d.ts",
+      "types/util-array.d.ts",
+      "types/util-geodesy.d.ts",
+      "types/util-spatial.d.ts",
+      "types/index.d.ts"
+    ],
+    "method": "Inspect implementation and public export paths; distinguish declaration mismatches from intentional module-format differences and semantic work assigned to TS-023/TS-024/TS-025."
+  },
+  "entries": [
+    {
+      "id": "F-ARCH-025",
+      "declaration": "types/util.d.ts#NDArray.reverse",
+      "runtime_source": "src/util/nd-array.cjs#NDArray.reverse",
+      "behavior": "Returns a reversed view along the selected axis; default axis is zero and negative strides share backing storage.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "dbf61ae0302113687efe3367056d5b5bcd961062",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-026",
+      "declaration": "types/util-spatial.d.ts#PackedRTree.kNearest",
+      "runtime_source": "src/util/packed-rtree.cjs#PackedRTree.kNearest",
+      "behavior": "Returns up to k entries ordered by point-to-bounds distance, respecting optional maxDistance.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "a952f9f49e7ee96ba178d29588dd0963d696482d",
+      "declaration_blob_sha": "f2ad9904716245b45d81a77c95b1d4729ab7a6d4",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-027",
+      "declaration": "types/util.d.ts#NDArray.toArray",
+      "runtime_source": "src/util/nd-array.cjs#NDArray.toArray",
+      "behavior": "Rank-zero arrays return a scalar; higher-rank arrays return recursively nested arrays.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "dbf61ae0302113687efe3367056d5b5bcd961062",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-028",
+      "declaration": "types/util-geodesy.d.ts#TransformPipeline.steps",
+      "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
+      "behavior": "Each public pipeline step exposes its name and callable forward/inverse operations.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "d6b919216d9b6b28bc1a2826bad12b12e255d867",
+      "declaration_blob_sha": "254465929fd31cae7e80253b7772c5a88e27bb99",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-029",
+      "declaration": "types/util-array.d.ts#zip",
+      "runtime_source": "src/util/array.cjs#zip",
+      "behavior": "Each output row preserves the positional element type from each input iterable.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-030",
+      "declaration": "types/util-array.d.ts#zipToObject",
+      "runtime_source": "src/util/array.cjs#zipToObject",
+      "behavior": "Keys must be JavaScript property keys; array values are positional and may be short; scalar values and callback values are separate runtime forms.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-031",
+      "declaration": "types/util-array.d.ts#indexOf,lastIndexOf,contains,forEach",
+      "runtime_source": "src/util/array.cjs#array-like utilities",
+      "behavior": "Utilities materialize array-like inputs through Array.from; callbacks receive the original source object.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-032",
+      "declaration": "types/util.d.ts#Arrays.sort",
+      "runtime_source": "src/util/array.cjs#Arrays.sort",
+      "behavior": "Accepts comparator as second argument, comparator as third argument after fromIndex, or comparator as fourth argument after fromIndex/toIndex.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-034",
+      "declaration": "types/util-geodesy.d.ts#createTransformPipeline",
+      "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
+      "behavior": "Rejects empty step lists and steps without forward/project and inverse/unproject operations.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "d6b919216d9b6b28bc1a2826bad12b12e255d867",
+      "declaration_blob_sha": "254465929fd31cae7e80253b7772c5a88e27bb99",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-035",
+      "declaration": "types/util-array.d.ts#sortXY",
+      "runtime_source": "src/util/array.cjs#sortXY",
+      "behavior": "Normalizes iterable x/y values into materialized arrays while preserving their element types.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+    },
+    {
+      "id": "F-ARCH-036",
+      "declaration": "types/util.d.ts#TreeMap",
+      "runtime_source": "src/util/collections.cjs#defaultCompare,TreeMap",
+      "behavior": "Built-in comparison handles homogeneous primitive/Date domains and nullish values; unsupported object keys and incompatible types throw unless a comparator is supplied.",
+      "disposition": "corrected",
+      "correction": "TreeComparableKey and a conditional constructor tuple require an explicit comparator for non-comparable key types.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 70,
+        "end": 98
+      }
+    },
+    {
+      "id": "F-ARCH-037",
+      "declaration": "types/util.d.ts#TreeSet",
+      "runtime_source": "src/util/collections.cjs#defaultCompare,TreeSet",
+      "behavior": "Uses the same built-in comparator and throws for unsupported object values unless a comparator is supplied.",
+      "disposition": "corrected",
+      "correction": "Matching conditional constructor tuple requires an explicit comparator for non-comparable value types.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 70,
+        "end": 98
+      }
+    },
+    {
+      "id": "F-ARCH-038",
+      "declaration": "types/util.d.ts#when",
+      "runtime_source": "src/util/when.cjs#when",
+      "behavior": "Returns Promise.resolve(value), or its then-chain when handlers are supplied; handler return values become the promise result.",
+      "disposition": "corrected",
+      "correction": "Overloads preserve Awaited input and fulfillment/rejection handler result types.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "2e999a9c824b7df67a8d0b52332373a143cd4ffb",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 14,
+        "end": 18
+      }
+    },
+    {
+      "id": "F-ARCH-039",
+      "declaration": "types/util-foundation.d.ts#mapLimit",
+      "runtime_source": "src/util/async.cjs#mapLimit",
+      "behavior": "Awaits mapper return values and preserves source order in the result array.",
+      "disposition": "corrected",
+      "correction": "Accepts PromiseLike mapper results and returns Promise<Awaited<U>[]>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+      "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 10,
+        "end": 10
+      }
+    },
+    {
+      "id": "F-ARCH-040",
+      "declaration": "types/util-foundation.d.ts#retry",
+      "runtime_source": "src/util/async.cjs#retry",
+      "behavior": "Awaits callback results, including thenables, and returns the resolved value.",
+      "disposition": "corrected",
+      "correction": "Accepts PromiseLike callback results and returns Promise<Awaited<T>>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+      "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 9,
+        "end": 9
+      }
+    },
+    {
+      "id": "F-ARCH-041",
+      "declaration": "types/util-foundation.d.ts#mapValues,mapKeys,mapEntries,invert",
+      "runtime_source": "src/util/object.cjs#mapValues,mapKeys,mapEntries,invert",
+      "behavior": "mapValues enumerates only own enumerable string keys; mapKeys and mapEntries create only callback-produced keys; invert creates keys only from Object.entries values. These outputs are sparse objects, not total records over PropertyKey.",
+      "disposition": "corrected",
+      "correction": "Changed all dynamic object-key result types to Partial<Record<...>>; mapValues now describes enumerable string/number keys only; invert accepts a generic string-keyed object and returns string source keys.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 13,
+        "end": 16
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "6428c839b63ba71d5025e4f3c49452bde844c424",
+      "reviewed_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
+    },
+    {
+      "id": "F-ARCH-042",
+      "declaration": "types/util-foundation.d.ts#get",
+      "runtime_source": "src/util/object.cjs#get",
+      "behavior": "Nested property lookup returns an arbitrary runtime value or the fallback; no schema validates a caller-selected generic result.",
+      "disposition": "corrected",
+      "correction": "Changed the result to unknown so consumers must narrow dynamic property values.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 8,
+        "end": 8
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-043",
+      "declaration": "types/util-foundation.d.ts#set",
+      "runtime_source": "src/util/object.cjs#set",
+      "behavior": "set() shallow-clones and returns a new root, accepts an arbitrary value that can replace an existing property, and returns the assigned value for an empty path.",
+      "disposition": "corrected",
+      "correction": "Added a typed direct-key overload only when the assigned value matches T[K]; dynamic paths or incompatible values return unknown.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 10,
+        "end": 10
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-044",
+      "declaration": "types/util-foundation.d.ts#pick",
+      "runtime_source": "src/util/object.cjs#pick",
+      "behavior": "pick() copies only selected own properties and skips inherited properties even when the key is present in keyof T.",
+      "disposition": "corrected",
+      "correction": "Changed the result to Partial<Pick<T,K>>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 11,
+        "end": 11
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-045",
+      "declaration": "types/util-foundation.d.ts#omit",
+      "runtime_source": "src/util/object.cjs#omit",
+      "behavior": "omit() copies only own enumerable string keys; inherited, symbol and non-enumerable properties are not present in the returned plain object.",
+      "disposition": "corrected",
+      "correction": "Changed the result to Partial<Omit<T,K>>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 12,
+        "end": 12
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    }
+  ],
+  "deferred": [
+    {
+      "surface": "types/index.d.ts root install/uninstall and CJS-only lazy Web helpers",
+      "owner": "TS-024",
+      "reason": "CommonJS and ESM runtime entrypoints intentionally expose different observable options, helpers and result shapes; requires module-conditional declaration policy."
+    },
+    {
+      "surface": "types/util.d.ts Series arithmetic operands/results",
+      "owner": "TS-025",
+      "reason": "Native JavaScript operator semantics include BigInt and string cases; operand/result matrix must be established before changing the declarations."
+    },
+    {
+      "surface": "types/web.d.ts broad dynamic interoperability signatures",
+      "owner": "TS-023",
+      "reason": "Targeted safety review is separate; broad any must not be mechanically replaced without a runtime-supported narrowing contract."
+    }
+  ],
+  "verification": {
+    "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
+    "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
+    "exact_head_ci": "passed: run 53242984775 on 4b787c6664155883843e3fa081c46abf76b124a2",
+    "exact_head_api_accuracy": "passed: run 53242984727 on 4b787c6664155883843e3fa081c46abf76b124a2",
+    "notes": "Twenty source-backed findings corrected with source/declaration blob hashes, runtime behavior references and fixtures. Five intentionally dynamic/conservative classifications recorded. TS-023/TS-024/TS-025 deferrals are explicitly separate. No runtime implementation changes.",
+    "type_check": "passed: npm run test:traceability and npm run test:types; 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth contract suites passed.",
+    "type_check_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+  },
+  "intentionally_dynamic": [
+    {
+      "declaration": "types/util.d.ts#debounce,throttle; types/util-foundation.d.ts#once,memoize,memoizeLRU,tryCatch",
+      "classification": "generic function-capture constraint",
+      "rationale": "The any types constrain an arbitrary callable's parameter and return tuple; the resulting declarations preserve T, Parameters<T> or ReturnType<T> rather than erasing the captured function signature."
+    },
+    {
+      "declaration": "types/util-foundation.d.ts#curry,pipe,compose,converge,mapArgs,ifElse,flowAsync",
+      "classification": "deferred variadic-composition typing",
+      "rationale": "These runtime helpers accept open-ended function chains/branch lists and dynamic arity. Current any-based result surfaces are conservative and visibly dynamic; tuple-recursive composition types need a separate ergonomics and compatibility decision rather than a blanket replacement."
+    },
+    {
+      "declaration": "types/util.d.ts#decodeJSON,decodeJSONBytes,loadJSON,parseCSV; types/util-foundation.d.ts#isPlainObject",
+      "classification": "intentional unknown boundary",
+      "rationale": "Parsed or externally supplied values are not runtime-validated into application-specific shapes; unknown correctly forces consumers to narrow before use."
+    },
+    {
+      "declaration": "types/util-array.d.ts#select,filter,every,some,filterXY",
+      "classification": "truthiness-compatible predicate result",
+      "rationale": "The runtime uses JavaScript truthiness rather than requiring a literal boolean; unknown accurately represents the accepted callback result."
+    },
+    {
+      "declaration": "types/util-foundation.d.ts#flatten",
+      "classification": "conservative unknown result",
+      "rationale": "Runtime flattening accepts nested iterable/array inputs at variable depth; unknown[] avoids claiming a statically exact recursive output shape that the current depth and input constraints do not guarantee."
+    }
+  ]
+}

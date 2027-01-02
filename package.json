@@ -1326,7 +1326,6 @@
         "ARCH-MIG-013",
         "ARCH-MIG-014",
         "ARCH-MIG-015",
-        "EARTH-001",
         "EARTH-002",
         "EARTH-DISC-001",
         "EARTH-ECO-001",
@@ -1339,20 +1338,19 @@
         "PV-BINARY-001",
         "PV-CRYPTO-001",
         "PV-PKI-001",
-        "TS-022",
         "TS-023",
         "TS-024",
         "TS-025"
       ],
       "counts": {
         "total": 66,
-        "done": 32,
-        "incomplete": 34,
+        "done": 34,
+        "incomplete": 32,
         "byStatus": {
-          "available": 30,
+          "available": 28,
           "claimed": 2,
           "blocked": 2,
-          "done": 32
+          "done": 34
         }
       },
       "incompleteByPriority": {
@@ -1368,7 +1366,6 @@
           "ARCH-MIG-013",
           "ARCH-MIG-014",
           "ARCH-MIG-015",
-          "EARTH-001",
           "EARTH-002",
           "EARTH-DISC-001",
           "EARTH-ECO-001",
@@ -1381,7 +1378,6 @@
           "PV-BINARY-001",
           "PV-CRYPTO-001",
           "PV-PKI-001",
-          "TS-022",
           "TS-023",
           "TS-024",
           "TS-025"

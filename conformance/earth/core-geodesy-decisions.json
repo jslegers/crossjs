@@ -67,13 +67,40 @@
       "id": "AXIS-001",
       "decision": "Validate axis-kind and unit compatibility at CRS construction/registration boundaries.",
       "why": "A type-level unit vocabulary alone cannot prevent a linear axis from being paired with angular units."
+    },
+    {
+      "id": "AXIS-002",
+      "decision": "Axis definitions discriminate angular, linear, temporal, scale and other axes, constraining unit and direction vocabularies.",
+      "why": "A free cross-product of axis kind, direction and unit admits invalid CRS metadata at compile time."
+    },
+    {
+      "id": "COORD-005",
+      "decision": "CRS and coordinate types preserve literal axis tuples where available; coordinate ordinate tuple length is checked against the CRS axis tuple.",
+      "why": "Dimension mismatches can be caught at compile time for statically described CRS definitions while dynamic registry results retain the supported 2D–4D union."
+    },
+    {
+      "id": "TRANSFORM-004",
+      "decision": "Dimension policies carry an explicit target-axis mapping from source axes or supplied constants, and explicitly enumerate dropped source axes.",
+      "why": "Dimension modes without an axis mapping cannot safely express reordering, height/time supply, or deliberate dimensional loss."
+    },
+    {
+      "id": "PROJ-003",
+      "decision": "Projection types are a discriminated union: inverse-capable projections expose inverse(), forward-only projections do not.",
+      "why": "Inverse availability should narrow the callable surface instead of requiring callers to invoke a method known to be unavailable."
+    },
+    {
+      "id": "ERROR-001",
+      "decision": "Expected projection-domain outcomes use EarthProjectionResult; invalid definitions, unsupported transforms, transform failures and cancellation use EarthGeodesyError with stable codes.",
+      "why": "Separates expected mathematical outcomes from contract/operation failures without maintaining competing error taxonomies."
     }
   ],
   "openQuestions": [
     "Choose the ergonomic public coordinate form after type-level and runtime examples.",
     "Choose initial CRS authority subset and dynamic epoch behaviour.",
     "Choose initial projections based on concrete workflows and independently authored acceptance fixtures.",
-    "Choose the canonical typed failure taxonomy for transform and projection operations."
+    "Confirm whether the generic coordinate tuple representation remains ergonomic for dynamic CRS registry results.",
+    "Choose whether transformation pipelines are immutable reusable plans or simple callable values.",
+    "Propagate CRS identity generics through the separate Earth Geometry contracts so geometry-level CRS and each coordinate CRS are statically linked."
   ],
   "acceptanceTests": [
     "finite ordinate validation",
@@ -85,11 +112,17 @@
     "distinguishable unsupported-pair and projection-domain failures",
     "dimension policy enforcement",
     "batch order and cancellation",
-    "input immutability"
+    "input immutability",
+    "Reject angular/linear/temporal axis definitions with incompatible units at compile time.",
+    "Check 2D/3D/4D ordinate tuple length against literal CRS axis tuples.",
+    "Require explicit target-axis mappings and explicit dropped-source-axis lists for dimension changes.",
+    "Narrow projection inverse availability so forward-only projections cannot be called with inverse().",
+    "Distinguish projection result failures from typed transform/contract errors."
   ],
   "artifacts": {
     "markdown": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
     "typescript": "conformance/earth/core-geodesy-contracts.d.ts",
     "decisions": "conformance/earth/core-geodesy-decisions.json"
-  }
+  },
+  "updatedAt": "2027-01-02T03:31:28.182Z"
 }

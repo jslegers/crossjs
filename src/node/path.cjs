@@ -9,4 +9,4 @@
 
 // This entry point is explicitly a Node adapter. Delegate to the host implementation
 // rather than maintaining a subtly divergent reimplementation of path semantics.
-module.exports = require('node:path');
+module.exports = require('../env/node/path.cjs');

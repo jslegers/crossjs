@@ -442,3 +442,131 @@ The test/node/exports.test.mjs suite now asserts strict CommonJS object identity
 The inventory-refresh commit 97bcac524ec8973ab43e4261adc5cf45271cbb72 is the first exact head containing both the source move and its owner inventory refresh. Architecture audit run **53237716932**, artifact **18441346766**, passed on that exact head. It reports 1,038 runtime source files; 993 inventoried runtime modules; 238 supporting artifacts; 45 support files; zero unclassified files; 41 multi-owner files; 20 layerless roots; 99 adjudicated split-owner edges; zero ambiguous/upward/shared/unclassified/invalid/stale/layerless-target findings; 215 composition-root edges; 98 loader findings; nine vendor-only cycles; 120 external package import edges and zero runtime external-package imports.
 
 Documentation integrity run **53237716946** passed on the same head. API accuracy run **53237717013** passed all four jobs (public API traceability and Chromium/Firefox/WebKit parity). The full CI run **53237717012** remains pending with no jobs started. The new async_hooks native identity and browser-condition tests are therefore recorded as added, not yet as passed; the move is not accepted until the full Node matrix executes those tests.
+
+
+### ARCH-MIG-005 second extraction — Node OS provider
+
+The second extraction keeps the same narrow provider/facade boundary and does not alter the package export map or declaration files. The native Node OS passthrough is now in `src/env/node/os.cjs` and `src/env/node/os.mjs`; the public `src/node/os.cjs` and `.mjs` paths remain facades. Browser/worker metadata remains in the existing `src/node/os-browser.*` files and retains its neutral sentinel behavior. No OS values are synthesized in the Node provider.
+
+The extraction required a generator adjustment because `scripts/generate-esm.cjs` previously hard-coded `src/node/os.mjs` to re-export `node:os` directly. Its Node OS special case now generates the compatibility facade to `../env/node/os.mjs`; `src/node/os.mjs` is synchronized with that generated output. The Node path provider special case is unchanged. This keeps `npm run test:generated` as a meaningful guard rather than hand-maintaining a generated ESM file.
+
+The public export `./node/os` is unchanged: Node require/import still resolve through the existing `src/node/os.*` paths, and the browser conditional targets remain `src/node/os-browser.*`. New focused tests in `test/node/exports.test.mjs` assert strict CommonJS object identity with `require('node:os')`, ESM default and named export identity, and browser facade sentinels. The same test file now also asserts the previously added `async_hooks` CJS/ESM native identity contract. These tests are committed but remain pending execution on the current PR head; no test result is claimed here.
+
+The source move, generator update, and compatibility facades are reversible as a single tranche. Rollback consists of reverting the provider/facade/generator/test commits and restoring the original `src/node/os.*` native passthrough files; the package export map and public declarations need no rollback because they were not changed. The refreshed ownership inventory pins source head `a16b1fa8edece6954e2494e0657b1bfc670c815b` and root tree `7fbcaa6decca2f3214b0b1fab910d88123e1158c`, with 1,233 tracked `src/` files, 995 runtime modules (948 JS/TS and 47 native), and 238 supporting artifacts. The old public OS facade records are now owned by `compat`; the two new provider records are owned by `env`.
+
+**Gate:** do not accept this tranche or begin another extraction until exact-head architecture audit, generated-source check, Node API tests, browser parity, package/tarball validation and full required CI complete. The previous full CI run for the async_hooks-only head remained pending; this new source head has not yet been validated by CI.
+
+
+### Exact-head verification and outstanding blocker — second env tranche
+
+The second extraction's ownership snapshot is pinned to source head `a096473a0bdf657eb19e7459c8b341a8f05d3739` and root tree `38d80cd9e972fbcd8c95b0516e9f7ff25afad4bf`. The current integration head additionally contains the refreshed inventory, documentation, release metadata and test coverage; no source files changed after the pinned source head.
+
+- Architecture layer audit run **53241364569** passed on integration head `b393aa422756775c8277b334ccd2d7a6fffdac8f`.
+- Documentation architecture integrity run **53241364596** passed on the same head. An earlier docs-integrity failure on head `03fabbdb45abe4eb83ee1e5803bd827fb36f8359` was caused by stale derived release metadata in `package.json` after concurrent TS-022/EARTH-001 roadmap claims; `package.json` was regenerated from the release policy and current registry. A subsequent API-doc generation failure was avoided by retaining the original public OS JSDoc summary while changing only the implementation delegation; generated API documentation therefore remains stable.
+- API accuracy run **53241364679**: the `test-api` job fails in the strict TypeScript contract pass at `conformance/earth/contracts.mts:46`. The error is in the concurrent EARTH-001/TS-022 contract work (commit `c793d91543fa23a390c18e0c1694d39e1461bb6d`): a literal-CRS `EarthCoordinateValue` is rejected as an `EarthCoordinateValue` in the broad `EarthPolygon` ring contract. The failure is outside the env provider diff; no Earth contract was modified in this migration. Browser Chromium parity passed in that run; the overall API workflow had not completed at the time of this log entry.
+- Full CI run **53241364597** was pending without jobs started at the time of this log entry. The previous CI run on the prior head was cancelled when newer PR commits superseded it.
+
+**Disposition:** ARCH-MIG-005 remains in progress. The two env extractions are committed, but neither is accepted as fully validated until the exact current head passes generated-source, package/tarball, Node tests, browser parity and full CI. The unrelated Earth type error is preserved and escalated in PR #212 rather than silently altered in the env migration. No third env source move is authorized while the P1 API-accuracy gate is red or full CI is pending. The next low-risk candidate identified for later review is the Node `path` native passthrough, but it remains unclaimed/unmoved until this gate closes.
+
+
+### Latest shared-branch verification — concurrent documentation/type blockers
+
+The shared branch advanced after the previous verification note with a concurrent commit registering `DOC-TS-CONTRACT-001`. On head `987cd1637b5afba9a4edeeb082b1a0b3bcc8c3ac`:
+
+- Architecture layer audit run **53241664413** passed.
+- Documentation architecture integrity run **53241664486** failed before publication validation because the new `DOC-TS-CONTRACT-001` record in `conformance/documentation-registry.json` uses unsupported status `machine_source_manual_evidence`, pairs it with `machine_registry` authority (a disallowed combination), and supplies an empty `output_paths` array. The failure was reported in PR #212; the env migration did not modify this record.
+- API accuracy run **53241664437**: `test-api` failed in the strict type-contract stage at `conformance/earth/contracts.mts:46` with the literal CRS id assignability error already recorded above. Chromium and Firefox browser parity passed; WebKit parity was still running at the time of this update.
+- Full CI run **53241664436** remained pending with no jobs started.
+
+These are active shared-branch blockers, not evidence of a defect in the Node OS provider. The branch also contains concurrent TS-022/EARTH-001 and documentation-audit work under other claims. Preserve those changes and their ownership; do not rewrite or revert them as part of ARCH-MIG-005. Until the documentation record is corrected, the Earth type-contract error is resolved by its owner, and full CI passes, ARCH-MIG-005 remains in progress and no further env module is moved.
+
+
+### Follow-up after concurrent documentation fixes
+
+The shared-branch documentation owner subsequently corrected the new TS contract documentation entry and regenerated its inventory publication. On head `639f539b29f16814282ecf6408b347b137849d14`:
+
+- Architecture layer audit run **53242009880** passed.
+- Documentation architecture integrity run **53242009842** passed, including repository-wide documentation inventory validation. The earlier DOC-TS-CONTRACT-001 status/output-path and missing DOC-STANDARDS-001 ownership failures are therefore resolved on this head.
+- API accuracy run **53242009862** completed all three browser parity jobs successfully (Chromium, Firefox and WebKit), but its `test-api` job still fails in strict TypeScript contracts at `conformance/earth/contracts.mts:46` with the same literal-CRS assignability error. The API workflow is red for that independent Earth contract issue.
+- Full CI run **53242009858** remains pending without jobs started.
+
+The env source/generator/test changes have reached the API workflow's generated-documentation verification stage without a generated-doc mismatch; the remaining `test-api` failure is the Earth type-contract issue above. ARCH-MIG-005 remains open pending resolution of that shared-branch P1 failure and successful full CI. No further source move is made in this tranche.
+
+
+### Follow-up after shared-branch blocker resolution — API gate green
+
+The shared-branch owners corrected the documentation inventory ownership and the Earth generic-CRS fixture. On head `ba52c79ec99718219809de3808a2d804c2bc4790`:
+
+- Architecture layer audit run **53242184934** passed.
+- Documentation architecture integrity run **53242184848** passed.
+- API accuracy run **53242184863** passed, including `test-api` and Chromium, Firefox and WebKit parity. This confirms the prior Earth type-contract failure is resolved on this head.
+- Full CI run **53242184825** was still pending with no jobs started at the time of this update.
+
+The two provider extractions remain the only ARCH-MIG-005 physical moves: Node `async_hooks` and Node `os`. Their native CJS/ESM identity and browser-condition tests are present in `test/node/exports.test.mjs`; the full CI run is still required to execute the Node test suite, generated-source checks, package lifecycle/tarball validation and the complete matrix on the migration head. No further env module is moved before that full CI result.
+
+
+### ARCH-MIG-005 third extraction — Node path provider
+
+After the async_hooks and OS tranches passed the full Node/browser/provider CI matrix, the third small env extraction was committed. The native Node path passthrough now lives in `src/env/node/path.cjs` and `src/env/node/path.mjs`; the public `src/node/path.cjs` and generated `.mjs` paths remain compatibility facades. The Node provider preserves the native platform-selected default plus `posix` and `win32` namespaces. The browser/worker `src/node/path-browser.*` implementation remains the separate portable POSIX subset; it does not gain or claim win32 semantics.
+
+The ESM generator now emits the legacy Node path ESM facade to `../env/node/path.mjs`. Its existing browser path generation remains unchanged. Package export map and declaration files are unchanged: `./node/path` continues to route Node require/import through the same public paths, while browser conditions continue to select `src/node/path-browser.*`.
+
+Focused tests in `test/node/exports.test.mjs` assert strict CJS identity, ESM default and named export identity, preservation of native `posix`/`win32` references, unchanged browser conditional targets, and portable browser POSIX behavior. The tests are committed; exact-head CI is pending for this third tranche.
+
+Ownership inventory source head: `e11c2982a87a0d795d357105f14cb7bd10926652`; root tree: `54355a6fd6ae5bf6a6f48d053eb38a93210d8468`. The two old public path records are now owned by `compat`; the two new provider records are owned by `env`. Counts are 1,235 tracked `src/` files, 997 runtime modules (950 JS/TS and 47 native), and 238 supporting artifacts. Layer memberships now report env 234 and compat 245; single-layer modules 936, multi-layer 41, and layerless composition roots 20.
+
+Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/path.cjs` native passthrough and generator's direct `node:path` ESM special case, restore the original generated `src/node/path.mjs`, and remove the path identity test. Package exports and declarations need no rollback because they were not changed.
+
+**Gate:** do not move another provider until the exact current head passes architecture audit, generated-source/API checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.
+
+
+### Exact-head validation — third env tranche accepted
+
+The Node path tranche passed the full required CI matrix on head `80f8ea3ab169526e81c3bfa5b35450e7be38f007`:
+
+- Architecture layer audit **53244345590**: passed.
+- Documentation architecture integrity **53244345544**: passed.
+- API accuracy **53244345339**: passed, including Chromium, Firefox and WebKit.
+- Full CI **53244345394**: passed. Impact plan selected T3 full-matrix validation. Node 18, 20, 22 and 24 all passed; Chromium, Firefox, WebKit and Edge passed; provider provenance, runtime interoperability, generated prerequisites, report and test-run ledger passed.
+- The Node 18/20/22/24 job logs each show successful `async_hooks`, `os` and `path` facade CJS/ESM identity subtests. Node 22 additionally verified native provider/package contents, completed `npm run test:bundle`, packed the package with lifecycle hooks, and loaded `crossjs` from a clean consumer install.
+
+This validates the first three small ARCH-MIG-005 extractions as one incremental series. The package export map and public declarations remain unchanged; old entrypoints and browser condition targets remain intact. ARCH-MIG-005 remains in progress pending the remaining env ownership candidates; no fourth move has been made yet.
+
+
+### ARCH-MIG-005 fourth extraction — Node util/types provider
+
+The fourth env extraction moves the native Node `node:util/types` passthrough into `src/env/node/util-types.cjs` and `.mjs`. Existing `src/node/util-types.cjs` and `.mjs` remain public compatibility facades. Unlike path and OS, the existing ESM provider was hand-maintained rather than generated by `scripts/generate-esm.cjs`, so no generator special case was needed. Browser/worker `util-types-browser.*` explicit-unavailable facades remain unchanged; package export conditions and public declaration files are unchanged.
+
+Focused tests in `test/node/exports.test.mjs` assert native CJS object identity, ESM default and named export identity, unchanged browser conditional targets, and the explicit `ERR_FEATURE_UNAVAILABLE_ON_PLATFORM` behavior of the browser facade. These tests are committed; exact-head validation for this fourth tranche is pending.
+
+Ownership inventory source head: `f3f115b615708cc912cbb719e249c02aa9662341`; root tree: `786af7cec49261d64eecb0eb058aa9440b5d5b31`. The two old public util/types records are now owned by `compat`; the two new provider records are owned by `env`. Counts are 1,237 tracked `src/` files, 999 runtime modules (952 JS/TS and 47 native), and 238 supporting artifacts. Layer memberships now report env 236 and compat 247; single-layer modules 938, multi-layer 41, and layerless composition roots 20.
+
+Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/util-types.cjs` native passthrough and original ESM native re-export, and remove the util/types identity/unavailable test. Package exports and declarations need no rollback because they were not changed.
+
+**Gate:** do not move another provider until the exact current head passes architecture audit, documentation integrity, API accuracy, generated-source checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.
+
+
+### Exact-head validation — fourth env tranche accepted
+
+The Node util/types tranche passed the full required CI matrix on head `e1aaf06700a306fc19a97e884732913d0f9fcdb5`:
+
+- Architecture layer audit **53245199773**: passed.
+- Documentation architecture integrity **53245199844**: passed.
+- API accuracy **53245199769**: passed, including Chromium, Firefox and WebKit.
+- Full CI **53245199788**: passed. Impact plan selected T3 full-matrix validation. Node 18, 20, 22 and 24 all passed; Chromium, Firefox, WebKit and Edge passed; provider provenance, runtime interoperability, generated prerequisites, report and test-run ledger passed.
+- The Node 18/20/22/24 job logs each show successful `async_hooks`, `os`, `path` and `util/types` facade CJS/ESM identity subtests. Node 22 additionally verified native provider/package contents, completed `npm run test:bundle`, packed the package with lifecycle hooks, and loaded `crossjs` from a clean consumer install.
+
+This validates four small ARCH-MIG-005 provider extractions as an incremental series. Package exports and public declarations remain unchanged; old entrypoints and browser conditional targets remain intact. ARCH-MIG-005 remains in progress pending the remaining env ownership candidates; no fifth move has been made yet.
+
+
+### ARCH-MIG-005 fifth extraction — Node test runner provider
+
+The fifth env extraction moves the native Node `node:test` passthrough into `src/env/node/test.cjs` and `.mjs`. Existing `src/node/test.cjs` and `.mjs` remain public compatibility facades. The browser/worker `src/node/test-browser.*` explicit-unavailable facade remains unchanged. Package export conditions and public declaration files are unchanged. The ESM entrypoint is hand-maintained rather than generator-backed, so no generator special case was needed.
+
+Focused tests in `test/node/exports.test.mjs` assert native CJS object identity, ESM default and named export identity, unchanged browser conditional targets, and explicit `ERR_FEATURE_UNAVAILABLE_ON_PLATFORM` behavior when the browser test facade is invoked. These tests are committed; exact-head validation for this fifth tranche is pending.
+
+Ownership inventory source head: `424b9838b9426a23d0559864247a2b781e0adcbe`; root tree: `d0f1b6ab6f40ab452954fbbd6cc277911eac3cfa`. The two old public test-runner records are now owned by `compat`; the two new provider records are owned by `env`. Counts are 1,239 tracked `src/` files, 1,001 runtime modules (954 JS/TS and 47 native), and 238 supporting artifacts. Layer memberships now report env 238 and compat 249; single-layer modules 940, multi-layer 41, and layerless composition roots 20.
+
+Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/test.cjs` native passthrough and original ESM native re-export, and remove the test-runner identity/unavailable test. Package exports and declarations need no rollback because they were not changed.
+
+**Gate:** do not move another provider until the exact current head passes architecture audit, documentation integrity, API accuracy, generated-source checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.

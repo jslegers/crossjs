@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:02:00Z",
+  "updated_at": "2027-01-02T04:06:20.507Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 211,
+    "pull_request": 212,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -1072,7 +1072,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [
         "TS-021"
       ],
@@ -1084,7 +1084,12 @@
         "test/lazy-root.test.cjs",
         "test/util/series.test.mjs",
         "test/util/arrays.test.mjs",
-        "test/util/geodesy.test.mjs"
+        "test/util/geodesy.test.mjs",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
       ],
       "acceptance": [
         "Every audited declaration has source evidence and a runtime behavior reference.",
@@ -1092,9 +1097,15 @@
         "No runtime behavior is changed solely to satisfy declarations."
       ],
       "lease": null,
-      "completion": null,
+      "completion": {
+        "commit_sha": "4b787c6664155883843e3fa081c46abf76b124a2",
+        "verified_on": "4b787c6664155883843e3fa081c46abf76b124a2",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53242984727",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53242984775",
+        "result": "Twenty source-backed declaration/runtime mismatches corrected and classified; 128 scoped exports and 146 declaration targets passed; strict TypeScript and full CI passed on the exact code head. No runtime behavior changed. TS-023/TS-024/TS-025 retain their explicitly deferred scopes."
+      },
       "progress": {
-        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
+        "summary": "Completed the source-backed declaration-to-runtime signature audit. Twenty corrected findings now have declaration/source paths, source and declaration blob hashes, observable behavior references and strict positive/negative fixtures. Dynamic any/unknown surfaces are explicitly classified; CommonJS/ESM root differences (TS-024), Series arithmetic semantics (TS-025) and Web interop (TS-023) remain separately owned. No runtime behavior was changed to satisfy declarations.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -1117,7 +1128,18 @@
           "F-ARCH-032: Arrays.sort runtime accepts (array, fromIndex, comparator) but declarations omitted the comparator-as-third-argument overload; added overload in both utility declaration entry points.",
           "F-ARCH-034: createTransformPipeline accepted an empty array and steps with no transform methods in its declaration, while runtime rejects both. Added a non-empty tuple input and a union requiring forward/project plus inverse/unproject, with positive and negative TypeScript fixtures and a runtime rejection test.",
           "F-ARCH-035: XY-series runtime normalizes iterable x/y values with Array.from, but declarations allowed only arrays/array-like values and described materialized outputs as the input union. Added iterable inputs and explicit array-result types with strict Set-based fixtures.",
-          "Stale lease released after expiry; retained progress and made available for a fresh claim."
+          "Stale lease released after expiry; retained progress and made available for a fresh claim.",
+          "F-ARCH-036: TreeMap default comparator supports homogeneous primitive/Date/nullish key domains and throws for unsupported object keys; the prior unknown-key constructor signature allowed object keys without a comparator. Added TreeComparableKey and conditional constructor arguments requiring a comparator for non-comparable key types.",
+          "F-ARCH-037: TreeSet shares the same defaultCompare runtime contract; added the matching conditional constructor signature and positive/negative fixtures.",
+          "F-ARCH-038: when() delegates to Promise.resolve().then(), but the declaration erased callback return types as Promise<unknown>. Added overloads preserving Awaited<T>, fulfillment results and rejection-handler results.",
+          "F-ARCH-039: mapLimit() awaits mapper results at runtime; widened mapper thenables to PromiseLike and changed the result to Promise<Awaited<U>[]>.",
+          "The new collection and async signature fixtures are in conformance/typescript-contracts/util.mts; exact-head TypeScript/API/CI verification remains pending.",
+          "F-ARCH-040: retry() awaits callback results at runtime, including PromiseLike thenables; changed its declaration to accept PromiseLike and return Promise<Awaited<T>>, with a positive custom-thenable fixture.",
+          "F-ARCH-041: mapValues/mapKeys/mapEntries/invert returned Record types although runtime only creates own enumerable or callback/value-derived keys. Changed outputs to Partial<Record<...>>, constrained mapValues to string/number keys and made invert return string source keys; added positive/negative optional-key fixtures.",
+          "F-ARCH-042: get Nested property lookup returns an arbitrary runtime value or the fallback; no schema validates a caller-selected generic result. Changed the result to unknown so consumers must narrow dynamic property values.",
+          "F-ARCH-043: set set() shallow-clones and returns a new root, accepts an arbitrary value that can replace an existing property, and returns the assigned value for an empty path. Added a typed direct-key overload only when the assigned value matches T[K]; dynamic paths or incompatible values return unknown.",
+          "F-ARCH-044: pick pick() copies only selected own properties and skips inherited properties even when the key is present in keyof T. Changed the result to Partial<Pick<T,K>>.",
+          "F-ARCH-045: omit omit() copies only own enumerable string keys; inherited, symbol and non-enumerable properties are not present in the returned plain object. Changed the result to Partial<Omit<T,K>>."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -1136,17 +1158,21 @@
           "types/util-array.d.ts",
           "types/util-foundation.d.ts",
           "test/util/arrays.test.mjs",
-          "test/util/geodesy.test.mjs"
+          "test/util/geodesy.test.mjs",
+          "conformance/typescript-contracts/runtime-signature-audit.json",
+          "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "src/util/object.cjs"
         ],
-        "verification": "Root capabilities and Series dtype-option corrections passed exact-head CI 53077539924 and API accuracy 53077539992 on da15eede1c2e60cbcd28e6f6fd0b90772ff8dd3a. F-ARCH-025/027/028 remain pending exact-head CI. F-ARCH-026 first failed at the TypeScript gate on 3b6fa276 due to the missing PackedRTree member; corrected declaration is committed and awaits rerun. No runtime behavior changed.",
-        "remaining": [
-          "Finish source-to-declaration mapping for remaining public root and utility signatures not covered by TS-023/024/025.",
-          "Add or refine positive/negative fixtures for any additional confirmed signature gaps.",
-          "Re-run exact-head CI after any declaration or fixture changes and record the exact SHA."
-        ]
+        "verification": "Exact-head API accuracy run 53242984727 passed on 4b787c6664155883843e3fa081c46abf76b124a2, including npm run test:traceability and npm run test:types: 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth strict contract suites. Full CI run 53242984775 passed on the same code head: Node 18/20/22/24, Chromium, Firefox, WebKit, Edge, Cloudflare Worker, Apache Arrow, Transformers.js, PyArrow, runtime providers, Test262, feature completeness, performance artifacts and report/ledger publication all succeeded. Documentation architecture integrity run 53243147715, API accuracy run 53243147729, architecture layer audit 53243147763 and development lane policy 53243147794 passed on the subsequent documentation-only head eeddd9614db6e357b42262a15340b8ca26f63db5.",
+        "remaining": [],
+        "last_claimed_at": "2027-01-02T03:14:03.678Z"
       },
       "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
-      "owner": "Unassigned"
+      "owner": "ChatGPT"
     },
     {
       "id": "TS-023",
@@ -1656,17 +1682,17 @@
         "Platform/binary matrix and provenance are testable."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule.\n\nClaimed after ARCH-MIG-004 closeout. First and only move in this tranche: relocate the Node native async_hooks passthrough implementation pair into src/env/node/; retain src/node/async_hooks.{cjs,mjs} as identity-preserving facades. Browser-specific unavailable facades and type declarations remain unchanged; package exports remain unchanged. Add strict CJS/ESM native identity and browser-condition tests. Treat the pair as one atomic commit with a one-commit revert.\n\nFirst source move committed at 9d16520: new env/node CJS/ESM native passthrough pair, old src/node public paths retained as compat facades, browser files and declaration files unchanged, package export map unchanged. Strict native CJS/ESM identity and browser-condition tests added; inventory refresh committed immediately after with source-head/tree provenance. Validation pending exact-head CI/API and architecture audit.\n\nExact-head architecture audit 53237716932 and docs integrity 53237716946 passed on inventory-refresh head 97bcac524ec8973ab43e4261adc5cf45271cbb72. API accuracy 53237717013 passed all four jobs. The full CI run 53237717012 is pending without jobs; native identity/browser-condition tests remain added but unverified until the Node matrix runs."
+        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule.\n\nClaimed after ARCH-MIG-004 closeout. First and only move in this tranche: relocate the Node native async_hooks passthrough implementation pair into src/env/node/; retain src/node/async_hooks.{cjs,mjs} as identity-preserving facades. Browser-specific unavailable facades and type declarations remain unchanged; package exports remain unchanged. Add strict CJS/ESM native identity and browser-condition tests. Treat the pair as one atomic commit with a one-commit revert.\n\nFirst source move committed at 9d16520: new env/node CJS/ESM native passthrough pair, old src/node public paths retained as compat facades, browser files and declaration files unchanged, package export map unchanged. Strict native CJS/ESM identity and browser-condition tests added; inventory refresh committed immediately after with source-head/tree provenance. Validation pending exact-head CI/API and architecture audit.\n\nExact-head architecture audit 53237716932 and docs integrity 53237716946 passed on inventory-refresh head 97bcac524ec8973ab43e4261adc5cf45271cbb72. API accuracy 53237717013 passed all four jobs. The full CI run 53237717012 is pending without jobs; native identity/browser-condition tests remain added but unverified until the Node matrix runs.\n\n2027-01-02: second small env extraction added for native Node OS. src/env/node/os.{cjs,mjs} now own the native provider; src/node/os.{cjs,mjs} remain public compatibility facades. Browser os-browser files, browser conditional export targets, package exports and public declarations are unchanged. Updated scripts/generate-esm.cjs so the public ESM path remains a generated facade, and added CJS/ESM native identity plus browser sentinel tests for OS and async_hooks. Ownership inventory now pins source head a16b1fa8edece6954e2494e0657b1bfc670c815b / tree 7fbcaa6decca2f3214b0b1fab910d88123e1158c (1,233 src files; 995 runtime modules; 948 JS/TS; 47 native; 238 support). PR 212 is open on the shared integration branch. Current-head validation is pending; do not mark the second extraction complete or start another move until full gates pass.\n\nSecond env tranche: extracted native Node OS CJS/ESM provider to src/env/node/os.* and retained src/node/os.* as public facades. Browser os-browser conditional targets, package exports and public declarations remain unchanged. Updated ESM generator and source ownership inventory; added native CJS/ESM identity and browser sentinel/unavailability tests for os and async_hooks. Exact-head architecture audit 53241364569 and documentation integrity 53241364596 pass on b393aa422756775c8277b334ccd2d7a6fffdac8f. API accuracy 53241364679 fails only at strict Earth TypeScript contract fixture conformance/earth/contracts.mts:46 in concurrent EARTH-001/TS-022 changes; this is outside the env diff and is documented/escalated in PR 212. Full CI 53241364597 remains pending without jobs. No third source move until API accuracy and full CI gates are green.\n\nLatest shared-head check (987cd1637b5afba9a4edeeb082b1a0b3bcc8c3ac): architecture audit 53241664413 passed. Documentation integrity 53241664486 failed due concurrent DOC-TS-CONTRACT-001 entry using unsupported status machine_source_manual_evidence, mismatched machine_registry authority, and empty output_paths. API accuracy 53241664437 test-api failed at conformance/earth/contracts.mts:46 in concurrent Earth literal-CRS contract work; Chromium and Firefox parity passed, WebKit was still running. Full CI 53241664436 pending. These findings are logged in docs/ARCH-MIG-003-005-EXECUTION-LOG.md and commented on PR 212. Preserve concurrent TS/Earth/docs claims; no further env move until all gates pass.\n\nFollow-up after concurrent documentation fixes: docs integrity 53242009842 and architecture audit 53242009880 pass on head 639f539b29f16814282ecf6408b347b137849d14. API accuracy 53242009862 has all three browser parity jobs passing but test-api remains red at conformance/earth/contracts.mts:46 (literal-CRS assignability in concurrent Earth contract work). Full CI 53242009858 remains pending without jobs. Generated API documentation verification passes after preserving the public OS JSDoc summary. No further env extraction until the shared P1 type failure is resolved and full CI passes.\n\nFollow-up after shared-branch fixes: on head ba52c79ec99718219809de3808a2d804c2bc4790, architecture audit 53242184934 passed, documentation integrity 53242184848 passed, and API accuracy 53242184863 passed including test-api and Chromium/Firefox/WebKit parity. The Earth literal-CRS fixture and documentation inventory issues were resolved by their owners. Full CI run 53242184825 remains pending without jobs. Two env moves are present (async_hooks, os); do not move path or any other provider until full CI executes generated-source, Node export tests, package/tarball and complete matrix checks.\n\nThird env tranche committed: native Node path provider now lives in src/env/node/path.{cjs,mjs}; src/node/path.{cjs,mjs} remain public compatibility facades; browser path POSIX fallback and conditional export targets are unchanged. Updated ESM generator and added CJS/ESM identity plus browser POSIX behavior tests. Inventory source head e11c2982a87a0d795d357105f14cb7bd10926652 / tree 54355a6fd6ae5bf6a6f48d053eb38a93210d8468; counts 1,235 tracked src files, 997 runtime modules (950 JS/TS, 47 native), 238 support; env 234 / compat 245 memberships. Detailed rollback and evidence are in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. The prior async_hooks+os tranche passed full CI run 53243392276 (all Node 18/20/22/24, browsers, vendor/native provenance, runtimes, clean Node22 pack/consumer install) and exact-head architecture/docs/API checks. This path tranche is not yet validated; no fourth move until exact-head gates pass.\n\nThird provider tranche (Node path) passed exact-head gates on 80f8ea3ab169526e81c3bfa5b35450e7be38f007: architecture audit 53244345590, documentation integrity 53244345544, API accuracy 53244345339, and full CI 53244345394 all green. Full CI ran T3 full matrix: Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, provider provenance, runtime interoperability, generated prerequisites, report and test-run ledger. Node identity subtests for async_hooks, os and path passed on all four Node versions; Node22 packaging/lifecycle and clean consumer install passed. Execution log updated. Three env providers extracted; no fourth move yet.\n\nFourth env tranche committed: native Node util/types provider now lives in src/env/node/util-types.{cjs,mjs}; original src/node/util-types.{cjs,mjs} remain public compatibility facades; browser explicit-unavailable facades, package export conditions and public declarations are unchanged. No generator special case was needed because the original ESM file is hand-maintained. Added CJS/ESM identity and browser unavailable-error tests. Inventory source head f3f115b615708cc912cbb719e249c02aa9662341 / tree 786af7cec49261d64eecb0eb058aa9440b5d5b31; counts 1,237 tracked src files, 999 runtime modules (952 JS/TS, 47 native), 238 support; env 236 / compat 247 memberships. Detailed rollback and evidence in execution log. Third tranche full CI passed (53244345394); fourth tranche exact-head validation pending.\n\nFourth provider tranche (util/types) passed exact-head gates on e1aaf06700a306fc19a97e884732913d0f9fcdb5: architecture audit 53245199773, documentation integrity 53245199844, API accuracy 53245199769, and full CI 53245199788 all green. Full CI ran T3 full matrix: Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, provider provenance, runtime interoperability, generated prerequisites, report and test-run ledger. Node identity subtests for async_hooks, os, path and util/types passed on all four Node versions; Node22 packaging/lifecycle and clean consumer install passed. Execution log updated. Four env providers extracted; no fifth move yet."
       },
       "owner": "ChatGPT",
       "lease": {
         "owner": "ChatGPT",
         "session_id": "arch-mig-005-async-hooks-20270102",
         "claimed_at": "2027-01-02T02:43:00Z",
-        "heartbeat_at": "2027-01-02T02:51:00Z",
-        "expires_at": "2027-01-02T05:43:00Z",
+        "heartbeat_at": "2027-01-02T04:06:20.507Z",
+        "expires_at": "2027-01-02T05:36:20.507Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 211,
+        "pr": 212,
         "takeover": false
       },
       "updated_at": "2027-01-02T02:51:00Z"
@@ -3013,17 +3039,18 @@
       "id": "EARTH-001",
       "title": "Core and geodesy TypeScript contract refinement",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [],
       "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
       "file_scope": [
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
-        "conformance/earth/core-geodesy-contract-decisions.json",
+        "conformance/earth/core-geodesy-decisions.json",
         "conformance/earth/core-geodesy-contracts.d.ts",
         "docs/EARTH-PORT-ARCHITECTURE.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "scripts/test-typescript-contracts.cjs",
-        "test/scripts/typescript-contracts.test.cjs"
+        "test/scripts/typescript-contracts.test.cjs",
+        "conformance/earth/contracts.mts"
       ],
       "acceptance": [
         "TypeScript contracts encode CRS axes, units and dimensions without implicit axis inference.",
@@ -3034,10 +3061,17 @@
         "Focused type checks and contract tests are run where repository tooling permits."
       ],
       "lease": null,
-      "completion": null,
-      "owner": "Unassigned",
+      "completion": {
+        "commit_sha": "ba52c79ec99718219809de3808a2d804c2bc4790",
+        "verified_on": "ba52c79ec99718219809de3808a2d804c2bc4790",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53242184863",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53242611118",
+        "result": "Design-only Core and Geodesy contract refinement complete. Strict TypeScript and focused Earth contract suites passed on ba52c79ec99718219809de3808a2d804c2bc4790; full CI run 53242611118 passed on the subsequent head 77701534e15de3504e1bfd527fbb2a674080d2de. No runtime behavior or package exports changed.",
+        "ci_run_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
+        "summary": "Completed the design-only Core and Geodesy contract refinement. Axis kind/direction/unit vocabularies are discriminated; literal CRS axis tuples constrain ordinate dimensions; geographic positions require geographic CRS kinds; transform types preserve source/target CRS identity; dimension policies require explicit target-axis mappings and explicit dropped-axis lists; forward-only projections do not expose inverse(); and projection result failures are distinguished from typed transform/contract errors. Human-readable and machine-readable decisions are synchronized. No runtime code or package exports changed.",
         "changed_paths": [
           "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
           "conformance/earth/core-geodesy-contracts.d.ts",
@@ -3052,9 +3086,25 @@
           "package-lock.json",
           "README.md",
           "src/index.cjs",
-          "index.mjs"
+          "index.mjs",
+          "conformance/earth/contracts.mts"
         ],
-        "verification": "The strict TypeScript suite is included in npm run test:types, including core/geodesy, geometry, discretization, tessellation, spatial, ecosystem interoperability, scene/terrain and adapter-profile fixtures. Exact-head compiler execution and full CI are pending; no latest-head pass is claimed."
+        "verification": "Exact-head API accuracy run 53242184863 passed on ba52c79ec99718219809de3808a2d804c2bc4790, including strict Core/Geodesy TypeScript checks, Earth contract tests, all Earth ecosystem/scene/adapter strict type checks and associated tests. Documentation architecture integrity run 53242184848 passed. Full CI run 53242184825 remains pending; no full-CI pass is claimed.",
+        "last_claimed_at": "2027-01-02T03:14:03.678Z",
+        "findings": [
+          "EARTH-001 refinement: EarthAxisDefinition is now a discriminated union constraining axis kind, direction and unit.",
+          "Literal CRS axis tuples now constrain EarthCoordinateValue ordinate tuple dimensions; EarthGeographicPosition requires a geographic CRS kind.",
+          "EarthDimensionPolicy now requires explicit target-axis mappings from source axes/constants and explicit dropped-source-axis lists.",
+          "EarthTransformDefinition and EarthCoordinateTransform preserve source/target CRS types through scalar and batch operations.",
+          "EarthProjection is a discriminated union; forward-only projections do not expose inverse().",
+          "ERROR-001 separates expected projection result failures from invalid-definition, transform and cancellation errors.",
+          "Integration boundary: existing Earth Geometry drafts still use the broad EarthCoordinateValue default and do not statically tie geometry-level CRS identity to each coordinate's CRS. The Core/Geodesy generic contract is validated independently; generic propagation is a follow-on geometry refinement."
+        ],
+        "remaining": [
+          "The ergonomic coordinate form for dynamic CRS registry results remains an open design question, not a blocker for this draft.",
+          "Generic CRS identity propagation through the separate Earth Geometry contracts remains a follow-on refinement.",
+          "CRS authority/epoch scope and the initial projection set remain open for later workflow-backed decisions."
+        ]
       }
     },
     {
@@ -3336,7 +3386,7 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 211,
+    "sole_open_pr": 212,
     "guardrails": [
       "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
       "No wholesale directory moves; preserve exports, declarations and observable behavior.",

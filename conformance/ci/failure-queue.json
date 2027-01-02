@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T02:35:00Z",
+  "updated_at": "2027-01-02T03:31:28.182Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 205,
+    "pull_request": 212,
     "base": "main"
   },
   "policy": {
