@@ -59,3 +59,15 @@ test('the first shared OGC 3D Tiles mapping preserves semantics and records open
   assert.ok(mapping.semantics.some(item => item.sourceConcept.includes('geometricError')));
   assert.ok(mapping.semantics.some(item => item.sourceConcept.includes('refinement')));
 });
+
+test('OGC 3D Tiles mappings resolve to concrete neutral scene-tile contracts', () => {
+  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/scene-terrain-contracts.d.ts'), 'utf8');
+  for (const contract of ['EarthSceneTileDescriptor', 'EarthSceneTileContentDescriptor', 'EarthSceneTilePayload', 'EarthSceneTileSource', 'EarthSpatialVolume']) {
+    assert.match(declaration, new RegExp('(?:interface|type) ' + contract + '\\b'));
+  }
+  assert.match(declaration, /geometricErrorUnit: 'metre'/);
+  assert.match(declaration, /readonly refinement\?: 'add' \| 'replace'/);
+  assert.match(declaration, /readonly contents: readonly EarthSceneTileContentDescriptor\[\]/);
+  assert.match(declaration, /getChildren\(tileId: EarthSceneTileId/);
+  assert.match(declaration, /getContent\(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId/);
+});
