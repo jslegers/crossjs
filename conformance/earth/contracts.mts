@@ -20,6 +20,9 @@ const projectedCRS = {
 } as const satisfies EarthCRSDefinition;
 
 const coordinate: EarthCoordinateValue<typeof geographicCRS> = { crs: geographicCRS, ordinates: [4.35, 50.85] };
+// Existing geometry drafts use the broad CRS-neutral coordinate contract; the
+// generic Core coordinate above remains available to CRS-specific transforms.
+const geometryCoordinate: EarthCoordinateValue = { crs: geographicCRS, ordinates: [4.35, 50.85] };
 // @ts-expect-error this literal CRS has exactly two axes
 const wrongCoordinateDimension: EarthCoordinateValue<typeof geographicCRS> = { crs: geographicCRS, ordinates: [4.35, 50.85, 100] };
 // @ts-expect-error angular axes cannot use a linear unit
@@ -43,7 +46,7 @@ const polygon: EarthPolygon = {
   type: 'Polygon',
   crs: geographicCRS,
   dimension: 2,
-  rings: [{ coordinates: [coordinate, coordinate, coordinate, coordinate] }]
+  rings: [{ coordinates: [geometryCoordinate, geometryCoordinate, geometryCoordinate, geometryCoordinate] }]
 };
 
 const validation: EarthGeometryValidation = {
