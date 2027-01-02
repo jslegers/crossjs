@@ -331,7 +331,7 @@ test("httpSupport and resolveHttpFetch use native fetch on Node", async () => {
   assert.equal(typeof s.fetch, "boolean");
   const http = await resolveHttpFetch();
   assert.equal(typeof http.fetch, "function");
-  assert.ok(http.source === "native" || http.source === "undici");
+  assert.equal(http.source, "native");
 });
 
 test("wasmtimeSupport documents non-embedding", async () => {
@@ -392,29 +392,22 @@ test("domMinSupport notes non-100 percent", async () => {
   assert.ok(s.note.includes("Playwright"));
 });
 
-test("optional external Undici adapter accepts a host-provided transport", async () => {
+test("deprecated external Undici adapter remains explicitly disabled", async () => {
   const {
     loadExternalUndici, getExternalUndiciFetch,
     getExternalUndiciWebSocket, resetExternalUndiciCache
   } = await import("../../src/web/http-adapters.js");
-  const fake = {
-    fetch() {},
-    WebSocket: class WebSocket {},
-    Request: class Request {},
-    Response: class Response {},
-    Headers: class Headers {}
+  const importer = async () => {
+    throw new Error("External importer must not be called");
   };
-  const importer = async () => fake;
   const loaded = await loadExternalUndici(importer);
-  assert.equal(loaded.module, fake);
-  assert.equal(loaded.source, "vendored-undici");
-  const fetchApi = await getExternalUndiciFetch(importer);
-  assert.equal(fetchApi.source, "vendored-undici");
-  assert.equal(typeof fetchApi.fetch, "function");
-  assert.equal((await getExternalUndiciWebSocket(importer)).WebSocket, fake.WebSocket);
+  assert.equal(loaded.module, null);
+  assert.equal(loaded.source, null);
+  assert.match(loaded.error, /disabled by CrossJS/);
+  await assert.rejects(() => getExternalUndiciFetch(importer), /disabled by CrossJS/);
+  await assert.rejects(() => getExternalUndiciWebSocket(importer), /disabled by CrossJS/);
   resetExternalUndiciCache(importer);
 });
-
 test("webGpuSupport reports no pure-js polyfill", async () => {
   const { webGpuSupport, resolveWebGpu } = await import(
     "../../src/web/browser-apis.js"
