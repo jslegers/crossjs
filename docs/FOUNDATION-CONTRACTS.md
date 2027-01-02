@@ -79,7 +79,7 @@ The existing utility suites exercise the behavior and ownership contracts:
 
 - `test/util/primitives.test.mjs`: Option/Result/Variant semantics, ByteSpan ownership/copy behavior, BitSet, Range, Slice, Interval and checked arithmetic.
 - `test/util/storage-column.test.mjs`: dtype promotion, storage representation, host/shared memory domain, borrowed/owned/shared ownership, read-only views, explicit copies, and transferable lifetime behavior.
-- Both suites now assert that the legacy util facades and the new foundation implementations preserve CJS/ESM module identity.
+- Both suites assert that legacy CJS facade paths resolve to the exact foundation CJS implementation, while generated ESM facade default and named exports reference the corresponding foundation ESM bindings.
 - `node scripts/generate-esm.cjs --check` verifies generated ESM parity.
 - `npm run test:util`, `npm run test:api`, the Node 18/20/22/24 matrix and the architecture layer audit validate behavior, public compatibility and dependency direction.
 
