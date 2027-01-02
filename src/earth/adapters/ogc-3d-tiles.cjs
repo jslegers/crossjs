@@ -28,7 +28,7 @@ function normalizeMetadataEntity(value, context) {
       !isRecord(value.properties)) {
     fail('EARTH_3DTILES_INVALID_METADATA_ENTITY', 'Metadata entity requires a class identifier and properties object.', context);
   }
-  return JSON.parse(JSON.stringify(value));
+  return { classId: value.class, properties: JSON.parse(JSON.stringify(value.properties)), ...(value.extensions !== undefined ? { extensions: JSON.parse(JSON.stringify(value.extensions)) } : {}), ...(value.extras !== undefined ? { extras: JSON.parse(JSON.stringify(value.extras)) } : {}) };
 }
 
 
@@ -209,6 +209,9 @@ function createOgc3DTilesAdapter(options = {}) {
       }
       const contentMetadata = normalizeMetadataEntity(content.metadata, { tileId, contentIndex: index });
       if (contentMetadata) descriptor.metadata = contentMetadata;
+      if (currentMetadataContext && descriptor.group !== undefined && descriptor.group >= currentMetadataContext.groups.length) {
+        fail('EARTH_3DTILES_CONTENT_GROUP_OUT_OF_RANGE', 'Content group index does not reference a declared tileset group.', { tileId, index, group: descriptor.group });
+      }
       if (typeof content.mimeType === 'string') descriptor.mediaType = content.mimeType;
       else if (typeof content.mediaType === 'string') descriptor.mediaType = content.mediaType;
       if (content.boundingVolume !== undefined) {
@@ -265,7 +268,7 @@ function createOgc3DTilesAdapter(options = {}) {
       worldTransform,
       ...(transform ? { transform } : {}),
       ...(viewerRequestVolume ? { viewerRequestVolume } : {}),
-      ...(normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) ? { metadata: normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) } : {}),
+      ...(tile.metadata !== undefined ? { metadata: normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) } : {}),
       ...(implicitTiling ? { implicitTiling } : {}),
       ...(refinement ? { refinement } : {}),
       ...(childIds.length ? { children: childIds } : {}),
@@ -357,6 +360,8 @@ function createOgc3DTilesAdapter(options = {}) {
       if (tileset.schema !== undefined && tileset.schemaUri !== undefined) {
         fail('EARTH_3DTILES_METADATA_SCHEMA_CONFLICT', 'Tileset may declare schema or schemaUri, not both.');
       }
+      if (tileset.schema !== undefined && !isRecord(tileset.schema)) fail('EARTH_3DTILES_INVALID_METADATA_SCHEMA', 'Embedded metadata schema must be an object.');
+      if (tileset.schemaUri !== undefined && (typeof tileset.schemaUri !== 'string' || tileset.schemaUri.length === 0)) fail('EARTH_3DTILES_INVALID_METADATA_SCHEMA_URI', 'schemaUri must be a non-empty string.');
       const groups = tileset.groups === undefined ? [] : tileset.groups;
       if (!Array.isArray(groups)) fail('EARTH_3DTILES_INVALID_GROUPS', 'Tileset groups must be an array.');
       const metadataContext = {
@@ -367,15 +372,10 @@ function createOgc3DTilesAdapter(options = {}) {
       };
       currentMetadataContext = metadataContext;
       const root = normalizeTile(tileset.root, 'root', undefined, 'tileset');
-      for (const content of root.contents) {
-        if (content.group !== undefined && content.group >= groups.length) {
-          fail('EARTH_3DTILES_CONTENT_GROUP_OUT_OF_RANGE', 'Content group index does not reference a declared tileset group.', { contentId: content.id, group: content.group });
-        }
-      }
       return root;
     },
     getMetadataContext() {
-      return currentMetadataContext;
+      return currentMetadataContext === undefined ? undefined : JSON.parse(JSON.stringify(currentMetadataContext));
     },
     normalizeChild(tile, parentId, childIndex, inheritedRefinement) {
       if (!Number.isInteger(childIndex) || childIndex < 0) {
