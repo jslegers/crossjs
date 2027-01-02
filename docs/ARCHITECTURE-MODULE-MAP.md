@@ -6,7 +6,7 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `b2c8844a7a25c661f1b17014130eb09169acc352` (root tree `044c3ec40539b4d6c5f0fc4998dc1f1a5dd99c30`).
+The canonical inventory is pinned to source commit `2ce58c5eb5489e0f906e836e1fcb4d6a42fcca38` (root tree `2ce58c5eb5489e0f906e836e1fcb4d6a42fcca38`).
 
 - 1,245 tracked files under `src/`.
 - 1,007 runtime modules: 960 JS/TS and 47 native source/header files.
@@ -18,7 +18,7 @@ The canonical inventory is pinned to source commit `b2c8844a7a25c661f1b17014130e
 
 | Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
 |---|---:|---|---|
-| `shared` | 243 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
+| `shared` | 247 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
 | `env` (L0) | 238 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
 | `compat` (L1) | 249 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |

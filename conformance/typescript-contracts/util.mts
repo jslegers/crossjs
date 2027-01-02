@@ -1,5 +1,5 @@
 import {
-  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry, mapValues, mapKeys, mapEntries, invert, get, set, pick, omit,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry, promiseProps, sleep, flowAsync, debounceAsync, mapValues, mapKeys, mapEntries, invert, get, set, pick, omit,
   parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
@@ -114,6 +114,19 @@ declare const customThenable: PromiseLike<string>;
 const awaitedThenableMap: Promise<string[]> = mapLimit([1, 2], 2, () => customThenable);
 const retriedThenable: Promise<string> = retry(() => customThenable);
 void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredWhen, recoveredWhen, rejectOnlyWhen, awaitedLimitedMap, awaitedThenableMap, retriedThenable];
+
+const asyncProps = promiseProps({ count: Promise.resolve(2), label: 'ready' });
+asyncProps.then(result => {
+  const maybeCount: number | undefined = result.count;
+  const maybeLabel: string | undefined = result.label;
+  void [maybeCount, maybeLabel];
+});
+const delayed: Promise<void> = sleep(0);
+const asyncPipeline = flowAsync((value: number) => value + 1, async (value: number) => value * 2);
+const asyncPipelineResult: number | Promise<number> = asyncPipeline(2);
+const debouncedAsync = debounceAsync(async (value: number) => value + 1, 5);
+const debouncedResult: Promise<number> = debouncedAsync(1);
+void [delayed, asyncPipelineResult, debouncedResult];
 
 const mappedValues = mapValues({ a: 1 }, value => String(value));
 const maybeMappedValue: string | undefined = mappedValues.a;

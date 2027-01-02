@@ -1,78 +1,89 @@
-# Agent operating loop (streamlined)
+# Agent operating loop
 
-**Audience:** All AI agents working on CrossJS (Grok, ChatGPT, Gemini, Claude, Copilot, DeepSeek, and peers).  
-**Goal:** AI-owned development-lane delivery with low CI noise, one integration path, and **human ownership of production**.
+**Audience:** All AI agents working on CrossJS.
+**Goal:** Autonomous, evidence-backed execution on the shared development lane, with human ownership of production promotion.
 
-## Ownership split (non-negotiable)
+## Ownership split
 
 | Surface | Owner |
-|---------|--------|
-| **Development lane** (`dev/architecture-audit-quality`, design, implementation, tests, CI repair) | **AI agents** — first-class citizens |
-| **Production** (`main`, merge, release, deploy, admin) | **Human** — must claim ownership |
+|---|---|
+| Shared development lane: investigation, design within approved contracts, implementation, tests, documentation and CI repair | AI agents |
+| Production: merge to `main`, release, deployment and repository administration | Human |
 
-Humans approve and revise **roadmap, architecture, and scope**. Agents own **implementation detail** on the development lane. See `docs/OWNERSHIP-AND-ROLES.md`.
+Agents must never write directly to `main`. Humans should avoid direct edits to `main`; normal changes are developed and validated on the one shared development branch and promoted through its single open PR. Repository policy is portable and repository-native; do not require GitHub Issues, rulesets, branch protection, external repositories or external package dependencies.
 
-## Repository capabilities
+## Mandatory no-idle execution loop
 
-| Capability | Setting |
-|------------|---------|
-| Actions workflow permissions | Read and write |
-| Actions may create/approve PRs | Enabled (development-lane PR only) |
-| Merge to `main` / release / deploy | **Human only** |
+Every agent session, and every time an assigned task becomes blocked or complete, must execute this loop:
 
-Automation may **open** the shared development PR when missing. **Humans** merge.
+1. Inspect the current shared branch and sole development PR, recent commits, working state, roadmap registry, dependency graph, active leases, failure queue and recent workflow results.
+2. If the current item has no safe executable next step, record its exact blocker and evidence. Preserve useful progress; release or renew its lease according to the registry protocol.
+3. Scan the recommended execution order from highest priority downward. Skip items with incomplete dependencies, overlapping unexpired file-scope leases, unavailable required permissions/decisions, or no safe executable step. Record each skipped candidate and the reason.
+4. Claim exactly one next executable item using the registry's optimistic-concurrency protocol before editing. Respect active leases and single-owner file boundaries.
+5. Inspect current source, tests, generated artifacts and history; implement the smallest evidence-backed increment within the claimed scope.
+6. Run focused regression checks and all affected gates available in the environment. Never describe unrun, pending, cancelled, action-required or otherwise incomplete checks as passed.
+7. Persist the work-item progress, blocker, switch, decision, commit and exact-head validation evidence in repository-owned machine-readable records, with Markdown companions where useful.
+8. Return to step 1 and repeat. Do not stop because an item is blocked, a milestone is complete, or a workflow needs repair.
 
-## Default loop (every agent session)
+**Stop condition:** The recommended execution order has no currently executable work item. A blocked item does not stop the loop; select the next safe item. A pending human decision does not suspend unrelated autonomous work.
 
-```
-1. Sync      git fetch + shared branch HEAD
-2. Failures  Read conformance/ci/failure-queue.json + PR comments <!-- crossjs-ci-failure-queue -->
-3. Priority  Open CI failures > claimed own lease > available dependency-ready item
-4. Claim     Registry blob SHA optimistic claim (non-overlapping file_scope)
-5. Design    Own the implementation approach within approved scope/architecture
-6. Implement Small focused commits on dev/architecture-audit-quality only
-7. Verify    Focused commands for the change (never invent green)
-8. Push      Shared branch only — no feature branches, no second PR
-9. Lane PR   ensure-development-pr job opens/updates the single PR into main
-10. Watch    If CI fails → claim failure queue → repair ≤3 iterations → escalate if stuck
-11. Close    Mark registry done + failure entry resolved only with green run id
-12. Handoff  Prepare evidence for human roadmap/architecture review and eventual merge
-```
+## When no work item is executable
 
-Do **not** ask humans for routine implementation micro-decisions when evidence and adopted architecture suffice. Escalate only for consequential ambiguity or high residual risk.
+Perform a fresh evidence-based repository audit before requesting human input. Inspect at minimum:
 
-## Hard rules
+- Migration and architecture gaps, milestone dependencies and acceptance evidence.
+- Work-item registry consistency, active/expired leases, ownership and file-scope collisions.
+- Open CI failures, recent workflow runs, exact shared-head status and failure-queue freshness.
+- Documentation ownership, generated inventories, stale artifacts and unowned files.
+- Test, type-contract, API accuracy and standards-conformance gaps.
+- Runtime/provider compatibility, vendor provenance, dependency and packaging risks.
+- Existing audits and research for unregistered, non-duplicate work.
 
-- One shared branch: `dev/architecture-audit-quality`
-- One open development PR into `main`
-- Claim before edit; do not disturb unexpired foreign leases
-- Never weaken tests or claim unrun checks passed
-- Never merge, release, or change security/admin settings
-- Treat peer agents as equals in the lease/failure protocols
+Register genuinely new work only when supported by repository evidence. Each new item needs explicit priority, dependencies, non-overlapping file scope, acceptance criteria, validation plan and durable evidence. Do not create speculative or duplicate work.
 
-## Autonomy optimizations
+## Workflow failures and blocker repair
 
-| Anti-pattern | Preferred |
-|--------------|-----------|
-| Waiting for humans to specify file-level design | Agent owns implementation within scope |
-| Opening feature PRs | Push only; Actions ensures the lane PR |
-| Ignoring red CI to start a new P1 | Failure queue outranks new P0/P1 |
-| Agent-initiated merge to main | Human merge only |
+- Agents must autonomously diagnose and repair routine workflow failures that block their assigned work or its dependency chain.
+- If no failure blocks their own work, select the highest-impact open failure that unblocks the most assigned work, subject to ownership and lease rules.
+- If a repair overlaps another active owner's scope, do not take over that scope. Take a disjoint diagnostic/test slice, record the handoff in repository-owned records, or continue with another executable work item.
+- The canonical failure record is `conformance/ci/failure-queue.json`. Do not use GitHub Issues or PR comments as canonical handoffs.
+- Resolve a failure entry only with successful affected checks on the resulting shared development head and recorded run/commit evidence.
+- Cancelled, superseded, pending and action-required runs are not passing validation.
 
-## Failure handling
+## Human input is the final fallback
 
-1. Tracked workflow fails → `ci-failure-queue` posts a structured PR comment.
-2. An available agent claims the entry (or the causing agent repairs immediately).
-3. Repair on the shared branch; re-run focused validation.
-4. Resolve queue entry only when CI is green on the fixing SHA.
+Do not ask for human triage, routine reassignment, ordinary implementation choices or routine debugging while autonomous work remains.
 
-Cancelled runs are not validation.
+Human input may be requested only after the complete execution-order scan, failure queue, active leases, workflow state, migration/architecture gaps and permissions audit establishes that:
 
-## Related files
+- no issue can be repaired safely;
+- no existing work item can be advanced;
+- no new evidence-based work can be registered and executed; and
+- no further useful audit or safe improvement remains.
 
-- `docs/OWNERSHIP-AND-ROLES.md` — production vs development ownership  
-- `.github/ai-development-policy.json` — Definition of Done and autonomy  
-- `docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md` — parallel leases and failure priority  
-- `docs/ROADMAP-WORK-REGISTRY.json` — milestone claims  
-- `.github/workflows/development-lane.yml` — lane PR ensure + policy enforce  
-- `.github/workflows/ci-failure-queue.yml` — failure events for agents  
+Escalate a specific item when it genuinely requires a consequential contract/architecture decision, unavailable permission or secret, production authorization, destructive/irreversible action, or acceptance of residual critical/high risk. Record the exact blocker and continue with other safe work while awaiting the decision.
+
+## Persistence requirements
+
+Record every material claim, lease renewal/release, skipped candidate, work-item switch, blocker and owner, audit finding, newly registered item, decision, implementation commit, repair and exact-head validation in repository-owned machine-readable records. Add/update Markdown companions when useful. Chat, model memory, transient logs and PR discussion are not the system of record.
+
+If repository write access or validation is unavailable, state the precise limitation; do not claim persistence or completion that did not occur.
+
+## Hard guardrails
+
+- One shared development branch and one open development PR; never create feature branches or competing PRs.
+- Never write directly to `main`, merge, release, deploy or change repository administration without the required human authorization.
+- Never force-push, rewrite shared history, discard another owner's work or bypass active leases.
+- Never create or depend on GitHub Issues.
+- Never weaken tests, suppress failures or claim unexecuted checks passed.
+- Preserve behavioural compatibility and implementation independence.
+- Follow the current repository policy and registry schemas; this document is their human-readable operating companion.
+
+## Related records
+
+- `AGENTS.md` — repository-wide agent instructions.
+- `.github/ai-development-policy.json` — machine-readable autonomy and guardrails.
+- `docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md` — leases, parallel ownership and CI failure priority.
+- `docs/ROADMAP-WORK-REGISTRY.json` — canonical work items, dependencies, claims and evidence.
+- `conformance/ci/failure-queue.json` — canonical workflow failure events and repair evidence.
+- `docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md` — durable project knowledge requirements.
