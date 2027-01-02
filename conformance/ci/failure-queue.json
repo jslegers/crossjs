@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T11:07:22.965Z",
+  "updated_at": "2027-01-02T11:07:35.122Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -9560,7 +9560,7 @@
       ],
       "recorded_at": "2027-01-02T10:56:53.069Z",
       "lease": null,
-      "notes": "Manually recorded because the default-branch queue workflow did not publish this completed failure. Exact diagnosis: `scripts/docs/generate-documentation-architecture.cjs --check` passed (49 entries, errors=[]); `npm run release:status:check` failed only for package.json. Roadmap current counts are total 74, done 43, incomplete 31, available 21, claimed 3, blocked 7; package.json still records done 42, incomplete 32, available 22, claimed 4, blocked 6. The release version/status remains 0.1.0-0.dev.0 / experimental. This is within the active ARCH-MIG-006 release metadata scope; do not overwrite that owner's package.json work. Keep open until the canonical generator output passes on an exact resulting shared head.\n\nRecurrence confirmation (2027-01-02): Documentation architecture integrity run 53287742611/job 165024967013 on head 50cd7fc62286c86c19696ab7705d01fa98303932 again passed the documentation generator validation (49 entries, errors=[]) and failed only `release:status:check` for package.json. At that head the roadmap had 43 done, 31 incomplete, 21 available, 2 claimed and 8 blocked; package.json still held 42 done, 32 incomplete, 22 available, 4 claimed and 6 blocked. This remains within the active ARCH-MIG-006 package.json scope; keep the incident open until that owner regenerates the canonical output and an exact-head check passes.\n\nRecurrence confirmation (2027-01-02): The same failure repeated in Documentation architecture integrity run 53287866754/job 165025485680 on exact head 20f155d0d597fbfe89b00b133c055f4bb737b093. Registry generation passed (49 entries, errors=[]); only `release:status:check` failed because package.json remains stale. The active ARCH-MIG-006 lease still owns package.json; do not make a competing write. This is the same unresolved release metadata incident, not a new independent root cause."
+      "notes": "Manually recorded because the default-branch queue workflow did not publish this completed failure. Exact diagnosis: `scripts/docs/generate-documentation-architecture.cjs --check` passed (49 entries, errors=[]); `npm run release:status:check` failed only for package.json. Roadmap current counts are total 74, done 43, incomplete 31, available 21, claimed 3, blocked 7; package.json still records done 42, incomplete 32, available 22, claimed 4, blocked 6. The release version/status remains 0.1.0-0.dev.0 / experimental. This is within the active ARCH-MIG-006 release metadata scope; do not overwrite that owner's package.json work. Keep open until the canonical generator output passes on an exact resulting shared head.\n\nRecurrence confirmation (2027-01-02): Documentation architecture integrity run 53287742611/job 165024967013 on head 50cd7fc62286c86c19696ab7705d01fa98303932 again passed the documentation generator validation (49 entries, errors=[]) and failed only `release:status:check` for package.json. At that head the roadmap had 43 done, 31 incomplete, 21 available, 2 claimed and 8 blocked; package.json still held 42 done, 32 incomplete, 22 available, 4 claimed and 6 blocked. This remains within the active ARCH-MIG-006 package.json scope; keep the incident open until that owner regenerates the canonical output and an exact-head check passes.\n\nRecurrence confirmation (2027-01-02): The same failure repeated in Documentation architecture integrity run 53287866754/job 165025485680 on exact head 20f155d0d597fbfe89b00b133c055f4bb737b093. Registry generation passed (49 entries, errors=[]); only `release:status:check` failed because package.json remains stale. The active ARCH-MIG-006 lease still owns package.json; do not make a competing write. This is the same unresolved release metadata incident, not a new independent root cause.\n\nRecurrence confirmation (2027-01-02): Documentation architecture integrity run 53288599799/job 165027713450 on head da2417c2947a8f3e60086605b49f1ee856958c7c again passed registry generation (49 entries, errors=[]) and failed only the roadmap-derived release metadata check. The current registry is now 79 items (45 done, 34 incomplete; 23 available, 3 claimed, 8 blocked), while package.json still records 77 items (44 done, 33 incomplete; 22 available, 3 claimed, 8 blocked). This remains assigned to the active ARCH-MIG-006 release-qualification lease; keep open until the package generator and exact-head check pass."
     },
     {
       "id": "CI-FAIL-53288189286",
@@ -9648,7 +9648,7 @@
     },
     {
       "id": "CI-FAIL-53288170688",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53288170688,
@@ -9672,7 +9672,10 @@
       ],
       "recorded_at": "2027-01-02T11:04:04.057Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate of CI-FAIL-53287435932: same Documentation architecture integrity check and same sole failure (`release:status:check` reports package.json stale); no separate repair is required.",
+      "duplicate_reason": "same-root-release-metadata-drift",
+      "duplicate_of": "CI-FAIL-53287435932",
+      "classified_at": "2027-01-02T11:07:35.122Z"
     },
     {
       "id": "CI-FAIL-53288566518",
