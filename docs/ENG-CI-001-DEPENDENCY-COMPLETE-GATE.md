@@ -76,7 +76,7 @@ The existing workflow and checker were re-read against the policy. The first dra
 1. **Skip policy is not enforced.** `evaluateLedger()` checks only missing jobs and `failure_results`. It accepts a skipped required job regardless of whether `impact-plan.outputs.execution_jobs` selected it. The policy's `skip_policy` object is not consumed by the checker.
 2. **Unknown result values are accepted.** Any result other than `missing` or one of `failure_results` currently passes. The checker must fail closed unless a result is in `acceptable_results`.
 3. **Checker tests are not wired into CI.** `test/ci/check-dependency-complete-gate.test.cjs` exists, but `.github/workflows/ci.yml`'s impact-plan job runs only `test/scripts/impact/*.test.cjs`; the dependency-gate test file is not invoked by that workflow.
-4. **Planner/required-job mapping needs explicit validation.** The planner's `execution_jobs` output includes the `test-ledger` gate job, and substitutes `focused-node` for `node` on the narrow focused-test path. The gate must allow the gate's own name, validate selected job names, and treat `node`/`focused-node` as mutually exclusive.
+4. **Planner/required-job mapping needs explicit validation.** The planner's `execution_jobs` output includes the `test-ledger` gate job, and substitutes `focused-node` for `node` on the narrow focused-test path. The gate must allow the gate's own name, validate selected job names, and treat `focused-node` as a replacement only for isolated utility-test changes and as additive alongside `node` for mixed changes.
 5. **Current PR CI evidence is missing.** At the time of this audit, the current PR #203 head `e239ee6cd1473d8c39eba5aec03f4af82034763f` had no CI workflow run visible in Actions. The CI workflow is active and declares a `pull_request` trigger, but the branch's visible recent runs were only Development lane policy runs. The trigger behavior needs investigation before current-head CI can be claimed.
 6. **Immutable action pins are incomplete.** Mutable tags remain in `architecture-audit.yml`, `documentation-governance.yml`, `native-canvas.yml`, `project-history.yml`, `ci-failure-queue.yml`, `development-lane.yml`, and the Deno/Bun setup steps in `ci.yml`. Pinning must use verified upstream commit SHAs and retain version comments.
 7. **Reusable workflow composition and build optimization are not complete.** The current workflows repeat setup steps and do not yet use a reviewed `workflow_call` composition. No compiler cache or bounded transient-operation retry policy has been qualified. Do not add retries around deterministic test failures.
@@ -86,9 +86,9 @@ The ledger-ordering subtask has historical exact-head evidence on PR #202 head `
 
 ### Required next iteration
 
-- Extend policy with the planner job/output, always-required jobs and replacement-job groups.
+- Extend policy with the planner job/output, always-required jobs and replacement-job groups only for truly exclusive alternatives; mixed focused utility tests are additive.
 - Make ledger evaluation fail closed for malformed/missing planner output, unknown selected jobs, selected/always-required skips and unknown result statuses.
-- Add positive and negative tests for docs-only, full-matrix, focused-node replacement, malformed plan, missing jobs, cancellation, failure and unknown statuses.
+- Add positive and negative tests for docs-only, full-matrix, focused-node replacement and additive mixed execution, malformed plan, missing jobs, cancellation, failure and unknown statuses.
 - Invoke the gate checker tests from the CI impact-plan job.
 - Pin all third-party actions to verified immutable SHAs; keep permissions least-privilege.
 - Evaluate reusable workflow extraction, exact-SHA artifact reuse, safe bounded retries and compiler cache isolation as separate reviewed changes.
@@ -118,7 +118,7 @@ This supersedes the earlier statement that no CI run was visible for the then-cu
 ### Implementation order authorized by this review
 
 1. Re-fetch the current PR head, registry and active leases; preserve the one shared branch / one PR rule and avoid overlapping claimed file scopes.
-2. Implement planner-aware skip validation, validate selected job names and the `node` / `focused-node` replacement group, and reject unknown ledger statuses.
+2. Implement planner-aware skip validation, validate selected job names and the isolated `node` / `focused-node` replacement behavior while permitting additive mixed execution, and reject unknown ledger statuses.
 3. Wire the dependency-gate checker tests into the CI workflow and add positive/negative coverage for planner outputs and all fail-closed states.
 4. Verify every mutable third-party action reference against its upstream repository and pin only verified immutable commit SHAs, retaining readable version comments. Do not guess SHAs.
 5. Investigate current-head CI trigger/run behavior and artifact provenance. Keep reusable workflow extraction, cross-run artifact reuse, caching and retries separately scoped unless evidence shows they are required for the gate's minimum acceptance criteria.
@@ -137,8 +137,8 @@ This section supersedes the earlier audit-only statement that no implementation 
 - Planner selections must be a unique array of known job names. Unknown names, duplicate entries and malformed JSON fail closed.
 - A required job may be skipped only when it was not planner-selected and is not always-required. A selected or always-required job that is skipped fails the gate.
 - Results outside the explicit acceptable set (`success`, `skipped`) fail closed, including unrecognized statuses.
-- The policy now identifies always-required jobs, planner-known job names and the mutually exclusive `node` / `focused-node` replacement group. The planner's own `test-ledger` entry is recognized as the gate job in its execution list.
-- `test/ci/check-dependency-complete-gate.test.cjs` now covers docs-only skips, full-matrix selected skips, focused-node replacement, mutually exclusive selection, malformed/missing/duplicate/unknown planner output, unknown statuses, failure/cancellation/timeout, missing jobs and provenance.
+- The policy now identifies always-required jobs, planner-known job names and the isolated `node` / `focused-node` replacement behavior; mixed plans may select both. The planner's own `test-ledger` entry is recognized as the gate job in its execution list.
+- `test/ci/check-dependency-complete-gate.test.cjs` now covers docs-only skips, full-matrix selected skips, focused-node replacement, additive mixed selection, malformed/missing/duplicate/unknown planner output, unknown statuses, failure/cancellation/timeout, missing jobs and provenance.
 - The CI impact-plan job now executes this checker test file, rather than leaving it unreferenced.
 
 ### Immutable action references applied
@@ -217,3 +217,10 @@ Current exact-head full CI/API runs remain unqualified; queue state is 39 resolv
 The full CI workflow now runs on pushes to the shared development branch, in addition to main and pull requests. This avoids making exact-head qualification depend on a human approving a bot-authored PR workflow run. API accuracy, documentation architecture integrity and architecture-layer audit also run on shared-development pushes. The full CI workflow ignores docs-only and failure-queue-only changes; documentation/API gates cover those separately. Active validations are not cancelled, and broad workflows ignore failure-queue-only bookkeeping commits.
 
 Full CI run 53270429701 on commit 501ef3b55a0d7e2c9303a0c8319ae781ba0de0b4 completed successfully: impact-aware plan, documentation, provider provenance, Apache Arrow/PyArrow/Transformers.js/Cloudflare runtimes, Node 18/20/22/24, Chromium/Firefox/Edge/WebKit, report generation and Publish test-run ledger all succeeded. This validates the corrected root export string targets and regenerated docs/API row. The subsequent exact-current-head run 53270791325 on 7ae69b12d4e5e55fd5081f8f3861c896979e64ae is still running; it includes the active ARCH-MIG-005 conditional-export parser changes and must complete before ENG-CI-001 is closed.
+
+
+## ENG-CI-003 follow-up — additive focused-node gate semantics — 2027-01-02
+
+The first full CI run after ARCH-MIG-021 exposed a contradiction between the dependency-complete gate and the approved ENG-CI-002 planner behavior. For mixed changes, the planner intentionally retains the full Node matrix and adds `focused-node` to run supported `test/util` regressions independently. The gate policy still listed `node` and `focused-node` as mutually exclusive, so it rejected the valid additive plan and failed the test-run ledger.
+
+ENG-CI-003 removes that incorrect replacement group from the gate policy and updates the gate regression test. The actual replacement behavior remains unchanged for isolated supported utility-test-only changes: those plans select `focused-node` without `node`. Mixed plans may select both; the full matrix remains required. No planner logic or fail-closed checks are weakened. Exact gate-test and full-CI evidence is required before this follow-up is closed.
