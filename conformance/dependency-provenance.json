@@ -75,6 +75,7 @@
     "nativeProviderCount": 3,
     "nativeProvidersWithStructuredBinaryIntegrity": 2,
     "nativeProviderMetadataGaps": 7,
+    "optionalExternalProviderCandidateCount": 2,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -504,6 +505,47 @@
         "exact Node-API/N-API target remains undeclared"
       ],
       "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
+    }
+  ],
+  "optionalExternalProviderCandidates": [
+    {
+      "id": "headless-gl",
+      "packageNames": [
+        "gl"
+      ],
+      "source": "src/web/webgl.js",
+      "loader": "loadHeadlessGL",
+      "activation": "resolveWebGL after a host-native canvas context is unavailable and backend is not native",
+      "requiredByDefault": false,
+      "bundled": false,
+      "rootDependencyDeclared": false,
+      "absenceBehavior": "loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.",
+      "licenseClaim": "BSD-2-Clause",
+      "licenseEvidenceStatus": "source-comment-only; upstream license text and immutable source revision are not recorded",
+      "version": null,
+      "upstreamCommit": null,
+      "platformQualification": "not-established",
+      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path"
+    },
+    {
+      "id": "wasmtime-node-bindings",
+      "packageNames": [
+        "wasmtime",
+        "@bytecodealliance/wasmtime"
+      ],
+      "source": "src/web/wasmtime-bridge.js",
+      "loader": "tryLoadWasmtime",
+      "activation": "explicit call to tryLoadWasmtime; runWasiModule uses host WebAssembly and CrossJS WASI imports without this provider",
+      "requiredByDefault": false,
+      "bundled": false,
+      "rootDependencyDeclared": false,
+      "absenceBehavior": "tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.",
+      "licenseClaim": null,
+      "licenseEvidenceStatus": "not-established",
+      "version": null,
+      "upstreamCommit": null,
+      "platformQualification": "not-established",
+      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path"
     }
   ],
   "vendorPackages": [
