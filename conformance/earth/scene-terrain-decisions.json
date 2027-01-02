@@ -27,6 +27,26 @@
       "id": "EARTH-TERRAIN-002",
       "decision": "Represent height samples as row-major typed arrays with explicit dimensions, no-data and vertical units.",
       "rationale": "This provides a neutral data exchange boundary without prescribing terrain mesh generation or GPU upload."
+    },
+    {
+      "id": "EARTH-SCENE-004",
+      "decision": "Represent hierarchical 3D scene tiles through portable descriptors, asynchronous child discovery and independently addressed content payloads.",
+      "rationale": "Tile hierarchy and multi-content resources are shared data-delivery semantics; they should not require a renderer, GPU resource model or vendor-specific tile object."
+    },
+    {
+      "id": "EARTH-SCENE-005",
+      "decision": "Keep source geometric error as a non-negative metre-valued property and separate it from screen-space refinement policy.",
+      "rationale": "Source geometric error and view-dependent screen-space error have different units and dependencies; conflating them would make data descriptors dependent on camera and viewport state."
+    },
+    {
+      "id": "EARTH-SCENE-006",
+      "decision": "Model tile-wide and content-specific spatial volumes separately, with explicit CRS and linear units for sphere and oriented-box forms.",
+      "rationale": "The standard permits multiple bounding-volume forms and content-specific bounds; explicit units and coordinate references prevent silent axis/unit assumptions."
+    },
+    {
+      "id": "EARTH-SCENE-007",
+      "decision": "Keep tile transforms, viewer request volumes, implicit subdivision/availability and metadata/feature identity as explicit unresolved gaps until their neutral semantics are specified.",
+      "rationale": "These behaviours cannot be represented losslessly by the initial tile contract. Explicit gaps are safer than silently discarding semantics or claiming complete compatibility."
     }
   ],
   "artifacts": {
