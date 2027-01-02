@@ -1,0 +1,47 @@
+name: Agent handoff capability
+
+on:
+  pull_request:
+    paths:
+      - ".agent/handoffs/**"
+      - "conformance/agent-handoff.schema.json"
+      - "scripts/agent-handoff.cjs"
+      - "test/scripts/agent-handoff.test.cjs"
+      - "docs/AGENT-HANDOFF-CAPABILITY.md"
+  push:
+    branches:
+      - dev/architecture-audit-quality
+    paths:
+      - ".agent/handoffs/**"
+      - "conformance/agent-handoff.schema.json"
+      - "scripts/agent-handoff.cjs"
+      - "test/scripts/agent-handoff.test.cjs"
+      - "docs/AGENT-HANDOFF-CAPABILITY.md"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-handoff-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-agent-handoff:
+    name: Verify repository-contained handoff
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/agent-handoff.cjs
+          node --check test/scripts/agent-handoff.test.cjs
+      - name: Validate manifest schema JSON
+        run: node -e "const s=require('./conformance/agent-handoff.schema.json'); if(s.type!=='object'||s.properties.schemaVersion.const!==1) process.exit(1)"
+      - name: Run handoff creation, integrity and recovery tests
+        run: node --test test/scripts/agent-handoff.test.cjs
