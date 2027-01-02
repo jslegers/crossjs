@@ -92,6 +92,98 @@ function findUndiciFallbackCallSites(root) {
   return [...paths].sort();
 }
 
+
+function readJson(root, relativePath) {
+  return JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
+}
+
+function buildNativeProviderInventory(root, vendorPackages) {
+  const webrtc = readJson(root, 'binaries/webrtc/manifest.json');
+  const dawn = readJson(root, 'binaries/webgpu/manifest.json');
+  const canvasReadme = fs.readFileSync(path.join(root, 'src/node/canvas/README.md'), 'utf8');
+  const canvasLicense = fs.readFileSync(path.join(root, 'src/node/canvas/LICENSE'), 'utf8');
+  const canvasBinding = fs.readFileSync(path.join(root, 'src/node/canvas/binding.gyp'), 'utf8');
+  const webrtcRecord = vendorPackages.find(item => item.name === '@webrtc-node/webrtc');
+  const dawnRecord = vendorPackages.find(item => item.name === 'webgpu');
+  const canvasVersion = canvasReadme.match(/node-canvas\) ([0-9]+\.[0-9]+\.[0-9]+)/)?.[1] || null;
+  const canvasCommit = canvasLicense.match(/commit ([0-9a-f]{40})/i)?.[1] || null;
+  const canvasSystemLibraries = ['cairo', 'pango', 'freetype', 'libpng', 'jpeg', 'gif', 'rsvg']
+    .filter(name => canvasBinding.toLowerCase().includes(name));
+  return [
+    {
+      id: 'webrtc-node',
+      category: 'impossible-in-js-host-capability',
+      optional: true,
+      selection: 'Browser-native WebRTC first; bundled Node provider only on Node.js 20+.',
+      unavailableBehavior: 'resolveWebRTC returns null when no provider is available; createPeerConnection throws an explicit unavailable error.',
+      fallback: 'Browser-native WebRTC where present; otherwise explicit unavailability. No pure-JavaScript Node WebRTC backend is claimed.',
+      source: ['src/web/webrtc.js', 'src/web/webrtc/upstream/', 'src/web/webrtc/upstream/LICENSE'],
+      manifest: 'binaries/webrtc/manifest.json',
+      upstream: 'https://github.com/webrtc-node/webrtc',
+      version: webrtc.version,
+      upstreamCommit: webrtc.upstreamCommit || null,
+      license: webrtcRecord?.license || null,
+      abi: 'Node-API v8 (encoded in each asset filename)',
+      targets: webrtc.assets.map(asset => asset.target),
+      assets: webrtc.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      metadataGaps: [
+        ...(!webrtc.upstreamCommit ? ['upstreamCommit'] : []),
+        ...(!webrtcRecord?.license ? ['license'] : []),
+        'abi and license are not fields in the binary manifest itself'
+      ],
+      integrity: 'Compressed release archive size/SHA-256 verified before extracting the native addon.'
+    },
+    {
+      id: 'webgpu-dawn',
+      category: 'impossible-in-js-host-capability',
+      optional: true,
+      selection: 'Browser navigator.gpu first; local Dawn addon is an optional Node provider.',
+      unavailableBehavior: 'tryLoadDawn returns an unavailable result; installDawnGpu returns installed=false; resolveWebGpu reports WebGPU unavailable.',
+      fallback: 'Browser-native WebGPU where present; no pure-JavaScript WebGPU polyfill is claimed.',
+      source: ['src/web/webgpu.js', 'src/web/webgpu/node.mjs', 'src/util/webgpu.mjs'],
+      manifest: 'binaries/webgpu/manifest.json',
+      upstream: dawn.upstream || dawnRecord?.upstream || null,
+      version: dawn.version,
+      upstreamCommit: dawn.upstreamCommit || dawnRecord?.upstreamCommit || null,
+      license: dawnRecord?.license || null,
+      abi: dawn.abi || null,
+      targets: dawn.assets.map(asset => asset.target),
+      assets: dawn.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      metadataGaps: [
+        ...(!dawn.upstreamCommit && !dawnRecord?.upstreamCommit ? ['upstreamCommit'] : []),
+        ...(!dawnRecord?.license ? ['license'] : []),
+        ...(!dawn.abi ? ['abi'] : []),
+        'platform runtime and driver requirements are documented outside the binary manifest'
+      ],
+      integrity: 'Native binary size/SHA-256 verified before atomic placement.'
+    },
+    {
+      id: 'node-canvas',
+      category: 'performance-accelerator',
+      optional: true,
+      selection: 'Explicit native build; JavaScript adapter loads addon when present.',
+      unavailableBehavior: 'Native addon absence leaves the software Canvas fallback available.',
+      fallback: 'Software Canvas implementation under src/web/canvas.',
+      source: ['src/node/canvas/src/', 'src/node/canvas/binding.gyp', 'src/node/canvas/README.md'],
+      manifest: null,
+      upstream: 'https://github.com/Automattic/node-canvas',
+      version: canvasVersion,
+      upstreamCommit: canvasCommit,
+      license: /MIT License/.test(canvasLicense) ? 'MIT' : null,
+      abi: 'Node-API via node-addon-api; exact N-API target is not recorded in binding metadata',
+      targets: [],
+      assets: [],
+      systemLibraries: canvasSystemLibraries,
+      metadataGaps: [
+        'no machine-readable provider manifest',
+        'system-library minimum versions and supported platform matrix are not structured',
+        'native build and runtime linkage qualification evidence remains open'
+      ],
+      integrity: 'Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest.'
+    }
+  ];
+}
+
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
@@ -156,6 +248,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
         : 'production-policy-violation-vendor-staging-runtime-reference'
     };
   });
+  const nativeProviders = buildNativeProviderInventory(root, packages);
   const unregisteredVendorReferences = runtimeReferences.filter(reference =>
     reference.packageName && !reference.manifestRecordPresent
   );
@@ -202,6 +295,9 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     summary: {
       vendorManifestRecords: packages.length,
+      nativeProviderCount: nativeProviders.length,
+      nativeProvidersWithStructuredBinaryIntegrity: nativeProviders.filter(provider => provider.assets.length > 0 && provider.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/i.test(asset.sha256 || ''))).length,
+      nativeProviderMetadataGaps: nativeProviders.reduce((count, provider) => count + provider.metadataGaps.length, 0),
       vendorRuntimeReferences: runtimeReferences.length,
       unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
       unregisteredVendorDependencyClosurePackages: unregisteredVendorPackages.length,
@@ -241,6 +337,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     undici,
     peerDependencies: peerCandidates,
+    nativeProviders,
     vendorPackages: packages.map(record => ({
       name: record.name,
       packageName: record.packageName || null,
