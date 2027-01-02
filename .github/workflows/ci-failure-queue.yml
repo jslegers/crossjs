@@ -33,7 +33,7 @@ jobs:
 
             // Queue bookkeeping commits cause one validation run of their own.
             // Ignore that run to prevent a failure -> queue commit -> failure loop.
-            if (/^ci: record CI-FAIL-\\d+ in failure queue(?:\\s|$)/.test(run.head_commit?.message || '')) {
+            if (/^ci: record CI-FAIL-\d+ in failure queue(?:\s|$)/.test(run.head_commit?.message || '')) {
               core.notice('Ignoring CI result triggered by a failure-queue bookkeeping commit.');
               return;
             }
