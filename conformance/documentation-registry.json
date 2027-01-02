@@ -800,7 +800,9 @@
         "conformance/earth/scene-terrain-contracts.mts",
         "conformance/earth/ecosystem-adapter-profiles.d.ts",
         "conformance/earth/tessellation-contracts.d.ts",
-        "conformance/earth/spatial-contracts.d.ts"
+        "conformance/earth/spatial-contracts.d.ts",
+        "test/earth/earth-scene-terrain-contracts.test.cjs",
+        "test/earth/earth-adapter-profiles.test.cjs"
       ],
       "output_paths": [
         "docs/EARTH-*-CONTRACTS.md",
