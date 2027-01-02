@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:25:10.497Z",
+  "updated_at": "2027-01-02T07:25:25.836Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2572,6 +2572,24 @@
       "recorded_at": "2027-01-02T07:25:10.497Z",
       "lease": null,
       "notes": "Exact job-log evidence: test/scripts/documentation-inventory.test.cjs reported actual 275 candidates/260 owned/15 excluded versus stale snapshot 277/262/15. On the later current shared branch tree, source enumeration found 266 candidates: 264 registry-owned and 2 explicit vendor exclusions, zero unowned. Regenerated conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md to 266/264/2/0 in commits 57422d29fdcf74d5e857ca918f793ddcf3a3c88f and a5bdffbe246e9a811084f3b8153bdc4587802994. Documentation architecture Markdown was recomputed and matched registry output. Keep open until exact-head Documentation architecture integrity and full Node 18/20/22/24 CI plus test-run ledger pass."
+    },
+    {
+      "id": "CI-FAIL-53265937793",
+      "status": "open",
+      "workflow": "Development lane policy",
+      "conclusion": "cancelled",
+      "run_id": 53265937793,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53265937793",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "31b00243dec4968bd5f54b99a9003b50ed19055f",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "Development lane policy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T07:25:25.836Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
   ]
 }
