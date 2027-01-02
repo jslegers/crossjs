@@ -628,11 +628,13 @@
       "status": "human_authored_summary",
       "source_paths": [
         "conformance/ecosystem-compatibility-contract.json",
-        "conformance/ecosystem-contract-roadmap.json"
+        "conformance/ecosystem-contract-roadmap.json",
+        "conformance/ecosystem-contract-architecture-research.json"
       ],
       "output_paths": [
         "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
-        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md"
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md"
       ],
       "generator": null,
       "validation": [
