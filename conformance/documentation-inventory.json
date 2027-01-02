@@ -1275,7 +1275,6 @@
     {
       "path": "docs/ENVIRONMENT-PROVIDERS.md",
       "owners": [
-        "DOC-COMPAT-GUIDANCE-001",
         "DOC-ENV-PROVIDERS-001"
       ],
       "disposition": "owned"
