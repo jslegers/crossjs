@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:12:22.441Z",
+  "updated_at": "2027-01-02T08:13:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7723,7 +7723,7 @@
     },
     {
       "id": "CI-FAIL-53270357331",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270357331,
@@ -7737,11 +7737,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:10:05.950Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     },
     {
       "id": "CI-FAIL-53270357351",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53270357351,
@@ -7755,11 +7756,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:10:05.824Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     },
     {
       "id": "CI-FAIL-53270378826",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53270378826,
@@ -7773,11 +7775,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:10:30.541Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     },
     {
       "id": "CI-FAIL-53270512357",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270512357,
@@ -7791,11 +7794,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:11:17.709Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     },
     {
       "id": "CI-FAIL-53270430918",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53270430918,
@@ -7809,11 +7813,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:11:18.321Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     },
     {
       "id": "CI-FAIL-53270523058",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270523058,
@@ -7827,7 +7832,8 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:12:22.441Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:13:00.000Z"
     }
   ]
 }
