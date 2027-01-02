@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "TS-022-runtime-signature-audit",
-  "status": "in-progress",
-  "updated_at": "2027-01-02T03:37:58.595Z",
+  "status": "complete",
+  "updated_at": "2027-01-02T03:42:54.418Z",
   "scope": {
     "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
     "declaration_surfaces": [
@@ -307,10 +307,10 @@
   "verification": {
     "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
     "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
-    "exact_head_ci": "pending: run 53242984775",
+    "exact_head_ci": "passed: run 53242984775 on 4b787c6664155883843e3fa081c46abf76b124a2",
     "exact_head_api_accuracy": "passed: run 53242984727 on 4b787c6664155883843e3fa081c46abf76b124a2",
-    "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close.",
-    "type_check": "passed: npm run test:traceability and npm run test:types; TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, all Earth contract suites passed, and object utility positive/negative fixtures passed.",
+    "notes": "Twenty source-backed findings corrected with source/declaration blob hashes, runtime behavior references and fixtures. Five intentionally dynamic/conservative classifications recorded. TS-023/TS-024/TS-025 deferrals are explicitly separate. No runtime implementation changes.",
+    "type_check": "passed: npm run test:traceability and npm run test:types; 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth contract suites passed.",
     "type_check_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
   },
   "intentionally_dynamic": [

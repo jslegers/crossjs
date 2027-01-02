@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:40:31.408Z",
+  "updated_at": "2027-01-02T03:42:54.418Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1072,7 +1072,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "TS-021"
       ],
@@ -1096,18 +1096,16 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "ts-022-runtime-signature-audit-20270102",
-        "claimed_at": "2027-01-02T03:14:03.678Z",
-        "heartbeat_at": "2027-01-02T03:37:58.595Z",
-        "expires_at": "2027-01-02T05:07:58.595Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 212
+      "lease": null,
+      "completion": {
+        "commit_sha": "4b787c6664155883843e3fa081c46abf76b124a2",
+        "verified_on": "4b787c6664155883843e3fa081c46abf76b124a2",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53242984727",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53242984775",
+        "result": "Twenty source-backed declaration/runtime mismatches corrected and classified; 128 scoped exports and 146 declaration targets passed; strict TypeScript and full CI passed on the exact code head. No runtime behavior changed. TS-023/TS-024/TS-025 retain their explicitly deferred scopes."
       },
-      "completion": null,
       "progress": {
-        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
+        "summary": "Completed the source-backed declaration-to-runtime signature audit. Twenty corrected findings now have declaration/source paths, source and declaration blob hashes, observable behavior references and strict positive/negative fixtures. Dynamic any/unknown surfaces are explicitly classified; CommonJS/ESM root differences (TS-024), Series arithmetic semantics (TS-025) and Web interop (TS-023) remain separately owned. No runtime behavior was changed to satisfy declarations.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -1169,10 +1167,8 @@
           "docs/DOCUMENTATION-ARCHITECTURE.md",
           "src/util/object.cjs"
         ],
-        "verification": "Exact-head API accuracy run 53242984727 passed on 4b787c6664155883843e3fa081c46abf76b124a2, including npm run test:traceability and npm run test:types: 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth strict contract suites; all 20 source-backed signature corrections passed. Full CI run 53242611118 passed on 77701534e15de3504e1bfd527fbb2a674080d2de (Node 18/20/22/24, Chromium, Firefox, WebKit, Edge, Cloudflare Worker and provider runtimes). Latest full CI run 53242984775 on 4b787c6664155883843e3fa081c46abf76b124a2 remains in progress; it contains the final object-utility declaration changes.",
-        "remaining": [
-          "Record the final result of full CI run 53242984775; no further declaration change is needed unless that run identifies a regression."
-        ],
+        "verification": "Exact-head API accuracy run 53242984727 passed on 4b787c6664155883843e3fa081c46abf76b124a2, including npm run test:traceability and npm run test:types: 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth strict contract suites. Full CI run 53242984775 passed on the same code head: Node 18/20/22/24, Chromium, Firefox, WebKit, Edge, Cloudflare Worker, Apache Arrow, Transformers.js, PyArrow, runtime providers, Test262, feature completeness, performance artifacts and report/ledger publication all succeeded. Documentation architecture integrity run 53243147715, API accuracy run 53243147729, architecture layer audit 53243147763 and development lane policy 53243147794 passed on the subsequent documentation-only head eeddd9614db6e357b42262a15340b8ca26f63db5.",
+        "remaining": [],
         "last_claimed_at": "2027-01-02T03:14:03.678Z"
       },
       "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",

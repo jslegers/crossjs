@@ -1338,20 +1338,19 @@
         "PV-BINARY-001",
         "PV-CRYPTO-001",
         "PV-PKI-001",
-        "TS-022",
         "TS-023",
         "TS-024",
         "TS-025"
       ],
       "counts": {
         "total": 66,
-        "done": 33,
-        "incomplete": 33,
+        "done": 34,
+        "incomplete": 32,
         "byStatus": {
           "available": 28,
-          "claimed": 3,
+          "claimed": 2,
           "blocked": 2,
-          "done": 33
+          "done": 34
         }
       },
       "incompleteByPriority": {
@@ -1379,7 +1378,6 @@
           "PV-BINARY-001",
           "PV-CRYPTO-001",
           "PV-PKI-001",
-          "TS-022",
           "TS-023",
           "TS-024",
           "TS-025"

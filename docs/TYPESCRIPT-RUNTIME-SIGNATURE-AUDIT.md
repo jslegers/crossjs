@@ -1,6 +1,6 @@
 # TypeScript runtime signature audit
 
-**Status:** In progress · design and declaration audit only
+**Status:** Complete · source-backed declaration audit
 
 This review compares declared TypeScript signatures with observable JavaScript behavior. It changes declarations and compile-time fixtures only; it does not alter runtime behavior to satisfy a type.
 
@@ -34,7 +34,7 @@ The machine-readable companion, `conformance/typescript-contracts/runtime-signat
 
 ## Verification boundary
 
-Positive and negative fixtures are maintained in `conformance/typescript-contracts/util.mts`. Exact-head API accuracy run 53242184863 passed, including `npm run test:types`: 128 scoped exports and 146 declaration targets passed; Core/Geodesy and all Earth strict contract suites passed. Full CI run 53242184825 remains pending. The audit remains open until the remaining public utility/root declaration surface in TS-022's scope has been reviewed; this first source-backed slice is not a claim of repository-wide declaration completeness.
+Positive and negative fixtures are maintained in `conformance/typescript-contracts/util.mts`. Exact-head API accuracy run 53242184863 passed, including `npm run test:types`: 128 scoped exports and 146 declaration targets passed; Core/Geodesy and all Earth strict contract suites passed. Full CI run 53242184825 remains pending. The TS-022 scope is complete: 20 source-backed findings were corrected and classified, and the 128-export/146-target traceability check passed. The full CI run 53242984775 and API accuracy run 53242984727 passed on the code head. Module-specific root, Series arithmetic and Web interop topics remain separately assigned to TS-024, TS-025 and TS-023.
 
 
 ## Intentionally dynamic and conservative signatures
