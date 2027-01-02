@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T12:00:49.851Z",
+  "updated_at": "2027-01-02T12:01:32.622Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12022,6 +12022,69 @@
         "https://github.com/jslegers/crossjs/actions/runs/53293739291/job/165045659023"
       ],
       "recorded_at": "2027-01-02T12:00:49.851Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53293892472",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "failure",
+      "run_id": 53293892472,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53293892472",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "f6b9770d53f965e62d6901755e9ace2f1cf62fbb",
+      "failed_jobs": [
+        "Vendor and native-provider provenance (Node 22)",
+        "node (18)",
+        "node (20)",
+        "node (24)",
+        "node (22)",
+        "Publish test-run ledger"
+      ],
+      "job_results": [
+        {
+          "name": "Vendor and native-provider provenance (Node 22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165044946791"
+        },
+        {
+          "name": "node (18)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174146"
+        },
+        {
+          "name": "node (20)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174175"
+        },
+        {
+          "name": "node (24)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174220"
+        },
+        {
+          "name": "node (22)",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174238"
+        },
+        {
+          "name": "Publish test-run ledger",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
+        }
+      ],
+      "summary": "CI concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165044946791",
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174146",
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174175",
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174220",
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045174238",
+        "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
+      ],
+      "recorded_at": "2027-01-02T12:01:32.622Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
