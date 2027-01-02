@@ -4873,7 +4873,7 @@
       "id": "ARCH-MIG-021",
       "title": "Separate host-neutral random generation from secure environment entropy",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-008",
         "ARCH-MIG-020"
@@ -4902,59 +4902,18 @@
         "Ownership inventory and dependency graph record shared/env boundaries and exact edges without blanket exceptions or upward dependencies.",
         "Exact-head random tests, API accuracy and full CI pass."
       ],
-      "lease": null,
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-021-shared-random-extraction-20270102-1630Z",
+        "claimed_at": "2027-01-02T16:30:00Z",
+        "heartbeat_at": "2027-01-02T16:30:00Z",
+        "expires_at": "2027-01-02T18:00:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
       "completion": null,
-      "owner": "Unassigned",
-      "progress": {
-        "summary": "Implementation follow-on to ARCH-MIG-020. The test-first public utility contract is covered by test/util/random.test.mjs. Current source inventory records src/util/random.cjs as a shared/env split; src/util/crypto.cjs is already env-owned. The browser package condition selects a separately maintained src/util/random-browser.mjs, which duplicates customRandom and uses Web Crypto only; this must be included in the extraction to avoid three divergent implementations. Work is gated by ARCH-MIG-008 ownership/generator reconciliation.",
-        "evidence": [
-          {
-            "kind": "source",
-            "path": "src/util/random.cjs",
-            "sha": "0b2e07c592e6c0149a473d698c9b17291a7dde66"
-          },
-          {
-            "kind": "generated",
-            "path": "src/util/random.mjs",
-            "sha": "343edeec0204f46235779672b7bdf9d5cd1eb075"
-          },
-          {
-            "kind": "browser",
-            "path": "src/util/random-browser.mjs",
-            "sha": "fe249082b4bd98c810740eb764754d9b3061b46e"
-          },
-          {
-            "kind": "provider",
-            "path": "src/util/crypto.cjs",
-            "sha": "2a002d7c6601451b22380ff9e7b139d7eda39d20"
-          },
-          {
-            "kind": "test",
-            "path": "test/util/random.test.mjs",
-            "sha": "b935279cdeaaed95b96103e476b5fc55e35ed881"
-          },
-          {
-            "kind": "package",
-            "path": "package.json",
-            "publicExport": "./util/random",
-            "conditions": [
-              "node.require",
-              "node.import",
-              "browser",
-              "import",
-              "require"
-            ]
-          }
-        ],
-        "changed_paths": [],
-        "verification": "Design and test-first coverage complete; source extraction not started.",
-        "next_steps": [
-          "Wait for ARCH-MIG-008 to complete and release shared-root/generator/ownership inventory scopes.",
-          "Move DEFAULT_ALPHABET and customRandom to src/shared/random; keep secureBytes environment-owned and use the shared function from Node/browser facades.",
-          "Add browser parity and no-Node-crypto tests; preserve util aggregate and package conditions.",
-          "Run generated-file, dependency graph, API and full CI gates."
-        ]
-      }
+      "owner": "ChatGPT",
+      "progress": "[object Object] \n\n2027-01-02T16:30Z: Claimed by ChatGPT after checking current shared branch, sole PR, dependencies and active leases. ARCH-MIG-008 and ARCH-MIG-020 are complete; file scope is disjoint from active ARCH-MIG-015. Continuing the existing shared-random extraction follow-on only; no branch or PR created."
     }
   ],
   "priority_decision": {
