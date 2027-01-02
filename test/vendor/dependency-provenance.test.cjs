@@ -10,15 +10,15 @@ const { buildReport, checkReport, findVendorRuntimeReferences } = require('../..
 
 const root = path.resolve(__dirname, '../..');
 
-test('dependency provenance audit distinguishes staging, runtime and publication evidence', () => {
+test('dependency provenance audit confirms top-level vendor staging is excluded from publication', () => {
   const report = buildReport(root);
   assert.equal(report.schemaVersion, 1);
   assert.equal(report.generatedBy, 'scripts/dependencies/audit-provenance.cjs');
   assert.ok(report.summary.vendorManifestRecords > 0);
-  assert.equal(report.publication.vendorIncludedByPackageAllowlist, true);
+  assert.equal(report.publication.vendorIncludedByPackageAllowlist, false);
   assert.equal(report.publication.tarballInclusionVerified, false);
-  assert.equal(report.publication.policyCompliant, false);
-  assert.equal(report.publication.policyStatus, 'vendor-staging-included-by-package-allowlist');
+  assert.equal(report.publication.policyCompliant, true);
+  assert.equal(report.publication.policyStatus, 'vendor-staging-excluded-by-package-allowlist');
   assert.match(report.evidence.tarballEvidenceRequired, /npm pack/);
   assert.ok(report.runtime.limitations.length >= 3);
 });
@@ -77,11 +77,20 @@ test('internalized RealDOM dependency closure is retained as source, not a produ
   assert.equal(report.summary.unregisteredVendorDependencyClosurePackages, 0);
 });
 
-test('already-internalized peer declarations are flagged for review, not silently removed', () => {
+test('internalized GPU.js and IndexedDB implementations do not remain external peer dependencies', () => {
   const report = buildReport(root);
-  const candidates = report.peerDependencies.filter(item => item.internalizedCandidate);
-  assert.deepEqual(candidates.map(item => item.name).sort(), ['gpu.js', 'indexeddb']);
-  assert.ok(candidates.every(item => item.disposition === 'review-for-obsolete-peer-declaration'));
+  const packageJSON = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const gpu = fs.readFileSync(path.join(root, 'src/util/gpu.cjs'), 'utf8');
+  const indexeddb = fs.readFileSync(path.join(root, 'src/web/indexeddb.js'), 'utf8');
+  assert.deepEqual(packageJSON.peerDependencies || {}, {});
+  assert.deepEqual(packageJSON.peerDependenciesMeta || {}, {});
+  assert.deepEqual(report.peerDependencies, []);
+  assert.equal(report.summary.externalPeerDependencies, 0);
+  assert.equal(report.summary.internalizedPeerCandidates, 0);
+  assert.match(gpu, /import\(['"]\.\/gpu\/vendor\.js['"]\)/);
+  assert.doesNotMatch(gpu, /import\(['"]gpu\.js['"]\)/);
+  assert.match(indexeddb, /\.\/indexeddb\/indexeddb\.js/);
+  assert.doesNotMatch(indexeddb, /importer\(['"]indexeddb['"]\)/);
 });
 
 test('vendor provenance records retain source revisions and auditable metadata', () => {
