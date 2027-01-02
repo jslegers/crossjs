@@ -743,6 +743,7 @@
     {
       "path": "conformance/typescript-contracts/runtime-signature-audit.json",
       "owners": [
+        "DOC-STANDARDS-001",
         "DOC-TS-CONTRACT-001"
       ],
       "disposition": "owned"
