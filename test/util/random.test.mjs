@@ -8,6 +8,7 @@ import sharedRandom from '../../src/shared/random.mjs';
 
 const require = createRequire(import.meta.url);
 const randomCjs = require('../../src/util/random.cjs');
+const sharedRandomCjs = require('../../src/shared/random.cjs');
 
 test('customRandom is deterministic with an injected byte source and rejects out-of-range samples', () => {
   const requests = [];
@@ -66,6 +67,7 @@ test('CommonJS and ESM random utility surfaces agree for deterministic generatio
 test('shared and browser random facades use the same host-neutral identifier algorithm', () => {
   const bytes = () => Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]);
   const expected = sharedRandom.customRandom(bytes, 'abc', 5)();
+  assert.equal(sharedRandomCjs.customRandom(bytes, 'abc', 5)(), expected);
   assert.equal(random.customRandom(bytes, 'abc', 5)(), expected);
   assert.equal(randomBrowser.customRandom(bytes, 'abc', 5)(), expected);
   assert.equal(random.DEFAULT_ALPHABET, sharedRandom.DEFAULT_ALPHABET);
