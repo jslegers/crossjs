@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -47,3 +49,26 @@ jobs:
         run: node -e "const s=require('./conformance/agent-handoff.schema.json'); if(s.type!=='object'||s.properties.schemaVersion.const!==1) process.exit(1)"
       - name: Run handoff creation, integrity and recovery tests
         run: node --test test/scripts/agent-handoff.test.cjs
+      - name: Measure representative shared-branch capsule and Git growth
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$(git merge-base origin/main HEAD)"
+          head="$(git rev-parse HEAD)"
+          before_bytes="$(git count-objects -v | awk -F': ' '$1 == "size" { loose=$2 } $1 == "size-pack" { packed=$2 } END { printf "%.0f", (loose + packed) * 1024 }')"
+          output="$(node scripts/agent-handoff.cjs create \
+            --task-id HANDOFF-BENCHMARK \
+            --id "ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --contributor ci-benchmark \
+            --base "$base" \
+            --head "$head")"
+          capsule_path="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).path)' "$output")"
+          bundle_bytes="$(stat -c '%s' "$capsule_path/commits.bundle")"
+          capsule_bytes="$(du -sb "$capsule_path" | cut -f1)"
+          git add "$capsule_path"
+          git write-tree >/dev/null
+          after_bytes="$(git count-objects -v | awk -F': ' '$1 == "size" { loose=$2 } $1 == "size-pack" { packed=$2 } END { printf "%.0f", (loose + packed) * 1024 }')"
+          object_growth_bytes="$((after_bytes - before_bytes))"
+          echo "Representative handoff size: bundle=${bundle_bytes} bytes; capsule=${capsule_bytes} bytes; staged Git object-store growth=${object_growth_bytes} bytes."
+          echo "Base commit: $base"
+          echo "Head commit: $head"
