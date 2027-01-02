@@ -122,7 +122,7 @@ asyncProps.then(result => {
   void [maybeCount, maybeLabel];
 });
 const delayed: Promise<void> = sleep(0);
-const asyncPipeline = flowAsync((value: number) => value + 1, async value => value * 2);
+const asyncPipeline = flowAsync((value: number) => value + 1, async (value: number) => value * 2);
 const asyncPipelineResult: number | Promise<number> = asyncPipeline(2);
 const debouncedAsync = debounceAsync(async (value: number) => value + 1, 5);
 const debouncedResult: Promise<number> = debouncedAsync(1);
