@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 272,
-  "owned_count": 270,
+  "candidate_count": 273,
+  "owned_count": 271,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -126,36 +126,6 @@
       "disposition": "owned"
     },
     {
-      "path": "CHANGELOG.md",
-      "owners": [
-        "DOC-CHANGELOG-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "owners": [
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "FEATURES.md",
-      "owners": [
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "README.md",
-      "owners": [
-        "DOC-README-001",
-        "DOC-PROJECT-GUIDES-001",
-        "DOC-REL-STATUS-001"
-      ],
-      "disposition": "owned"
-    },
-    {
       "path": "bench/README.md",
       "owners": [
         "DOC-REFERENCE-001"
@@ -184,9 +154,9 @@
       "disposition": "owned"
     },
     {
-      "path": "conformance/README.md",
+      "path": "CHANGELOG.md",
       "owners": [
-        "DOC-STANDARDS-001"
+        "DOC-CHANGELOG-001"
       ],
       "disposition": "owned"
     },
@@ -239,6 +209,13 @@
         "DOC-RAPIDS-001",
         "DOC-PV-001",
         "DOC-PHYS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/async-capability-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
@@ -739,6 +716,13 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/README.md",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/release-policy.json",
       "owners": [
         "DOC-STANDARDS-001",
@@ -830,6 +814,13 @@
       "disposition": "owned"
     },
     {
+      "path": "CONTRIBUTING.md",
+      "owners": [
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/AGENT-HANDOFF-CAPABILITY.md",
       "owners": [
         "DOC-AGENT-HANDOFF-001"
@@ -882,6 +873,13 @@
       "path": "docs/API.md",
       "owners": [
         "DOC-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
+      "owners": [
+        "DOC-NATIVE-API-001"
       ],
       "disposition": "owned"
     },
@@ -940,6 +938,34 @@
       "owners": [
         "DOC-AUDIT-001",
         "DOC-MIGRATION-STATUS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
       ],
       "disposition": "owned"
     },
@@ -1350,6 +1376,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/internalization/protobufjs-gltf.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
       "owners": [
         "DOC-REFERENCE-001"
@@ -1593,44 +1626,18 @@
       "disposition": "owned"
     },
     {
-      "path": "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
+      "path": "FEATURES.md",
       "owners": [
-        "DOC-NATIVE-API-001"
+        "DOC-PROJECT-GUIDES-001"
       ],
       "disposition": "owned"
     },
     {
-      "path": "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+      "path": "README.md",
       "owners": [
-        "DOC-RESEARCH-AUDIT-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
-      "owners": [
-        "DOC-RESEARCH-AUDIT-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
-      "owners": [
-        "DOC-RESEARCH-AUDIT-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
-      "owners": [
-        "DOC-RESEARCH-AUDIT-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "docs/internalization/protobufjs-gltf.md",
-      "owners": [
-        "DOC-ARCHMIG-001"
+        "DOC-README-001",
+        "DOC-PROJECT-GUIDES-001",
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -1729,15 +1736,6 @@
       "disposition": "owned"
     },
     {
-      "path": "src/util/README.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
       "path": "src/util/bigeasy/README.md",
       "owners": [
         "DOC-API-001",
@@ -1774,15 +1772,6 @@
       "disposition": "owned"
     },
     {
-      "path": "src/util/examples/README.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
       "path": "src/util/examples/manifest.json",
       "owners": [
         "DOC-API-001",
@@ -1792,25 +1781,16 @@
       "disposition": "owned"
     },
     {
+      "path": "src/util/examples/README.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "src/util/io/gltf/upstream/README.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "src/util/protobufjs/upstream/README.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "src/util/protobufjs/upstream/ext/README.md",
       "owners": [
         "DOC-API-001",
         "DOC-REFERENCE-001",
@@ -1837,7 +1817,34 @@
       "disposition": "owned"
     },
     {
+      "path": "src/util/protobufjs/upstream/ext/README.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "src/util/protobufjs/upstream/google/README.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "src/util/protobufjs/upstream/README.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "src/util/README.md",
       "owners": [
         "DOC-API-001",
         "DOC-REFERENCE-001",
@@ -1988,28 +1995,6 @@
       "disposition": "owned"
     },
     {
-      "path": "src/web/docs/STRATEGY.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-STANDARDS-001",
-        "DOC-COMPAT-GUIDANCE-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
-      "path": "src/web/docs/THIRD_PARTY.md",
-      "owners": [
-        "DOC-API-001",
-        "DOC-STANDARDS-001",
-        "DOC-COMPAT-GUIDANCE-001",
-        "DOC-REFERENCE-001",
-        "DOC-PROJECT-GUIDES-001"
-      ],
-      "disposition": "owned"
-    },
-    {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.1.0.md",
       "owners": [
         "DOC-API-001",
@@ -2121,6 +2106,28 @@
     },
     {
       "path": "src/web/docs/releases/RELEASE_NOTES_v1.9.0.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "src/web/docs/STRATEGY.md",
+      "owners": [
+        "DOC-API-001",
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-GUIDANCE-001",
+        "DOC-REFERENCE-001",
+        "DOC-PROJECT-GUIDES-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "src/web/docs/THIRD_PARTY.md",
       "owners": [
         "DOC-API-001",
         "DOC-STANDARDS-001",
