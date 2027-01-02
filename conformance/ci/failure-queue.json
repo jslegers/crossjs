@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:01:00.000Z",
+  "updated_at": "2027-01-02T08:00:12.387Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7121,6 +7121,24 @@
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
       "resolved_at": "2027-01-02T08:01:00.000Z"
+    },
+    {
+      "id": "CI-FAIL-53269341938",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53269341938,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53269341938",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "cbf32161cdc83dbee870786b236f29a8ceccffca",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T08:00:12.387Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
   ]
 }
