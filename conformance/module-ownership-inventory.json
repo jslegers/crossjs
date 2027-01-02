@@ -24186,8 +24186,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements request/transaction promise helpers and opens a supplied IndexedDB provider.",
-      "confidence": "Medium. The browser IndexedDB binding and opt-in Node persistence backend need explicit environment contracts.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for public export, native-first selection, explicit directory requirement and local importer from source/package map. Node backend remains experimental and is not full IndexedDB conformance.",
+      "evidenceStatus": "public-export-native-first-and-local-backend-boundary-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -24198,9 +24198,20 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/indexeddb.js"
+        "src/web/indexeddb.js",
+        "package.json",
+        "src/web/indexeddb/README.md",
+        "src/web/indexeddb/LICENSE",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "test/web/indexeddb.test.mjs"
       ],
-      "reviewedSourceBlobSha": "85258e898dbacd4240f6970892670451dadd98b2"
+      "reviewedSourceBlobSha": "85258e898dbacd4240f6970892670451dadd98b2",
+      "consumers": "Public ./web/indexeddb ESM entrypoint; exposes native IndexedDB request/transaction helpers and optionally imports the local Node IndexedDB backend when backend:'node' is explicitly requested or when auto mode has no native IndexedDB and a directory is supplied.",
+      "publicExposure": "Explicit package export ./web/indexeddb: import -> ./src/web/indexeddb.js; CommonJS require -> ./src/web/cjs/indexeddb.cjs. The internal CJS backend is not itself a public package export.",
+      "hostPlatform": "Native-first cross-runtime facade. Browser path uses supplied/native IndexedDB. Optional Node path requires an explicit storage directory and loads the internal local backend via injected dynamic import; no external indexeddb package is resolved. Native mode fails explicitly when unavailable.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license; optional Node backend is separately internalized BigEasy IndexedDB 0.0.1 MIT source with retained notice.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM facade and explicit local backend loader; CJS package bridge is a separate Promise-based ESM bridge."
     },
     {
       "path": "src/web/indexeddb/compare.js",
@@ -24216,17 +24227,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements IndexedDB key comparison and ordering semantics for supported key types.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/compare.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/cursor.js",
@@ -24242,17 +24261,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Defines the IndexedDB cursor API contract for source, direction, key movement, update and delete operations.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/cursor.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/cursorwithvalue.js",
@@ -24268,17 +24295,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements the IndexedDB cursor-with-value facade and record value access.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/cursorwithvalue.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/database.js",
@@ -24294,17 +24329,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements the database facade, object-store schema operations and transaction creation.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/database.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/domstringlist.js",
@@ -24320,17 +24363,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements the DOMStringList-compatible collection used by objectStoreNames and indexNames.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/domstringlist.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/error.js",
@@ -24346,17 +24397,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Defines IndexedDB DataError and error naming for invalid stored key/data values.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/error.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/factory.js",
@@ -24372,17 +24431,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements indexedDB.open/deleteDatabase operations and orchestrates database creation, schema upgrades and transaction queues.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/factory.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/index.js",
@@ -24398,17 +24465,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Aggregates the IndexedDB database, factory, request, transaction, object store, index and key-range classes.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/index.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/indexeddb.js",
@@ -24424,17 +24499,24 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the Node IndexedDB factory/provider adapter and public capability integration.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/indexeddb.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/keyrange.js",
@@ -24450,17 +24532,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements IDBKeyRange construction, bounds, inclusion and range matching.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/keyrange.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/loop.js",
@@ -24476,17 +24566,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Coordinates asynchronous transaction operation loops and request event dispatch.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/loop.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/queue.js",
@@ -24502,17 +24600,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Queues schema and object-store operations for ordered transaction application.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/queue.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/request.js",
@@ -24528,17 +24634,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements IDBRequest and IDBOpenDBRequest state and success/error/upgrade event attributes.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/request.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/store.js",
@@ -24554,17 +24668,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements IDBObjectStore methods, key generation, record access and index operations.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/store.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/transaction.js",
@@ -24580,17 +24702,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Implements the IDBTransaction facade and object-store access over the underlying B-tree transaction.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/transaction.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/indexeddb/transactor.js",
@@ -24606,17 +24736,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the persistent B-tree-backed transaction engine for the limited Node IndexedDB implementation.",
-      "confidence": "Medium. Module responsibility is explicit in the IndexedDB class/file boundary and the package-local README/license; this is a limited experimental Node persistence backend, not full IndexedDB conformance.",
-      "evidenceStatus": "indexeddb-provider-source-and-license-reviewed",
+      "confidence": "High for local runtime consumer, Node-only scope and retained MIT license from README/source/import closure. Exact upstream commit and full IndexedDB conformance remain open.",
+      "evidenceStatus": "local-node-backend-consumer-export-boundary-and-MIT-license-reconciled;upstream-commit-unpinned",
       "sourceEvidence": [
         "src/web/indexeddb/transactor.js",
         "src/web/indexeddb/README.md",
         "src/web/indexeddb/LICENSE",
         "src/web/indexeddb.js",
-        "test/web"
+        "test/web",
+        "src/web/indexeddb/indexeddb.js",
+        "src/util/bigeasy/LICENSE",
+        "package.json",
+        "test/web/indexeddb.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized upstream BigEasy IndexedDB 0.0.1 CommonJS source retained in CrossJS; no generated source relationship is claimed.",
-      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support."
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream CommonJS source module. No code generator emits this file; local BigEasy support modules are imported from src/util/bigeasy rather than a consumer-installed indexeddb peer or top-level vendor staging tree.",
+      "note": "Experimental limited Node persistence backend moved from bigeasy/indexeddb@0.0.1 (MIT). Browser environments continue to use native IndexedDB; do not claim full IndexedDB specification support.",
+      "consumers": "Internal module in the local BigEasy IndexedDB 0.0.1 CommonJS dependency closure rooted at src/web/indexeddb/indexeddb.js. The root is loaded lazily by src/web/indexeddb.js only when the opt-in Node backend is selected; browser callers continue to use native IndexedDB.",
+      "publicExposure": "No direct package subpath exposes this internal CJS module. The only public surface is ./web/indexeddb (src/web/indexeddb.js / src/web/cjs/indexeddb.cjs), which provides native-first helpers and an opt-in Node backend.",
+      "hostPlatform": "Node-only experimental persistent IndexedDB subset. The backend uses Node fs/path and local CrossJS BigEasy helpers to persist data; it is not a browser polyfill, not a complete IndexedDB specification implementation, and is never selected instead of available native browser IndexedDB.",
+      "vendorProvenanceLicense": "Internalized BigEasy IndexedDB 0.0.1 source, MIT, copyright Alan Gutierrez 2013-2021; complete upstream MIT notice retained at src/web/indexeddb/LICENSE. README records version but no immutable upstream commit is currently pinned, so revision-level provenance remains open."
     },
     {
       "path": "src/web/install.js",
@@ -34388,9 +34526,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 897,
-      "remainingRuntimeModules": 96,
-      "newlyReconciledFamily": "12 Canvas selector/provider JavaScript modules and DOMMatrix source/build boundary",
+      "fullyReconciledRuntimeModules": 914,
+      "remainingRuntimeModules": 79,
+      "newlyReconciledFamily": "public native-first IndexedDB facade and all 16 local BigEasy IndexedDB Node backend modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -34771,8 +34909,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 897,
-      "remainingRuntimeModules": 96,
+      "fullyReconciledRuntimeModules": 914,
+      "remainingRuntimeModules": 79,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35093,6 +35231,18 @@
       "license": "MIT",
       "finding": "Public Canvas selector, Node-only internalized JavaScript provider closure and DOMMatrix build source are traced to the exact upstream revision and native addon loader. Browser-native and software Canvas paths remain separate.",
       "limitations": "This evidence does not establish full Canvas API parity or success on all Cairo/Pango platform builds."
+    },
+    "indexedDBNodeBackendReview": {
+      "reviewed": 17,
+      "internalModules": 16,
+      "upstreamVersion": "BigEasy IndexedDB 0.0.1",
+      "license": "MIT",
+      "finding": "Public native-first facade and 16-module local Node backend closure are traced. The backend uses local CrossJS BigEasy support modules, not an external indexeddb package or vendor/node_modules dependency.",
+      "openFindings": [
+        "BigEasy IndexedDB upstream immutable commit is not recorded; version and MIT notice are present.",
+        "src/web/indexeddb/README.md still contains stale wording that support packages remain in vendor/node_modules; update documentation to match local src/util/bigeasy paths."
+      ],
+      "limitations": "Experimental limited Node persistence backend only; no complete IndexedDB spec parity claim."
     }
   },
   "topDownBottomUpConflicts": [
