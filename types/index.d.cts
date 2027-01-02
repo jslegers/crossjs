@@ -1,5 +1,5 @@
-import { Buffer as BufferValue } from './node-buffer';
-import { EventEmitter as EventEmitterValue } from './node-events';
+import { Buffer as BufferValue } from './node-buffer.js';
+import { EventEmitter as EventEmitterValue } from './node-events.js';
 import {
   Stream as StreamValue,
   Readable as ReadableValue,
@@ -7,7 +7,7 @@ import {
   Duplex as DuplexValue,
   Transform as TransformValue,
   PassThrough as PassThroughValue
-} from './node-stream-browser';
+} from './node-stream-browser.js';
 
 declare namespace CrossJS {
   interface InstallOptions {
@@ -27,9 +27,9 @@ declare namespace CrossJS {
   }
 
   const version: string;
-  function loadWeb(): Promise<typeof import('./web')>;
-  function installWeb(target?: object, options?: Record<string, unknown>): Promise<ReturnType<typeof import('./web').installAll>>;
-  function ensureWeb(target?: object, options?: Record<string, unknown>): ReturnType<typeof import('./web').ensurePlatform>;
+  function loadWeb(): Promise<typeof import('./web.js')>;
+  function installWeb(target?: object, options?: Record<string, unknown>): Promise<ReturnType<typeof import('./web.js').installAll>>;
+  function ensureWeb(target?: object, options?: Record<string, unknown>): ReturnType<typeof import('./web.js').ensurePlatform>;
   function install(options?: InstallOptions): InstallResult;
   function installAsync(options?: InstallOptions): Promise<InstallResult>;
   function installGroup(group: string, options?: Omit<InstallOptions, 'groups'>): InstallResult;
