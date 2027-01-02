@@ -200,6 +200,90 @@ Until all criteria pass, ten-contributor concurrency remains unverified.
 - How will the integration service be prevented from updating `main` even if credentials are compromised?
 - What fresh-history destination and provider-independent storage format will be used?
 
+
+## 8.1 Durable handoff storage decision — proposed
+
+**Decision status:** proposed architecture; provisioning and pilot validation required. This resolves the storage design direction, but does not claim that a storage service exists or is operational.
+
+### Selected storage boundary
+
+Use a **dedicated private Git repository**, provisionally named `crossjs-agent-handoffs`, as the canonical durable handoff store. It is separate from `jslegers/crossjs` and is not a source-code integration repository. This avoids changing the CrossJS source repository's two-branch rule and keeps unintegrated work out of the production/development source refs.
+
+The handoff repository stores:
+- Git bundles containing contributor commit objects and ancestry needed to recover local work.
+- A machine-readable manifest for each handoff, including unique handoff/task IDs, contributor/session identity, source repository, base SHA, commit SHAs, changed paths, content hashes, timestamps, toolchain/environment summary, test evidence, research references, migration dependencies and integration status.
+- Durable research/audit/design artifacts, including source/evidence references, methods, assumptions, alternatives, negative results, uncertainty and follow-ups.
+- A small append-only index or catalog that makes handoffs discoverable without reading chat history.
+
+The Git bundle is the transport/recovery unit for code. The manifest is the identity, integrity and provenance envelope. Research artifacts are stored as ordinary versioned files with manifests and checksums. Large binary outputs should not be placed in Git by default; store them in an explicitly approved durable object store and retain a content hash, size, media type, immutable object identifier and retrieval instructions in the handoff manifest. If no approved object store exists, the artifact must be reduced to a reproducible recipe or the handoff remains incomplete.
+
+### Ref and immutability model
+
+Each submitted handoff receives a unique immutable reference in the handoff repository, for example `handoff/<task-id>/<handoff-id>`. A contributor publishes a completed checkpoint once; subsequent changes create a new handoff ID/reference rather than rewriting the old one. The repository must have server-side rules preventing force updates and deletion of published handoff refs, with no routine agent bypass. The exact GitHub ruleset configuration must be tested in a disposable repository before provisioning the real store.
+
+The canonical index is updated with optimistic concurrency control. A stale index write is rejected and retried after refetch; it must never overwrite another contributor's entry. Handoff refs are the durable records; the index is a discoverability aid and can be rebuilt by enumerating refs and validating manifests.
+
+A handoff is not considered durable until:
+1. the bundle and manifest are successfully pushed to the handoff repository;
+2. the remote ref and objects are fetched back in a clean clone;
+3. bundle and artifact checksums match;
+4. the bundle can be verified and its commits can be recovered against the declared base;
+5. the catalog can be reconstructed from stored manifests.
+
+Local copies and CI workflow artifacts may be used as caches, but are never the only canonical copy. GitHub Actions artifacts are not the system of record because they are run-scoped and retention-limited. Chat messages, PR comments and temporary workspace files are also not canonical storage.
+
+### Access, integrity and retention
+
+- The handoff repository is private by default; access is granted only to approved contributors and the integration service.
+- Contributors may create new handoff refs but may not rewrite or delete published handoffs. The integration service reads handoffs and records integration receipts; it does not need `main` write access in CrossJS.
+- Secrets, credentials, personal access tokens and sensitive user data must never be stored in manifests or artifacts.
+- Each artifact is hashed (SHA-256 or stronger) and each manifest records its hash, byte size and media type. Bundle verification and manifest schema validation are mandatory.
+- Published handoffs are retained until their work is integrated or explicitly abandoned with a durable disposition record. Even after integration, preserve the original handoff and provenance for a declared audit-retention period; do not auto-delete on lease expiry or task completion.
+- A backup/export process must periodically mirror the handoff repository to a separately controlled storage location. A second repository under the same GitHub account is not protection against account suspension, provider outage or owner-level compromise. The pilot must test export and restore from this independent backup before claiming disaster recovery.
+- Retention periods, backup provider, encryption-at-rest, key custody and recovery-point/recovery-time objectives require maintainer approval and must be documented before production use.
+
+### Why this option
+
+| Option | Disposition | Reason |
+|---|---|---|
+| Dedicated private handoff repository | **Selected proposal** | Durable Git object/ref storage, versioned manifests and research artifacts, separate from source branch policy, portable Git bundle format |
+| GitHub Actions artifacts | Cache only | Run-scoped and retention-limited; not a durable canonical archive |
+| CrossJS source repository hidden/unreachable objects | Rejected | Unreachable Git objects can be garbage-collected; would couple handoff storage to source repository internals |
+| PR comments/issues or uploaded attachments | Rejected as canonical store | Weak structured indexing, unsuitable for full commit/object recovery and integrity verification |
+| Shared workspace or local clone | Rejected | Lost with session, machine or workspace lifecycle |
+| External object store only | Not selected as sole store | Can hold large immutable blobs but does not natively preserve Git commit graph/provenance; useful as secondary artifact storage and backup |
+| Temporary branches in CrossJS | Prohibited under current policy | Would violate the source repository's existing branch inventory and workflow enforcement |
+
+### Provisioning gate
+
+The repository connector available for this review did not expose a create-repository operation. No suitable dedicated handoff repository was verified in the accessible repository listing. Therefore the proposed repository has **not** been created, and no storage credentials, access controls or retention guarantees have been tested.
+
+Provisioning requires explicit maintainer action or an authorized repository-administration workflow. Before enabling agent writes, the maintainer must approve:
+- repository owner/name and private visibility;
+- approved contributor and integration-service identities;
+- ruleset preventing update/deletion of published handoff refs;
+- audit and backup access;
+- storage quota/large-file policy;
+- retention and independent-backup destination.
+
+Do not place real handoff data in an unapproved public repository, an existing unrelated repository, or the CrossJS source repository as a workaround.
+
+### Recovery procedure
+
+1. Obtain the handoff ID from the work registry or catalog.
+2. Fetch the exact immutable handoff ref from the handoff repository.
+3. Validate manifest schema, bundle SHA-256, artifact hashes and base/commit IDs.
+4. Clone the declared CrossJS base commit into a clean integration workspace.
+5. Verify the bundle and recover its commits; reject a mismatched repository identity or missing base ancestry.
+6. Re-run preflight against the current development head, active claims and PR diff.
+7. Integrate only through the controlled development lane, preserving a receipt that links handoff ID, source commits, integrated commit, changed paths and test evidence.
+8. If the primary handoff repository is unavailable, restore the same immutable ref and artifact set from the independent backup and verify hashes before use.
+
+### Revised answer to the storage question
+
+The canonical location is the proposed private `crossjs-agent-handoffs` repository, with immutable per-handoff Git refs, Git bundles, manifests and research artifacts. The independent backup is a second, separately controlled copy. This is the recommended architecture, not a claim that the service is already provisioned or proven.
+
+
 ## 9. Scope and limitations
 
 This is a source-policy and workflow design review, not a running ten-contributor experiment. It does not establish that the candidate is implemented, secure, portable or accepted. No branch rules, repository settings, permissions, workflows or branch topology were changed.
