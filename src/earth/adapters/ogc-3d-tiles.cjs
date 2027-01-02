@@ -67,7 +67,7 @@ function createOgc3DTilesAdapter(options = {}) {
     const contents = tile.contents !== undefined
       ? tile.contents
       : (tile.content === undefined ? [] : [tile.content]);
-    if (!Array.isArray(contents)) fail('EARTH_3DTILES_INVALID_CONTENTS', 'Tile contents must be an array or a single content object.', { tileId });
+    if (!Array.isArray(contents) || (tile.contents !== undefined && contents.length === 0)) fail('EARTH_3DTILES_INVALID_CONTENTS', 'Tile contents must be a non-empty array when contents is declared, or a single content object.', { tileId });
     const normalizedContents = contents.map((content, index) => {
       if (!isRecord(content)) fail('EARTH_3DTILES_INVALID_CONTENT', 'Each content entry must be an object.', { tileId, index });
       const uri = content.uri || content.url;
