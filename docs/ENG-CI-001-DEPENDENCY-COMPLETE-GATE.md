@@ -191,3 +191,13 @@ The corrective scope is limited to the packaging verifier: keep archive integrit
 Implemented the scoped correction in `scripts/verify-provider-packaging.cjs` (commit `51d4c6b80c629dfd4399bbfac19fcb825228ef60`): Dawn's raw binary continues to be checked against its raw-file manifest size/SHA, while the extracted WebRTC `.node` addon is now checked for presence and for equality between its working-tree size and the npm-pack file entry size. The WebRTC compressed archive remains authenticated by `scripts/fetch-webrtc-binaries.cjs` against the pinned archive size/SHA before extraction. No archive metadata is compared to the extracted addon.
 
 The full-matrix run that exposed the defect used the pre-correction merge ref, so its Node 20/22/24 packaging failures are not a test of this correction. The corrected verifier is present in the shared branch and carried into PR #205. Subsequent CI runs on intermediate heads have been superseded before reaching the Node packaging checks; the latest PR #205 head must complete those checks and the test-ledger gate before this fix is accepted.
+
+
+## Integration follow-up — PR #234 — 2027-01-02
+
+The current shared development PR is #234. Full CI run 53269268410 on head 271c4993aa07e311f1cc12f6c396df548add03ab completed the impact-plan job successfully and exposed two package-root integration defects:
+
+1. Node 18/20/22/24 package export tests failed because the first format-specific root export mapping changed the package test's established runtime target shape from string values to nested objects. The errors were p.slice is not a function and entry.require.slice is not a function in test/node/exports.test.mjs. This test remains owned by ARCH-MIG-005; ENG-CI did not modify it. The root export map was instead reshaped to keep runtime browser/import/require targets as strings and place the import/require-specific types map first under the types condition. This preserves the existing runtime contract while retaining .d.mts/.d.cts selection for TypeScript.
+2. The documentation job regenerated docs/API.md and detected that its root package export row no longer matched package.json. The generated row was synchronized with the canonical conditional export map. ENG-CI-001 scope now includes docs/API.md for this generated artifact correction.
+
+These changes are present in the shared branch, but the next exact-head full CI run must pass the package export tests and documentation job before they are considered verified. No changes were made to ARCH-MIG-005-owned test/node files.
