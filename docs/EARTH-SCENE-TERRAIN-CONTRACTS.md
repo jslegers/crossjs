@@ -36,6 +36,16 @@ These contracts cover capabilities shared by geospatial clients and visualizatio
 - Viewer request volumes are retained separately from tile bounds and can be evaluated through an injected CRS-aware point-in-volume predicate. The caller remains responsible for supplying the camera position in the volume's world/reference frame and applying the composed transform.
 - Tileset schemas, groups, tileset/tile/content metadata entities, subtree property-table references and stable content-local feature identities have neutral contracts. Property-table value decoding and extraction of feature-ID sets from individual content formats remain adapter-specific work.
 
+## Recorded implementation decisions
+
+The machine-readable decision record is `conformance/earth/scene-terrain-decisions.json`; the corresponding rationale is summarized here.
+
+- **EARTH-SCENE-013 — Subtree resource parsing:** Parse JSON and binary subtree containers behind injected transport. Resolve external buffer URIs relative to the subtree resource, not the tileset URL.
+- **EARTH-SCENE-014 — Availability-driven traversal:** Tile, content and child-subtree availability controls `getTile`, `getChildren` and `getContent`. An explicit descriptor factory supplies CRS-aware bounds and geometric semantics rather than deriving them from tile coordinates without a declared spatial contract.
+- **EARTH-SCENE-015 — Viewer request gating:** Preserve viewer request volumes separately and delegate point containment to a CRS-aware predicate. The caller supplies camera coordinates in the correct reference frame.
+- **EARTH-SCENE-016 — Metadata and feature identity:** Preserve metadata entities and subtree property-table references without pretending to decode binary tables. Namespace feature IDs by content and feature-ID-set identity.
+- **EARTH-SCENE-017 — Availability validation:** Validate bit lengths, available counts, parent-child consistency and content-to-tile availability before exposing traversal results.
+
 ## Terrain
 
 - A terrain source declares its CRS, tile matrix set, vertical unit and optional vertical reference.
