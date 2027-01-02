@@ -381,5 +381,38 @@
     ],
     "productionReadyRequiresHumanAndAiAgreement": true,
     "mergeReleaseDeploymentRemainSeparateApprovalGates": true
+  },
+  "knowledgeRetention": {
+    "policy": "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+    "canonicalRecord": "repository",
+    "chatIsCanonical": false,
+    "requiredFor": [
+      "audits",
+      "investigations",
+      "research",
+      "experiments",
+      "design-explorations",
+      "architecture-analysis",
+      "roadmap-rationale",
+      "consequential-decisions"
+    ],
+    "persistIncrementally": true,
+    "persistBeforeDownstreamUse": true,
+    "preserve": [
+      "methods",
+      "commands",
+      "sources",
+      "evidence",
+      "assumptions",
+      "alternatives",
+      "rejected-options",
+      "negative-results",
+      "uncertainties",
+      "limitations",
+      "follow-up-actions"
+    ],
+    "registerAndIndexNewArtifacts": true,
+    "taskCompletionRequiresDurableArtifact": true,
+    "ifWriteUnavailable": "Report persistence as outstanding; do not claim research task complete."
   }
 }
