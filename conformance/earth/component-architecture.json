@@ -242,12 +242,16 @@
             "geometric error in metres",
             "ADD/REPLACE refinement inheritance",
             "multiple URI-addressed contents",
-            "injected CRS-aware volume mapping"
+            "injected cancellable content retrieval with response media type and ETag",
+            "fixtureable region conversion into explicit geographic CRS axes and units",
+            "delegated sphere and oriented-box conversion",
+            "column-major tile-local transform preservation with root/child reference frames",
+            "implicit-tiling root scheme, levels and URI-template preservation"
           ],
           "explicitUnsupported": [
-            "tile transforms",
+            "parent-world by local tile transform composition",
+            "implicit tile address expansion and subtree/content availability decoding",
             "viewer request volumes",
-            "implicit tiling and subtree availability",
             "metadata and feature identity",
             "view-dependent refinement"
           ],
