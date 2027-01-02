@@ -1,11 +1,15 @@
 name: Development lane policy
 
 on:
+  # Audit every branch creation, deletion and push. Only main and the single
+  # shared development branch are permitted to exist or receive work.
+  create: {}
+  delete: {}
   push:
-    branches: [dev/architecture-audit-quality]
+    branches: ["**"]
+  # Do not scope this to main: PRs targeting dev or another branch are invalid too.
   pull_request:
     types: [opened, reopened, synchronize, edited]
-    branches: [main]
   schedule:
     - cron: "23 6 * * 1"
   workflow_dispatch:
@@ -23,6 +27,69 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  enforce-single-branch-inventory:
+    name: Enforce one shared development branch
+    if: github.event_name == 'create' || github.event_name == 'delete' || github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject secondary branches and development PRs
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const expectedHead = 'dev/architecture-audit-quality';
+            const allowedBranches = new Set(['main', expectedHead]);
+            const violations = [];
+
+            const branches = await github.paginate(github.rest.repos.listBranches, {
+              owner, repo, per_page: 100
+            });
+            const unexpected = branches.map(branch => branch.name)
+              .filter(name => !allowedBranches.has(name));
+            for (const name of unexpected) {
+              violations.push(`Unexpected branch exists: ${name}. Only main and ${expectedHead} are permitted.`);
+            }
+
+            let eventBranch = null;
+            if (context.eventName === 'create' && context.payload.ref_type === 'branch') {
+              eventBranch = context.payload.ref;
+            } else if (context.eventName === 'push' && context.ref.startsWith('refs/heads/')) {
+              eventBranch = context.ref.replace(/^refs\/heads\//, '');
+            }
+            if (eventBranch && !allowedBranches.has(eventBranch)) {
+              violations.push(`Rejected branch event for ${eventBranch}; all work must use ${expectedHead}.`);
+            }
+
+            const openPulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', per_page: 100
+            });
+            for (const pr of openPulls) {
+              if (
+                pr.head.ref !== expectedHead ||
+                pr.head.repo?.full_name !== `${owner}/${repo}` ||
+                pr.base.ref !== 'main'
+              ) {
+                violations.push(
+                  `PR #${pr.number} is outside the sole development lane: ` +
+                  `${pr.head.repo?.full_name || 'unknown'}:${pr.head.ref} -> ${pr.base.ref}.`
+                );
+              }
+            }
+            if (openPulls.length > 1) {
+              violations.push(`Expected at most one open development PR; found ${openPulls.length}.`);
+            }
+
+            if (violations.length) {
+              core.setFailed([
+                'CrossJS single-branch policy violation:',
+                ...violations.map(message => `- ${message}`),
+                '',
+                `Use only ${expectedHead} for development and its single PR into main.`
+              ].join('\\n'));
+            } else {
+              core.info(`Branch inventory valid: ${branches.length} branch(es), ${openPulls.length} open development PR(s).`);
+            }
+
   ensure-development-pr:
     name: Ensure development PR exists
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
