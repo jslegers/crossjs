@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:17:39.702Z",
+  "updated_at": "2027-01-02T07:18:18.586Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3949,6 +3949,43 @@
         "Run focused async tests and the relevant exact-head CI checks; record failures and owners without editing their files"
       ],
       "completion": null
+    },
+    {
+      "id": "ARCH-MIG-018",
+      "title": "Post-migration architecture documentation and inventory refresh",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-014"
+      ],
+      "scope": "After production-readiness qualification and completion of the architecture migration, reconcile all human-readable and machine-readable architecture documentation with the migrated source tree, actual dependency graph, public compatibility facades, provider boundaries and verified test evidence.",
+      "file_scope": [
+        "docs/CORE-ARCHITECTURE.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/SHARED-COMPONENTS.md",
+        "docs/ENVIRONMENT-PROVIDERS.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/ARCH-MIG-003-005-EXECUTION-LOG.md",
+        "conformance/core-architecture.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/module-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json"
+      ],
+      "acceptance": [
+        "All architecture publications describe the final migrated source layout and actual module ownership, with no stale pre-migration path or count claims.",
+        "Machine-readable architecture and documentation registries match source, exports, declarations, dependency graph and generated inventory outputs.",
+        "Public compatibility facades and conditional export behavior are documented from verified implementation and tests.",
+        "Provider/native boundaries, optionality, fallback behavior, provenance and platform qualification claims match evidence.",
+        "Regenerate all supported documentation and inventories and pass documentation integrity, architecture audit, API accuracy and full CI on the exact final migration head.",
+        "Record exact commit, workflow run IDs and artifact references; do not mark complete on partial validation."
+      ],
+      "lease": null
     }
   ],
   "priority_decision": {
