@@ -1,6 +1,6 @@
 # CrossJS layered architecture migration plan
 
-**Status:** Active incremental plan. See the [core architecture](CORE-ARCHITECTURE.md), [human–AI delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) and [machine-readable milestones](../conformance/architecture-migration-plan.json).
+**Status:** Active incremental plan. See the [core architecture](CORE-ARCHITECTURE.md), [human–AI delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) and [machine-readable milestones](../conformance/architecture-migration-plan.json). The reconciled per-module target ownership and facade sequence are maintained in the [architecture module map](ARCHITECTURE-MODULE-MAP.md).
 
 ## Baseline
 
