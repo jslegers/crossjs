@@ -196,10 +196,6 @@
           "sha256": "006d2713dec530763cca3d93175768731129a7540b2d552cfb8365ac009bc2f2"
         }
       ],
-      "metadataGaps": [
-        "platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited"
-      ],
-      "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon.",
       "runtimeRequirements": {
         "node": {
           "minimumVersion": "20.0.0",
@@ -302,7 +298,11 @@
           "evidence": [],
           "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded. Build-time static-link settings do not prove the final runtime shared-library closure."
         }
-      }
+      },
+      "metadataGaps": [
+        "platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited"
+      ],
+      "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon."
     },
     {
       "id": "webgpu-dawn",
@@ -364,12 +364,6 @@
           "sha256": "75fff5db8a7541ad7a2d22c468e6f8bc3614b87c3b649c8ce712f7f5148ef338"
         }
       ],
-      "metadataGaps": [
-        "abi",
-        "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
-        "platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited"
-      ],
-      "integrity": "Native binary size/SHA-256 verified before atomic placement.",
       "runtimeRequirements": {
         "node": {
           "minimumVersion": null,
@@ -439,7 +433,13 @@
           "evidence": [],
           "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded; GPU driver and platform runtime dependencies are not inferred from the asset filenames."
         }
-      }
+      },
+      "metadataGaps": [
+        "abi",
+        "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
+        "platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited"
+      ],
+      "integrity": "Native binary size/SHA-256 verified before atomic placement."
     },
     {
       "id": "node-canvas",
