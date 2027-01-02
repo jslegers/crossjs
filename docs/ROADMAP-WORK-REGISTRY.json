@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:05:00Z",
+  "updated_at": "2027-01-02T02:25:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -495,10 +495,10 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-approved-mid-ci-20270102",
         "claimed_at": "2027-01-02T01:10:00Z",
-        "heartbeat_at": "2027-01-02T01:55:00Z",
-        "expires_at": "2027-01-02T03:25:00Z",
+        "heartbeat_at": "2027-01-02T02:25:00Z",
+        "expires_at": "2027-01-02T03:55:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 203
+        "pr": 205
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -575,7 +575,7 @@
         "changed_paths": [
           "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
         ],
-        "verification": "Source/test mapping reviewed; no tests executed independently in this session. Exact-head CI is pending; no passing result is claimed."
+        "verification": "Source/test mapping reviewed; no tests independently executed. The PR #205 exact-head CI run must include the mapped suites before completion."
       }
     },
     {
@@ -2129,14 +2129,14 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-approved-mid-ci-20270102",
         "claimed_at": "2027-01-02T01:10:00Z",
-        "heartbeat_at": "2027-01-02T02:05:00Z",
-        "expires_at": "2027-01-02T03:35:00Z",
+        "heartbeat_at": "2027-01-02T02:25:00Z",
+        "expires_at": "2027-01-02T03:55:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 203
+        "pr": 205
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Owner-approved implementation iteration 1 is committed on the shared branch: ledger evaluation consumes planner execution_jobs, rejects malformed/unknown planner selections and unknown result statuses, rejects skips for selected/always-required jobs, and validates node/focused-node replacement. Added positive/negative checker coverage and wired the checker tests into the impact-plan CI job. Replaced mutable action refs in CI, documentation governance, project-history, CI-failure-queue and development-lane workflows with upstream-verified immutable SHAs. Reusable workflow extraction, cross-run artifact reuse, compiler cache and bounded retries remain explicitly deferred. Exact-head CI validation is pending. A first exact-head CI run passed the impact-planning job (including the newly wired gate unit tests) and vendor dependency provenance, but the documentation job correctly failed because package.json's generated release counts were stale after the roadmap status changes. Refreshed package.json from the canonical release generator logic and documented the finding; the next exact-head run must verify docs:verify and the test-ledger gate. Additional reliability correction: repeated shared-branch pushes cancelled active PR CI runs, and the fail-closed ledger correctly rejected those cancelled required jobs. Changed CI concurrency to cancel-in-progress=false so the active validation can finish while only the newest pending run is retained. Documented the cancellation evidence and behavior. Exact-head full CI remains pending. New full-matrix evidence identified a packaging-verifier bug: the verifier compared the extracted WebRTC addon to compressed archive size/hash metadata, although the fetcher had already verified the archive before extraction. Documented the finding and expanded ENG-CI-001 file_scope to include scripts/verify-provider-packaging.cjs before editing it. Fix will preserve archive verification and validate extracted file inclusion/size separately.",
+        "summary": "Owner-approved implementation iteration 1 is committed on the shared branch: ledger evaluation consumes planner execution_jobs, rejects malformed/unknown planner selections and unknown result statuses, rejects skips for selected/always-required jobs, and validates node/focused-node replacement. Added positive/negative checker coverage and wired the checker tests into the impact-plan CI job. Replaced mutable action refs in CI, documentation governance, project-history, CI-failure-queue and development-lane workflows with upstream-verified immutable SHAs. Reusable workflow extraction, cross-run artifact reuse, compiler cache and bounded retries remain explicitly deferred. Exact-head CI validation is pending. A first exact-head CI run passed the impact-planning job (including the newly wired gate unit tests) and vendor dependency provenance, but the documentation job correctly failed because package.json's generated release counts were stale after the roadmap status changes. Refreshed package.json from the canonical release generator logic and documented the finding; the next exact-head run must verify docs:verify and the test-ledger gate. Additional reliability correction: repeated shared-branch pushes cancelled active PR CI runs, and the fail-closed ledger correctly rejected those cancelled required jobs. Changed CI concurrency to cancel-in-progress=false so the active validation can finish while only the newest pending run is retained. Documented the cancellation evidence and behavior. Exact-head full CI remains pending. New full-matrix evidence identified a packaging-verifier bug: the verifier compared the extracted WebRTC addon to compressed archive size/hash metadata, although the fetcher had already verified the archive before extraction. Documented the finding and expanded ENG-CI-001 file_scope to include scripts/verify-provider-packaging.cjs before editing it. Fix will preserve archive verification and validate extracted file inclusion/size separately. PR #203 was merged by the repository owner; the shared branch's sole open integration PR is now #205. The extracted-WebRTC verifier correction is present in PR #205 head c4e742cb1b4fe6c9e860571c49be99b1fac93147. The earlier Node 20/22/24 failure was on the pre-fix merge ref and does not validate the correction. Exact-head CI for PR #205 is pending.",
         "evidence": [
           {
             "kind": "prior-verification",
@@ -2156,10 +2156,10 @@
           }
         ],
         "next_steps": [
-          "Obtain exact-head CI run and inspect the impact-plan checker-test job plus test-ledger result",
-          "Repair any implementation or workflow failures without weakening fail-closed semantics",
-          "Reconcile the current CI failure queue and update exact-SHA evidence",
-          "Keep deferred reusable workflow/artifact/cache/retry work separate unless acceptance evidence requires it"
+          "Inspect PR #205 exact-head CI including node 20/22/24 provider-packaging step",
+          "Confirm full matrix completes and test-ledger gate passes against planner outputs",
+          "Update failure queue to distinguish superseded/pre-fix failures from resolved current-head validation",
+          "Record exact-head evidence and close ENG-CI-001 only when all acceptance checks pass"
         ],
         "changed_paths": [
           "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
@@ -2176,7 +2176,7 @@
           "package.json",
           "scripts/verify-provider-packaging.cjs"
         ],
-        "verification": "Gate unit tests pass; docs and vendor provenance pass on a prior exact head. Full matrix surfaced WebRTC extracted-addon/archive metadata mismatch on Node 20/22/24; verifier fix and exact-head rerun pending."
+        "verification": "Gate unit tests passed in impact-plan jobs on earlier heads; docs generation and vendor provenance passed. Full matrix on the pre-fix head failed because archive metadata was compared to the extracted WebRTC addon. The verifier fix is confirmed present at PR #205 head c4e742c; exact-head CI remains pending."
       }
     },
     {
