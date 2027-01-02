@@ -25,7 +25,7 @@ test('Earth scene tiles preserve hierarchy, content identity, units and explicit
     assert.match(declaration, new RegExp('(?:interface|type) ' + name + '\\b'));
   }
   assert.match(declaration, /geometricErrorUnit: 'metre'/);
-  assert.match(declaration, /readonly refinement\?: 'add' \| 'replace'/);
+  assert.match(declaration, /readonly refinement: 'add' | 'replace'/);
   assert.match(declaration, /readonly contents: readonly EarthSceneTileContentDescriptor\[\]/);
   assert.match(declaration, /getChildren\(tileId: EarthSceneTileId/);
   assert.match(declaration, /getContent\(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId/);
