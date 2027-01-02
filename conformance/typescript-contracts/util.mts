@@ -1,5 +1,5 @@
 import {
-  NDArray, NDArrayNestedArray, TableIndex, Table, Series,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit,
   parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
@@ -72,6 +72,23 @@ const interval: Interval = new Interval(0, 1, { closed: 'left' });
 const indexed: IterableIterator<[number, string]> = enumerate(['x']);
 const zipped: IterableIterator<[number, string]> = zipIterables([1], ['x']);
 void [maybe, checked, tagged, span, bits, range, slice, interval, indexed, zipped, reversedArray, nestedArray, transposed, gathered, storage, readonlyStorage, transfer, transferReadonly, transferred, aligned, selected, labelColumn, labelValue, booleanValue, exactValue, heterogeneousRows, slicedLabels, heterogeneous, castAllowed, rows, bytes, projected, pipelineStepResult, xyz, quad, tree, packed, packedNearest, fs, normalized];
+
+const numericTreeMap = new TreeMap<number, string>();
+numericTreeMap.set(1, 'one');
+const comparableTreeSet = new TreeSet<Date>([new Date(0)]);
+const objectKeyComparator = (a: { key: number }, b: { key: number }) => a.key - b.key;
+const objectTreeMap = new TreeMap<{ key: number }, string>(objectKeyComparator);
+const objectTreeSet = new TreeSet<{ key: number }>([{ key: 1 }], objectKeyComparator);
+// @ts-expect-error object keys require an explicit comparator
+new TreeMap<{ key: number }, string>();
+// @ts-expect-error object values require an explicit comparator
+new TreeSet<{ key: number }>([{ key: 1 }]);
+const inferredWhen: Promise<number> = when(Promise.resolve(1), value => value + 1);
+const recoveredWhen: Promise<number | string> = when(Promise.resolve(1), value => value + 1, () => 'fallback');
+const rejectOnlyWhen: Promise<number | string> = when(Promise.resolve(1), undefined, () => 'fallback');
+const awaitedLimitedMap: Promise<string[]> = mapLimit([1, 2], 2, async value => String(value));
+void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredWhen, recoveredWhen, rejectOnlyWhen, awaitedLimitedMap];
+
 
 import { zip as zipArrays, zipToObject, indexOf as arrayIndexOf, lastIndexOf as arrayLastIndexOf, contains as arrayContains, forEach as arrayForEach, Arrays as ArrayUtilities } from '../../types/util-array';
 const paired = zipArrays([1, 2] as const, new Set(['a', 'b'] as const));

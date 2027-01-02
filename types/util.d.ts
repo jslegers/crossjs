@@ -15,8 +15,12 @@ export declare class Stack<T = unknown> implements Iterable<T> {
   size(): number; search(value: T): number; clear(): void; toArray(): T[];
   [Symbol.iterator](): IterableIterator<T>;
 }
-export declare class TreeMap<K = unknown, V = unknown> implements Iterable<[K, V]> {
-  constructor(comparator?: (a: K, b: K) => number);
+/** Keys accepted by the built-in comparator. Keys in one collection must share a comparable domain. */
+export type TreeComparableKey = string | number | bigint | boolean | Date | null | undefined;
+export declare class TreeMap<K = TreeComparableKey, V = unknown> implements Iterable<[K, V]> {
+  constructor(...args: [K] extends [TreeComparableKey]
+    ? [comparator?: (a: K, b: K) => number]
+    : [comparator: (a: K, b: K) => number]);
   readonly size: number; get(key: K): V | undefined; has(key: K): boolean;
   set(key: K, value: V): this; put(key: K, value: V): V | undefined;
   delete(key: K): boolean; clear(): void; firstKey(): K | undefined; lastKey(): K | undefined;
@@ -25,8 +29,10 @@ export declare class TreeMap<K = unknown, V = unknown> implements Iterable<[K, V
   entries(): IterableIterator<[K, V]>; keys(): IterableIterator<K>; values(): IterableIterator<V>;
   [Symbol.iterator](): IterableIterator<[K, V]>;
 }
-export declare class TreeSet<T = unknown> implements Iterable<T> {
-  constructor(values?: Iterable<T>, comparator?: (a: T, b: T) => number);
+export declare class TreeSet<T = TreeComparableKey> implements Iterable<T> {
+  constructor(...args: [T] extends [TreeComparableKey]
+    ? [values?: Iterable<T>, comparator?: (a: T, b: T) => number]
+    : [values: Iterable<T> | undefined, comparator: (a: T, b: T) => number]);
   readonly size: number; add(value: T): this; has(value: T): boolean;
   delete(value: T): boolean; clear(): void; first(): T | undefined; last(): T | undefined;
   toArray(): T[]; values(): IterableIterator<T>; keys(): IterableIterator<T>;
@@ -61,7 +67,21 @@ export interface CancelableFunction<T extends (...args:any[])=>any> { (...args:P
 export declare function debounce<T extends (...args:any[])=>any>(fn:T,wait?:number):CancelableFunction<T>;
 export type PromiseSettlement<T> = { status:'fulfilled'; value:T } | { status:'rejected'; reason:unknown };
 export interface Deferred<T> { promise:Promise<T>; resolve(value:T|PromiseLike<T>):void; reject(reason?:unknown):void; readonly settled:boolean; }
-export declare function when<T>(value:T|PromiseLike<T>,fulfilled?:(value:Awaited<T>)=>unknown,rejected?:(reason:unknown)=>unknown):Promise<unknown>;
+export declare function when<T>(value: T | PromiseLike<T>): Promise<Awaited<T>>;
+export declare function when<T, U>(
+  value: T | PromiseLike<T>,
+  fulfilled: (value: Awaited<T>) => U | PromiseLike<U>
+): Promise<Awaited<U>>;
+export declare function when<T, U, V>(
+  value: T | PromiseLike<T>,
+  fulfilled: (value: Awaited<T>) => U | PromiseLike<U>,
+  rejected: (reason: unknown) => V | PromiseLike<V>
+): Promise<Awaited<U> | Awaited<V>>;
+export declare function when<T, V>(
+  value: T | PromiseLike<T>,
+  fulfilled: undefined,
+  rejected: (reason: unknown) => V | PromiseLike<V>
+): Promise<Awaited<T> | Awaited<V>>;
 export declare namespace when {
   function resolve<T>(value:T|PromiseLike<T>):Promise<Awaited<T>>;
   function reject(reason?:unknown):Promise<never>;
