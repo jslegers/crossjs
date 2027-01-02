@@ -266,6 +266,15 @@ test('OGC implicit tiling rejects malformed subdivision and level metadata', () 
   assert.throws(() => adapter.normalizeRoot({ root: tile({
     implicitTiling: { subdivisionScheme: 'TRIANGLE', subtreeLevels: 0, availableLevels: 2, subtrees: { uri: 's/{level}.subtree' } }
   }) }), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_TILING');
+  assert.throws(() => adapter.normalizeRoot({ root: tile({
+    children: [tile()],
+    implicitTiling: { subdivisionScheme: 'QUADTREE', subtreeLevels: 2, availableLevels: 8, subtrees: { uri: 's/{level}/{x}/{y}.subtree' } }
+  }) }), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_TILING_SCOPE');
+  const root = adapter.normalizeRoot({ root: tile() });
+  assert.throws(() => adapter.normalizeChild(tile({
+    implicitTiling: { subdivisionScheme: 'QUADTREE', subtreeLevels: 2, availableLevels: 8, subtrees: { uri: 's/{level}/{x}/{y}.subtree' } }
+  }), root.id, 0, root.refinement), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_TILING_SCOPE');
+
 });
 
 test('OGC region fixture converts radians to degree-valued CRS axes', () => {
