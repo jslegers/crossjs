@@ -393,3 +393,31 @@ ARCH-MIG-004 contract reconciliation is source-backed and recorded. Its final au
 ### Stale-override integrity
 
 The exact-head report on 81d6bc1 reported 99 adjudicated edges from a 100-entry configuration. The unused entry was the old runtime/index.cjs → feature-loader.cjs edge: its source is now correctly a layerless runtime namespace root, so it is classified as a composition-root edge and no longer requires a split-owner override. The stale rule is removed. The auditor now tracks matched overrides and reports any configured rule with no matching runtime graph edge as stale; a focused test proves stale rules are surfaced. Final override count is 99, with zero stale rules required for ARCH-MIG-004 closeout.
+
+
+### Exact unresolved-loader register (source scope)
+
+The 98 loader findings break down by repository scope as follows: src 23; test 32; scripts 22; vendor 12; browser-tests 4; conformance 3; binaries 1; sandbox 1. Across all scopes, 16 are unresolved relative sites and 78 are computed/conditional loaders. The exact 23 src findings from the graph are:
+
+| Source | Line | Kind | Requested path/expression | Disposition |
+|---|---:|---|---|---|
+| src/util/audio.js | — | static import | ./audio_context.js; ./core.js; ./hub.js; ./io.js; ./logger.js; ./tensor.js | Orphaned legacy audio module; none of these six relative targets resolve and the module has no inbound source edge or public package export. Retain unchanged; do not move or claim audio capability. |
+| src/util/bigeasy/packages/ascension/readme.t.js | — | require-call | .. | Already inventoried as supporting test/documentation artifact, not a runtime module. |
+| src/util/bigeasy/packages/b-tree/bin/stratify.bin.js | — | require-call | ../t/proof | Already inventoried as supporting CLI tooling, not a runtime module. |
+| src/util/random.js | — | static import | ../env.js | Orphaned legacy alternate PRNG source; package export uses random.cjs/random.mjs. No inbound source edge; retain until a separate removal/compat decision. |
+| src/util/io/portable.cjs | 482 | computed dynamic import | zlibSpecifier | Conditional host zlib provider; do not statically assume Node or browser availability. |
+| src/util/io/portable.mjs | 486 | computed dynamic import | zlibSpecifier | Conditional host zlib provider; same behavior contract as CJS. |
+| src/util/runtime/feature-loader.cjs | 64 | computed require | filename | Dynamic feature module loader; candidate feature target is selected from the layerless loader table. |
+| src/util/webgpu.cjs | 78 | computed dynamic import | specifier | Optional WebGPU provider loader; provider absence remains explicit. |
+| src/util/webgpu.mjs | 80 | computed dynamic import | specifier | Optional WebGPU provider loader; provider absence remains explicit. |
+| src/web/canvas.js | 15 | computed dynamic import | nodeCanvasPath | Optional source-built native Canvas accelerator; software fallback remains authoritative. |
+| src/web/canvas/node/lib/bindings.js | 9 | computed require | fs | Node native binding/build glue; host builtin, not an external package dependency. |
+| src/web/dom-realtime.js | 48 | computed dynamic import | specifier | Optional internalized RealDOM provider selection; source closure is provenance-controlled. |
+| src/web/indexeddb.js | 58 | computed dynamic import | specifier | IndexedDB backend selection; browser/native/local backend availability remains conditional. |
+| src/web/polyfills/fetch.mjs | 17 | computed dynamic import | u | Conditional Fetch/TLS provider resolution; no implicit Undici peer dependency. |
+| src/web/polyfills/fetch.mjs | 22 | computed dynamic import | tls | Conditional Node TLS provider resolution; host-specific. |
+| src/web/wasmtime-bridge.js | 82 | computed dynamic import | name | Optional Wasmtime bridge; explicit unavailable result when provider absent. |
+| src/web/webgl.js | 31 | computed dynamic import | specifier | Optional WebGL provider loader; browser capability required. |
+| src/web/webrtc.js | 48 | computed dynamic import | specifier | Optional native WebRTC provider loader; unsupported platform is not advertised. |
+
+The two BigEasy paths above are already supporting artifacts. The audio.js and random.js modules remain in the runtime-source inventory but have no inbound source dependency and are not selected by the package export map; they are bounded orphan/legacy exceptions, not evidence that the current supported package has unresolved runtime imports. The 14 computed sites are intentional or provider-specific resolution points; each has the capability/host disposition shown above. The other 75 loader findings outside src are listed in the full conformance audit artifact and are scoped to tests, tooling, vendor staging, browser harnesses, conformance, binaries and sandbox code.

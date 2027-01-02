@@ -246,11 +246,19 @@
       "staleOverrides": 0,
       "layerlessTargetEdges": 0,
       "compositionRootEdges": 215,
+      "potentialUpwardEdgesAcrossSplits": 0,
+      "potentialSharedViolationsAcrossSplits": 0,
+      "unclassifiedDependencyEdges": 0,
+      "unresolvedLoaderSites": 98,
+      "sourceScopedUnresolvedLoaderSites": 23,
+      "vendorOnlyCycles": 9,
+      "externalPackageImports": 120,
+      "runtimeExternalPackageImports": 0,
       "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
-      "lastVerifiedAuditHead": "81d6bc1f006dc1c4b7ff0fe0180198389bb3ceba",
-      "lastVerifiedWorkflowRun": 53236435840,
-      "lastVerifiedArtifactId": 18440058122,
-      "status": "verified-report-only; stale override check added for final rerun"
+      "verifiedAuditHead": "1aa9ab5ed6d10c0afbbaa41d52c27301edc132a1",
+      "workflowRun": 53236694885,
+      "artifactId": 18440592177,
+      "status": "verified-report-only"
     }
   },
   "dependencyEdgeOverrides": [
