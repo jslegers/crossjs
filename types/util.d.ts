@@ -451,10 +451,14 @@ export declare class Series<T = unknown> {
   filter(predicate: (value: T | null | undefined, label: TableIndexLabel, position: number) => unknown): Series<T>;
   map<U>(mapper: (value: T | null | undefined, label: TableIndexLabel, position: number) => U, options?: { name?: string | null; dtype?: SeriesDType }): Series<U>;
   rename(name: string | null): Series<T>;
-  add(other: Series<number> | number | bigint, options?: { dtype?: SeriesDType }): Series<number>;
-  subtract(other: Series<number> | number | bigint, options?: { dtype?: SeriesDType }): Series<number>;
-  multiply(other: Series<number> | number | bigint, options?: { dtype?: SeriesDType }): Series<number>;
-  divide(other: Series<number> | number | bigint, options?: { dtype?: SeriesDType }): Series<number>;
+  add(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
+  add(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  subtract(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
+  subtract(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  multiply(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
+  multiply(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  divide(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
+  divide(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
   toJSON(): { type: 'crossjs.series'; version: 1; name: string | null; dtype: string; index: TableIndexJSON; values: unknown[] };
 }
 

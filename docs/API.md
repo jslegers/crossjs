@@ -655,6 +655,48 @@ Invoke uninstall hooks for selected features where provided.
 
 - `{Object} [options] Feature and realm selection.`
 
+### Class: `ArrayList`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+Array-backed list with explicit indexed access and iterable collection semantics.
+
+### Class: `HashMap`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+Map with native JavaScript Map key semantics and familiar collection naming.
+
+### Class: `HashSet`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+Set with native JavaScript Set value semantics and familiar collection naming.
+
+### Class: `Stack`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+LIFO stack with peek and 1-based search-from-top operations.
+
+### Class: `TreeMap`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup O(log n).
+
+### Class: `TreeSet`
+
+**Module:** `src/shared/collections`
+**Source:** `src/shared/collections.cjs`
+
+Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
+
 ### Class: `Arrays`
 
 **Module:** `src/util/array`
@@ -675,48 +717,6 @@ Create an independent ArrayList from an array or iterable.
 **Source:** `src/util/array.cjs`
 
 Sort an array in place, optionally restricting the sort to [fromIndex, toIndex). A comparator may be either a function or an object with compare(a, b).
-
-### Class: `ArrayList`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Array-backed list with explicit indexed access and iterable collection semantics.
-
-### Class: `HashMap`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Map with native JavaScript Map key semantics and familiar collection naming.
-
-### Class: `HashSet`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Set with native JavaScript Set value semantics and familiar collection naming.
-
-### Class: `Stack`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-LIFO stack with peek and 1-based search-from-top operations.
-
-### Class: `TreeMap`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup O(log n).
-
-### Class: `TreeSet`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
 
 ### Function: `createOptionalLoader`
 
@@ -2732,12 +2732,6 @@ URL and URLSearchParams compatibility subset. Exports URL and URLSearchParams wi
 The following public utility classes are generated from JSDoc in `src/util/`. Their full constructor and API descriptions appear in the class entries below.
 
 - **Arrays** — `src/util/array` (`src/util/array.cjs`)
-- **ArrayList** — `src/util/collections` (`src/util/collections.cjs`)
-- **HashMap** — `src/util/collections` (`src/util/collections.cjs`)
-- **HashSet** — `src/util/collections` (`src/util/collections.cjs`)
-- **Stack** — `src/util/collections` (`src/util/collections.cjs`)
-- **TreeMap** — `src/util/collections` (`src/util/collections.cjs`)
-- **TreeSet** — `src/util/collections` (`src/util/collections.cjs`)
 - **PackageInstaller** — `src/util/runtime/package-installer` (`src/util/runtime/package-installer.cjs`)
 - **VirtualFS** — `src/util/runtime/virtual-fs` (`src/util/runtime/virtual-fs.cjs`)
 - **LRUCache** — `util.cache` (`src/util/cache.cjs`)

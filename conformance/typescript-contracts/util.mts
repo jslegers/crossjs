@@ -27,6 +27,14 @@ const index = new TableIndex(['a', 'a', 'b']);
 const series = Series.from<number>([1, 2, 3], { index });
 const aligned: Series<number> = series.add(Series.from<number>([10], { index: ['a'] }));
 const explicitlyTypedArithmetic: Series<number> = series.add(1, { dtype: 'float32' });
+const exactSeries = Series.from<bigint>([1n, 2n, null], { dtype: 'bigint' });
+const exactSum: Series<bigint> = exactSeries.add(1n);
+const exactQuotient: Series<bigint> = exactSeries.divide(2n);
+const exactAligned: Series<bigint> = exactSeries.add(Series.from<bigint>([3n], { dtype: 'bigint' }));
+// @ts-expect-error BigInt Series arithmetic requires BigInt operands.
+exactSeries.add(1);
+// @ts-expect-error Number Series arithmetic does not accept BigInt operands.
+series.add(1n);
 const table = Table.fromColumns({ value: column }, { index });
 const selected: Table = table.loc('a');
 const heterogeneous = Table.fromRows([

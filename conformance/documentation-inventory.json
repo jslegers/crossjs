@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 264,
-  "owned_count": 249,
+  "candidate_count": 265,
+  "owned_count": 250,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -1401,6 +1401,13 @@
       "path": "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md",
       "owners": [
         "DOC-SCI-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/SHARED-COMPONENTS.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
       ],
       "disposition": "owned"
     },

@@ -109,6 +109,31 @@ for (const [label, SeriesClass] of [['ESM', Series], ['CommonJS', CjsSeries]]) {
     assert.equal(restored.getAt(4), -Infinity);
   });
 
+  test(label + ': Series BigInt arithmetic preserves exact values and dtype', () => {
+    const exact = new SeriesClass([9007199254740993n, null, -7n], {
+      index: ['large', 'null', 'negative'], dtype: 'bigint'
+    });
+    const sum = exact.add(2n);
+    assert.deepEqual(sum.toArray(), [9007199254740995n, null, -5n]);
+    assert.equal(sum.dtype, 'bigint');
+    const difference = exact.subtract(2n);
+    assert.deepEqual(difference.toArray(), [9007199254740991n, null, -9n]);
+    assert.equal(difference.dtype, 'bigint');
+    const product = exact.multiply(2n);
+    assert.deepEqual(product.toArray(), [18014398509481986n, null, -14n]);
+    assert.equal(product.dtype, 'bigint');
+    const quotient = exact.divide(2n);
+    assert.deepEqual(quotient.toArray(), [4503599627370496n, null, -3n]);
+    assert.equal(quotient.dtype, 'bigint');
+    const aligned = exact.add(new SeriesClass([1n, null, 3n], {
+      index: exact.index, dtype: 'bigint'
+    }));
+    assert.deepEqual(aligned.toArray(), [9007199254740994n, null, -4n]);
+    assert.equal(aligned.dtype, 'bigint');
+    const empty = new SeriesClass([null, undefined], { dtype: 'bigint' }).add(1n);
+    assert.equal(empty.dtype, 'bigint');
+  });
+
   test(label + ': Series scalar arithmetic and JSON round-trip retain schema', () => {
     const series = new SeriesClass([1, null, 3], { name: 'n', index: ['i', 'j', 'k'], dtype: 'int32' });
     assert.deepEqual(series.multiply(2).toArray(), [2, null, 6]);

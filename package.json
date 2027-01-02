@@ -1347,8 +1347,8 @@
         "done": 34,
         "incomplete": 32,
         "byStatus": {
-          "available": 28,
-          "claimed": 2,
+          "available": 27,
+          "claimed": 3,
           "blocked": 2,
           "done": 34
         }

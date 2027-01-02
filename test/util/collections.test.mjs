@@ -1,3 +1,4 @@
+import '../shared/collections.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ArrayList, HashMap, HashSet, Stack, TreeMap, TreeSet } from '../../src/util/collections.mjs';

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:06:20.507Z",
+  "updated_at": "2027-01-02T05:05:30Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1730,10 +1730,29 @@
       ],
       "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
       "file_scope": [
+        "conformance/ci/failure-queue.json",
+        "conformance/documentation-inventory.json",
+        "conformance/documentation-registry.json",
+        "conformance/module-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "docs/API.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/SHARED-COMPONENTS.md",
+        "docs/SOURCE-LAYOUT.md",
+        "package.json",
+        "scripts/generate-esm.cjs",
         "src/shared/**",
+        "src/util/collections.cjs",
+        "src/util/collections.mjs",
+        "src/util/docs/API.md",
         "test/shared/**",
-        "types/shared*.d.ts",
-        "docs/SHARED-COMPONENTS.md"
+        "test/util/collections.test.mjs",
+        "types/shared*.d.ts"
       ],
       "acceptance": [
         "Shared modules import no layer.",
@@ -1752,9 +1771,9 @@
         "pr": null,
         "takeover": false
       },
-      "updated_at": "2027-01-02T04:54:00Z",
+      "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Claimed on 2027-01-02 after verifying ARCH-MIG-004 is done, dependencies are complete, no active claim overlaps src/shared/**, and the latest shared-branch exact-head CI/API/docs/architecture checks are green. Work will establish the layerless shared root only; no source moves or public API changes without scoped evidence and reversible compatibility."
+        "summary": "Generic collections migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit passed. Release metadata, documentation ownership, API source references/order and documentation-inventory lexical ordering have been repaired on the shared branch; exact-head docs/API/full CI reruns remain pending."
       }
     },
     {

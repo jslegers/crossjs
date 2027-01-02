@@ -258,3 +258,8 @@ Every catalog record carries a source path, source version/kind, SHA-256 digest,
 The extractor uses Node built-ins only. It must not add a production JavaScript dependency, alter runtime provider selection, or displace the pure-JavaScript semantic baseline. Native toolchains remain optional documentation/build inputs; missing toolchains or generated artifacts must be reported as unavailable evidence rather than silently treated as success.
 
 **Priority exception (2027-01-02):** the repository owner explicitly authorized ENG-DOC-001 after draft reconciliation and the vendor-use audit. This is a narrow, documented exception to the migration-first work order; unrelated research, feature expansion and broad quality work remain deferred.
+
+
+## ARCH-MIG-007 execution record — 2027-01-02
+
+The first shared-root slice is committed on `dev/architecture-audit-quality` at `07c87151e87f03824a7daddd70023152b7522a00`: generic collections now have a canonical implementation under `src/shared/collections.cjs` and generated ESM under `src/shared/collections.mjs`. The old `src/util/collections.cjs` and `.mjs` paths are compatibility facades. The generator mapping was extended; package exports and public declarations were not changed. Added direct shared/facade identity tests and updated the source-layout and shared-root contract documentation. The source inventory is refreshed to 1,241 tracked `src/` files, 1,003 runtime modules (956 JS/TS, 47 native) and 238 supporting artifacts. Dependency-graph, architecture, API and full exact-head CI evidence is still pending; this tranche is not yet marked complete.

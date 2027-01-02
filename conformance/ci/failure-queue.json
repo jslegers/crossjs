@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T03:31:28.182Z",
+  "updated_at": "2027-01-02T05:05:30Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 212,
+    "pull_request": 215,
     "base": "main"
   },
   "policy": {
@@ -22,5 +22,72 @@
     "wontfix",
     "duplicate"
   ],
-  "entries": []
+  "entries": [
+    {
+      "id": "CI-FAIL-53251053926",
+      "status": "claimed",
+      "workflow": "CI",
+      "run_id": 53251053926,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53251053926",
+      "head_sha": "d049069a54a21599b7bc0a1d03e0ad0a2f46488e",
+      "failed_jobs": [
+        "documentation",
+        "Publish test-run ledger"
+      ],
+      "summary": "Primary CI repair incident: release metadata, shared-root documentation ownership, generated API order and generated documentation inventory ordering. Fixes are committed; resolve only after exact-head CI and documentation/API checks pass.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908278732",
+        "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908572292"
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ci-fail-53251053926",
+        "claimed_at": "2027-01-02T05:00:00Z",
+        "expires_at": "2027-01-02T06:30:00Z"
+      },
+      "notes": "Package metadata regenerated at 59922bd; docs registry/API references at f22ee67; documentation architecture index regenerated at 251897f; docs/API sections reordered at acc966a; documentation inventory records now use the generator's default lexical path sort. Await green reruns.",
+      "related_runs": [
+        {
+          "run_id": 53251210606,
+          "head_sha": "dfa5aa9b62aa3f1188dee5782a929a07c7a1971c",
+          "failed_job": "test-api",
+          "reason": "generated API documentation still referenced the old util source path"
+        },
+        {
+          "run_id": 53251210603,
+          "head_sha": "dfa5aa9b62aa3f1188dee5782a929a07c7a1971c",
+          "failed_jobs": [
+            "documentation",
+            "node (18/20/22/24)",
+            "Publish test-run ledger"
+          ],
+          "reason": "documentation inventory and API docs were stale; node matrix failed only on documentation-inventory ownership/currentness tests"
+        },
+        {
+          "run_id": 53251299332,
+          "head_sha": "59922bdca9a730e51732959f6ac6e9da5abea50d",
+          "failed_job": "test-api",
+          "reason": "generated API section order was stale after moving collections into shared"
+        },
+        {
+          "run_id": 53251492598,
+          "head_sha": "b2b85a8e597e031c14c4a33df111891f63f714ee",
+          "failed_job": "test-api",
+          "reason": "same generated API docs ordering/source path issue; superseded by API regeneration commits"
+        },
+        {
+          "run_id": 53251627502,
+          "head_sha": "00a60c3d986ea216ca27f5848a26bc5ddf3fec15",
+          "failed_job": "verify",
+          "reason": "documentation inventory records were ordered with localeCompare rather than default path sort"
+        },
+        {
+          "run_id": 53251699430,
+          "head_sha": "251897f9182726ff1f130103c30099cc8a2189d4",
+          "failed_job": "verify",
+          "reason": "same documentation inventory ordering issue; corrected in this commit"
+        }
+      ]
+    }
+  ]
 }

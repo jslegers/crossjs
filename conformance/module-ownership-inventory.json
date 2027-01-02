@@ -5,13 +5,13 @@
   "generatedAt": "2027-01-02T04:07:34.000Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "424b9838b9426a23d0559864247a2b781e0adcbe",
-  "sourceTreeSha": "d0f1b6ab6f40ab452954fbbd6cc277911eac3cfa",
+  "sourceHead": "f22ee67ac7d1f1e3c62ca479f573c25314fee6f0",
+  "sourceTreeSha": "8fddf89b8d38ead905c5c7b22590c6fef41c6784",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1239,
-    "runtimeModules": 1001,
-    "jsTsModules": 954,
+    "trackedSrcFiles": 1241,
+    "runtimeModules": 1003,
+    "jsTsModules": 956,
     "nativeModules": 47,
     "supportingArtifacts": 238
   },
@@ -9607,6 +9607,73 @@
       "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:zlib without copying or vendoring the Node runtime implementation."
     },
     {
+      "path": "src/shared/collections.cjs",
+      "blobSha": "e78d9f00a1c73f76065f2a898103979581ac779d",
+      "bytes": 7440,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Canonical layerless implementation of generic ArrayList, HashMap, HashSet, Stack, TreeMap and TreeSet.",
+      "confidence": "High: source is generic and host-independent; direct shared implementation has no imports and legacy public paths remain facades.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sampleEvidence": [
+        {
+          "document": "docs/IMPLEMENTATION-INVENTORY.md",
+          "line": 175,
+          "owner": "shared candidate",
+          "summary": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
+          "confidence": "Medium. Reconcile with the planned HAMT/RRB-tree/trie collection contracts; avoid prematurely freezing public structure."
+        }
+      ],
+      "sourceEvidence": [
+        "src/shared/collections.cjs",
+        "src/util/collections.cjs",
+        "scripts/generate-esm.cjs",
+        "test/shared/collections.test.mjs"
+      ],
+      "reviewedSourceBlobSha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "consumers": "Reached through the historical src/util/collections.cjs compatibility facade; direct shared imports are covered by test/shared/collections.test.mjs.",
+      "publicExposure": "No direct package export. Existing ./util/collections public exports remain routed through the compatibility facade.",
+      "hostPlatform": "Host-independent ECMAScript; uses only language built-ins and no host/provider APIs.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse.",
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS implementation; src/shared/collections.mjs is generated from this file by scripts/generate-esm.cjs."
+    },
+    {
+      "path": "src/shared/collections.mjs",
+      "blobSha": "1e288ae9a88c7d2e6ad6faebd86b9bc257268a09",
+      "bytes": 7723,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Generated ESM companion for the canonical shared generic collections implementation.",
+      "confidence": "High: source is generic and host-independent; direct shared implementation has no imports and legacy public paths remain facades.",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sourceEvidence": [
+        "src/shared/collections.cjs",
+        "src/shared/collections.mjs",
+        "scripts/generate-esm.cjs",
+        "test/shared/collections.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated from src/shared/collections.cjs by scripts/generate-esm.cjs; do not edit directly.",
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Reached through the historical src/util/collections.mjs compatibility facade; direct shared imports are covered by test/shared/collections.test.mjs.",
+      "publicExposure": "No direct package export. Existing ./util/collections import export remains routed through the compatibility facade.",
+      "hostPlatform": "Host-independent ECMAScript; uses only language built-ins and no host/provider APIs.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
+    },
+    {
       "path": "src/util/array.cjs",
       "blobSha": "0e20330894450d36edb436b13c2cbfcfef813be2",
       "bytes": 27991,
@@ -12657,20 +12724,20 @@
     },
     {
       "path": "src/util/collections.cjs",
-      "blobSha": "aae65978f11b0815511b7ac57427d844295185b9",
-      "bytes": 7347,
+      "blobSha": "31add90f72121c728def424a2b02b77b9a3eb654",
+      "bytes": 158,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared candidate",
+      "targetOwnerDecision": "shared compatibility facade",
       "targetLayers": [
         "shared"
       ],
       "targetLayer": "shared",
-      "responsibility": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
-      "confidence": "High for package exposure and host-neutral implementation boundary from exact source and package exports. Shared-layer ownership remains a candidate pending import-edge and semantic review.",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled;shared-layer-candidacy-provisional",
+      "responsibility": "Preserves the historical util/collections CommonJS public path by re-exporting the canonical layerless shared collections implementation.",
+      "confidence": "High: facade delegates directly to the shared implementation; public package export remains unchanged.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12682,47 +12749,47 @@
       ],
       "sourceEvidence": [
         "src/util/collections.cjs",
+        "src/shared/collections.cjs",
         "package.json",
         "src/util/index.cjs",
-        "src/util/modules.cjs",
-        "test/util",
-        "src/util/collections.mjs"
+        "test/shared/collections.test.mjs"
       ],
       "reviewedSourceBlobSha": "aae65978f11b0815511b7ac57427d844295185b9",
-      "consumers": "Public utility package subpath ./util/collections resolve to this exact CommonJS require implementation. It is also available through the aggregated ./util namespace where included by the canonical util module map.",
-      "publicExposure": "Explicit package export ./util/collections map require to ./src/util/collections.cjs.",
+      "consumers": "Existing ./util/collections CommonJS package subpath and aggregated utility namespace; delegates to src/shared/collections.cjs.",
+      "publicExposure": "Explicit ./util/collections require export remains mapped to src/util/collections.cjs; unchanged.",
       "hostPlatform": "Host-neutral ECMAScript implementation using standard language primitives and collections; no Node built-in, browser-only API, filesystem or native provider is required.",
       "vendorProvenanceLicense": "CrossJS-authored generic utility implementation under the repository MIT license. No third-party implementation source is copied into this module.",
-      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS implementation; paired ESM file src/util/collections.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
+      "generatedSourceOutputRelationship": "Thin CommonJS compatibility facade; src/util/collections.mjs is generated from this facade and imports the shared ESM implementation."
     },
     {
       "path": "src/util/collections.mjs",
-      "blobSha": "d7cb10c55f1499c919fa0e6eeec3caef468c794f",
-      "bytes": 7628,
+      "blobSha": "fe30eff41f79447125fa543fd1fab154a5e24f3d",
+      "bytes": 491,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "shared candidate",
+      "targetOwnerDecision": "shared compatibility facade",
       "targetLayers": [
         "shared"
       ],
       "targetLayer": "shared",
-      "responsibility": "Provides generic ArrayList/Map/Set-style collection abstractions without domain semantics.",
-      "confidence": "High for package exposure and host-neutral implementation boundary from exact source and package exports. Shared-layer ownership remains a candidate pending import-edge and semantic review.",
+      "responsibility": "Preserves the historical util/collections ESM public path by re-exporting the canonical layerless shared collections implementation.",
+      "confidence": "High: generated facade delegates directly to the shared implementation; public package export remains unchanged.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled;shared-layer-candidacy-provisional",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
       "sourceEvidence": [
+        "src/util/collections.cjs",
+        "src/util/collections.mjs",
+        "src/shared/collections.cjs",
+        "src/shared/collections.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "src/util/index.cjs",
-        "src/util/modules.cjs",
-        "test/util",
-        "src/util/collections.cjs"
+        "test/shared/collections.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
+      "generatedSourceOutputRelationship": "Generated ESM compatibility facade from src/util/collections.cjs; imports src/shared/collections.mjs and preserves named exports.",
       "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
-      "consumers": "Public utility package subpath ./util/collections resolve to this exact ESM import implementation. It is also available through the aggregated ./util namespace where included by the canonical util module map.",
-      "publicExposure": "Explicit package export ./util/collections map import to ./src/util/collections.mjs.",
+      "consumers": "Existing ./util/collections ESM package subpath and aggregated utility namespace; delegates to src/shared/collections.mjs.",
+      "publicExposure": "Explicit ./util/collections import export remains mapped to src/util/collections.mjs; unchanged.",
       "hostPlatform": "Host-neutral ECMAScript implementation using standard language primitives and collections; no Node built-in, browser-only API, filesystem or native provider is required.",
       "vendorProvenanceLicense": "CrossJS-authored generic utility implementation under the repository MIT license. No third-party implementation source is copied into this module."
     },
@@ -21092,8 +21159,8 @@
     },
     {
       "path": "src/util/series.cjs",
-      "blobSha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490",
-      "bytes": 8843,
+      "blobSha": "f973395d9e7f068c352c311b68474131e36fefcb",
+      "bytes": 9015,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -21126,7 +21193,7 @@
         "src/util/table.cjs",
         "src/util/series.mjs"
       ],
-      "reviewedSourceBlobSha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490",
+      "reviewedSourceBlobSha": "f973395d9e7f068c352c311b68474131e36fefcb",
       "consumers": "Public package subpath ./util/series resolves to this exact CommonJS require implementation. Downstream consumers compose the declared foundation/domain contracts; direct package export is the public entrypoint.",
       "publicExposure": "Explicit package export ./util/series: require -> ./src/util/series.cjs.",
       "hostPlatform": "Domain tabular abstraction implementing labeled one-dimensional Series and index-aligned operations over Table/dtype semantics.",
@@ -21135,8 +21202,8 @@
     },
     {
       "path": "src/util/series.mjs",
-      "blobSha": "2c74cbe9d74b7a95959f7161c5ac3cf8b4c3d7d2",
-      "bytes": 9121,
+      "blobSha": "254afef0cfdb5c8032265d87b8396768f48a4601",
+      "bytes": 9293,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -36810,7 +36877,31 @@
       "status": "reconciled"
     }
   ],
-  "sourceDeltas": [],
+  "sourceDeltas": [
+    {
+      "sourceHead": "07c87151e87f03824a7daddd70023152b7522a00",
+      "sourceTreeSha": "e48d57d6ca3ec8bf5f7eb7687927bc9707b9ae3e",
+      "addedRuntimePaths": [
+        "src/shared/collections.cjs",
+        "src/shared/collections.mjs"
+      ],
+      "updatedRuntimePaths": [
+        "src/util/collections.cjs",
+        "src/util/collections.mjs"
+      ],
+      "milestone": "ARCH-MIG-007",
+      "note": "First layerless shared-root extraction; existing util package paths retained as compatibility facades."
+    },
+    {
+      "sourceHead": "f22ee67ac7d1f1e3c62ca479f573c25314fee6f0",
+      "sourceTreeSha": "8fddf89b8d38ead905c5c7b22590c6fef41c6784",
+      "updatedRuntimePaths": [
+        "src/util/series.cjs",
+        "src/util/series.mjs"
+      ],
+      "note": "Shared-branch source refresh after Series implementation/ESM updates; runtime file counts unchanged."
+    }
+  ],
   "sourceBaselineRefresh": {
     "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
     "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
