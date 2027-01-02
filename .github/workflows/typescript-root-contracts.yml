@@ -12,6 +12,7 @@ on:
       - conformance/typescript-contracts/root.mts
       - scripts/test-root-declarations.cjs
       - scripts/test-typescript-contracts.cjs
+      - test/lazy-root.test.cjs
   pull_request:
     branches:
       - main
@@ -23,6 +24,7 @@ on:
       - conformance/typescript-contracts/root.mts
       - scripts/test-root-declarations.cjs
       - scripts/test-typescript-contracts.cjs
+      - test/lazy-root.test.cjs
 
 permissions:
   contents: read
@@ -43,3 +45,5 @@ jobs:
           npm --version
       - name: Verify CommonJS and ESM root declarations
         run: node scripts/test-root-declarations.cjs
+      - name: Verify CommonJS and ESM root runtime parity
+        run: node --test test/lazy-root.test.cjs
