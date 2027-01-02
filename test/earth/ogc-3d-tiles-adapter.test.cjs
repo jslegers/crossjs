@@ -340,6 +340,7 @@ test('OGC tile normalization propagates composed world transforms through descen
   const childLocal = [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 3, 0, 0, 1];
   const root = adapter.normalizeRoot({ root: tile({ transform: rootLocal }) });
   assert.deepEqual(root.worldTransform, rootLocal);
+  root.worldTransform[12] = 999;
   const child = adapter.normalizeChild(tile({ transform: childLocal }), root.id, 0, root.refinement);
   assert.deepEqual(child.worldTransform, [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 13, 0, 0, 1]);
   const grandchild = adapter.normalizeChild(tile(), child.id, 0, child.refinement);
