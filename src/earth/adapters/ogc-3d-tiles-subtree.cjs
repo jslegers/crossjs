@@ -152,7 +152,7 @@ async function parseOgcSubtree(input, options = {}) {
   const arity = scheme === 'quadtree' ? 2 : scheme === 'octree' ? 3 : 0;
   if (!arity) fail('EARTH_3DTILES_INVALID_SUBDIVISION_SCHEME', 'Subtree parsing requires quadtree or octree.');
   const subtreeLevels = options.subtreeLevels;
-  if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1) fail('EARTH_3DTILES_INVALID_SUBTREE_LEVELS', 'subtreeLevels must be a positive safe integer.');
+  if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1 || subtreeLevels > 52) fail('EARTH_3DTILES_INVALID_SUBTREE_LEVELS', 'subtreeLevels must be a positive safe integer.');
   const contentCount = options.contentCount === undefined ? 0 : options.contentCount;
   if (!Number.isSafeInteger(contentCount) || contentCount < 0) fail('EARTH_3DTILES_INVALID_CONTENT_COUNT', 'contentCount must be a non-negative safe integer.');
   const { json, binaryChunk } = parseSubtreeInput(input);
