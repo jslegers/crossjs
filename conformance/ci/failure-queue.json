@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:47:09.134Z",
+  "updated_at": "2027-01-02T07:47:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -6000,7 +6000,7 @@
     },
     {
       "id": "CI-FAIL-53267811159",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53267811159,
@@ -6014,11 +6014,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:44:47.013Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     },
     {
       "id": "CI-FAIL-53267811166",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53267811166,
@@ -6063,11 +6064,12 @@
       ],
       "recorded_at": "2027-01-02T07:45:03.880Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     },
     {
       "id": "CI-FAIL-53267875392",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53267875392,
@@ -6081,11 +6083,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:45:43.778Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     },
     {
       "id": "CI-FAIL-53267875426",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53267875426,
@@ -6109,11 +6112,12 @@
       ],
       "recorded_at": "2027-01-02T07:46:00.388Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     },
     {
       "id": "CI-FAIL-53267975868",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53267975868,
@@ -6137,11 +6141,19 @@
       ],
       "recorded_at": "2027-01-02T07:46:14.021Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by Documentation architecture integrity run 53268076768/job 164962047036 on descendant shared head 7f24b73d06944407564e4e168ff0fa9b31db7ce9 (4 commits after the second failure head 25b96d0b9375a23defaba619c440ad2ee87acbf5). The job passed the canonical npm run release:status:check and documentation architecture/inventory validation after the package.json release metadata was synchronized with the current 74-item roadmap (39 done, 35 incomplete; 27 available, 3 claimed, 5 blocked).",
+      "resolved_at": "2027-01-02T07:47:00.000Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7f24b73d06944407564e4e168ff0fa9b31db7ce9",
+        "run_id": 53268076768,
+        "job_id": 164962047036,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53268076768"
+      }
     },
     {
       "id": "CI-FAIL-53268030927",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53268030927,
@@ -6165,11 +6177,19 @@
       ],
       "recorded_at": "2027-01-02T07:46:29.093Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Resolved by Documentation architecture integrity run 53268076768/job 164962047036 on descendant shared head 7f24b73d06944407564e4e168ff0fa9b31db7ce9 (4 commits after the second failure head 25b96d0b9375a23defaba619c440ad2ee87acbf5). The job passed the canonical npm run release:status:check and documentation architecture/inventory validation after the package.json release metadata was synchronized with the current 74-item roadmap (39 done, 35 incomplete; 27 available, 3 claimed, 5 blocked).",
+      "resolved_at": "2027-01-02T07:47:00.000Z",
+      "resolution_evidence": {
+        "validated_head_sha": "7f24b73d06944407564e4e168ff0fa9b31db7ce9",
+        "run_id": 53268076768,
+        "job_id": 164962047036,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53268076768"
+      }
     },
     {
       "id": "CI-FAIL-53268030911",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268030911,
@@ -6183,11 +6203,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:46:44.389Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     },
     {
       "id": "CI-FAIL-53268113339",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53268113339,
@@ -6201,7 +6222,8 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:47:09.134Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate/superseded: cancelled runs are not actionable validation failures and must not block work or be treated as passing evidence.",
+      "resolved_at": "2027-01-02T07:47:00.000Z"
     }
   ]
 }
