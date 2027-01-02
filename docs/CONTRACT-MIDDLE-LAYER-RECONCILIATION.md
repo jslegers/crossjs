@@ -378,3 +378,10 @@ This requalification found no source-level reason to add duplicate tests for the
 ### Current boundary and next qualification step
 
 The observed implementation remains CPU-backed for Tensor, with ComputeRegistry standalone and without a public OperationSpec, provider layout/resource matching, device synchronization or persistent device-resource lifecycle. Those are future-provider contract questions, not missing implementations to invent in MID-001. The next qualification step is to obtain focused test execution and exact-head CI/API-accuracy evidence. Any source change must be driven by a concrete failing composition assertion and separately reviewed; otherwise MID-001 should close as a reconciled design with its explicit future-provider non-goals intact.
+
+
+### Follow-up workflow check — 2027-01-02
+
+After the evidence update, the latest observed branch head advanced to `7026593b7a5bf097a6c5f0712482d14c9d43c13a`. Its only returned push workflow is **Development lane policy** (run `53230251421`, completed successfully). No `pull_request` workflow run was returned for that head. This policy result does not execute or qualify the MID-001 composition suites.
+
+The repository CI workflow declares `workflow_dispatch`, but the connected GitHub integration available in this session exposes workflow-run reads and reruns, not workflow dispatch or arbitrary Actions execution. Therefore no focused test or full CI run is claimed here. The remaining verification requires a CI run on this branch/head (or a later head containing it) and inspection of its focused utility, Node and API-accuracy results.
