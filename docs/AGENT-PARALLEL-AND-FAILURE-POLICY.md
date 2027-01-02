@@ -124,3 +124,18 @@ There is exactly one development PR: `dev/architecture-audit-quality` → `main`
 **Important boundary:** repository-owned scripts, tests and workflows can detect and reject policy violations within the repository workflow, but repository contents alone cannot prevent an unrestricted remote writer from creating another branch or bypassing the procedure. CrossJS does not require GitHub rulesets, branch-protection settings or other host-side configuration; contributors must follow the portable repository policy.
 
 If an unexpected branch appears, stop work on it, transfer any unique commits to the shared branch without rewriting unrelated history, close its PRs, and remove the redundant branch ref. Never leave a second branch as an alternative integration lane.
+
+
+## Autonomous execution-order continuation (mandatory)
+
+The roadmap registry's recommended priority order is authoritative. A blocked or completed assignment is not a reason to idle while another safe item can proceed.
+
+1. Inspect the work registry, dependency graph, active leases, repository-owned failure queue and recent workflow results for the current shared-development head.
+2. If the current item is blocked, record the exact blocker and preserve its work/evidence. Then scan the recommended execution order and select the first item that is dependency-ready, has no conflicting unexpired file-scope lease, and can be advanced safely with available permissions and evidence.
+3. Record why higher-priority candidates were skipped (dependency, lease/scope collision, unresolved decision, unavailable permission, unsafe action or validation limitation). Claim one item before editing. Never steal an active lease or overlap another owner's files.
+4. Repeat the work-selection loop after each completion or blocker until no item in the recommended execution order is executable. Existing project priority decisions remain in force; do not promote unrelated work over a higher-priority workstream merely because it is easier.
+5. If no item is executable, run a new repository audit across migration and architecture gaps, dependency/ownership graphs, stale leases, CI/failure queues, documentation/inventory ownership, test/conformance gaps, vendor/runtime provenance and incomplete acceptance evidence. Register new work only when supported by concrete repository evidence and include explicit dependencies, disjoint file scope, acceptance criteria, validation plan, priority and evidence. Check for duplicates first.
+6. Minimize human involvement: complete routine diagnosis, implementation, testing, documentation, work selection and handoffs autonomously. If a particular item requires a consequential human decision, permission, secret or unsafe/irreversible action, record that blocker and continue with another safe item rather than waiting idle.
+7. Log every claim, lease renewal/release, skipped candidate, switch, audit, finding, new item, blocker, decision, implementation commit and exact-head validation in repository-owned machine-readable records; maintain Markdown companions as appropriate. Chat, model memory, transient output and PR discussion are not canonical records.
+
+This loop does not relax priority, dependency, ownership, validation, no-GitHub-Issues, single-branch, no-main-write or human-owned-promotion rules.
