@@ -126,14 +126,14 @@ Advance **separate clones plus repository-contained, durable handoff capsules an
 
 This recommendation is conditional. The pilot must prove that the handoff store survives contributor/session loss, that bundles can be verified and replayed from a clean environment, that independent work can be integrated without lost commits, and that no automation can write to `main`.
 
-A bundle or patch is a transport format, not a durable storage policy. The durable storage location, retention, access control, integrity verification and recovery procedure are unresolved and must be designed before the pilot can pass.
+A bundle or patch is a transport format, not a durable storage policy. The canonical storage boundary is now proposed to be the CrossJS development history itself; retention, access control, integrity verification, publication concurrency and recovery procedures still require implementation and pilot evidence.
 
 ## 5. Proposed handoff and integration protocol
 
 1. **Baseline:** coordinator records the exact development branch SHA and creates an isolated clone at that commit.
 2. **Claim:** contributor claims one narrow work item through the existing registry; claims identify owner/session, scope, dependencies, base SHA, workspace identity and expiry. Registry updates continue to use fresh blob SHAs.
 3. **Work:** contributor works only in the isolated clone. No contributor shares a mutable working directory. Independent research records are separate files where practical.
-4. **Checkpoint:** contributor commits coherent units locally and checkpoints the commit/bundle plus manifest to durable handoff storage. Checkpointing must not require integration-lane access.
+4. **Checkpoint:** contributor commits coherent units locally and publishes a repository-contained capsule (bundle, manifest and research/evidence artifacts) on the shared development branch. Publication is a narrow append-only archival commit, separate from integrating source changes, and must use optimistic retry without creating agent-specific remote branches.
 5. **Submit:** contributor submits a handoff manifest with commit IDs, base, paths, task ID, evidence, tests, assumptions and migration dependencies.
 6. **Preflight:** integrator verifies handoff integrity, base ancestry, task ownership, file/interface overlap, current development head, CI failure queue and existing PR diff.
 7. **Integrate:** integrator imports the commit objects and applies or merges the change against the latest development head. Integration is serialized at the shared branch ref only. A stale/non-fast-forward update is rejected, refetched and re-evaluated; never force-push.
@@ -153,7 +153,7 @@ Before implementation, define:
 - Whether multiple independent commits may be submitted under one claim.
 - How to detect file overlap, semantic/API overlap and stale assumptions that file-path overlap cannot detect.
 - Duplicate submission detection and idempotent integration.
-- Durable handoff storage, retention, access controls, integrity hashes and deletion policy.
+- Repository-contained capsule layout, retention, access controls, integrity hashes, publication concurrency and exceptional deletion policy.
 - Commit provenance and attribution after cherry-pick, merge or patch application.
 - Conflict resolution ownership and escalation conditions.
 - How contributors discover existing findings, claims, dependencies and pending handoffs without chat.
@@ -182,7 +182,7 @@ Acceptance evidence must show:
 4. File and semantic conflicts are detected and assigned for targeted resolution.
 5. Integration preserves provenance, rationale and evidence.
 6. Ownership, dependencies, base refs and integration state are discoverable from durable records.
-7. A fresh-history destination can reconstruct and verify the current state without original commit ancestry.
+7. A fresh clone/fork/export can recover and verify each capsule, including an explicit documented outcome where a deliberate fresh-history rewrite prevents exact original ancestry recovery.
 8. Only the shared development branch is updated in the CrossJS repository.
 9. No AI or automation can write to `main`.
 10. Pilot setup, scripts, commands, results, failures, limitations and exact tested refs are recorded.
@@ -191,14 +191,14 @@ Until all criteria pass, ten-contributor concurrency remains unverified.
 
 ## 8. Open design decisions
 
-- What durable handoff store is available across all intended agent providers, and what are its retention and access-control guarantees?
+- What exact repository-contained capsule layout, schema, publication mechanism and retention policy should be adopted?
 - Is the integration service a process, a dedicated clone, a GitHub App, a CI workflow or a combination?
 - How are contributor identities authenticated and mapped to task claims?
 - Are local detached commits plus bundles sufficient, or is an append-only handoff API required?
 - What is the conflict detector's minimum viable semantic coverage beyond changed-path overlap?
 - How are large/binary artifacts and generated files transferred?
 - How will the integration service be prevented from updating `main` even if credentials are compromised?
-- What fresh-history destination and provider-independent storage format will be used?
+- How will fresh-history exports preserve or explicitly reconstruct capsule commit objects and provenance?
 
 
 ## 8.1 Durable handoff storage decision — repository-contained proposal
