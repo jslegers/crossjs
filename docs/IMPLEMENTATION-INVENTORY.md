@@ -395,7 +395,7 @@ The 37 executable runtime modules under `src/es/` now have all five deep invento
 - **Provenance:** CrossJS-owned modules are covered by the repository MIT license. The separate core-js 3.51.0 bundle is third-party MIT material with its license retained at `src/es/core-js.LICENSE`; the CrossJS wrappers and the bundled source are not conflated.
 - **Verification boundary:** this reconciliation closes inventory metadata, not behavioral conformance. Test262 coverage, per-method edge semantics and cross-realm behavior remain governed by their own tests and compatibility evidence.
 
-The five-field deep-evidence count is now **566/993 runtime modules complete**, with **427/993 remaining**. The 993/993 provisional owner count is a separate measure and must not be used as a substitute for this deeper evidence gate.
+The five-field deep-evidence count is now **613/993 runtime modules complete**, with **380/993 remaining**. The 993/993 provisional owner count is a separate measure and must not be used as a substitute for this deeper evidence gate.
 
 #### Recursive source-baseline refresh and OGC 3D Tiles adapter family
 
@@ -413,6 +413,15 @@ The entrypoint review added three evidence-complete records without converting p
 - `src/index.cjs`: the public package-root CommonJS composition facade. It loads the feature registry/runtime and orchestrates feature installation across compatibility and provider modules. It is recorded as a layerless composition root, not as the semantic owner of foundation or of the features it composes.
 
 A further Node compatibility pass reconciled all **42 browser-conditional Node API subpaths** and their **84 CommonJS/ESM browser facade modules**. Every exact `package.json` browser condition was checked against its CJS and ESM target, and each module now records its consumer/export condition, host behavior, provenance and CJS/ESM source relationship. The reviewed family distinguishes explicit unavailable APIs (for example child-process, DNS, HTTP(S), TLS, VM, V8 and SQLite) from bounded browser compatibility implementations (for example POSIX path, Node-style streams, worker_threads, URL, OS metadata, console and Web Streams). None of these mappings implies full Node API parity; unsupported behavior remains explicit and browser runtime conformance remains a separate gate.
+
+#### Native provider source, build and provenance evidence
+
+All **47 native source modules** now have module-level consumer, exposure, host, provenance and build-output relationship evidence:
+
+- **Node Canvas (32 native source/header modules):** the internal addon target is built by `src/node/canvas/binding.gyp` and loaded through the private Node adapter behind `./web/canvas`. The source is based on node-canvas 3.2.5 at commit `6a78c3b3b21393cb3c03e9e2350138908a12424b`, with its MIT notice retained. The BMP parser pair has a separate Unlicense dedication. This is a Node-API/Cairo/Pango/FreeType provider with optional image codecs, not the browser or software Canvas implementation.
+- **WebRTC (15 native source/header modules):** the pinned webrtc-node/webrtc v1.1.0 source at commit `ddb7a263b5e480dcc7f86f2aacb2689f0c37c535` is licensed MPL-2.0. Its Node-API v8 C++ addon is selected by the bundled provider loader and targets eight declared OS/architecture/libc combinations. The upstream MPL notice and binary integrity manifest remain explicit evidence.
+
+This closes source-level ownership/build/provenance metadata only. It does not claim successful native builds on every target, exact-head binary packaging, runtime fallback qualification or full Canvas/WebRTC conformance.
 
 These are evidence-backed provisional boundary decisions. They do not authorize a new public Earth export, a layer change, or source movement.
 3. **ECMAScript behavior belongs in compat, not foundation or domain.** Even where polyfills contain generic algorithms (ToLength, iterator closing, numeric coercion), those helpers implement observable language semantics. Only independently reusable helpers that do not encode ECMAScript-specific behavior could be considered for shared.
