@@ -1324,7 +1324,6 @@
       "policy": "conformance/release-policy.json",
       "blockingWorkItems": [
         "ARCH-ADOPTION-001",
-        "ARCH-MIG-005",
         "ARCH-MIG-006",
         "ARCH-MIG-008",
         "ARCH-MIG-009",
@@ -1351,13 +1350,13 @@
       ],
       "counts": {
         "total": 74,
-        "done": 41,
-        "incomplete": 33,
+        "done": 42,
+        "incomplete": 32,
         "byStatus": {
-          "available": 25,
-          "claimed": 3,
+          "available": 23,
+          "claimed": 4,
           "blocked": 5,
-          "done": 41
+          "done": 42
         }
       },
       "incompleteByPriority": {
@@ -1366,7 +1365,6 @@
         ],
         "P1": [
           "ARCH-ADOPTION-001",
-          "ARCH-MIG-005",
           "ARCH-MIG-006",
           "ARCH-MIG-008",
           "ARCH-MIG-009",
