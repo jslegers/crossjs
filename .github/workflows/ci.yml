@@ -180,8 +180,20 @@ jobs:
         env:
           CROSSJS_NODE_VERSION: ${{ matrix.node }}
         run: |
-          npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
-          node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+          if [ "${{ matrix.node }}" = "22" ]; then
+            # Run the real prepack lifecycle once on the canonical packaging host.
+            npm pack --json > /tmp/crossjs-pack.json
+            TARBALL="$(node -e "process.stdout.write(JSON.parse(require('node:fs').readFileSync('/tmp/crossjs-pack.json', 'utf8'))[0].filename)")"
+            node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+            mkdir -p /tmp/crossjs-consumer
+            cd /tmp/crossjs-consumer
+            npm init -y
+            npm install --no-audit --no-fund "$GITHUB_WORKSPACE/$TARBALL"
+            node -e "const value = require('crossjs'); if (value == null) process.exit(1); console.log('Clean consumer CommonJS install loaded:', typeof value)"
+          else
+            npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
+            node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+          fi
       - run: npm run test:api
       - run: rm -rf reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
