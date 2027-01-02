@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:58:12.775Z",
+  "updated_at": "2027-01-02T08:27:43.993Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -1024,6 +1024,31 @@
         "Root TypeScript declarations workflow"
       ],
       "update_trigger": "Review when root CJS/ESM exports, conditional type targets, runtime result shapes or root consumer contract tests change."
+    },
+    {
+      "id": "DOC-COMPAT-LAYERS-001",
+      "title": "Language and platform compatibility profiles",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "src/compat/**",
+        "test/compat/**",
+        "types/compat*.d.ts",
+        "scripts/run-node-tests.cjs",
+        "compatibility.json",
+        "package.json",
+        "conformance/suites.lock.json"
+      ],
+      "output_paths": [
+        "docs/COMPATIBILITY-LAYERS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "node --test test/compat/*.test.mjs",
+        "npm run test:node",
+        "node scripts/validate-compatibility.cjs"
+      ],
+      "update_trigger": "Review when the compatibility profile schema, supported/tested runtime versions, language/platform facade ownership or extension admission rules change."
     }
   ],
   "known_gaps": [
