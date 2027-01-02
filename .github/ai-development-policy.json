@@ -48,7 +48,7 @@
       "tests-and-evidence",
       "inter-agent-coordination",
       "ci-diagnosis-and-repair",
-      "decision-briefs-for-human-review"
+      "repository-decision-records-and-consequential-human-briefs"
     ]
   },
   "enforcement": {
