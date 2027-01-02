@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:34:45.244Z",
+  "updated_at": "2027-01-02T08:37:33.487Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -1053,24 +1053,25 @@
     {
       "id": "DOC-PACKAGE-BOUNDARY-001",
       "title": "Published package boundary and dependency provenance evidence",
-      "authority": "machine_generated",
-      "status": "generated",
+      "authority": "machine_registry_and_ci",
+      "status": "mixed_machine_and_ci_evidence",
       "source_paths": [
-        "scripts/dependencies/verify-package-boundary.cjs",
-        "scripts/dependencies/audit-provenance.cjs",
-        "package.json",
-        "package-lock.json",
-        "vendor/manifest.json",
-        "vendor/package.json",
-        "vendor/package-lock.json",
+        "binaries/webgpu/manifest.json",
         "binaries/webrtc/manifest.json",
-        "binaries/webgpu/manifest.json"
+        "conformance/package-boundary-evidence.json",
+        "package-lock.json",
+        "package.json",
+        "scripts/dependencies/audit-provenance.cjs",
+        "scripts/dependencies/verify-package-boundary.cjs",
+        "vendor/manifest.json",
+        "vendor/package-lock.json",
+        "vendor/package.json"
       ],
       "output_paths": [
         "conformance/package-boundary-evidence.json",
         "conformance/dependency-provenance.json"
       ],
-      "generator": "CI package-boundary and vendor/native-provider provenance jobs; the source scripts emit the structured evidence payloads.",
+      "generator": "scripts/dependencies/verify-package-boundary.cjs and scripts/dependencies/audit-provenance.cjs; CI captures their structured output as conformance evidence.",
       "validation": [
         "node scripts/dependencies/verify-package-boundary.cjs",
         "node scripts/dependencies/audit-provenance.cjs",
