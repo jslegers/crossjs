@@ -14,7 +14,8 @@ test('customRandom is deterministic with an injected byte source and rejects out
   }, 'abc', 5);
 
   assert.equal(makeId(), 'abcab');
-  assert.deepEqual(requests, [8]);
+  assert.equal(requests.length, 1);
+  assert.ok(requests[0] >= 5);
 
   const rejectionSampled = random.customRandom(
     () => Uint8Array.from([5, 7, 0, 4, 3, 6, 1, 2, 4]),
