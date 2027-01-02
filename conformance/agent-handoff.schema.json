@@ -24,11 +24,11 @@
     },
     "handoffId": {
       "type": "string",
-      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+      "pattern": "^(?!.*\\.\\.)(?!.*\\.$)(?!.*\\.lock$)[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
     },
     "taskId": {
       "type": "string",
-      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+      "pattern": "^(?!.*\\.\\.)(?!.*\\.$)(?!.*\\.lock$)[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
     },
     "contributor": {
       "type": "string",
@@ -58,7 +58,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$"
       }
     },
     "createdAt": {
