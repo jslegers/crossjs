@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:50:00Z",
+  "updated_at": "2027-01-02T07:57:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1796,7 +1796,7 @@
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched.",
+        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
@@ -1808,7 +1808,8 @@
           "docs/AGENT-HANDOFF-CAPABILITY.md",
           ".agent/handoffs/README.md",
           "package.json",
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
         ],
         "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed."
       },
@@ -3532,6 +3533,86 @@
         "summary": "Partially installed but not qualified. Ruleset 31077728 is active and has an empty bypass list, but requires zero named status checks and does not dismiss stale approvals on push. Enforcement rejection tests have not been demonstrated. An authorized repository administrator must complete the configuration and provide read-back/test evidence.",
         "changed_paths": [],
         "verification": "Read-only ruleset inspection recorded in GitHub issue #219 comment 8300478135 on 2027-01-02. Current evidence is insufficient; GOV-001 remains blocked."
+      }
+    },
+    {
+      "id": "VENDOR-STAGING-AUDIT-001",
+      "title": "Complete read-only vendor and staging audit",
+      "priority": "P2",
+      "status": "done",
+      "depends_on": [
+        "TS-025"
+      ],
+      "owner": "ChatGPT",
+      "lease": null,
+      "scope": "Audit vendor provenance metadata, private staging package/lockfile, tracked staging materialization and staged js-pytorch provenance without changing vendor source, dependencies, lockfiles or installation state.",
+      "file_scope": [
+        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Root runtime dependency boundary is verified.",
+        "Private staging package and canonical lockfile direct dependencies are compared.",
+        "Tracked vendor/node_modules materialization is compared read-only with canonical staging metadata.",
+        "Staged js-pytorch files are checked against an immutable upstream revision and dependency constraints are reviewed.",
+        "Findings and limitations are durably recorded; no vendor source/dependency changes are made."
+      ],
+      "completion": {
+        "commit_sha": "3b43a2ec26ede190781c222044ebd620226ce39a",
+        "verified_on": "3b43a2ec26ede190781c222044ebd620226ce39a",
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53258217476",
+        "result": "Read-only audit complete. Root package has no runtime dependencies; vendor package and canonical lockfile root match. Tracked vendor/node_modules is partial (5/47 direct dependencies in its hidden lock; 11 package roots); js-pytorch v0.7.2 tag maps to commit 7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0 and its LICENSE plus five source files match. No vendor files or dependencies changed."
+      },
+      "progress": {
+        "summary": "Completed read-only vendor/staging audit; detailed findings in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md. Materialization and provenance gaps are tracked by VENDOR-STAGING-RECONCILE-001.",
+        "changed_paths": [
+          "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "conformance/documentation-registry.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Vendor staging/provenance tests passed as part of npm test on Node 18/20/22/24 in CI run 53258217476; vendor/native-provider provenance job passed. No npm ci or vendor-tree mutation performed."
+      }
+    },
+    {
+      "id": "VENDOR-STAGING-RECONCILE-001",
+      "title": "Reconcile vendor staging materialization and provenance metadata",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "VENDOR-STAGING-AUDIT-001"
+      ],
+      "owner": "Unassigned",
+      "lease": null,
+      "scope": "Reconcile the canonical private vendor staging package/lockfile with the tracked vendor/node_modules materialization and make the vendor manifest's coverage intent explicit. Record immutable upstream source revisions for staged snapshots without adding upstream dependencies to CrossJS production or staging installs unless explicitly approved.",
+      "file_scope": [
+        "vendor/manifest.json",
+        "vendor/package.json",
+        "vendor/package-lock.json",
+        "vendor/node_modules/**",
+        "vendor/js-pytorch/manifest.json",
+        "vendor/js-pytorch/README.md",
+        "test/vendor-staging.test.mjs",
+        "test/vendor/dependency-provenance.test.cjs",
+        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
+      ],
+      "acceptance": [
+        "A clean disposable clone can run npm ci --prefix vendor and demonstrate all 47 declared third-party staging dependencies resolve exactly from the canonical lockfile.",
+        "The tracked vendor/node_modules state is either regenerated from the canonical lockfile or explicitly excluded/untracked with policy and tests updated; no partial state is described as complete.",
+        "The 36 direct staging dependencies without individual vendor-manifest records are either explicitly classified as dependency closure or registered with exact versions and provenance.",
+        "vendor/js-pytorch/manifest.json records immutable upstream tag v0.7.2 commit 7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0 and distinguishes the curated local README from upstream files.",
+        "No @eduardoleao052/gpu dependency is installed; any integration continues to use CrossJS's existing GPU.js lazy loader and Node-only persistence boundary.",
+        "No third-party runtime dependency is added to root package.json; package content, licenses, and provenance tests pass."
+      ],
+      "progress": {
+        "summary": "Created from the read-only audit. The tracked vendor/node_modules snapshot is partial relative to vendor/package.json and vendor/package-lock.json; js-pytorch tag v0.7.2 is now independently verified but its manifest field is not updated. No vendor files or dependencies changed during the audit.",
+        "changed_paths": [],
+        "verification": "Pending; task is available and unclaimed."
       }
     }
   ],
