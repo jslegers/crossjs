@@ -13,6 +13,9 @@ This index separates normative architecture, historical research, machine-readab
 - [AI-first development research](AI-FIRST-DEVELOPMENT-RESEARCH.md) — research mission, hypotheses, experimental method and candidate metrics.
 - [Audit and testing strategy](AUDIT-AND-TESTING-STRATEGY.md) — scope and limits of current audits and validation.
 
+- [Durable audit, research and design record policy](DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md) — mandatory rule that repository artifacts, not chat sessions, preserve all material research and audit evidence.
+- [Repository portability and durable-integrity audit](audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md) — point-in-time audit of tracked governance, live GitHub enforcement, fork/fresh-history survival and reconstruction requirements.
+
 ## Machine-readable sources
 
 | Source | Purpose |
