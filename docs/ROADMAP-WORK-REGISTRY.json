@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:05:00Z",
+  "updated_at": "2027-01-02T02:25:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3050,7 +3050,7 @@
       "lease": null,
       "owner": null,
       "progress": {
-        "summary": "The first pure-JavaScript OGC 3D Tiles adapter slice now includes root/child normalization, refinement inheritance, multiple content descriptors, injected cancellable payload retrieval, response media type/ETag handling, fixture-based region conversion, delegated sphere/box conversion, preserved column-major tile-local transforms, and preserved implicit-tiling root metadata. Transform composition, implicit address expansion and subtree availability decoding remain incomplete; viewer request volumes and metadata/feature identity remain unsupported. No ecosystem compatibility claim is made.",
+        "summary": "The first pure-JavaScript OGC 3D Tiles adapter slice now includes root/child normalization, refinement inheritance, multiple content descriptors, injected cancellable payload retrieval, response media type/ETag handling, fixture-based region conversion, delegated sphere/box conversion, preserved column-major tile-local transforms, and a tested parent-world × local matrix composition primitive. Implicit tiling has separate quadtree/octree contracts plus root metadata preservation, URI-template expansion, Morton/level availability indexing and bounded LSB-first bit reads. Remaining work includes automatic transform ancestor-chain propagation, subtree JSON/binary buffer-view parsing and availability integration into traversal, viewer request volumes, metadata/feature identity and view-dependent refinement. No ecosystem compatibility claim is made.",
         "changed_paths": [
           "conformance/earth/scene-terrain-contracts.d.ts",
           "conformance/earth/scene-terrain-contracts.mts",
@@ -3069,9 +3069,12 @@
           "conformance/earth/implicit-tiling-contracts.d.ts",
           "conformance/earth/implicit-tiling-contracts.mts",
           "conformance/earth/ecosystem-adapter-profiles.json",
-          "scripts/test-earth-scene-terrain-contracts.cjs"
+          "scripts/test-earth-scene-terrain-contracts.cjs",
+          "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+          "test/earth/ogc-3d-tiles-implicit.test.cjs",
+          "docs/EARTH-PORT-ARCHITECTURE.md"
         ],
-        "verification": "Strict TypeScript compiler fixtures now include separate tile-transform and implicit-tiling declarations, and Node tests cover content retrieval, spatial-volume fixtures, transform preservation and implicit root metadata. These checks are wired into npm run test:types. Exact-head compiler execution and CI are not yet observed; no passing result is claimed."
+        "verification": "Strict TypeScript fixtures include separate transform and implicit-tiling declarations. Node tests cover content retrieval, spatial-volume fixtures, transform preservation/composition, implicit URI expansion, Morton indices and LSB-first availability reads. These checks are wired into npm run test:types. Exact-head compiler execution and full CI are not yet observed; no passing result is claimed."
       }
     }
   ]
