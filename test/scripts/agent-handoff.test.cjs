@@ -272,3 +272,49 @@ test('two concurrent publishers retry a rejected shared-branch push without losi
     }
   });
 });
+
+
+test('handoff corrections are append-only and cannot replace an existing capsule', t => {
+  const source = createRepository();
+  const first = createHandoff({
+    repoRoot: source.root,
+    taskId: 'APPEND-ONLY-001',
+    handoffId: 'checkpoint-original',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head
+  });
+  const originalManifest = fs.readFileSync(path.join(first.absolutePath, 'manifest.json'));
+  const originalBundle = fs.readFileSync(path.join(first.absolutePath, 'commits.bundle'));
+
+  assert.throws(() => createHandoff({
+    repoRoot: source.root,
+    taskId: 'APPEND-ONLY-001',
+    handoffId: 'checkpoint-original',
+    contributor: 'agent-a-correction',
+    base: source.base,
+    head: source.head
+  }), /already exists or is unsafe/);
+
+  const correction = createHandoff({
+    repoRoot: source.root,
+    taskId: 'APPEND-ONLY-001',
+    handoffId: 'checkpoint-correction',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head
+  });
+
+  assert.deepEqual(fs.readFileSync(path.join(first.absolutePath, 'manifest.json')), originalManifest);
+  assert.deepEqual(fs.readFileSync(path.join(first.absolutePath, 'commits.bundle')), originalBundle);
+  assert.equal(validateHandoff({
+    repoRoot: source.root,
+    capsulePath: first.relativePath
+  }).status, 'passed');
+  assert.equal(validateHandoff({
+    repoRoot: source.root,
+    capsulePath: correction.relativePath
+  }).status, 'passed');
+
+  t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
+});
