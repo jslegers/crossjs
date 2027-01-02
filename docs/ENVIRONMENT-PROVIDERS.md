@@ -58,4 +58,8 @@ The provider contract is exercised by:
 
 The focused provider contract suite also checks the ESM default and named exports against the native built-ins, CommonJS provider/facade identity, AsyncLocalStorage context propagation, OS platform/architecture and host-function identity, POSIX and Win32 path namespace parity, V8-backed util/types predicates, explicit unavailable errors for browser async_hooks/test/util-types, browser OS sentinels, and POSIX-only browser path behavior. The same test file is included in the standard Node regression runner, so the supported-version matrix executes it rather than relying only on a Node 22 spot check.
 
+### Observed matrix evidence
+
+In CI run [53286486340](https://github.com/jslegers/crossjs/actions/runs/53286486340), the focused provider contract subtests (native identity, AsyncLocalStorage, OS, path, util/types, and the four browser-fallback checks) passed on Node.js 18, 20, 22 and 24. The enclosing full CI run did **not** pass: unrelated vendor package-boundary evidence was stale and caused the full Node jobs and dependency-complete ledger gate to fail. This records provider-test results only; it is not a claim that the full matrix or package-provenance gate passed.
+
 The Node-specific provider set contains no optional native binary dependency. Vendor/binary staging and provenance are separate concerns and are validated by the dedicated provider-packaging/provenance checks; they must not be conflated with these built-in adapters.
