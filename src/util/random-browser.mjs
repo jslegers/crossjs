@@ -17,4 +17,5 @@ module.exports = { DEFAULT_ALPHABET, secureBytes, customRandom, customAlphabet, 
 })(module, module.exports);
 
 export default module.exports;
-export const { DEFAULT_ALPHABET, secureBytes, customRandom, customAlphabet, nanoid } = module.exports;
+export { DEFAULT_ALPHABET, customRandom };
+export const { secureBytes, customAlphabet, nanoid } = module.exports;
