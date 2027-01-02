@@ -722,8 +722,7 @@
         {
           "id": "3DTILES-GAP-001",
           "topic": "Tile transforms",
-          "reason": "The current neutral tile contract has no explicit parent-to-child or tile-local 4x4 transform representation.",
-          "description": "Local tile transforms are retained as column-major matrices with explicit root/child reference frames; parent-world × local composition is not yet implemented."
+          "reason": "Local transforms are retained as column-major matrices with explicit root/child reference frames, but parent-world × local composition is not yet implemented."
         },
         {
           "id": "3DTILES-GAP-002",
@@ -733,8 +732,7 @@
         {
           "id": "3DTILES-GAP-003",
           "topic": "Implicit tiling and subtree availability",
-          "reason": "Lazy child retrieval exists, but quadtree/octree subdivision, subtree addressing and tile/content availability bitstreams are not represented.",
-          "description": "The implicit-tiling root descriptor preserves subdivision scheme, level counts and URI templates; implicit address expansion and subtree/content availability decoding remain unimplemented."
+          "reason": "The root descriptor preserves subdivision scheme, level counts and URI templates, but implicit address expansion and subtree/content availability decoding remain unimplemented."
         },
         {
           "id": "3DTILES-GAP-004",
@@ -855,7 +853,7 @@
         {
           "id": "3DTILES-TEST-006",
           "title": "Tile transform composition",
-          "status": "partially-implemented",
+          "status": "planned",
           "participatingEcosystems": [
             "cesiumjs",
             "luciad-ria",
@@ -879,7 +877,7 @@
         {
           "id": "3DTILES-TEST-008",
           "title": "Implicit tiling and availability",
-          "status": "partially-implemented",
+          "status": "planned",
           "participatingEcosystems": [
             "cesiumjs",
             "luciad-ria",
