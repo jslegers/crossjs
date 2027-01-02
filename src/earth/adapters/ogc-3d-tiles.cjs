@@ -293,6 +293,9 @@ function createOgc3DTilesAdapter(options = {}) {
       }
       fail('EARTH_3DTILES_CONTENT_READ_FAILED', 'Reading tile content failed.', { tileId, contentId, cause: error && error.message });
     }
+    if (requestOptions.signal && requestOptions.signal.aborted) {
+      fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
+    }
     const headerType = response.headers && typeof response.headers.get === 'function'
       ? response.headers.get('content-type') : undefined;
     const mediaType = (headerType || descriptor.mediaType || '').split(';')[0].trim().toLowerCase();
