@@ -17,8 +17,12 @@ Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not 
 - Inspect the current branch, PR, working tree, recent commits, and relevant files before editing. Preserve all unrelated and in-progress changes.
 - Coordinate overlapping work on the shared branch. Make focused, logically grouped commits with descriptive messages.
 - Never rewrite shared history, force-push, reset away others' work, or overwrite unrelated edits.
-- Do not commit directly to `main`. Follow the emergency-hotfix exception in `CONTRIBUTING.md` only when explicitly authorized by the maintainer.
+- Never write commits to `main` under any circumstances. No AI agent may write to `main`; human contributors must not edit or push directly to `main` either. All changes must be documented, implemented, and fully validated on the shared development branch before a human maintainer merges the development PR. Follow `docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md`.
 - Do not merge, publish, deploy, release, change repository settings, or alter secrets/permissions unless explicitly authorized and the required tool permissions are available.
+
+## Development-first promotion policy
+
+Follow `docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md` for every change. Before repository writes, compare the shared development branch against `main`; stop and synchronize through the development PR workflow if development is behind. Document scope and acceptance criteria first, implement only on development, validate there, and promote only through a human-approved PR after all applicable gates pass. Agents and automation must never write to `main`.
 
 ## Draft-first incremental design and decision traceability
 
