@@ -32,6 +32,10 @@ test('promiseProps resolves values in key order and propagates rejection', async
       assert.deepEqual(Object.keys(result), ['first', 'second', 'third']);
       assert.deepEqual(result, { first: 1, second: 2, third: 3 });
       assert.deepEqual(await api.promiseProps(null), {});
+      const inherited = { inherited: Promise.resolve(99) };
+      const ownOnly = Object.assign(Object.create(inherited), { own: Promise.resolve(4) });
+      ownOnly[Symbol('ignored')] = Promise.resolve(5);
+      assert.deepEqual(await api.promiseProps(ownOnly), { own: 4 });
       const failure = new Error('promiseProps rejection');
       await assert.rejects(api.promiseProps({ value: Promise.reject(failure) }), error => error === failure);
     });
@@ -99,6 +103,14 @@ test('retry counts additional attempts, applies retryIf and propagates cancellat
       });
       duringWait.abort(waitReason);
       await assert.rejects(pending, error => error === waitReason);
+
+      const runningSignal = new AbortController();
+      let finishRunning;
+      const runningOperation = new Promise(resolve => { finishRunning = resolve; });
+      const running = api.retry(() => runningOperation, { retries: 1, delay: 0, signal: runningSignal.signal });
+      runningSignal.abort(new Error('abort during active operation'));
+      finishRunning('operation completed');
+      assert.equal(await running, 'operation completed');
     });
   }
 });
@@ -129,6 +141,27 @@ test('mapLimit preserves input order, bounds concurrency and stops scheduling af
         return value;
       }), error => error === failure);
       assert.deepEqual(called, [0]);
+
+      const inFlightFailure = new Error('one worker failed while another was running');
+      const started = [];
+      let releaseInFlight;
+      let finishInFlight;
+      const inFlightGate = new Promise(resolve => { releaseInFlight = resolve; });
+      const inFlightFinished = new Promise(resolve => { finishInFlight = resolve; });
+      const inFlight = api.mapLimit([0, 1, 2], 2, async value => {
+        started.push(value);
+        if (value === 0) throw inFlightFailure;
+        if (value === 1) {
+          await inFlightGate;
+          finishInFlight();
+        }
+        return value;
+      });
+      await assert.rejects(inFlight, error => error === inFlightFailure);
+      assert.deepEqual(started, [0, 1]);
+      releaseInFlight();
+      await inFlightFinished;
+      assert.deepEqual(started, [0, 1]);
     });
   }
 });
