@@ -55,11 +55,11 @@ export class FeatureResolutionError extends Error { feature: string; domain: str
 export class NotImplementedError extends FeatureResolutionError {}
 export class OutOfScopeError extends FeatureResolutionError {}
 export const registry: Readonly<Record<string, CrossJSFeatureDescriptor>>;
-export function createFeatureRuntime(options?: { global?: Record<string, unknown> }): {
-  readonly registry: typeof registry; readonly global: Record<string, unknown>;
+export function createFeatureRuntime(options?: { global?: object }): {
+  readonly registry: typeof registry; readonly global: object;
   loadFeature(feature: string): unknown | Promise<unknown>;
-  installFeature?(feature: string, options?: { global?: Record<string, unknown> }): unknown;
-  installLazyGlobals(features?: string[]): { global: Record<string, unknown>; installed: string[] } | Promise<unknown[]>;
+  installFeature?(feature: string, options?: { global?: object }): unknown;
+  installLazyGlobals(features?: string[]): { global: object; installed: string[] } | Promise<unknown[]>;
   ensureFeature(feature: string): unknown | Promise<unknown>;
   ensureFeatures(features: string[]): unknown[] | Promise<unknown[]>;
   featureStatus?(feature: string): { feature: string; status: CrossJSFeatureStatus; domain?: string };

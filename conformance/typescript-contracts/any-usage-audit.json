@@ -484,7 +484,7 @@
         63,
         64
       ],
-      "rationale": "VirtualFS, workers, package installation and feature loading cross dynamic runtime boundaries. Opaque results are changed to unknown where no stable shape is promised; filesystem stats, package manifests and lifecycle option records still need source-backed structural contracts."
+      "rationale": "VirtualFS, workers, package installation and feature loading cross dynamic runtime boundaries. Opaque results are unknown; injected global targets are object. Filesystem stats, package manifests and lifecycle option records still need source-backed structural contracts."
     },
     {
       "path": "types/util-bigeasy.d.ts",
@@ -796,7 +796,8 @@
         64
       ],
       "changes": [
-        "snapshot metadata, worker/sandbox results and dynamic feature values changed to unknown"
+        "snapshot metadata, worker/sandbox results and dynamic feature values changed to unknown",
+        "injected feature-runtime global targets changed to object"
       ]
     }
   ],
