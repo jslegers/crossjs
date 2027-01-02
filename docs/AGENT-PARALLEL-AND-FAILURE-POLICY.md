@@ -37,21 +37,25 @@
 Whenever a tracked workflow on the shared development PR concludes **failure** (or the dependency-complete gate fails), a **failure-queue event** is published:
 
 - Machine-readable entry under `conformance/ci/failure-queue.json` (agents update claim/resolve state).
-- Structured PR comment with marker `<!-- crossjs-ci-failure-queue -->` including run URL, failed jobs, and log pointers.
+- Optional workflow artifact with a compact failure summary when available; the repository-owned queue remains authoritative.
 - Workflow artifact with a compact failure summary when available.
 
 Tracked workflows (initial set): `CI`, `Documentation governance`, `API accuracy`.
 
 ### Agent obligation
 
-**Before claiming a new roadmap milestone**, every agent must:
+**Idle or blocked agents must autonomously unblock work; no human reassignment is required for routine repair.**
 
-1. Read `conformance/ci/failure-queue.json` and recent PR comments with the failure-queue marker.
-2. If any entry is `open` (or has a stale `claimed` lease), either:
-   - **Claim that failure** (set `claimed`, owner, session, expiry) and repair it on the shared branch, **or**
-   - Record an explicit `notes` reason that the failure is outside this session’s competence (e.g. requires secrets the agent lacks) and leave it `open` for another agent — then only claim **non-overlapping, non-CI-blocking** documentation work if the maintainer has allowed it.
-3. Do **not** start a new P0/P1 implementation milestone while an open failure affects the jobs that milestone’s acceptance criteria rely on.
-4. After repair, re-run the affected validation commands and wait for (or trigger) CI; set the queue entry to `resolved` only with evidence (new green run id / commit).
+An agent is considered available for repair when it has no safe executable next step on its current assignment, or has completed its current task and is awaiting another. In either case it must:
+
+1. Inspect the repository-owned failure queue, recent tracked workflow results for the shared development head, and the work registry's blocked items/dependency graph.
+2. Prioritize failures that block its own assigned work or the dependencies of that work. If none do, claim the highest-priority open failure whose repair unblocks the most assigned work.
+3. Claim one failure using the queue's optimistic-concurrency and lease rules before editing. If no queue entry exists for a confirmed blocking failure, create the machine-readable entry first.
+4. Repair the failure within its authorized file scope. Respect active leases and single-owner file boundaries; if another agent owns an overlapping scope, arrange a durable handoff or take a disjoint diagnostic/test slice rather than editing its files.
+5. Re-run affected tests and workflows on the shared development branch. Mark the entry resolved only when the exact resulting head has successful evidence for the affected jobs; record the run, commit, diagnosis and repair in repository-owned records.
+6. If the repair needs unavailable secrets/permissions, a consequential maintainer decision or unsafe action, record the precise blocker and move to another safe blocker where possible. Do not wait for human intervention for ordinary diagnosis, implementation or validation.
+
+Before claiming unrelated new roadmap work, agents must still inspect and drain applicable blocking failures. An unresolved failure may be left open only with a precise, durable reason why the current agent cannot safely repair it. Routine repair is agent-owned; this policy does not authorize scope violations, test weakening, writes to `main`, new branches/PRs, merges, releases, deployments or repository administration.
 
 ### Claim shape for a failure entry
 
@@ -115,6 +119,6 @@ There is exactly one development PR: `dev/architecture-audit-quality` → `main`
 
 `.github/workflows/development-lane.yml` audits branch creation, deletion, every branch push, all PR targets, and the complete remote branch inventory. It fails when any branch other than `main` and `dev/architecture-audit-quality` exists, or when any open PR is outside the one shared development lane. A scheduled audit catches orphaned branches even if no push or PR event occurs.
 
-**Important boundary:** an Actions check can reject use/merge of a secondary branch, but it cannot prevent the GitHub ref from being created in the first place. Repository administration must additionally configure a GitHub ruleset targeting all branches with **Restrict creations** enabled and a narrowly scoped maintainer bypass. The shared development branch already exists, so normal pushes to it remain allowed. Until that ruleset is enabled, the workflow is fail-closed detection/merge gating, not a server-side prohibition on branch creation.
+**Important boundary:** repository-owned scripts, tests and workflows can detect and reject policy violations within the repository workflow, but repository contents alone cannot prevent an unrestricted remote writer from creating another branch or bypassing the procedure. CrossJS does not require GitHub rulesets, branch-protection settings or other host-side configuration; contributors must follow the portable repository policy.
 
 If an unexpected branch appears, stop work on it, transfer any unique commits to the shared branch without rewriting unrelated history, close its PRs, and remove the redundant branch ref. Never leave a second branch as an alternative integration lane.
