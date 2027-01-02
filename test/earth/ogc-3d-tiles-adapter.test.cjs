@@ -317,3 +317,21 @@ test('OGC transform composition rejects malformed matrices', () => {
   assert.throws(() => composeOgc3DTilesTransforms([], Array(16).fill(0)),
     error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
 });
+
+test('OGC content retrieval does not report success when cancelled during body reading', async () => {
+  const controller = new AbortController();
+  const adapter = createOgc3DTilesAdapter({
+    mapBoundingVolume: () => mappedVolume,
+    fetch: async () => ({
+      ok: true,
+      arrayBuffer: async () => {
+        controller.abort();
+        return new ArrayBuffer(1);
+      },
+      headers: { get: name => name === 'content-type' ? 'application/octet-stream' : null }
+    })
+  });
+  const root = adapter.normalizeRoot({ root: tile({ content: { uri: 'tile.bin' } }) });
+  await assert.rejects(adapter.getContent(root.id, root.contents[0].id, { signal: controller.signal }),
+    error => error.code === 'EARTH_CANCELLED');
+});
