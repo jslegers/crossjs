@@ -1332,7 +1332,6 @@
         "ARCH-MIG-013",
         "ARCH-MIG-014",
         "ARCH-MIG-015",
-        "ARCH-MIG-016",
         "ARCH-MIG-018",
         "EARTH-002",
         "EARTH-DISC-001",
@@ -1350,13 +1349,13 @@
       ],
       "counts": {
         "total": 74,
-        "done": 42,
-        "incomplete": 32,
+        "done": 43,
+        "incomplete": 31,
         "byStatus": {
-          "available": 22,
-          "claimed": 4,
-          "blocked": 6,
-          "done": 42
+          "available": 21,
+          "claimed": 2,
+          "blocked": 8,
+          "done": 43
         }
       },
       "incompleteByPriority": {
@@ -1373,7 +1372,6 @@
           "ARCH-MIG-013",
           "ARCH-MIG-014",
           "ARCH-MIG-015",
-          "ARCH-MIG-016",
           "ARCH-MIG-018",
           "EARTH-002",
           "EARTH-DISC-001",
