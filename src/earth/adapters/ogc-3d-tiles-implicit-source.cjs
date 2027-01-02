@@ -151,8 +151,9 @@ function createOgcImplicitTileSource(options = {}) {
     if (!readOgcSubtreeAvailability(subtree.tileAvailability, index)) return undefined;
     const descriptor = await options.createTileDescriptor(address, { subtree, localAddress: local, tileAvailabilityIndex: index, worldTransform: rootWorldTransform.slice() });
     if (!descriptor || typeof descriptor.id !== 'string' || !Array.isArray(descriptor.contents) ||
-        !Array.isArray(descriptor.worldTransform) || descriptor.worldTransform.length !== 16 || !descriptor.worldTransform.every(Number.isFinite)) {
-      fail('EARTH_3DTILES_INVALID_TILE_DESCRIPTOR', 'Tile descriptor factory must return an Earth scene tile descriptor with its composed world transform.');
+        !Array.isArray(descriptor.worldTransform) || descriptor.worldTransform.length !== 16 || !descriptor.worldTransform.every(Number.isFinite) ||
+        !descriptor.worldTransform.every((value, index) => value === rootWorldTransform[index])) {
+      fail('EARTH_3DTILES_INVALID_TILE_DESCRIPTOR', 'Tile descriptor factory must return an Earth scene tile descriptor with the implicit root's composed world transform.');
     }
     return descriptor;
   }
