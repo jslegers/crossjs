@@ -1,6 +1,6 @@
 {
   "name": "crossjs",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-0.dev.0",
   "description": "CrossJS: four-component JavaScript compatibility library (ES, Node, Web) with cross-platform utilities.",
   "license": "MIT",
   "main": "./index.cjs",
@@ -1311,8 +1311,8 @@
   },
   "crossjs": {
     "release": {
-      "version": "0.1.0-alpha.0",
-      "status": "alpha",
+      "version": "0.1.0-0.dev.0",
+      "status": "experimental",
       "roadmap": "docs/ROADMAP-WORK-REGISTRY.json",
       "policy": "conformance/release-policy.json",
       "blockingWorkItems": [
@@ -1322,7 +1322,6 @@
         "ARCH-MIG-008",
         "ARCH-MIG-009",
         "ARCH-MIG-010",
-        "ARCH-MIG-011",
         "ARCH-MIG-012",
         "ARCH-MIG-013",
         "ARCH-MIG-014",
@@ -1332,16 +1331,12 @@
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
         "ENG-CI-001",
-        "GPU-ALG-001",
         "GPU-MEM-001",
         "MID-001",
         "MID-002",
         "PHYS-001",
         "PV-BINARY-001",
         "PV-CRYPTO-001",
-        "PV-FONT-001",
-        "PV-HARDWARE-001",
-        "PV-PDF-001",
         "PV-PKI-001",
         "TS-023",
         "TS-024",
