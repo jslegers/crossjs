@@ -320,7 +320,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       structuralErrors.push(manifestPath + ' sharedLibraryClosure must have an explicit audit status and evidence array');
     }
     const provider = nativeProviders.find(item => item.id === providerId);
-    if (!provider || provider.runtimeRequirements !== requirements) {
+    if (!provider || JSON.stringify(provider.runtimeRequirements) !== JSON.stringify(requirements)) {
       structuralErrors.push(manifestPath + ' runtime requirements were not propagated into the provider inventory');
     }
   }
