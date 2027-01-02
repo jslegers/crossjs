@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:24:00.000Z",
+  "updated_at": "2027-01-02T08:41:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3346,7 +3346,9 @@
         "conformance/dependency-provenance.json",
         "conformance/package-boundary-evidence.json",
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/documentation-registry.json",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
       ],
       "acceptance": [
         "Every ARCH-MIG-002/003 unresolved finding is mapped to a reconciled owner, disposition, severity, dependency and evidence link.",
@@ -3367,15 +3369,15 @@
         "owner": "ChatGPT",
         "session_id": "arch-mig-015-package-boundary-20270102",
         "claimed_at": "2027-01-02T08:24:00.000Z",
-        "heartbeat_at": "2027-01-02T08:24:00.000Z",
-        "expires_at": "2027-01-02T09:54:00.000Z",
+        "heartbeat_at": "2027-01-02T08:41:00.000Z",
+        "expires_at": "2027-01-02T10:11:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 234,
         "takeover": false
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.\n\n2027-01-02T08:24:00Z: Re-scoped ARCH-MIG-015 into a disjoint first P1 slice and claimed it. Read-only evidence: conformance/dependency-provenance.json reports zero top-level vendor runtime references and zero unregistered references; src/web/dom-realtime.js resolves RealDOM from source-internalized src/web/vendor/@webqit/realdom, while top-level vendor/ remains staging material excluded by the package allowlist. However publication.tarballInclusionVerified is false and tarballEvidence is null; there is no actual npm pack tarball file inventory or clean consumer install proof. Existing test/vendor/dependency-provenance.test.cjs already proves a clean disposable npm ci for 47 vendor staging dependencies and records RealDOM source closure/provenance, but it does not inspect the root package tarball or install it as a consumer. This slice will add actual npm pack + clean consumer smoke evidence through the existing Node 22 vendor-provenance job, without editing .github/workflows/ci.yml (currently owned by ARCH-MIG-005).",
+        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.\n\n2027-01-02T08:24:00Z: Re-scoped ARCH-MIG-015 into a disjoint first P1 slice and claimed it. Read-only evidence: conformance/dependency-provenance.json reports zero top-level vendor runtime references and zero unregistered references; src/web/dom-realtime.js resolves RealDOM from source-internalized src/web/vendor/@webqit/realdom, while top-level vendor/ remains staging material excluded by the package allowlist. However publication.tarballInclusionVerified is false and tarballEvidence is null; there is no actual npm pack tarball file inventory or clean consumer install proof. Existing test/vendor/dependency-provenance.test.cjs already proves a clean disposable npm ci for 47 vendor staging dependencies and records RealDOM source closure/provenance, but it does not inspect the root package tarball or install it as a consumer. This slice will add actual npm pack + clean consumer smoke evidence through the existing Node 22 vendor-provenance job, without editing .github/workflows/ci.yml (currently owned by ARCH-MIG-005).\n\n2027-01-02T08:41:00Z: First package-boundary execution succeeded. Full npm pack ran the normal prepack lifecycle and produced crossjs-0.1.0-0.dev.0.tgz (60,381,730 bytes; 1,501 files; SHA-256 707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79). The tarball contained zero top-level vendor/ files and did contain src/web/vendor/@webqit/realdom/src/index.js. A clean consumer install succeeded, and CommonJS/ESM root plus ./util/string imports all passed. Evidence is persisted in conformance/package-boundary-evidence.json with run 53272548259/job 164976738286. Updated audit-provenance.cjs to derive tarballInclusionVerified from this evidence, updated conformance/dependency-provenance.json and tests to require the verified result. Current full CI run 53273251595 is validating these evidence-consumer changes on code head 9c942458d6967996fa35af2a7221ac4002c29227; vendor-provenance test will rerun there. Documentation owner registry had an invalid machine_generated/generated authority pair; corrected it to machine_registry_and_ci/mixed_machine_and_ci_evidence and regenerated docs/DOCUMENTATION-ARCHITECTURE.md. Documentation architecture run on the corrected head is pending.",
         "changed_paths": [
           "conformance/architecture-migration-plan.json",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
@@ -3386,16 +3388,16 @@
           "test/vendor/dependency-provenance.test.cjs",
           "conformance/dependency-provenance.json",
           "conformance/package-boundary-evidence.json",
-          "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
+          "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md"
         ],
-        "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed.\nRead-only source/provenance audit: vendorRuntimeReferences=0; unregisteredVendorRuntimeReferences=0; RealDOM runtime loader resolves to source-internalized src/web/vendor/@webqit/realdom; package allowlist excludes top-level vendor. Missing acceptance evidence: actual npm pack file inventory and clean consumer install; tarballInclusionVerified=false, tarballEvidence=null.",
+        "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed.\nRead-only source/provenance audit: vendorRuntimeReferences=0; unregisteredVendorRuntimeReferences=0; RealDOM runtime loader resolves to source-internalized src/web/vendor/@webqit/realdom; package allowlist excludes top-level vendor. Missing acceptance evidence: actual npm pack file inventory and clean consumer install; tarballInclusionVerified=false, tarballEvidence=null.\nPackage-boundary smoke test passed in vendor-provenance job 164976738286, run 53272548259, source head 2f3c21861ae3b9d87a0d22c4e30bc444a8aad6b8: npm pack normal prepack lifecycle, 1,501 files, 60,381,730-byte tarball, SHA-256 707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79, zero top-level vendor files, internalized RealDOM present, clean consumer install and CJS/ESM root/util-string imports pass. Machine evidence committed at conformance/package-boundary-evidence.json. Audit/report/test integration now asserts tarballInclusionVerified=true; full CI run 53273251595 on 9c942458d6967996fa35af2a7221ac4002c29227 is in progress to validate this integration.",
         "next_steps": [
-          "Implement a deterministic npm pack verifier that records tarball file inventory and SHA-256 without mutating tracked source.",
-          "Assert top-level vendor/ and vendor/node_modules/ are absent while src/web/vendor/@webqit/realdom runtime source is included.",
-          "Install the packed tarball into a disposable consumer and smoke-test both CommonJS and ESM root entry points plus ./util/string.",
-          "Run the package boundary verifier only in the existing Node 22 vendor-provenance job using GITHUB_JOB gating; do not modify the active ARCH-MIG-005-owned workflow.",
-          "Persist package boundary evidence and make scripts/dependencies/audit-provenance.cjs consume it; update docs/DEPENDENCY-INTERNALIZATION-PLAN.md.",
-          "After exact-head vendor-provenance CI passes, re-scan the remaining ARCH-MIG-015 scope and register a disjoint follow-up for provider metadata/implementation remediation."
+          "Wait for full CI run 53273251595 and exact vendor-provenance rerun; repair any failure autonomously.",
+          "Verify documentation architecture integrity after authority/status correction and generated Markdown refresh.",
+          "Confirm conformance/dependency-provenance.json matches audit-provenance.cjs --check and the recorded tarball evidence.",
+          "After this package-boundary slice qualifies, re-scan remaining ARCH-MIG-015 provider remediation scope and split it from active ARCH-MIG-005 before any further claim."
         ]
       }
     },
