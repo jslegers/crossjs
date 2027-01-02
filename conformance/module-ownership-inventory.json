@@ -1312,8 +1312,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a CrossJS-owned Node assert subset using local deep-equality utilities; it does not delegate to Node's native assert provider.",
-      "confidence": "High for compatibility ownership; Node assert parity is intentionally partial and formatting/diff/call-site semantics remain a separate conformance concern.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -1331,10 +1331,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/assert.cjs"
+        "src/node/assert.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/assert.mjs"
       ],
       "reviewedSourceBlobSha": "839e22302fa79037267baee7b0da5ea453ada9f1",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public package subpath ./node/assert resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/assert: require -> ./src/node/assert.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Cross-platform JavaScript compatibility implementation of a deliberately focused Node assert subset; uses CrossJS util equality helpers, not node:assert.",
+      "vendorProvenanceLicense": "CrossJS-authored assert package facade/compatibility implementation under repository MIT license. No third-party implementation source is copied into this module; dependencies on other CrossJS helpers retain their own provenance records.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for assert; the paired ESM file src/node/assert.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/assert.mjs",
@@ -1350,16 +1358,21 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides a focused Node assert compatibility subset, including assertion errors, equality, deep equality and sync/async exception assertions.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/assert.mjs",
         "src/node/util.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/assert.cjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM compatibility implementation; no generated CJS sibling is present.",
-      "note": "Provisional compat ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional compat ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/assert resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/assert: import -> ./src/node/assert.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Cross-platform JavaScript compatibility implementation of a deliberately focused Node assert subset; uses CrossJS util equality helpers, not node:assert.",
+      "vendorProvenanceLicense": "CrossJS-authored assert package facade/compatibility implementation under repository MIT license. No third-party implementation source is copied into this module; dependencies on other CrossJS helpers retain their own provenance records."
     },
     {
       "path": "src/node/async_hooks-browser.cjs",
@@ -1433,8 +1446,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Directly re-exports the native node:async_hooks API as a Node host capability; no browser async-context emulation is provided.",
-      "confidence": "High; this is a native Node runtime passthrough, not a portable async-context implementation.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -1452,10 +1465,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/async_hooks.cjs"
+        "src/node/async_hooks.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/async_hooks.mjs"
       ],
       "reviewedSourceBlobSha": "0352fecbf72e528107ddc006240e8fe0d39ceb04",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public package subpath ./node/async_hooks resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/async_hooks: require -> ./src/node/async_hooks.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to the native node:async_hooks built-in. Browser/worker consumers route to a separate explicit unavailable facade; no async context emulation is provided.",
+      "vendorProvenanceLicense": "CrossJS-authored async_hooks package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for async_hooks; the paired ESM file src/node/async_hooks.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/async_hooks.mjs",
@@ -1471,15 +1492,20 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node async_hooks API; browser/worker consumers use the explicit unavailable conditional facade.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/async_hooks.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/async_hooks.cjs"
       ],
       "generatedSourceOutputRelationship": "Native host passthrough; no cross-runtime emulation is claimed.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/async_hooks resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/async_hooks: import -> ./src/node/async_hooks.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to the native node:async_hooks built-in. Browser/worker consumers route to a separate explicit unavailable facade; no async context emulation is provided.",
+      "vendorProvenanceLicense": "CrossJS-authored async_hooks package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/buffer.cjs",
@@ -1495,8 +1521,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements Node Buffer construction, encodings, numeric accessors and Buffer-specific behavior over typed arrays and shared byte helpers.",
-      "confidence": "High. Keep Node Buffer observable semantics distinct from foundation storage semantics.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -1507,9 +1533,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/buffer.cjs"
+        "src/node/buffer.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/buffer.mjs"
       ],
-      "reviewedSourceBlobSha": "497d77dd5e4afeceb7a974a470d3ca925287b52b"
+      "reviewedSourceBlobSha": "497d77dd5e4afeceb7a974a470d3ca925287b52b",
+      "consumers": "Public package subpath ./node/buffer resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/buffer: require -> ./src/node/buffer.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "CrossJS-owned Node Buffer compatibility implementation built over typed arrays and CrossJS byte helpers; it implements documented Node-style constructors, encodings, numeric/BigInt accessors and views without loading node:buffer.",
+      "vendorProvenanceLicense": "CrossJS-authored buffer package facade/compatibility implementation under repository MIT license. No third-party implementation source is copied into this module; dependencies on other CrossJS helpers retain their own provenance records.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for buffer; the paired ESM file src/node/buffer.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/buffer.mjs",
@@ -1524,14 +1558,21 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements Node Buffer construction, encodings, numeric accessors and Buffer-specific behavior over typed arrays and shared byte helpers.",
-      "confidence": "High. Keep Node Buffer observable semantics distinct from foundation storage semantics.",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/buffer.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Public package subpath ./node/buffer resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/buffer: import -> ./src/node/buffer.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "CrossJS-owned Node Buffer compatibility implementation built over typed arrays and CrossJS byte helpers; it implements documented Node-style constructors, encodings, numeric/BigInt accessors and views without loading node:buffer.",
+      "vendorProvenanceLicense": "CrossJS-authored buffer package facade/compatibility implementation under repository MIT license. No third-party implementation source is copied into this module; dependencies on other CrossJS helpers retain their own provenance records."
     },
     {
       "path": "src/node/canvas/src/Backends.h",
@@ -2821,8 +2862,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Directly re-exports node:child_process; browser and worker surfaces are separate explicit-unavailable compatibility facades.",
-      "confidence": "High; process creation and shell execution are OS host capabilities and must not be emulated in shared/browser layers.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2840,10 +2881,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/child_process.cjs"
+        "src/node/child_process.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/child_process.mjs"
       ],
       "reviewedSourceBlobSha": "e562bbb436a78aed82974da37aad54f7d86fdb38",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public package subpath ./node/child_process resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/child_process: require -> ./src/node/child_process.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:child_process. Browser/worker consumers route to an explicit unavailable facade; CrossJS does not emulate shells or spawn processes.",
+      "vendorProvenanceLicense": "CrossJS-authored child_process package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for child_process; the paired ESM file src/node/child_process.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/child_process.mjs",
@@ -2859,16 +2908,21 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node child_process API; browser/worker consumers use the explicit unsupported facade.",
-      "confidence": "Medium. Source, upstream/runtime provider boundary and public Node subpath are explicit; generated relationships are tied to the named build/generation scripts. Exact Node/Deno host compatibility remains separately tested.",
-      "evidenceStatus": "node-compatibility-source-and-generation-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/child_process.mjs",
         "src/node/child_process-browser.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/child_process.cjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM native passthrough; browser/worker facade is a separate conditional entry.",
-      "note": "Native host provider only; does not emulate shells or process spawning in browser runtimes."
+      "note": "Native host provider only; does not emulate shells or process spawning in browser runtimes.",
+      "consumers": "Public package subpath ./node/child_process resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/child_process: import -> ./src/node/child_process.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:child_process. Browser/worker consumers route to an explicit unavailable facade; CrossJS does not emulate shells or spawn processes.",
+      "vendorProvenanceLicense": "CrossJS-authored child_process package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/cluster-browser.cjs",
@@ -2943,8 +2997,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Native Node passthrough; browser module exports unavailable methods and inert process-state placeholders.",
-      "confidence": "High. Browser values such as isPrimary=false are shape placeholders, not actual cluster state.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -2955,9 +3009,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/cluster.cjs"
+        "src/node/cluster.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/cluster.mjs"
       ],
-      "reviewedSourceBlobSha": "b49ab1b70801cefc8fbd5979e572c38aef9152ed"
+      "reviewedSourceBlobSha": "b49ab1b70801cefc8fbd5979e572c38aef9152ed",
+      "consumers": "Public package subpath ./node/cluster resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/cluster: require -> ./src/node/cluster.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:cluster. Browser/worker consumers route to an explicit unavailable facade; the public compatibility surface does not emulate cluster workers.",
+      "vendorProvenanceLicense": "CrossJS-authored cluster package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for cluster; the paired ESM file src/node/cluster.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/cluster.mjs",
@@ -2973,15 +3035,20 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node cluster API; browser/worker consumers use the explicit unavailable conditional facade.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/cluster.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/cluster.cjs"
       ],
       "generatedSourceOutputRelationship": "Native host passthrough; no cross-runtime emulation is claimed.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/cluster resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/cluster: import -> ./src/node/cluster.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:cluster. Browser/worker consumers route to an explicit unavailable facade; the public compatibility surface does not emulate cluster workers.",
+      "vendorProvenanceLicense": "CrossJS-authored cluster package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/compat/deno-bootstrap.cjs",
@@ -3106,8 +3173,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Node passthrough; browser module binds available global console methods and supplies no-op or unavailable fallbacks for missing methods/constructors.",
-      "confidence": "Medium. Missing-method no-ops can mask capability absence; preserve the distinction between forwarding and full Node Console construction/context behavior.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3118,9 +3185,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/console.cjs"
+        "src/node/console.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/console.mjs"
       ],
-      "reviewedSourceBlobSha": "11275f569003d0f127a430870119d17a1e2a647f"
+      "reviewedSourceBlobSha": "11275f569003d0f127a430870119d17a1e2a647f",
+      "consumers": "Public package subpath ./node/console resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/console: require -> ./src/node/console.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:console. Browser/worker consumers route to a host-console forwarding facade with explicit unsupported class APIs.",
+      "vendorProvenanceLicense": "CrossJS-authored console package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for console; the paired ESM file src/node/console.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/console.mjs",
@@ -3136,15 +3211,20 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node console API while browser consumers use host-console forwarding and explicit unsupported class APIs.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/console.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/console.cjs"
       ],
       "generatedSourceOutputRelationship": "Native Node host adapter; browser conditional implementation is separately owned.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/console resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/console: import -> ./src/node/console.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:console. Browser/worker consumers route to a host-console forwarding facade with explicit unsupported class APIs.",
+      "vendorProvenanceLicense": "CrossJS-authored console package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/constants-browser.cjs",
@@ -3219,8 +3299,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Direct node:constants re-export.",
-      "confidence": "High. Values are platform/build-specific and must never be copied into a cross-runtime constants table as universal facts.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3231,9 +3311,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/constants.cjs"
+        "src/node/constants.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/constants.mjs"
       ],
-      "reviewedSourceBlobSha": "453c090f5edcee189a2af0569767b197626e6e3b"
+      "reviewedSourceBlobSha": "453c090f5edcee189a2af0569767b197626e6e3b",
+      "consumers": "Public package subpath ./node/constants resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/constants: require -> ./src/node/constants.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:constants. Browser/worker consumers receive an intentionally empty constants object rather than fabricated platform values.",
+      "vendorProvenanceLicense": "CrossJS-authored constants package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for constants; the paired ESM file src/node/constants.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/constants.mjs",
@@ -3249,16 +3337,21 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node platform and system constants API.",
-      "confidence": "Medium. Source, upstream/runtime provider boundary and public Node subpath are explicit; generated relationships are tied to the named build/generation scripts. Exact Node/Deno host compatibility remains separately tested.",
-      "evidenceStatus": "node-compatibility-source-and-generation-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/constants.mjs",
         "src/node/constants-browser.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/constants.cjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM native passthrough; browser constants placeholder is a separate conditional entry.",
-      "note": "Native Node host provider; no synthetic browser OS constants are claimed."
+      "note": "Native Node host provider; no synthetic browser OS constants are claimed.",
+      "consumers": "Public package subpath ./node/constants resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/constants: import -> ./src/node/constants.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:constants. Browser/worker consumers receive an intentionally empty constants object rather than fabricated platform values.",
+      "vendorProvenanceLicense": "CrossJS-authored constants package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/crypto.cjs",
@@ -3274,8 +3367,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Native Node.js crypto API passthrough preserving the host provider's complete API and behavior.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3295,10 +3388,15 @@
       "sourceEvidence": [
         "src/node/crypto.cjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/crypto.mjs"
       ],
       "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
-      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced."
+      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced.",
+      "consumers": "Public package subpath ./node/crypto resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/crypto: require -> ./src/node/crypto.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:crypto, preserving native return types, callbacks, errors and constants. Cross-runtime cryptography is a separate injected Web Crypto/util contract.",
+      "vendorProvenanceLicense": "CrossJS-authored crypto package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/crypto.mjs",
@@ -3314,8 +3412,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Native Node.js crypto API passthrough preserving the host provider's complete API and behavior.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sourceEvidence": [
         "src/node/crypto.cjs",
         "src/node/crypto.mjs",
@@ -3324,7 +3422,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
-      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping."
+      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping.",
+      "consumers": "Public package subpath ./node/crypto resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/crypto: import -> ./src/node/crypto.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:crypto, preserving native return types, callbacks, errors and constants. Cross-runtime cryptography is a separate injected Web Crypto/util contract.",
+      "vendorProvenanceLicense": "CrossJS-authored crypto package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/dgram-browser.cjs",
@@ -3399,8 +3501,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
-      "confidence": "High for the inspected CJS passthroughs. Runtime version support, builtin availability and ESM export shape are environment-dependent; do not imply browser availability. A direct passthrough is a compatibility entrypoint, not a CrossJS-owned implementation of the Node subsystem.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3411,9 +3513,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/dgram.cjs"
+        "src/node/dgram.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/dgram.mjs"
       ],
-      "reviewedSourceBlobSha": "5f2bc98f12ee2c738726f029f7a9135d0d904171"
+      "reviewedSourceBlobSha": "5f2bc98f12ee2c738726f029f7a9135d0d904171",
+      "consumers": "Public package subpath ./node/dgram resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/dgram: require -> ./src/node/dgram.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:dgram. Browser/worker consumers route to an explicit unavailable UDP facade.",
+      "vendorProvenanceLicense": "CrossJS-authored dgram package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for dgram; the paired ESM file src/node/dgram.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/dgram.mjs",
@@ -3429,8 +3539,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node UDP datagram API; browser/worker consumers use an explicit unavailable facade.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3443,10 +3553,15 @@
       "sourceEvidence": [
         "src/node/dgram.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/dgram.cjs"
       ],
       "generatedSourceOutputRelationship": "Native host passthrough; no browser datagram provider is claimed.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/dgram resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/dgram: import -> ./src/node/dgram.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:dgram. Browser/worker consumers route to an explicit unavailable UDP facade.",
+      "vendorProvenanceLicense": "CrossJS-authored dgram package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/diagnostics-channel.cjs",
@@ -3721,8 +3836,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Directly re-exports node:dns as a Node network/OS provider capability.",
-      "confidence": "High; DNS resolution is host-specific and not a portable compatibility implementation.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3740,10 +3855,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/dns.cjs"
+        "src/node/dns.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/dns.mjs"
       ],
       "reviewedSourceBlobSha": "300e61c18d8188e1866d910d1c5adf43e0bf74cc",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public package subpath ./node/dns resolves this exact CommonJS require target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/dns: require -> ./src/node/dns.cjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:dns. Browser/worker consumers route to an explicit unavailable DNS facade.",
+      "vendorProvenanceLicense": "CrossJS-authored dns package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source for dns; the paired ESM file src/node/dns.mjs is separately maintained unless its own source explicitly declares a generator mapping."
     },
     {
       "path": "src/node/dns.mjs",
@@ -3759,8 +3882,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node DNS API; browser/worker consumers use an explicit unavailable facade.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -3773,10 +3896,15 @@
       "sourceEvidence": [
         "src/node/dns.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/dns.cjs"
       ],
       "generatedSourceOutputRelationship": "Native host passthrough; DNS resolution remains an OS/runtime provider.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/dns resolves this exact ESM import target under the Node/default condition. The root feature facade also composes registered Node features through the runtime registry where applicable; browser/worker conditions select separate browser-specific modules.",
+      "publicExposure": "Explicit package export ./node/dns: import -> ./src/node/dns.mjs. The same export entry has a separate browser condition for the corresponding -browser facade.",
+      "hostPlatform": "Node-only passthrough to native node:dns. Browser/worker consumers route to an explicit unavailable DNS facade.",
+      "vendorProvenanceLicense": "CrossJS-authored dns package facade/compatibility implementation under repository MIT license. The implementation delegates to the host Node built-in and does not copy or vendor the Node runtime implementation."
     },
     {
       "path": "src/node/domain-browser.cjs",
@@ -32119,9 +32247,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 613,
-      "remainingRuntimeModules": 380,
-      "newlyReconciledFamily": "all 47 native Canvas/WebRTC source modules, in addition to the previously reviewed JS/TS families",
+      "fullyReconciledRuntimeModules": 633,
+      "remainingRuntimeModules": 360,
+      "newlyReconciledFamily": "all browser Node facades, native Canvas/WebRTC sources and ten Node API CJS/ESM pairs",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -32502,8 +32630,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 613,
-      "remainingRuntimeModules": 380,
+      "fullyReconciledRuntimeModules": 633,
+      "remainingRuntimeModules": 360,
       "fields": [
         "consumers",
         "publicExposure",
@@ -32600,6 +32728,23 @@
       "webrtc": 15,
       "finding": "All native source modules are build/consumer/license reconciled. Canvas is a Node-API provider based on node-canvas 3.2.5 (MIT), with BMPParser separately Unlicensed; WebRTC is a Node-API v8 provider from webrtc-node/webrtc v1.1.0 (MPL-2.0) with eight target binaries and explicit runtime selection.",
       "limitations": "This is provenance/build/ownership evidence, not proof that all platform builds, native artifacts, runtime fallback paths or full API conformance pass."
+    },
+    "nodeCoreApiReview": {
+      "reviewed": 20,
+      "modules": [
+        "src/node/assert.{cjs,mjs}",
+        "src/node/async_hooks.{cjs,mjs}",
+        "src/node/buffer.{cjs,mjs}",
+        "src/node/child_process.{cjs,mjs}",
+        "src/node/cluster.{cjs,mjs}",
+        "src/node/console.{cjs,mjs}",
+        "src/node/constants.{cjs,mjs}",
+        "src/node/crypto.{cjs,mjs}",
+        "src/node/dgram.{cjs,mjs}",
+        "src/node/dns.{cjs,mjs}"
+      ],
+      "finding": "Ten Node API module pairs reviewed individually. Native passthroughs are separated from CrossJS-owned assert/Buffer compatibility implementations; browser conditional surfaces remain separately mapped and are not assumed to be equivalent.",
+      "limitations": "This closes consumer/exposure/host/provenance/source relationship metadata only. API-by-API parity, Node version matrix and behavioral edge cases remain open."
     }
   },
   "topDownBottomUpConflicts": [
