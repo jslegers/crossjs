@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:00:10.986Z",
+  "updated_at": "2027-01-02T07:00:13.590Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1555,6 +1555,41 @@
       "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T07:00:10.986Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263284710",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53263284710,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263284710",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "3f1602107b9865af8c76d8ba9d75af647b805c33",
+      "failed_jobs": [
+        "Browser API parity (webkit)",
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "Browser API parity (webkit)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955656"
+        },
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955709"
+        }
+      ],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955656",
+        "https://github.com/jslegers/crossjs/actions/runs/53263284710/job/164946955709"
+      ],
+      "recorded_at": "2027-01-02T07:00:13.590Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
