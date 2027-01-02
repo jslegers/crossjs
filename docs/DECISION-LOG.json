@@ -813,6 +813,52 @@
         "Fresh clone, fork or export recovery fails.",
         "Maintainers approve a revised storage or security model."
       ]
+    },
+    {
+      "id": "DEC-ARCH-003",
+      "title": "Detailed unified platform architecture review recommendation",
+      "status": "proposed",
+      "decision": "Agent review recommendation: approve docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md as a detailed architecture supplement to the already accepted DEC-ARCH-001 baseline, with conditions. This is not a maintainer decision and does not adopt the proposal. The existing normative core architecture remains authoritative until the maintainer records an explicit disposition.",
+      "motivation": "The proposal is coherent with the six-layer architecture already accepted by DEC-ARCH-001 and usefully integrates scientific computing, EARTH/geospatial, physics, foundation contracts, providers, interoperability and ecosystem profiles. Its architecture-level boundaries are compatible with the normative core, but several contract schemas, ownership details and conformance mechanisms remain provisional or incomplete.",
+      "alternatives": [
+        "Approve the detailed proposal as a normative supplement immediately",
+        "Approve with conditions while retaining the existing core as the normative baseline",
+        "Defer adoption until additional bottom-up and contract evidence is complete",
+        "Reject the proposal and retain only the current core architecture"
+      ],
+      "evidence": [
+        "Reviewed proposal at commit 1ab0f5ce113e959bc6cf8088bdf273b745c7a98b; Git blob 28f20e1bc0cb6c9ae9c831f7721f81a30fc6ced4",
+        "Normative core architecture docs/CORE-ARCHITECTURE.md (blob 465688a026eef9104ddd01bf3a252a6bf6baabb8)",
+        "Machine architecture conformance/core-architecture.json (blob 9d88fc20974e5afdd5991848ee78fcccb27c39f4), which already records the six layers and marks the detailed proposal proposed-not-yet-adopted",
+        "Accepted DEC-ARCH-001 already adopts the six-layer env/compat/foundation/domain/interoperability/ecosystems architecture and layerless shared root",
+        "Exact-tree report-only architecture audit run 53286486331/job 165021184250: 1062 source files, 997 classified, 0 unclassified, 0 upward dependency edges, 367 vendor-review files and 42 external package import edges",
+        "Module ownership inventory: 1017 runtime modules, 1017 assigned owners, 0 unresolved ownership entries, 8 top-down/bottom-up conflicts reconciled; deep evidence fields are populated but evidence strength and semantic reconciliation remain open",
+        "docs/FOUNDATION-CONTRACTS.md records a partial foundation migration slice, not complete foundation coverage",
+        "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md records implemented subsets and explicitly unimplemented interoperability/provider capabilities",
+        "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md and docs/EARTH-PORT-ARCHITECTURE.md retain draft/partial status and bounded 3D Tiles implementation gaps",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md remains a proposed first-draft contract and not a production validator or compatibility claim",
+        "Proposal section 15 explicitly leaves stable contract IDs, dtype registry, storage/resource interfaces, provider lifecycle, determinism/tolerance, format mappings, composition metadata, profile schema and evidence provenance unresolved"
+      ],
+      "consequences": [
+        "No change to normative authority, source ownership, public exports, production dependencies or implementation status follows from this recommendation.",
+        "The proposal's six-layer baseline is not a new decision: it is already adopted by DEC-ARCH-001; the new review concerns the proposal's additional cross-domain and contract-governance detail.",
+        "If the maintainer approves, reconcile machine-readable proposal status and agent-facing guidance to the exact approved proposal revision, then create separate post-approval work items for contract catalogue, profile schema, provider lifecycle and remaining cross-domain seams.",
+        "Keep unresolved items in section 15 explicitly provisional and evidence-backed; do not treat architectural adoption as implementation or conformance completion.",
+        "Retain the architecture migration plan as the authority for staged source migration and preserve the no-flag-day, no-automatic-relocation constraint."
+      ],
+      "revisit_when": [
+        "Maintainer records an explicit approve, approve-with-conditions, defer or reject disposition for the exact reviewed proposal revision",
+        "Bottom-up migration evidence materially changes ownership, dependency, provider or contract feasibility",
+        "A proposed condition or unresolved design item receives new source-backed contract and conformance evidence"
+      ],
+      "review": {
+        "proposalCommit": "1ab0f5ce113e959bc6cf8088bdf273b745c7a98b",
+        "proposalGitBlob": "28f20e1bc0cb6c9ae9c831f7721f81a30fc6ced4",
+        "recommendation": "approve-with-conditions",
+        "maintainerDisposition": "pending",
+        "reviewStatus": "complete-agent-review-awaiting-maintainer-disposition",
+        "postApprovalReconciliation": "not-authorized"
+      }
     }
   ]
 }
