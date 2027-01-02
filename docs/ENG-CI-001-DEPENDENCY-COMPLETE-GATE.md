@@ -201,3 +201,12 @@ The current shared development PR is #234. Full CI run 53269268410 on head 271c4
 2. The documentation job regenerated docs/API.md and detected that its root package export row no longer matched package.json. The generated row was synchronized with the canonical conditional export map. ENG-CI-001 scope now includes docs/API.md for this generated artifact correction.
 
 These changes are present in the shared branch, but the next exact-head full CI run must pass the package export tests and documentation job before they are considered verified. No changes were made to ARCH-MIG-005-owned test/node files.
+
+
+## Workflow churn and conditional-export handoff — 2027-01-02
+
+To prevent failure-queue bookkeeping from recursively starting broad validation runs, concurrency was changed to preserve active jobs in API accuracy, agent handoff, development lane, documentation governance, native canvas and project-history workflows. The CI, architecture-audit, failure-queue and root-TypeScript workflows already use non-cancelling concurrency. The CI, API accuracy, architecture-audit and development-lane workflows now ignore commits that only change conformance/ci/failure-queue.json; documentation governance excludes that path from its broader conformance JSON path filter. Source, package, registry and generated documentation changes still trigger their relevant gates.
+
+The API accuracy browser parity failure on run 53269465408 is isolated to browser-tests/api-export-parity.mjs:70, whose branch.target handling assumes a string target. That file is part of the active ARCH-MIG-005 file scope; its owner has independently recorded the required recursive conditional-target resolution as part of the provider/export parity integration slice. ENG-CI will not edit or take over that file. The root package export map has been reshaped to preserve string runtime import/require paths, and the generated docs/API.md root row has been synchronized. Run 53269465254's downstream test-run-ledger failure is explained by its failed documentation and Node jobs, not an independent ledger defect.
+
+Current exact-head full CI/API runs remain unqualified; queue state is 39 resolved, 168 duplicate and 2 open actionable failures. Keep both active failures open until descendant exact-head evidence passes.
