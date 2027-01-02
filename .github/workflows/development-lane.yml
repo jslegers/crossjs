@@ -85,7 +85,7 @@ jobs:
                 ...violations.map(message => `- ${message}`),
                 '',
                 `Use only ${expectedHead} for development and its single PR into main.`
-              ].join('\\n'));
+              ].join('\n'));
             } else {
               core.info(`Branch inventory valid: ${branches.length} branch(es), ${openPulls.length} open development PR(s).`);
             }
