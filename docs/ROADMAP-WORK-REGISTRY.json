@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:25:21.653Z",
+  "updated_at": "2027-01-02T00:25:27.783Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -535,7 +535,7 @@
           {
             "kind": "source",
             "path": "src/util/series.cjs",
-            "sha": "35f7c832d0bbca5f3d038e9b19b5a5f3d038e9b19b5a5f3d038e9b19"
+            "sha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490"
           },
           {
             "kind": "source",
@@ -557,6 +557,11 @@
               "test/util/ml-tensor.test.mjs",
               "test/util/ml-tensor-worker.test.mjs"
             ]
+          },
+          {
+            "kind": "design",
+            "path": "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+            "sha": "92a1a9e88ef618359f25057e3eb246db083a2609"
           }
         ],
         "next_steps": [
