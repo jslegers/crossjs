@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:18:23.199Z",
+  "updated_at": "2027-01-02T08:19:43.047Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7385,7 +7385,7 @@
     },
     {
       "id": "CI-FAIL-53269465254",
-      "status": "open",
+      "status": "resolved",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53269465254,
@@ -7444,7 +7444,70 @@
       ],
       "recorded_at": "2027-01-02T08:04:40.439Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass.\nCurrent PR head acc2e17f796d7094948bab6b54707ca51019bc96 has CI run 532702? action_required/no jobs; previous full CI run 53269268410 failed on the earlier package export shape. Root runtime target shape and generated docs/API row have since been corrected. Keep open until exact-current-head full CI and test-run-ledger evidence pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass.\nCurrent PR head acc2e17f796d7094948bab6b54707ca51019bc96 has CI run 532702? action_required/no jobs; previous full CI run 53269268410 failed on the earlier package export shape. Root runtime target shape and generated docs/API row have since been corrected. Keep open until exact-current-head full CI and test-run-ledger evidence pass. Resolved after the CI suite passed on exact validated head 501ef3b55a0d7e2c9303a0c8319ae781ba0de0b4 (run 53270429701): Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, runtime/provider jobs, docs and ledger all succeeded; dependency-complete gate reported OK and ledger artifact 18455066727 was published. API accuracy/browser parity also passed on that head (run 53270430972). Documentation architecture integrity, architecture layer audit and API accuracy passed on exact descendant head 980cea715f09b0539bf1c898e315840eb4db0ee0 (runs 53271174147, 53271174174, 53271174177). Later changes through current queue head are CI-queue bookkeeping only; no source or test files changed.",
+      "resolved_at": "2027-01-02T08:19:43.047Z",
+      "resolution_evidence": {
+        "validated_head_sha": "501ef3b55a0d7e2c9303a0c8319ae781ba0de0b4",
+        "run_id": 53270429701,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "jobs": [
+          164969704005,
+          164969703986,
+          164969991569,
+          164969991596,
+          164969991604,
+          164969991609,
+          164969991599,
+          164969991627,
+          164969991725,
+          164969991799,
+          164969991466,
+          164969991473,
+          164969991531,
+          164969991555,
+          164969991567,
+          164971145858,
+          164971282309
+        ],
+        "ledger_artifact_id": 18455066727,
+        "dependency_gate": "OK",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53270429701"
+      },
+      "supplemental_evidence": [
+        {
+          "validated_head_sha": "501ef3b55a0d7e2c9303a0c8319ae781ba0de0b4",
+          "run_id": 53270430972,
+          "conclusion": "success",
+          "jobs": [
+            164969608840,
+            164969609002,
+            164969609020,
+            164969609109
+          ],
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53270430972"
+        },
+        {
+          "validated_head_sha": "980cea715f09b0539bf1c898e315840eb4db0ee0",
+          "run_id": 53271174147,
+          "conclusion": "success",
+          "job_id": 164971922782,
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53271174147"
+        },
+        {
+          "validated_head_sha": "980cea715f09b0539bf1c898e315840eb4db0ee0",
+          "run_id": 53271174174,
+          "conclusion": "success",
+          "job_id": 164971922549,
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53271174174"
+        },
+        {
+          "validated_head_sha": "980cea715f09b0539bf1c898e315840eb4db0ee0",
+          "run_id": 53271174177,
+          "conclusion": "success",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53271174177"
+        }
+      ]
     },
     {
       "id": "CI-FAIL-53269888008",
@@ -7888,7 +7951,7 @@
     },
     {
       "id": "CI-FAIL-53270980754",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270980754,
@@ -7902,11 +7965,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:16:02.246Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: workflow run cancelled before producing validation jobs; cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "488c016b3ec625f5b0f5dc525e1870d976d241ef",
+      "classified_at": "2027-01-02T08:19:43.047Z"
     },
     {
       "id": "CI-FAIL-53271001153",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53271001153,
@@ -7920,11 +7986,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:16:40.470Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: workflow run cancelled before producing validation jobs; cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "488c016b3ec625f5b0f5dc525e1870d976d241ef",
+      "classified_at": "2027-01-02T08:19:43.047Z"
     },
     {
       "id": "CI-FAIL-53271068341",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53271068341,
@@ -7938,7 +8007,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:18:23.199Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: workflow run cancelled before producing validation jobs; cancellation is not a pass and is not an actionable test failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "488c016b3ec625f5b0f5dc525e1870d976d241ef",
+      "classified_at": "2027-01-02T08:19:43.047Z"
     }
   ]
 }
