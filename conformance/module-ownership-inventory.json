@@ -20630,8 +20630,8 @@
     },
     {
       "path": "src/util/random-browser.mjs",
-      "blobSha": "8f4fa445f0d5789bf65f44fde912745c8b5a9aed",
-      "bytes": 756,
+      "blobSha": "719cbbf73e8c119ed37d2a704eb56d48724d6710",
+      "bytes": 791,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -20652,7 +20652,7 @@
         "package.json",
         "test/util/random.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained browser facade; imports shared random algorithm and util.crypto provider, with no Node crypto dependency.",
+      "generatedSourceOutputRelationship": "Hand-maintained browser facade; imports the shared random default export inside its module wrapper to avoid top-level binding collisions, and imports util.crypto for secure Web Crypto.",
       "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries.",
       "consumers": "Public ./util/random browser/default ESM condition and browser utility aggregate.",
       "publicExposure": "Explicit package export ./util/random: browser/default import -> ./src/util/random-browser.mjs; Node require/import select separate targets.",
@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Pending exact-head generator, random regression and architecture dependency checks; internal shared modules intentionally have no @publicApi tag or direct package export."
+      "validation": "Initial exact-head documentation test exposed a browser ESM top-level binding collision after importing shared names. Fixed by consuming the shared default export inside the wrapper; rerun generator, random regression and architecture checks."
     }
   ]
 }
