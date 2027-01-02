@@ -359,12 +359,6 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       license: record.license,
       upstream: record.upstream,
       upstreamCommit: record.upstreamCommit || null,
-      tag: record.tag || null,
-      sourceFile: record.sourceFile || null,
-      sourceBlobSha: record.sourceBlobSha || null,
-      licenseFile: record.licenseFile || null,
-      packageLicense: record.packageLicense || null,
-      binaryLicense: record.binaryLicense || null,
       status: record.status,
       usedBy: record.usedBy || [],
       notes: record.notes
