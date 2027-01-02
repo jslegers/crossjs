@@ -97,3 +97,23 @@ test('subtree external buffer fetch honors cancellation', async () => {
     fetch: async () => { controller.abort(); throw new Error('aborted'); }
   }), error => error.code === 'EARTH_CANCELLED');
 });
+
+test('subtree parser rejects available children without parents and content on unavailable tiles', async () => {
+  const bytes = new Uint8Array([0b00000010, 0, 0, 0, 0, 0, 0, 0]);
+  const fetch = async () => response(bytes);
+  await assert.rejects(parseOgcSubtree(JSON.stringify({
+    buffers: [{ uri: 'tiles.bin', byteLength: 8 }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
+    tileAvailability: { bitstream: 0 },
+    childSubtreeAvailability: { constant: 0 }
+  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 0, fetch }),
+  error => error.code === 'EARTH_3DTILES_INVALID_TILE_AVAILABILITY_HIERARCHY');
+  await assert.rejects(parseOgcSubtree(JSON.stringify({
+    buffers: [{ uri: 'tiles.bin', byteLength: 8 }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
+    tileAvailability: { constant: 1 },
+    contentAvailability: [{ constant: 1 }],
+    childSubtreeAvailability: { constant: 0 }
+  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1, fetch }),
+  error => error.code === 'EARTH_3DTILES_INVALID_CONTENT_AVAILABILITY_HIERARCHY');
+});
