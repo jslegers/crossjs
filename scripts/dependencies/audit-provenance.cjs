@@ -131,10 +131,11 @@ function buildNativeProviderInventory(root, vendorPackages) {
       abi: webrtc.abi || 'Node-API v8 (encoded in each asset filename)',
       targets: webrtc.assets.map(asset => asset.target),
       assets: webrtc.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      runtimeRequirements: webrtc.runtimeRequirements || null,
       metadataGaps: [
         ...(!webrtc.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!webrtcRecord?.license ? ['license'] : []),
-        'platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'
+        'platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited'
       ],
       integrity: 'Compressed release archive size/SHA-256 verified before extracting the native addon.'
     },
@@ -157,12 +158,13 @@ function buildNativeProviderInventory(root, vendorPackages) {
       abi: dawn.abi || null,
       targets: dawn.assets.map(asset => asset.target),
       assets: dawn.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      runtimeRequirements: dawn.runtimeRequirements || null,
       metadataGaps: [
         ...(!dawn.upstreamCommit && !dawnRecord?.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!dawnRecord?.license ? ['license'] : []),
         ...(!dawn.abi ? ['abi'] : []),
         ...(dawnRecord?.licenseNote ? ['node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately'] : []),
-        'platform runtime and driver requirements are documented outside the binary manifest'
+        'platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited'
       ],
       integrity: 'Native binary size/SHA-256 verified before atomic placement.'
     },
@@ -298,6 +300,30 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     .sort((a, b) => a.name.localeCompare(b.name));
   const vendorAllowlisted = (packageJson.files || []).some(entry => entry === 'vendor' || entry === 'vendor/');
   const structuralErrors = [];
+  for (const [manifestPath, manifest, providerId] of [
+    ['binaries/webrtc/manifest.json', readJson(root, 'binaries/webrtc/manifest.json'), 'webrtc-node'],
+    ['binaries/webgpu/manifest.json', readJson(root, 'binaries/webgpu/manifest.json'), 'webgpu-dawn']
+  ]) {
+    const requirements = manifest.runtimeRequirements;
+    if (!requirements || typeof requirements !== 'object' || Array.isArray(requirements)) {
+      structuralErrors.push(manifestPath + ' runtimeRequirements must be an object');
+      continue;
+    }
+    if (!Array.isArray(requirements.platforms) ||
+        requirements.platforms.length !== manifest.assets.length ||
+        requirements.platforms.some((item, index) => item.target !== manifest.assets[index].target)) {
+      structuralErrors.push(manifestPath + ' runtimeRequirements.platforms must map one-to-one to asset targets');
+    }
+    if (!requirements.sharedLibraryClosure ||
+        !['not-audited', 'audited'].includes(requirements.sharedLibraryClosure.status) ||
+        !Array.isArray(requirements.sharedLibraryClosure.evidence)) {
+      structuralErrors.push(manifestPath + ' sharedLibraryClosure must have an explicit audit status and evidence array');
+    }
+    const provider = nativeProviders.find(item => item.id === providerId);
+    if (!provider || provider.runtimeRequirements !== requirements) {
+      structuralErrors.push(manifestPath + ' runtime requirements were not propagated into the provider inventory');
+    }
+  }
   for (const [index, record] of packages.entries()) {
     for (const field of ['name', 'version', 'license', 'upstream', 'status', 'notes']) {
       if (typeof record[field] !== 'string' || record[field].trim() === '') {
