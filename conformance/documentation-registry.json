@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:05:00Z",
+  "updated_at": "2027-01-02T07:12:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -947,6 +947,30 @@
       ],
       "status": "machine_source_with_manual_narrative",
       "update_trigger": "Update when TS-022 source-to-declaration mappings, runtime observations, dispositions or verification evidence change."
+    },
+    {
+      "id": "DOC-RESEARCH-AUDIT-001",
+      "title": "Durable research, audit and multi-agent operating records",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md"
+      ],
+      "output_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation registry and inventory validation",
+        "Review each audit's evidence, scope, date, limitations and follow-up references when updated"
+      ],
+      "update_trigger": "Update when research/audit evidence, operating policy, concurrency or isolation decisions, portability findings, or follow-up status changes."
     }
   ],
   "known_gaps": [
