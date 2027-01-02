@@ -8,10 +8,10 @@
 
 The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46afe0112c361a` (root tree `4fbc858df380a5df947fd852048ba548bea101ad`).
 
-- 1,237 tracked files under `src/`.
-- 999 runtime modules: 952 JS/TS and 47 native source/header files.
+- 1,239 tracked files under `src/`.
+- 1,001 runtime modules: 954 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 938 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
+- 940 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
@@ -19,8 +19,8 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 | Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
 |---|---:|---|---|
 | `shared` | 241 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
-| `env` (L0) | 236 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
-| `compat` (L1) | 247 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
+| `env` (L0) | 238 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
+| `compat` (L1) | 249 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
 | `interoperability` (L4) | 252 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
@@ -57,7 +57,7 @@ Forty modules have multiple target layers because their current files combine fa
 - Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.
 - Shared deterministic random behavior plus env secure entropy: `src/util/random.cjs` and generated ESM companion.
 
-Twenty runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js`, `src/web/cjs/browser-apis.cjs`, `src/util/runtime/compression.{cjs,mjs}`, `src/util/runtime/feature-loader.mjs`, `src/util/runtime/index.{cjs,mjs}`, and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 999 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
+Twenty runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js`, `src/web/cjs/browser-apis.cjs`, `src/util/runtime/compression.{cjs,mjs}`, `src/util/runtime/feature-loader.mjs`, `src/util/runtime/index.{cjs,mjs}`, and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 1,001 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
 
 The root composition file stays layerless and coordinates public installation/composition only. Generated outputs inherit the semantic owner of their source and are not separate implementations. Build/test metadata is supporting orchestration, not a runtime layer.
 
