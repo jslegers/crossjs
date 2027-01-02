@@ -124,3 +124,16 @@ The tests use disposable local Git repositories and exercise creation, hash vali
 Two contributors can start from the same shared development head and independently create uniquely named capsules. Their commits may diverge; only the first normal push can fast-forward. The other publisher fetches the new shared head, rebases its publication commit, verifies both retained capsules, and retries a normal push. The repository test `two concurrent publishers retry a rejected shared-branch push without losing either capsule` exercises this exact protocol with two clones and a disposable bare remote. A separate append-only test proves an existing capsule cannot be replaced by reusing its ID and that a correction with a new ID leaves the original bytes intact.
 
 Retention is deliberately conservative: committed capsules remain in Git history; there is no automated pruning. This is an append-only application protocol, not cryptographic or server-enforced immutability. Git administrators with history-rewrite or repository deletion privileges can still remove history; independent backup remains a separate disaster-recovery control.
+
+
+### Repository-size measurement
+
+The focused workflow run [53267270739](https://github.com/jslegers/crossjs/actions/runs/53267270739), at workflow head `1dac0a58250cac3fc3a5b14bbf58f64b761f36bd`, measured a representative PR-sized handoff from base `c7bd18758791fa5da792b4658f3b48fae2fd4f63` to checked-out head `16457b1393e88b27c17838be8c5238f983a73ee3`:
+
+| Measurement | Result |
+|---|---:|
+| Git bundle | 12,328,278 bytes |
+| Capsule directory (bundle + manifest) | 12,329,994 bytes |
+| Staged Git object-store growth | 12,046,336 bytes |
+
+The GitHub repository size reported during the same audit was 16,564 KB. The measured capsule is therefore a substantial fraction of the current repository footprint (roughly three quarters by these approximate size measures). This confirms that self-contained bundles provide strong recovery portability at a significant repository-growth cost. The benchmark is one representative shared-branch PR range, not a statistical distribution or a ten-contributor production pilot. Do not describe the format as storage-efficient or production-qualified. A future design review may compare a prerequisite-based bundle (assuming a clean CrossJS clone contains the declared base) with the current fully self-contained bundle; that would change the recovery contract and requires explicit maintainer acceptance before adoption.
