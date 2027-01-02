@@ -685,7 +685,9 @@
       "earthContracts": [
         "ecosystem-interoperability-contracts",
         "scene-terrain-contracts",
-        "ogc-3d-tiles-metadata-contracts"
+        "ogc-3d-tiles-metadata-contracts",
+        "scene-tile-transform-contracts",
+        "implicit-tiling-contracts"
       ],
       "semantics": [
         {
