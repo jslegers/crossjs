@@ -8,7 +8,7 @@ The purpose is to keep integration centralized, make the complete in-flight chan
 
 ### Branch roles
 
-- **`main` — production source of truth.** It contains the production-ready codebase. Changes reach `main` only through the agreed review and merge process, except for the narrowly defined emergency procedure below.
+- **`main` — production source of truth.** It contains the production-ready codebase. Changes reach `main` only through a human-approved development PR after all required validation gates pass. Direct edits and pushes to `main` are prohibited for AI agents and must be avoided by human contributors.
 - **One shared development branch — integration lane.** All normal development is committed to the same shared branch. The current branch is identified in the active development PR. Do not create a separate branch for an individual feature, fix, audit, test suite, or documentation task.
 - **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single place for review discussion, CI results, validation evidence, and the complete proposed change set. Do not open parallel development PRs.
 
@@ -29,6 +29,10 @@ Deterministic CI remains the automated verification gate. Copilot-dependent AI r
 ### Draft-first design and decision records
 
 Prefer a useful working draft and incremental evidence-driven refinement over speculative pre-design. Maintain explicit observable contracts and safety boundaries, but allow implementation and tests to change provisional assumptions. Consequential decisions must be logged in docs/DECISION-LOG.md and docs/DECISION-LOG.json with stable IDs, motivation, alternatives, evidence, status and revisit conditions. See docs/STRATEGY-EXECUTION-PROTOCOL.md.
+
+### Mandatory document–implement–validate–promote sequence
+
+Every change must be documented first on the shared development branch, implemented there, and fully validated there before promotion. The development branch must be checked against `main` before work and before merge; if it is behind, synchronize it through the development PR workflow and rerun affected checks. No AI agent or automation may write to `main`, and human contributors must not make direct edits or pushes to `main`. The complete requirements and enforcement contract is in [`docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md`](docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md).
 
 ### Day-to-day workflow
 
@@ -51,7 +55,7 @@ Contributors who cannot push to the shared branch should submit patches or coord
 
 Do not use `main` as a parallel development lane. Routine production changes must enter through the shared development PR.
 
-A narrowly scoped direct production hotfix is permitted only when waiting for the normal development PR would create an unacceptable production, security, or data-loss risk. The maintainer must document why the exception was necessary, validate the hotfix, and immediately bring the resulting `main` commit into the shared development branch. The exception must not become a second ongoing development lane or a reason to maintain another open development PR.
+There is no direct-to-`main` hotfix exception. Urgent work must still be documented, implemented, and validated on the shared development branch, then promoted through the development PR using an expedited human review when warranted.
 
 ### After a development PR is merged
 
