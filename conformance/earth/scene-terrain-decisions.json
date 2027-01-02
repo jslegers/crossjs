@@ -97,6 +97,31 @@
       "id": "EARTH-SCENE-012",
       "decision": "Read packed availability bits least-significant-bit first and retain an explicit bit offset and bit length in the neutral availability descriptor.",
       "rationale": "The OGC 3D Metadata boolean encoding defines bit i using byte floor(i/8) and bit i mod 8. Explicit ranges make shared buffer views and partial bitstreams safe to inspect."
+    },
+    {
+      "id": "EARTH-SCENE-013",
+      "decision": "Parse OGC subtree JSON and binary containers behind an injected resource boundary, with external buffer URIs resolved relative to the subtree resource.",
+      "rationale": "Subtree JSON buffer URIs are relative to the subtree file, while binary subtrees embed the first buffer after a fixed little-endian header. Keeping transport injected preserves host portability and makes fixtures deterministic."
+    },
+    {
+      "id": "EARTH-SCENE-014",
+      "decision": "Connect tile, content and child-subtree availability to implicit getTile/getChildren/getContent operations, and require an explicit tile-descriptor factory for spatial bounds and geometric semantics.",
+      "rationale": "Availability determines which implicit nodes and resources exist, but address subdivision alone cannot derive CRS-aware bounds or source-specific geometric error. The source delegates those semantics rather than guessing."
+    },
+    {
+      "id": "EARTH-SCENE-015",
+      "decision": "Preserve viewer request volumes separately from tile bounds and evaluate camera containment through an injected CRS-aware predicate.",
+      "rationale": "Viewer request volumes are request gates, not visibility bounds. A host-specific point-in-volume predicate avoids assuming camera CRS, coordinate frame or a geometry backend."
+    },
+    {
+      "id": "EARTH-SCENE-016",
+      "decision": "Preserve metadata entities and property-table references as neutral metadata descriptors; namespace feature IDs by content and feature-ID-set identity.",
+      "rationale": "Metadata may be associated with tileset, tiles, groups, contents and features. Retaining class/property payloads and table references avoids loss while binary table decoding and content-format feature extraction evolve independently."
+    },
+    {
+      "id": "EARTH-SCENE-017",
+      "decision": "Validate subtree availability bit lengths, available counts, parent-child consistency and content-to-tile availability before exposing traversal results.",
+      "rationale": "Malformed sparse availability must not create unreachable child tiles or content references. Early validation keeps traversal deterministic and prevents invalid data from leaking into renderer scheduling."
     }
   ],
   "artifacts": {
