@@ -238,7 +238,7 @@ function createOgc3DTilesAdapter(options = {}) {
       if (!isRecord(implicit) ||
           !['QUADTREE', 'OCTREE'].includes(implicit.subdivisionScheme) ||
           !Number.isInteger(implicit.subtreeLevels) || implicit.subtreeLevels < 1 ||
-          !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < implicit.subtreeLevels ||
+          !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < 1 ||
           !isRecord(implicit.subtrees) ||
           typeof implicit.subtrees.uri !== 'string' || implicit.subtrees.uri.length === 0) {
         fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, availableLevels >= subtreeLevels > 0 and a subtree URI template.', { tileId });
