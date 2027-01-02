@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 248,
-  "owned_count": 233,
+  "candidate_count": 249,
+  "owned_count": 234,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -1023,6 +1023,13 @@
       "owners": [
         "DOC-ECO-CONTRACT-001",
         "DOC-MIGRATION-STATUS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md",
+      "owners": [
+        "DOC-ECO-CONTRACT-001"
       ],
       "disposition": "owned"
     },
