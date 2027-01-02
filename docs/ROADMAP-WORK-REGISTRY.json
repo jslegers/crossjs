@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:21:00Z",
+  "updated_at": "2027-01-02T02:25:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1495,7 +1495,7 @@
       "id": "ARCH-MIG-003",
       "title": "Audit JavaScript internalization and non-JavaScript providers",
       "priority": "P0",
-      "status": "completed",
+      "status": "done",
       "depends_on": [
         "ARCH-MIG-001",
         "GRAPH-001"
@@ -1598,7 +1598,7 @@
         }
       ],
       "owner": "ChatGPT",
-      "updated_at": "2027-01-02T02:21:00Z",
+      "updated_at": "2027-01-02T02:25:00Z",
       "verification": "Main baseline ea16f9c6043ff48ef4dac3dd659a987bce256f6e: CI 53234129241 passed including vendor/native-provider job 164854017983 (native Canvas build, Cairo/software conformance, generated prerequisites and 9 provenance tests); Node 18/20/22/24, Chromium/Firefox/WebKit/Edge, worker/runtime, Arrow/PyArrow/Transformers jobs and report ledger passed. API accuracy 53234129273, documentation integrity 53234129162 and project-history docs 53234129136 passed. Previous exact-head Node 22 packaging run 53233713380 verified lifecycle-aware npm pack, provider tarball/hashes and clean consumer require. Canvas qualification is recorded only for Linux x64 glibc Ubuntu 24.04 / Node 22.23.5. Seven remaining metadata gaps are bounded non-claims (WebRTC runtime closure; Dawn ABI/driver/revision/license discrepancy; Canvas other platforms/minimum libraries/linkage/N-API)."
     },
     {
