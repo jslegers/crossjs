@@ -135,7 +135,7 @@ jobs:
               const { data: blob } = await github.rest.git.createBlob({
                 owner,
                 repo,
-                content: JSON.stringify(queue, null, 2) + '\\n',
+                content: JSON.stringify(queue, null, 2) + '\n',
                 encoding: 'utf-8'
               });
               const { data: tree } = await github.rest.git.createTree({
@@ -177,5 +177,5 @@ jobs:
 
             await core.summary
               .addHeading(`CI failure recorded: ${entryId}`)
-              .addRaw(`Workflow: ${run.name} (${run.conclusion})\\n\\nRun: ${runUrl}\\n\\nHead: ${run.head_sha}\\n\\nQueue commit: ${committed.sha}\\n\\nFailed jobs: ${failedJobs.map(job => job.name).join(', ') || 'No job-level failure listed'}`)
+              .addRaw(`Workflow: ${run.name} (${run.conclusion})\n\nRun: ${runUrl}\n\nHead: ${run.head_sha}\n\nQueue commit: ${committed.sha}\n\nFailed jobs: ${failedJobs.map(job => job.name).join(', ') || 'No job-level failure listed'}`)
               .write();
