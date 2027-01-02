@@ -79,14 +79,18 @@ test('implicit source returns absent tiles and content without issuing payload r
     createTileDescriptor: address => ({ id: String(address.level), contents: [] }),
     fetch: async url => {
       requests.push(url);
+      if (url.endsWith('/tiles.bin')) return binaryResponse(new Uint8Array([1, 0, 0, 0, 0, 0, 0, 0]));
       return jsonResponse({
-        tileAvailability: { constant: 0 },
+        buffers: [{ uri: 'tiles.bin', byteLength: 8 }],
+        bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
+        tileAvailability: { bitstream: 0 },
         childSubtreeAvailability: { constant: 0 }
       });
     }
   });
-  assert.equal(await source.getTile({ subdivisionScheme: 'quadtree', level: 0, x: 0, y: 0 }), undefined);
-  assert.equal(requests.length, 1);
+  assert.ok(await source.getTile({ subdivisionScheme: 'quadtree', level: 0, x: 0, y: 0 }));
+  assert.equal(await source.getTile({ subdivisionScheme: 'quadtree', level: 1, x: 1, y: 1 }), undefined);
+  assert.equal(requests.length, 2);
 });
 
 test('implicit source enforces available level limit and cancellation', async () => {
