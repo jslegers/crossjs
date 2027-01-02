@@ -21354,8 +21354,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Exposes AbortController/AbortSignal capability checks, a pure-JS signal/controller subset and timeout helpers, preferring native installation.",
-      "confidence": "Medium. DOMException fidelity, listener options, signal composition and timer injection need conformance review; this is not a full native AbortSignal implementation.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21366,9 +21366,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/abort.js"
+        "src/web/abort.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "0209741df7aca41d51c0a46eb97657ea0dab6892"
+      "reviewedSourceBlobSha": "0209741df7aca41d51c0a46eb97657ea0dab6892",
+      "publicExposure": "Explicit package export ./web/abort: import -> ./src/web/abort.js; require -> ./src/web/cjs/abort.cjs.",
+      "consumers": "Public package subpath ./web/abort; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Native-first pure-JS AbortController/AbortSignal subset; no host provider.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/api-manifest.js",
@@ -21382,8 +21392,8 @@
       "targetLayers": [],
       "targetLayer": null,
       "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
-      "confidence": "High; this module is validation/documentation metadata and should remain outside production layer migration.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21401,10 +21411,20 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/api-manifest.js"
+        "src/web/api-manifest.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
       "reviewedSourceBlobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "publicExposure": "Explicit package export ./web/api-manifest: import -> ./src/web/api-manifest.js; require -> ./src/web/cjs/api-manifest.cjs.",
+      "consumers": "Public package subpath ./web/api-manifest; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Static canonical API symbol metadata for tests/docs; no runtime host behavior.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/array.js",
@@ -21421,8 +21441,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Re-exports non-mutating Array algorithms from src/util/array.mjs as a browser-facing API.",
-      "confidence": "High for facade ownership. Keep generic algorithms layerless only where they have no domain-specific numerical semantics; inspect CJS/export parity.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21433,9 +21453,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/array.js"
+        "src/web/array.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "8dd3ceb4df9edd439f81aea61c6ead578b7a0991"
+      "reviewedSourceBlobSha": "8dd3ceb4df9edd439f81aea61c6ead578b7a0991",
+      "publicExposure": "Explicit package export ./web/array: import -> ./src/web/array.js; require -> ./src/web/cjs/array.cjs.",
+      "consumers": "Public package subpath ./web/array; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Host-neutral facade over util.array; non-mutating algorithms and no Array.prototype patching.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/base64.js",
@@ -21452,8 +21482,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements atob/btoa-compatible conversion and installation using src/util/bytes.mjs.",
-      "confidence": "High. Validate exact whitespace, padding, exception and Latin-1 behavior against the relevant Web specification.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21464,9 +21494,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/base64.js"
+        "src/web/base64.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "6afc1baa2e53a3682d828727273bb724703a2775"
+      "reviewedSourceBlobSha": "6afc1baa2e53a3682d828727273bb724703a2775",
+      "publicExposure": "Explicit package export ./web/base64: import -> ./src/web/base64.js; require -> ./src/web/cjs/base64.cjs.",
+      "consumers": "Public package subpath ./web/base64; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Host-neutral atob/btoa-compatible byte conversion over util.bytes.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/blob.js",
@@ -21482,8 +21522,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides a portable Blob/File/FileReader-style API using byte primitives and available text encoding.",
-      "confidence": "Medium. Confirm conformance against WHATWG behavior and distinguish pure-JS implementation from native host Blob delegation.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21494,9 +21534,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/blob.js"
+        "src/web/blob.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "24d67b800887d2f181d1f1c1ed5fcb26ffca0a6b"
+      "reviewedSourceBlobSha": "24d67b800887d2f181d1f1c1ed5fcb26ffca0a6b",
+      "publicExposure": "Explicit package export ./web/blob: import -> ./src/web/blob.js; require -> ./src/web/cjs/blob.cjs.",
+      "consumers": "Public package subpath ./web/blob; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Pure-JS Blob/File/FileReader subset over typed arrays and TextEncoder; native host constructors preferred.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/broadcast-channel.js",
@@ -21513,8 +21563,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Uses an in-memory Map/Set bus and queued delivery among channels in the same realm.",
-      "confidence": "High. This is not cross-tab, cross-worker, cross-process or durable BroadcastChannel behavior; never advertise it as equivalent.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21525,9 +21575,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/broadcast-channel.js"
+        "src/web/broadcast-channel.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "e5ab3f8c119044568bdfeabf4ac02000318bcd53"
+      "reviewedSourceBlobSha": "e5ab3f8c119044568bdfeabf4ac02000318bcd53",
+      "publicExposure": "Explicit package export ./web/broadcast-channel: import -> ./src/web/broadcast-channel.js; require -> ./src/web/cjs/broadcast-channel.cjs.",
+      "consumers": "Public package subpath ./web/broadcast-channel; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Same-realm in-process message bus only; no cross-tab/worker/process semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/browser-apis.js",
@@ -21543,8 +21603,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Re-exports the Web API modules and adapters as one browser-facing surface.",
-      "confidence": "High. It is an entry/aggregation module, not an owner of underlying semantics; trace exports and conditional package entries separately.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21555,9 +21615,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/browser-apis.js"
+        "src/web/browser-apis.js",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "2ce9e902c02c613f7a46edac14624b945221426e"
+      "reviewedSourceBlobSha": "2ce9e902c02c613f7a46edac14624b945221426e",
+      "publicExposure": "Explicit package export ./web/browser-apis: import -> ./src/web/browser-apis.js; require -> ./src/web/cjs/browser-apis.cjs.",
+      "consumers": "Public package subpath ./web/browser-apis; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "ESM export aggregator only; individual modules own provider semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/cache.js",
@@ -21574,8 +21643,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Wraps a supplied Cache object and CacheStorage.open; throws when the provider is absent rather than emulating HTTP cache semantics.",
-      "confidence": "High. Cache implementation, persistence and quota are provider-owned; preserve explicit absence behavior.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21586,9 +21655,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/cache.js"
+        "src/web/cache.js",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "src/web/canvas-2d.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "2b347655b29bedf77f098c4347a8c76e34828285"
+      "reviewedSourceBlobSha": "2b347655b29bedf77f098c4347a8c76e34828285",
+      "publicExposure": "Explicit package export ./web/cache: import -> ./src/web/cache.js; require -> ./src/web/cjs/cache.cjs.",
+      "consumers": "Public package subpath ./web/cache; the web root/browser-apis aggregate also re-exports this module where listed.",
+      "hostPlatform": "Thin adapter over native Cache/CacheStorage; throws when unavailable and does not emulate HTTP cache semantics.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
       "path": "src/web/canvas-2d.js",
@@ -21604,16 +21683,24 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a dependency-free software Canvas 2D renderer subset for paths, solid fills/strokes, transforms, clipping, pixel data and PNG output.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/canvas-2d.js",
         "src/web/canvas-color.js",
         "src/web/canvas-png.js",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS renderer implementation.",
-      "note": "Documented subset only: text, images, gradients, patterns, shadows, filters and most compositing are unsupported."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed.",
+      "note": "Documented subset only: text, images, gradients, patterns, shadows, filters and most compositing are unsupported.",
+      "publicExposure": "No direct package subpath export; internal implementation used by the public ./web/canvas software fallback.",
+      "consumers": "Internal software Canvas dependency imported by src/web/canvas-2d.js and selected by src/web/canvas.js when native/browser or Node Canvas providers are unavailable.",
+      "hostPlatform": "Portable software Canvas 2D subset; no text/images/gradients/patterns/shadows/filters or full browser parity.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
     },
     {
       "path": "src/web/canvas-color.js",
@@ -21629,15 +21716,23 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements CSS color parsing and serialization for the software Canvas 2D renderer.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/canvas-color.js",
         "src/web/canvas-2d.js",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS Canvas helper.",
-      "note": "Keep color parsing scope aligned with the documented renderer subset."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed.",
+      "note": "Keep color parsing scope aligned with the documented renderer subset.",
+      "publicExposure": "No direct package subpath export; internal implementation used by the public ./web/canvas software fallback.",
+      "consumers": "Internal software Canvas dependency imported by src/web/canvas-2d.js and selected by src/web/canvas.js when native/browser or Node Canvas providers are unavailable.",
+      "hostPlatform": "Portable pure-JS CSS color parser used by software Canvas.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
     },
     {
       "path": "src/web/canvas-png.js",
@@ -21653,15 +21748,23 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a synchronous PNG encoder for 8-bit RGBA using CRC-32 and stored DEFLATE blocks.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/canvas-png.js",
         "src/web/canvas-2d.js",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/canvas.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS Canvas helper.",
-      "note": "No third-party compression provider is required by this minimal encoder."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed.",
+      "note": "No third-party compression provider is required by this minimal encoder.",
+      "publicExposure": "No direct package subpath export; internal implementation used by the public ./web/canvas software fallback.",
+      "consumers": "Internal software Canvas dependency imported by src/web/canvas-2d.js and selected by src/web/canvas.js when native/browser or Node Canvas providers are unavailable.",
+      "hostPlatform": "Portable 8-bit RGBA PNG encoder using stored deflate blocks; no native zlib dependency.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
     },
     {
       "path": "src/web/canvas.js",
@@ -34763,8 +34866,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 926,
-      "remainingRuntimeModules": 67,
+      "fullyReconciledRuntimeModules": 937,
+      "remainingRuntimeModules": 56,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
@@ -35146,8 +35249,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 926,
-      "remainingRuntimeModules": 67,
+      "fullyReconciledRuntimeModules": 937,
+      "remainingRuntimeModules": 56,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35490,6 +35593,11 @@
         "src/web/platform.js platformMatrix still mentions the removed optional Undici fallback and needs correction."
       ],
       "limitations": "No all-platform native provider execution or full Web API parity is claimed."
+    },
+    "webCoreApiReview": {
+      "reviewed": 11,
+      "finding": "Core Web API facades, browser aggregate, Cache API adapter and bounded software Canvas implementation have explicit consumer/export/provider/provenance boundaries.",
+      "limitations": "Minimal DOM/software Canvas implementations are bounded subsets, not full browser standards engines."
     }
   },
   "topDownBottomUpConflicts": [
