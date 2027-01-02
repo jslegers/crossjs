@@ -136,6 +136,8 @@ Every switch and skipped candidate must include a concrete reason and be persist
 
 **Regression enforcement:** `test/scripts/agent-autonomy-policy.test.cjs` asserts the machine-readable no-idle gate, autonomous work-selection rules, and the matching `AGENTS.md` and policy-document requirements. The full per-Node coverage runner discovers every `*.test.cjs`/`*.test.mjs` file under `test/`, so this policy regression runs on each supported Node.js matrix job.
 
+**Observed validation:** CI run [53287866810](https://github.com/jslegers/crossjs/actions/runs/53287866810) executed all three policy assertions successfully on Node.js 18, 20, 22 and 24. That enclosing run was not green: the independent release-status and vendor package-provenance checks failed, so this evidence validates the no-idle policy regression only, not the complete CI workflow.
+
 ## Autonomous execution-order continuation (mandatory)
 
 The roadmap registry's recommended priority order is authoritative. A blocked or completed assignment is not a reason to idle while another safe item can proceed.
