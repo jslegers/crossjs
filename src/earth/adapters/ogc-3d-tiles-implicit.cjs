@@ -68,7 +68,7 @@ function mortonIndex(address) {
 }
 function getOgcImplicitTileAvailabilityIndex(address, subtreeLevels) {
   validateAddress(address);
-  if (!Number.isInteger(subtreeLevels) || subtreeLevels < 1 || address.level >= subtreeLevels) {
+  if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1 || subtreeLevels > 52 || address.level >= subtreeLevels) {
     fail('EARTH_3DTILES_INVALID_SUBTREE_LEVEL', 'Tile level must be within a positive subtreeLevels range.');
   }
   const n = address.subdivisionScheme === 'quadtree' ? 4n : 8n;
@@ -80,7 +80,7 @@ function getOgcImplicitTileAvailabilityIndex(address, subtreeLevels) {
 }
 function getOgcChildSubtreeAvailabilityIndex(address, subtreeLevels) {
   validateAddress(address);
-  if (!Number.isInteger(subtreeLevels) || subtreeLevels < 1 || address.level !== subtreeLevels) {
+  if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1 || subtreeLevels > 52 || address.level !== subtreeLevels) {
     fail('EARTH_3DTILES_INVALID_SUBTREE_LEVEL', 'Child subtree address level must equal subtreeLevels.');
   }
   return mortonIndex(address);
