@@ -117,7 +117,7 @@ test('legacy ES, Node and Web package exports remain source-backed facades', () 
 test('compatibility profiles do not inspect or import host mechanics', () => {
   for (const path of ['../../src/compat/index.cjs', '../../src/compat/index.mjs']) {
     const source = readFileSync(new URL(path, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /(?:from\\s*|require\\s*\\()\s*['"]node:/, path + ' must not import Node builtins');
-    assert.doesNotMatch(source, /\\b(?:process|navigator|document|window)\\s*(?:\\.|\\[)/, path + ' must not inspect ambient host globals');
+    assert.doesNotMatch(source, /(?:from\s*|require\s*\()\s*['"]node:/, path + ' must not import Node builtins');
+    assert.doesNotMatch(source, /\b(?:process|navigator|document|window)\s*(?:\.|\[)/, path + ' must not inspect ambient host globals');
   }
 });
