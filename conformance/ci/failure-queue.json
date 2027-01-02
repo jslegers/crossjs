@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T06:58:03.457Z",
+  "updated_at": "2027-01-02T06:58:59.037Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1481,6 +1481,34 @@
         "https://github.com/jslegers/crossjs/actions/runs/53263157312/job/164946546155"
       ],
       "recorded_at": "2027-01-02T06:58:03.457Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53263157315",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "failure",
+      "run_id": 53263157315,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53263157315",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "dcbae6cd27dd150e5688f8149fe9e7da2747444b",
+      "failed_jobs": [
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53263157315/job/164946546033"
+        }
+      ],
+      "summary": "API accuracy concluded failure; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53263157315/job/164946546033"
+      ],
+      "recorded_at": "2027-01-02T06:58:59.037Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
