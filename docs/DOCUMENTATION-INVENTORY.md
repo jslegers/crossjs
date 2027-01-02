@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 271
-- Owned by a registry entry: 269
+- Documentation-like artifacts inspected: 272
+- Owned by a registry entry: 270
 - Explicitly excluded by policy: 2
 - Unowned artifacts: 0
 
@@ -31,6 +31,7 @@
 | DOC-ECO-CONTRACT-REVIEW-001 | 4 |
 | DOC-ECO-POST-001 | 1 |
 | DOC-FOUNDATION-ARCH-001 | 1 |
+| DOC-FOUNDATION-CONTRACTS-001 | 3 |
 | DOC-GEN-IMAGE-001 | 3 |
 | DOC-GIS-001 | 3 |
 | DOC-GOV-001 | 2 |
