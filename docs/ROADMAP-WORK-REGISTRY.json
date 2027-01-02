@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:49:42.076Z",
+  "updated_at": "2027-01-02T06:49:30Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 224,
+    "pull_request": 226,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -498,7 +498,7 @@
         "heartbeat_at": "2027-01-02T01:39:00Z",
         "expires_at": "2027-01-02T03:09:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 211
+        "pr": 226
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -1766,27 +1766,22 @@
       "id": "ARCH-MIG-007",
       "title": "Establish layerless shared root",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004"
       ],
       "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
       "file_scope": [
-        "conformance/ci/failure-queue.json",
-        "conformance/documentation-inventory.json",
         "conformance/documentation-registry.json",
         "conformance/module-architecture.json",
         "conformance/module-ownership-inventory.json",
         "docs/API.md",
-        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
         "docs/ARCHITECTURE-MODULE-MAP.md",
         "docs/DOCUMENTATION-ARCHITECTURE.md",
-        "docs/DOCUMENTATION-INVENTORY.md",
         "docs/IMPLEMENTATION-INVENTORY.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "docs/SHARED-COMPONENTS.md",
         "docs/SOURCE-LAYOUT.md",
-        "package.json",
         "scripts/generate-esm.cjs",
         "src/shared/**",
         "src/util/collections.cjs",
@@ -1802,11 +1797,19 @@
         "Private helpers not exported.",
         "Moves tested for cycles and behavior."
       ],
-      "owner": "Unassigned",
-      "lease": null,
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-007-resume-20270102-0649",
+        "claimed_at": "2027-01-02T06:49:30Z",
+        "heartbeat_at": "2027-01-02T06:49:30Z",
+        "expires_at": "2027-01-02T08:19:30Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 226
+      },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains. Paused to prioritize P1 Test262 runner diagnosis; remaining architecture-migration follow-up is still open and can be reclaimed.",
+        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains. Paused to prioritize P1 Test262 runner diagnosis; remaining architecture-migration follow-up is still open and can be reclaimed. New autonomous continuation claimed because VENDOR-STAGING-RECONCILE-001 is blocked on an executable exact-head CI run. Scope narrowed to avoid active ENG-CI-001 overlap (failure queue, architecture migration plan, documentation inventory, package.json); continuing only on the disjoint shared-root source, ownership, module-map, API, and tests slice.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
@@ -2344,7 +2347,7 @@
         "heartbeat_at": "2027-01-02T06:36:47.431Z",
         "expires_at": "2027-01-02T08:06:47.431Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 224
+        "pr": 226
       },
       "owner": "ChatGPT",
       "progress": {
@@ -3626,20 +3629,12 @@
       "id": "VENDOR-STAGING-RECONCILE-001",
       "title": "Reconcile vendor staging materialization and provenance metadata",
       "priority": "P2",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "VENDOR-STAGING-AUDIT-001"
       ],
-      "owner": "ChatGPT",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "vendor-staging-reconcile-20270102",
-        "claimed_at": "2027-01-02T06:40:00Z",
-        "heartbeat_at": "2027-01-02T06:47:00Z",
-        "expires_at": "2027-01-02T08:17:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 224
-      },
+      "owner": "Unassigned",
+      "lease": null,
       "scope": "Reconcile the canonical private vendor staging package/lockfile with the tracked vendor/node_modules materialization and make the vendor manifest's coverage intent explicit. Record immutable upstream source revisions for staged snapshots without adding upstream dependencies to CrossJS production or staging installs unless explicitly approved.",
       "file_scope": [
         "vendor/manifest.json",
@@ -3664,7 +3659,7 @@
         "No third-party runtime dependency is added to root package.json; package content, licenses, and provenance tests pass."
       ],
       "progress": {
-        "summary": "Removed 323 tracked files from the partial vendor/node_modules cache and ignored the directory; canonical vendor package/lock files remain unchanged. Added a 47-entry direct-dependency inventory with exact locked versions, npm tarball URLs, integrity hashes and license evidence; 36 previously unregistered direct dependencies are explicit. Pinned js-pytorch v0.7.2 to verified upstream commit and identified its README as curated CrossJS text. Added disposable npm ci verification to the dedicated vendor provenance test. Exact-head full CI exposed a build-script dependency on the now-removed staging cache (scripts/build.cjs); scope is extended to remove the redundant staging-copy step because the RealDOM runtime is already source-internalized under src/web/vendor.",
+        "summary": "Vendor reconciliation changes are committed: removed the 323-file partial tracked cache and ignored vendor/node_modules; recorded all 47 direct dependencies with exact lock version, tarball integrity and license evidence (ycssmin remains review-required); pinned js-pytorch v0.7.2 to immutable upstream commit and documented the curated README. Updated build scripts to use already-internalized RealDOM source rather than vendor/node_modules; CI build prerequisites passed after that correction. Added disposable npm ci verification to the dedicated vendor provenance test. Paused with the final test fixture correction committed; awaiting executable exact-head CI.",
         "changed_paths": [
           ".gitignore",
           "vendor/manifest.json",
@@ -3676,8 +3671,9 @@
           "scripts/build.cjs",
           "scripts/test-bundle.cjs"
         ],
-        "verification": "Run 53261844377 on merge head 826f33bf5d66cfaca224c8c8d7b279f3b528dd65: documentation and vendor/native-provider provenance jobs passed; full Node matrix and browser builds failed because scripts/build.cjs still tried to copy source-internalized RealDOM from the deleted vendor/node_modules cache. Test262 ESM/CJS remained green (Node18 262/0/2; Node20/22/24 264/0/0). New disposable install test is now in test/vendor/dependency-provenance.test.cjs, which is executed by the dedicated vendor provenance CI job. The build-path repair is pending."
-      }
+        "verification": "Run 53262197069 on 229b3295d36c7f13fcb2cf648db2994a7f0082c5: vendor setup, root npm ci, optional Canvas build, native output comparison and generated build prerequisites all passed; dependency provenance tests 9/10 passed. The sole failure was fixture-only: local file dependency ran root setup:hooks because the test copied full package.json without scripts/setup-hooks.cjs. Fixed in e923006cadbf43717fede142f76cacd8f7e96529 by using a minimal name/version package manifest. Latest PR checks at 3c03b0d3f0769a08f01d8d2e878bb5888fccdccb concluded action_required without jobs; exact-head revalidation remains blocked."
+      },
+      "blocked_reason": "Awaiting executable exact-head CI after the clean-install test fixture correction. Run 53262197069 (head 229b3295d36c7f13fcb2cf648db2994a7f0082c5) passed build prerequisites but failed the vendor provenance test because the disposable local file dependency executed the root setup:hooks lifecycle script. Fixed in e923006cadbf43717fede142f76cacd8f7e96529 with a minimal root package manifest. Latest PR checks are action_required with no jobs started; no successful exact-head result yet."
     },
     {
       "id": "ECMA-TEST262-001",
