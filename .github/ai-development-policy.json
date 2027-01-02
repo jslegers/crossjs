@@ -431,45 +431,40 @@
       "noIdleGap": true,
       "maxConcurrentWorkItemClaimsPerAgent": 1,
       "lastSelectionAudit": {
-        "timestamp": "2027-01-02T06:45:56.642Z",
+        "timestamp": "2027-01-02T06:49:42.076Z",
         "branch": "dev/architecture-audit-quality",
         "pullRequest": 226,
-        "branchSyncCommit": "e8463628e805d544fdf31ab03b9a734c246d8742",
-        "recommendedWorkstream": "existing-codebase-migration",
-        "selectedItem": "ARCH-MIG-005",
-        "selectionReason": "First executable migration item in the registry priority order. ARCH-MIG-004 is done; ARCH-MIG-005's prior lease expired at 2027-01-02T05:36:20.507Z; no scoped-file commits were found after 2027-01-02T04:06:57Z; no active lease overlaps its implementation file scope.",
+        "selectedItem": "TS-023",
+        "previousItem": "ARCH-MIG-005",
+        "selectionReason": "ARCH-MIG-005's fifth Node test-runner provider tranche is present, but qualification is blocked by documentation architecture integrity run 53262196845 (stale generated inventory, owned by active ENG-CI-001) and Vendor/native-provider provenance failure in CI run 53262197069 (owned by active VENDOR-STAGING-RECONCILE-001). No further env extraction is authorized before exact-head gates pass. TS-022 is done and TS-023 is dependency-ready with no active file-scope overlap.",
         "skippedCandidates": [
           {
             "id": "ARCH-MIG-006",
-            "reason": "Depends on ARCH-MIG-005, which was the next executable item and has now been reclaimed."
+            "reason": "Depends on ARCH-MIG-005, which is blocked pending independently owned CI repairs and exact-head validation."
           },
           {
             "id": "ARCH-MIG-007",
-            "reason": "Its CI queue, documentation inventory and roadmap registry file scope overlaps active ENG-CI-001 ownership."
+            "reason": "Its CI queue, documentation inventory and roadmap registry paths overlap active ENG-CI-001 ownership."
           },
           {
             "id": "ARCH-MIG-015",
-            "reason": "Its workflow/package/vendor/test scope overlaps active ENG-CI-001 and VENDOR-STAGING-RECONCILE-001 leases."
-          },
-          {
-            "id": "TS-023",
-            "reason": "Unblocked but outside the explicitly highest-priority migration workstream."
+            "reason": "Its workflow/package/vendor/test paths overlap active ENG-CI-001 and VENDOR-STAGING-RECONCILE-001 ownership."
           },
           {
             "id": "TS-024",
-            "reason": "Outside migration priority and overlaps active ENG-CI-001 ownership of package.json."
+            "reason": "Its package.json scope overlaps active ENG-CI-001; TS-023 is independently executable."
           },
           {
             "id": "ARCH-ADOPTION-001",
-            "reason": "Outside migration priority and includes shared roadmap/decision-log scope."
+            "reason": "Outside the migration execution sequence and overlaps shared registry/decision-log paths."
           }
         ],
-        "auditConclusion": "Executable migration work was available; no new work item was created. Continue ARCH-MIG-005. After qualification, re-evaluate the priority order and active leases; if no migration item is executable, audit for a disjoint migration slice before considering unrelated work.",
+        "auditConclusion": "Released ARCH-MIG-005 as blocked without losing its five provider tranches. Claimed TS-023 as the next safe, dependency-ready work item. No new work item was required; continue the selection loop after TS-023 or any newly resolved blocker.",
         "currentClaim": {
           "owner": "ChatGPT",
-          "session_id": "arch-mig-005-resume-20270102-0646",
-          "claimed_at": "2027-01-02T06:45:56.642Z",
-          "expires_at": "2027-01-02T08:15:56.642Z"
+          "session_id": "ts-023-execution-order-resume-20270102-0649",
+          "claimed_at": "2027-01-02T06:49:42.076Z",
+          "expires_at": "2027-01-02T08:19:42.076Z"
         }
       }
     }

@@ -148,3 +148,11 @@ This loop does not relax priority, dependency, ownership, validation, no-GitHub-
 - `ARCH-MIG-007` was skipped because active `ENG-CI-001` owns overlapping CI queue, documentation inventory and registry paths. `ARCH-MIG-015` was skipped because its workflow/package/vendor/test scope overlaps active `ENG-CI-001` and `VENDOR-STAGING-RECONCILE-001` leases. `ARCH-MIG-006` depends on the selected item. Unrelated available TypeScript/architecture items were not promoted ahead of the repository's explicit migration priority.
 - No new work item was needed because an executable migration item existed. The selection, skip reasons, branch synchronization and claim are recorded in `.github/ai-development-policy.json` and `docs/ROADMAP-WORK-REGISTRY.json`.
 - Next: inspect the actual current env implementation and latest test-provider commits, reconcile evidence, and run exact-head validation before any further extraction.
+
+
+## Second work-item switch — 2027-01-02 06:49 UTC
+
+- `ARCH-MIG-005` was released as **blocked**, not marked done: the fifth Node test-runner provider tranche is present, but exact-head qualification is blocked by documentation inventory failure `53262196845` (owned by active `ENG-CI-001`) and vendor/native-provider provenance failure in CI `53262197069` (owned by active `VENDOR-STAGING-RECONCILE-001`). No further env extraction is authorized before these gates pass.
+- The recommended migration candidates were rechecked: `ARCH-MIG-006` depends on ARCH-MIG-005; `ARCH-MIG-007` overlaps ENG-CI-001's CI/inventory/registry paths; `ARCH-MIG-015` overlaps ENG-CI-001 and VENDOR-STAGING-RECONCILE-001. Their leases and file scopes were not disturbed.
+- Switched to `TS-023`, whose dependency `TS-022` is done and whose type-contract scope has no active file-scope conflict. Claim and release are recorded in `docs/ROADMAP-WORK-REGISTRY.json`; machine-readable selection details are recorded in `.github/ai-development-policy.json`.
+- No fresh audit/new item was necessary because an unblocked, dependency-ready work item was available. Re-run the selection loop after TS-023 or as blockers resolve.
