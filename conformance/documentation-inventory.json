@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 274,
-  "owned_count": 272,
+  "candidate_count": 276,
+  "owned_count": 274,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -366,6 +366,14 @@
         "DOC-RESEARCH-INDEX-001",
         "DOC-GOV-001",
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/domain-semantics.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-DOMAIN-SEMANTICS-001"
       ],
       "disposition": "owned"
     },
@@ -1140,6 +1148,13 @@
       "path": "docs/DOCUMENTATION-INVENTORY.md",
       "owners": [
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DOMAIN-SEMANTICS.md",
+      "owners": [
+        "DOC-DOMAIN-SEMANTICS-001"
       ],
       "disposition": "owned"
     },

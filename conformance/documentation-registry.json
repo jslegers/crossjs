@@ -30,100 +30,6 @@
   },
   "entries": [
     {
-      "id": "DOC-HIST-001",
-      "title": "Project history and design research",
-      "authority": "machine_registry",
-      "source_paths": [
-        "conformance/project-history.json",
-        "conformance/project-decisions.json",
-        "conformance/ai-development-research.json",
-        "conformance/history/**"
-      ],
-      "output_paths": [
-        "docs/PROJECT-HISTORY-RESEARCH.md",
-        "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
-        "docs/DESIGN-DECISION-REFERENCE.md",
-        "docs/HISTORICAL-RESEARCH-METHODOLOGY.md"
-      ],
-      "generator": "scripts/docs/project-history/generate.cjs",
-      "validation": [
-        "node scripts/docs/project-history/generate.cjs --check",
-        "node --test test/scripts/project-history.test.cjs"
-      ],
-      "status": "generated_and_validated",
-      "update_trigger": "When project-history, decision, research, archived-history evidence or the generated history publications change; regenerate and validate the history outputs."
-    },
-    {
-      "id": "DOC-DECISION-001",
-      "title": "Legacy/current decision log",
-      "authority": "machine_registry",
-      "source_paths": [
-        "docs/DECISION-LOG.json"
-      ],
-      "output_paths": [
-        "docs/DECISION-LOG.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Existing decision-log consistency checks"
-      ],
-      "status": "machine_source_manual_markdown_sync",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ARCH-001",
-      "title": "Normative logical architecture (human-readable authority with machine-readable companion)",
-      "authority": "human_readable_normative_source",
-      "source_paths": [
-        "docs/CORE-ARCHITECTURE.md",
-        "conformance/core-architecture.json"
-      ],
-      "output_paths": [
-        "docs/CORE-ARCHITECTURE.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Architecture audit and architecture contract tests"
-      ],
-      "status": "human_authored_summary",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ROADMAP-001",
-      "title": "Roadmap and work coordination",
-      "authority": "machine_registry",
-      "source_paths": [
-        "docs/ROADMAP-WORK-REGISTRY.json"
-      ],
-      "output_paths": [
-        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
-        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Roadmap registry schema and lease-integrity checks"
-      ],
-      "status": "machine_registry_with_manual_publications",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-AI-001",
-      "title": "AI-first development research",
-      "authority": "machine_registry",
-      "source_paths": [
-        "conformance/ai-development-research.json"
-      ],
-      "output_paths": [
-        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Research schema, evidence and metric validation"
-      ],
-      "status": "machine_source_with_manual_narrative",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
       "id": "DOC-AGENT-HANDOFF-001",
       "title": "Repository-contained agent handoff capability",
       "authority": "human_authored_with_machine_references",
@@ -151,28 +57,107 @@
       "update_trigger": "Review this entry whenever the handoff schema, CLI, publication/recovery protocol, security boundary, test evidence, or adoption status changes."
     },
     {
-      "id": "DOC-AUDIT-001",
-      "title": "Audit catalogue and testing strategy",
+      "id": "DOC-AI-001",
+      "title": "AI-first development research",
       "authority": "machine_registry",
       "source_paths": [
-        "conformance/audit-catalog.json",
-        "conformance/data-*-audit.json",
-        "conformance/ml-*-audit.json",
-        "test/scripts/ml-audit-evidence.test.cjs"
+        "conformance/ai-development-research.json"
       ],
       "output_paths": [
-        "docs/AUDIT-AND-TESTING-STRATEGY.md",
-        "docs/DATA-*-AUDIT.md",
-        "docs/ML-*-AUDIT.md",
-        "docs/DATA-MEMORY-CONTRACT.md",
-        "docs/ARROW-INTEROPERABILITY.md"
+        "docs/AI-FIRST-DEVELOPMENT-RESEARCH.md"
       ],
       "generator": null,
       "validation": [
-        "npm run audit:integrity",
+        "Research schema, evidence and metric validation"
+      ],
+      "status": "machine_source_with_manual_narrative",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-AI-GUIDANCE-001",
+      "title": "AI development policy and operating guidance",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        ".github/ai-development-policy.json",
+        ".github/prompts/**",
+        "docs/AI-DEVELOPMENT.md",
+        "docs/CHATGPT-CORE-ARCHITECTURE.md",
+        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
+        "AGENTS.md",
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "test/scripts/agent-autonomy-policy.test.cjs"
+      ],
+      "output_paths": [
+        "docs/AI-DEVELOPMENT.md",
+        "docs/CHATGPT-CORE-ARCHITECTURE.md",
+        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
+        "docs/AGENT-OPERATING-LOOP.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation ownership review",
+        "node scripts/docs/documentation-inventory.cjs --check",
+        "node --test test/scripts/agent-autonomy-policy.test.cjs"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. The mandatory no-idle/human-input gate or execution-order continuation policy and its regression test change."
+    },
+    {
+      "id": "DOC-API-001",
+      "title": "Public API and implementation traceability",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "package.json",
+        "src/**",
+        "types/**",
+        "test/**"
+      ],
+      "output_paths": [
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/API.md"
+      ],
+      "generator": "scripts/audit-public-api.cjs and existing documentation generators",
+      "validation": [
+        "npm run test:api",
         "npm run test:traceability"
       ],
-      "status": "machine_source_manual_markdown_sync",
+      "status": "partially_generated_and_audited",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-ARCH-001",
+      "title": "Normative logical architecture (human-readable authority with machine-readable companion)",
+      "authority": "human_readable_normative_source",
+      "source_paths": [
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json"
+      ],
+      "output_paths": [
+        "docs/CORE-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Architecture audit and architecture contract tests"
+      ],
+      "status": "human_authored_summary",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-ARCH-CONTRACT-001",
+      "title": "Layer ownership contracts",
+      "authority": "machine_registry",
+      "status": "generated_and_validated",
+      "source_paths": [
+        "conformance/layer-ownership-contracts.json"
+      ],
+      "output_paths": [
+        "docs/LAYER-OWNERSHIP-CONTRACTS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Architecture contract tests"
+      ],
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
@@ -206,89 +191,28 @@
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
-      "id": "DOC-API-001",
-      "title": "Public API and implementation traceability",
-      "authority": "source_and_generated_inventory",
+      "id": "DOC-AUDIT-001",
+      "title": "Audit catalogue and testing strategy",
+      "authority": "machine_registry",
       "source_paths": [
-        "package.json",
-        "src/**",
-        "types/**",
-        "test/**"
+        "conformance/audit-catalog.json",
+        "conformance/data-*-audit.json",
+        "conformance/ml-*-audit.json",
+        "test/scripts/ml-audit-evidence.test.cjs"
       ],
       "output_paths": [
-        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
-        "docs/IMPLEMENTATION-INVENTORY.md",
-        "docs/API.md"
-      ],
-      "generator": "scripts/audit-public-api.cjs and existing documentation generators",
-      "validation": [
-        "npm run test:api",
-        "npm run test:traceability"
-      ],
-      "status": "partially_generated_and_audited",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-STANDARDS-001",
-      "title": "ECMAScript and Web-platform compatibility inventories",
-      "authority": "source_and_generated_inventory",
-      "source_paths": [
-        "conformance/compatibility-targets.json",
-        "conformance/**",
-        "src/es/**",
-        "src/web/**",
-        "test/**"
-      ],
-      "output_paths": [
-        "docs/ECMASCRIPT-COMPATIBILITY.md",
-        "docs/WEB-PLATFORM-COMPATIBILITY.md"
-      ],
-      "generator": "conformance/generate-ecmascript-inventory.cjs and conformance/generate-web-platform-inventory.cjs",
-      "validation": [
-        "npm run test:generated",
-        "npm run test:compat"
-      ],
-      "status": "generated_and_validated",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-TESTEVIDENCE-001",
-      "title": "Test execution and quality evidence",
-      "authority": "machine_registry_and_ci",
-      "source_paths": [
-        "docs/TEST-RUN-LEDGER.md",
-        ".github/workflows/**",
-        "reports/**"
-      ],
-      "output_paths": [
-        "docs/TEST-RUN-LEDGER.md",
-        "reports/**"
-      ],
-      "generator": "CI evidence publication and existing report generators",
-      "validation": [
-        "CI workflow result and artifact integrity"
-      ],
-      "status": "mixed_machine_and_ci_evidence",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-README-001",
-      "title": "Public project overview",
-      "authority": "human_authored_with_machine_references",
-      "source_paths": [
-        "README.md",
-        "conformance/core-architecture.json",
-        "package.json"
-      ],
-      "output_paths": [
-        "README.md"
+        "docs/AUDIT-AND-TESTING-STRATEGY.md",
+        "docs/DATA-*-AUDIT.md",
+        "docs/ML-*-AUDIT.md",
+        "docs/DATA-MEMORY-CONTRACT.md",
+        "docs/ARROW-INTEROPERABILITY.md"
       ],
       "generator": null,
       "validation": [
-        "Documentation link checks",
-        "README architecture cross-reference review"
+        "npm run audit:integrity",
+        "npm run test:traceability"
       ],
-      "status": "human_authored_summary",
+      "status": "machine_source_manual_markdown_sync",
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
@@ -308,71 +232,6 @@
       ],
       "status": "human_authored_release_record",
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-RESEARCH-INDEX-001",
-      "title": "Research and documentation navigation",
-      "authority": "human_authored_navigation",
-      "source_paths": [
-        "docs/RESEARCH-INDEX.md",
-        "conformance/documentation-registry.json"
-      ],
-      "output_paths": [
-        "docs/RESEARCH-INDEX.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation link checks"
-      ],
-      "status": "manual_navigation",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-GOV-001",
-      "title": "Documentation authority registry and generated architecture guide",
-      "authority": "machine_registry",
-      "source_paths": [
-        "conformance/documentation-registry.json"
-      ],
-      "output_paths": [
-        "docs/DOCUMENTATION-ARCHITECTURE.md"
-      ],
-      "generator": "scripts/docs/generate-documentation-architecture.cjs",
-      "validation": [
-        "node scripts/docs/generate-documentation-architecture.cjs --check",
-        "node --test test/scripts/documentation-architecture.test.cjs"
-      ],
-      "status": "generated_and_validated",
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-AI-GUIDANCE-001",
-      "title": "AI development policy and operating guidance",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        ".github/ai-development-policy.json",
-        ".github/prompts/**",
-        "docs/AI-DEVELOPMENT.md",
-        "docs/CHATGPT-CORE-ARCHITECTURE.md",
-        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
-        "AGENTS.md",
-        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
-        "test/scripts/agent-autonomy-policy.test.cjs"
-      ],
-      "output_paths": [
-        "docs/AI-DEVELOPMENT.md",
-        "docs/CHATGPT-CORE-ARCHITECTURE.md",
-        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
-        "docs/AGENT-OPERATING-LOOP.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation ownership review",
-        "node scripts/docs/documentation-inventory.cjs --check",
-        "node --test test/scripts/agent-autonomy-policy.test.cjs"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. The mandatory no-idle/human-input gate or execution-order continuation policy and its regression test change."
     },
     {
       "id": "DOC-COMPAT-GUIDANCE-001",
@@ -417,109 +276,45 @@
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change. The Node environment provider/facade/fallback contract or its declarations/tests change. Environment provider contracts are owned by DOC-ENV-PROVIDERS-001."
     },
     {
-      "id": "DOC-REFERENCE-001",
-      "title": "API, runtime and engineering reference documentation",
+      "id": "DOC-COMPAT-LAYERS-001",
+      "title": "Language and platform compatibility profiles",
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
+        "src/compat/**",
+        "test/compat/**",
+        "types/compat*.d.ts",
+        "scripts/run-node-tests.cjs",
+        "compatibility.json",
         "package.json",
-        "src/**",
-        "types/**",
-        "test/**",
-        "bench/**",
-        "binaries/**",
-        "browser-tests/**"
+        "conformance/suites.lock.json"
       ],
       "output_paths": [
-        "docs/COMPONENTS.md",
-        "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
-        "docs/CONTRACT-DESIGN-PROCEDURE.md",
-        "docs/CRYPTO.md",
-        "docs/EXAMPLES.md",
-        "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
-        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
-        "docs/LIMITATIONS.md",
-        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
-        "docs/PERFORMANCE.md",
-        "docs/REPORTS.md",
-        "docs/SOURCE-LAYOUT.md"
+        "docs/COMPATIBILITY-LAYERS.md"
       ],
       "generator": null,
       "validation": [
-        "Documentation ownership review",
-        "node scripts/docs/documentation-inventory.cjs --check"
+        "node --test test/compat/*.test.mjs",
+        "npm run test:node",
+        "node scripts/validate-compatibility.cjs"
       ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+      "update_trigger": "Review when the compatibility profile schema, supported/tested runtime versions, language/platform facade ownership or extension admission rules change."
     },
     {
-      "id": "DOC-ROADMAP-GUIDANCE-001",
-      "title": "Roadmap and execution guidance",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
+      "id": "DOC-DECISION-001",
+      "title": "Legacy/current decision log",
+      "authority": "machine_registry",
       "source_paths": [
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "conformance/architecture-migration-plan.json",
-        "conformance/implementation-audit-plan.json"
+        "docs/DECISION-LOG.json"
       ],
       "output_paths": [
-        "docs/QUALITY-ROADMAP.md",
-        "docs/ROADMAP-WORKFLOW.md",
-        "docs/STRATEGY-EXECUTION-PROTOCOL.md",
-        "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
-        "docs/UTIL-EXPANSION-ROADMAP.md",
-        "docs/EARTH-ROADMAP.md"
+        "docs/DECISION-LOG.md"
       ],
       "generator": null,
       "validation": [
-        "Documentation ownership review",
-        "node scripts/docs/documentation-inventory.cjs --check"
+        "Existing decision-log consistency checks"
       ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-REPOSITORY-GOV-001",
-      "title": "Repository enforcement guidance",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        ".github/workflows/**",
-        ".github/ai-development-policy.json",
-        "AGENTS.md",
-        "conformance/ci/failure-queue.json",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        ".github/prompts/ci-failure-diagnosis.prompt.yml"
-      ],
-      "output_paths": [
-        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
-        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
-        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
-        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
-        "docs/OWNERSHIP-AND-ROLES.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation ownership review",
-        "node scripts/docs/documentation-inventory.cjs --check"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-GIS-001",
-      "title": "GIS geometry, CRS and spatial capability audit",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/gis-001-geometry-crs-audit.json",
-        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
-      ],
-      "output_paths": [
-        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
-        "docs/EARTH-PORT-ARCHITECTURE.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
+      "status": "machine_source_manual_markdown_sync",
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
@@ -541,295 +336,25 @@
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
-      "id": "DOC-SCI-001",
-      "title": "Scientific computing foundations audit",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/sci-001-scientific-computing-audit.json",
-        "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md"
-      ],
-      "output_paths": [
-        "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ARCH-CONTRACT-001",
-      "title": "Layer ownership contracts",
+      "id": "DOC-DOMAIN-SEMANTICS-001",
+      "title": "L3 domain semantics and conformance contract",
       "authority": "machine_registry",
-      "status": "generated_and_validated",
-      "source_paths": [
-        "conformance/layer-ownership-contracts.json"
-      ],
-      "output_paths": [
-        "docs/LAYER-OWNERSHIP-CONTRACTS.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Architecture contract tests"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-GOV-002",
-      "title": "Documentation inventory coverage",
-      "authority": "machine_registry",
-      "status": "generated_and_validated",
-      "source_paths": [
-        "conformance/documentation-registry.json"
-      ],
-      "output_paths": [
-        "docs/DOCUMENTATION-INVENTORY.md",
-        "conformance/documentation-inventory.json"
-      ],
-      "generator": "scripts/docs/documentation-inventory.cjs",
-      "validation": [
-        "node scripts/docs/documentation-inventory.cjs --check"
-      ],
-      "update_trigger": "Whenever documentation-like repository artifacts, ownership records or explicit coverage exclusions change; regenerate both inventory outputs and run the documentation governance checks."
-    },
-    {
-      "id": "DOC-PROJECT-GUIDES-001",
-      "title": "Project contribution and feature guides",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "CONTRIBUTING.md",
-        "FEATURES.md",
-        "README.md",
-        "src/**",
-        "test/**"
-      ],
-      "output_paths": [
-        "CONTRIBUTING.md",
-        "FEATURES.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-RAPIDS-001",
-      "title": "RAPIDS engineering and portable ecosystem research",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
-        "conformance/architecture-migration-plan.json"
-      ],
-      "output_paths": [
-        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-PV-001",
-      "title": "PeculiarVentures ecosystem audit",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
-        "conformance/compatibility-targets.json",
-        "conformance/architecture-migration-plan.json"
-      ],
-      "output_paths": [
-        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-PHYS-001",
-      "title": "Physics domain architecture and engine research",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/compatibility-targets.json",
-        "conformance/architecture-migration-plan.json",
-        "docs/ROADMAP-WORK-REGISTRY.json"
-      ],
-      "output_paths": [
-        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ECO-CONTRACT-001",
-      "title": "Ecosystem compatibility contract and adoption roadmap",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/ecosystem-compatibility-contract.json",
-        "conformance/ecosystem-contract-roadmap.json",
-        "conformance/ecosystem-contract-architecture-research.json"
-      ],
-      "output_paths": [
-        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
-        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
-        "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ECO-POST-001",
-      "title": "Post-migration ecosystem research roadmap",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
-      ],
-      "output_paths": [
-        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-ECO-CONTRACT-REVIEW-001",
-      "title": "Ecosystem compatibility contract full source-draft review",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/ecosystem-compatibility-contract.json",
-        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
-      ],
-      "output_paths": [
-        "conformance/ecosystem-contract-full-review.json",
-        "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-GEN-IMAGE-001",
-      "title": "Generative image ecosystem policy",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
-        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-        "conformance/compatibility-targets.json"
-      ],
-      "output_paths": [
-        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-MIGRATION-STATUS-001",
-      "title": "Migration and documentation status report",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "docs/AUDIT-AND-TESTING-STRATEGY.md"
-      ],
-      "output_paths": [
-        "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-HYPARAM-001",
-      "title": "Hyparam ecosystem research",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/HYPARAM-ECOSYSTEM-RESEARCH.md",
-        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-        "conformance/compatibility-targets.json"
-      ],
-      "output_paths": [
-        "docs/HYPARAM-ECOSYSTEM-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage",
-        "node scripts/docs/documentation-inventory.cjs --check"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-WEBXR-001",
-      "title": "WebXR and 3D ecosystem research",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "docs/WEBXR-ECOSYSTEM-RESEARCH.md",
-        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
-        "conformance/compatibility-targets.json"
-      ],
-      "output_paths": [
-        "docs/WEBXR-ECOSYSTEM-RESEARCH.md"
-      ],
-      "generator": null,
-      "validation": [
-        "Documentation inventory coverage",
-        "node scripts/docs/documentation-inventory.cjs --check"
-      ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
-    },
-    {
-      "id": "DOC-REL-STATUS-001",
-      "title": "Roadmap-derived release version and maturity metadata",
-      "authority": "machine_registry",
-      "source_paths": [
-        "conformance/release-policy.json",
-        "docs/ROADMAP-WORK-REGISTRY.json",
-        "README.md",
-        "scripts/update-release-status.cjs",
-        "test/scripts/update-release-status.test.cjs"
-      ],
-      "output_paths": [
-        "package.json",
-        "package-lock.json",
-        "conformance/release-status.json"
-      ],
-      "generator": "scripts/update-release-status.cjs",
-      "validation": [
-        "npm run release:status:check",
-        "node --test test/scripts/update-release-status.test.cjs"
-      ],
       "status": "machine_source_manual_markdown_sync",
-      "update_trigger": "Regenerate stable package release metadata and the non-packaged release-status report whenever the roadmap work registry, release policy, package version, or README release-status block changes."
+      "source_paths": [
+        "conformance/domain-semantics.json",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md"
+      ],
+      "output_paths": [
+        "docs/DOMAIN-SEMANTICS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "npm run docs:architecture:check",
+        "npm run docs:inventory:check"
+      ],
+      "update_trigger": "Update when L3 domain contract families, dependency edges, public compatibility facades or conformance evidence changes."
     },
     {
       "id": "DOC-EARTH-CONTRACTS-001",
@@ -885,258 +410,61 @@
       "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
     },
     {
-      "id": "DOC-MID-001",
-      "title": "Middle-layer contract reconciliation",
+      "id": "DOC-ECO-CONTRACT-001",
+      "title": "Ecosystem compatibility contract and adoption roadmap",
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
-        "conformance/middle-layer-resource-execution-reconciliation.json",
-        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
+        "conformance/ecosystem-compatibility-contract.json",
+        "conformance/ecosystem-contract-roadmap.json",
+        "conformance/ecosystem-contract-architecture-research.json"
       ],
       "output_paths": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
-        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md"
       ],
       "generator": null,
       "validation": [
-        "Review against current source and tests",
-        "Contract design procedure and architecture review"
+        "Documentation inventory coverage"
       ],
-      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change, and when MID-002 is reconciled or accepted."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
-      "id": "DOC-FOUNDATION-ARCH-001",
-      "title": "Unified multi-domain foundational architecture proposal",
+      "id": "DOC-ECO-CONTRACT-REVIEW-001",
+      "title": "Ecosystem compatibility contract full source-draft review",
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
-        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+        "conformance/ecosystem-compatibility-contract.json",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
       ],
       "output_paths": [
-        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+        "conformance/ecosystem-contract-full-review.json",
+        "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md"
       ],
       "generator": null,
       "validation": [
-        "Review against normative core architecture",
-        "Architecture evolution protocol and maintainer review"
+        "Documentation inventory coverage"
       ],
-      "update_trigger": "Review when the proposed multi-domain architecture or its relationship to the normative core architecture changes."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
-      "id": "DOC-NATIVE-API-001",
-      "title": "Evidence-linked multi-language native API catalog",
-      "authority": "source_and_generated_inventory",
-      "source_paths": [
-        "conformance/native-api/sources.json",
-        "conformance/strategy-records.schema.json",
-        "types/util-bigeasy.d.ts",
-        "src/node/canvas/src/Canvas.h",
-        "src/util/protobufjs/upstream/google/protobuf/api.proto",
-        "test/scripts/native-api-extract.test.cjs"
-      ],
-      "output_paths": [
-        "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
-        "conformance/native-api/catalog.json",
-        "docs/NATIVE-API-CATALOG.md",
-        "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md"
-      ],
-      "generator": "scripts/docs/native-api-extract.cjs",
-      "validation": [
-        "node scripts/docs/native-api-extract.cjs --check",
-        "node --test test/scripts/native-api-extract.test.cjs"
-      ],
-      "status": "partially_generated_and_audited",
-      "update_trigger": "When a public declaration, native header/Doxygen artifact, rustdoc JSON, WebAssembly WAT/WIT artifact, schema, evidence link, source revision or catalog version changes; regenerate the machine catalog and both Markdown publications, run focused extractor tests, and retain the PR preview artifact."
-    },
-    {
-      "id": "DOC-TS-CONTRACT-001",
-      "title": "TypeScript declaration-to-runtime signature audit evidence",
-      "authority": "machine_registry",
-      "source_paths": [
-        "conformance/typescript-contracts/runtime-signature-audit.json"
-      ],
-      "output_paths": [
-        "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md"
-      ],
-      "generator": null,
-      "validation": [
-        "JSON parse and evidence-path checks",
-        "npm run test:types",
-        "API accuracy and exact-head CI"
-      ],
-      "status": "machine_source_with_manual_narrative",
-      "update_trigger": "Update when TS-022 source-to-declaration mappings, runtime observations, dispositions or verification evidence change."
-    },
-    {
-      "id": "DOC-RESEARCH-AUDIT-001",
-      "title": "Durable research, audit and multi-agent operating records",
+      "id": "DOC-ECO-POST-001",
+      "title": "Post-migration ecosystem research roadmap",
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
-        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
-        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
-        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
-        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
-        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
+        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
       ],
       "output_paths": [
-        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
-        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
-        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
-        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
-        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
+        "docs/POST-MIGRATION-ECOSYSTEM-RESEARCH-ROADMAP.md"
       ],
       "generator": null,
       "validation": [
-        "Documentation registry and inventory validation",
-        "Review each audit's evidence, scope, date, limitations and follow-up references when updated"
+        "Documentation inventory coverage"
       ],
-      "update_trigger": "Update when any registered research/audit evidence, operating policy, concurrency or isolation decisions, portability findings, vendor/staging provenance or follow-up status changes."
-    },
-    {
-      "id": "DOC-TS-POLICY-001",
-      "title": "TypeScript type-safety and escape-hatch policy",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "types/**",
-        "conformance/typescript-contracts/**"
-      ],
-      "output_paths": [
-        "docs/TYPE-SAFETY-POLICY.md"
-      ],
-      "generator": null,
-      "validation": [
-        "npm run test:types",
-        "node scripts/docs/documentation-inventory.cjs --check"
-      ],
-      "update_trigger": "Review this record whenever public declaration policy, escape-hatch exceptions, conformance fixtures or ownership changes."
-    },
-    {
-      "id": "DOC-TS-ROOT-CONTRACT-001",
-      "title": "Format-specific CommonJS and ESM root TypeScript contracts",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "package.json",
-        "types/index.d.cts",
-        "types/index.d.mts",
-        "index.cjs",
-        "index.mjs",
-        "test/lazy-root.test.cjs",
-        "conformance/typescript-contracts/root.cts",
-        "conformance/typescript-contracts/root.mts"
-      ],
-      "output_paths": [
-        "docs/ROOT-TYPESCRIPT-CONTRACTS.md"
-      ],
-      "generator": null,
-      "validation": [
-        "node scripts/test-root-declarations.cjs",
-        "node --test test/lazy-root.test.cjs",
-        "Root TypeScript declarations workflow"
-      ],
-      "update_trigger": "Review when root CJS/ESM exports, conditional type targets, runtime result shapes or root consumer contract tests change."
-    },
-    {
-      "id": "DOC-COMPAT-LAYERS-001",
-      "title": "Language and platform compatibility profiles",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "src/compat/**",
-        "test/compat/**",
-        "types/compat*.d.ts",
-        "scripts/run-node-tests.cjs",
-        "compatibility.json",
-        "package.json",
-        "conformance/suites.lock.json"
-      ],
-      "output_paths": [
-        "docs/COMPATIBILITY-LAYERS.md"
-      ],
-      "generator": null,
-      "validation": [
-        "node --test test/compat/*.test.mjs",
-        "npm run test:node",
-        "node scripts/validate-compatibility.cjs"
-      ],
-      "update_trigger": "Review when the compatibility profile schema, supported/tested runtime versions, language/platform facade ownership or extension admission rules change."
-    },
-    {
-      "id": "DOC-PACKAGE-BOUNDARY-001",
-      "title": "Published package boundary and dependency provenance evidence",
-      "authority": "machine_registry_and_ci",
-      "status": "mixed_machine_and_ci_evidence",
-      "source_paths": [
-        "binaries/webgpu/manifest.json",
-        "binaries/webrtc/manifest.json",
-        "conformance/package-boundary-evidence.json",
-        "package-lock.json",
-        "package.json",
-        "scripts/dependencies/audit-provenance.cjs",
-        "scripts/dependencies/verify-package-boundary.cjs",
-        "vendor/manifest.json",
-        "vendor/package-lock.json",
-        "vendor/package.json"
-      ],
-      "output_paths": [
-        "conformance/package-boundary-evidence.json",
-        "conformance/dependency-provenance.json"
-      ],
-      "generator": "scripts/dependencies/verify-package-boundary.cjs and scripts/dependencies/audit-provenance.cjs; CI captures their structured output as conformance evidence.",
-      "validation": [
-        "node scripts/dependencies/verify-package-boundary.cjs",
-        "node scripts/dependencies/audit-provenance.cjs",
-        "CI Vendor and native-provider provenance job"
-      ],
-      "update_trigger": "Regenerate whenever package contents, lifecycle behavior, dependency closure, vendor/native-provider manifests, binary integrity metadata or package export smoke tests change."
-    },
-    {
-      "id": "DOC-FOUNDATION-CONTRACTS-001",
-      "title": "Foundation value, dtype and storage ownership contracts",
-      "authority": "human_authored_with_machine_references",
-      "status": "human_authored_summary",
-      "source_paths": [
-        "conformance/core-architecture.json",
-        "conformance/module-ownership-inventory.json",
-        "src/foundation/**",
-        "src/util/primitives/index.cjs",
-        "src/util/primitives/index.mjs",
-        "src/util/dtype.cjs",
-        "src/util/dtype.mjs",
-        "src/util/storage.cjs",
-        "src/util/storage.mjs",
-        "scripts/generate-esm.cjs",
-        "test/util/primitives.test.mjs",
-        "test/util/storage-column.test.mjs",
-        "src/foundation/feature-registry.json",
-        "src/foundation/feature-registry.cjs",
-        "src/foundation/feature-registry.mjs",
-        "src/util/runtime/feature-registry.json",
-        "src/util/runtime/feature-registry.cjs",
-        "src/util/runtime/feature-registry.mjs",
-        "src/util/runtime/feature-loader.cjs",
-        "src/util/runtime/feature-loader.mjs",
-        "src/util/runtime/feature-loaders.mjs",
-        "scripts/generate-feature-registry.cjs",
-        "test/runtime-feature-loader.test.cjs",
-        "test/runtime-feature-loader.test.mjs"
-      ],
-      "output_paths": [
-        "docs/FOUNDATION-CONTRACTS.md"
-      ],
-      "validation": [
-        "node scripts/generate-esm.cjs --check",
-        "npm run test:util",
-        "npm run test:api",
-        "Architecture layer audit",
-        "node scripts/generate-feature-registry.cjs --check",
-        "test/runtime-feature-loader.test.cjs",
-        "test/runtime-feature-loader.test.mjs"
-      ],
-      "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change. The feature registry schema, canonical JSON source, generated views, legacy facades or runtime loader boundary change."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     },
     {
       "id": "DOC-ENV-PROVIDERS-001",
@@ -1199,6 +527,699 @@
       ],
       "status": "human_authored_summary",
       "update_trigger": "Review when Node provider facades, native adapters, browser/worker fallbacks, package export conditions, declarations, or provider contract tests change."
+    },
+    {
+      "id": "DOC-FOUNDATION-ARCH-001",
+      "title": "Unified multi-domain foundational architecture proposal",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "output_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against normative core architecture",
+        "Architecture evolution protocol and maintainer review"
+      ],
+      "update_trigger": "Review when the proposed multi-domain architecture or its relationship to the normative core architecture changes."
+    },
+    {
+      "id": "DOC-FOUNDATION-CONTRACTS-001",
+      "title": "Foundation value, dtype and storage ownership contracts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/core-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "src/foundation/**",
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.mjs",
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.cjs",
+        "src/util/storage.mjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "src/util/runtime/feature-registry.json",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "src/util/runtime/feature-loaders.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "output_paths": [
+        "docs/FOUNDATION-CONTRACTS.md"
+      ],
+      "validation": [
+        "node scripts/generate-esm.cjs --check",
+        "npm run test:util",
+        "npm run test:api",
+        "Architecture layer audit",
+        "node scripts/generate-feature-registry.cjs --check",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change. The feature registry schema, canonical JSON source, generated views, legacy facades or runtime loader boundary change."
+    },
+    {
+      "id": "DOC-GEN-IMAGE-001",
+      "title": "Generative image ecosystem policy",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md",
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "conformance/compatibility-targets.json"
+      ],
+      "output_paths": [
+        "docs/GENERATIVE-IMAGE-ECOSYSTEM-POLICY.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-GIS-001",
+      "title": "GIS geometry, CRS and spatial capability audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/gis-001-geometry-crs-audit.json",
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
+      ],
+      "output_paths": [
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+        "docs/EARTH-PORT-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-GOV-001",
+      "title": "Documentation authority registry and generated architecture guide",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/documentation-registry.json"
+      ],
+      "output_paths": [
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
+      ],
+      "generator": "scripts/docs/generate-documentation-architecture.cjs",
+      "validation": [
+        "node scripts/docs/generate-documentation-architecture.cjs --check",
+        "node --test test/scripts/documentation-architecture.test.cjs"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-GOV-002",
+      "title": "Documentation inventory coverage",
+      "authority": "machine_registry",
+      "status": "generated_and_validated",
+      "source_paths": [
+        "conformance/documentation-registry.json"
+      ],
+      "output_paths": [
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "conformance/documentation-inventory.json"
+      ],
+      "generator": "scripts/docs/documentation-inventory.cjs",
+      "validation": [
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Whenever documentation-like repository artifacts, ownership records or explicit coverage exclusions change; regenerate both inventory outputs and run the documentation governance checks."
+    },
+    {
+      "id": "DOC-HIST-001",
+      "title": "Project history and design research",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/project-history.json",
+        "conformance/project-decisions.json",
+        "conformance/ai-development-research.json",
+        "conformance/history/**"
+      ],
+      "output_paths": [
+        "docs/PROJECT-HISTORY-RESEARCH.md",
+        "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
+        "docs/DESIGN-DECISION-REFERENCE.md",
+        "docs/HISTORICAL-RESEARCH-METHODOLOGY.md"
+      ],
+      "generator": "scripts/docs/project-history/generate.cjs",
+      "validation": [
+        "node scripts/docs/project-history/generate.cjs --check",
+        "node --test test/scripts/project-history.test.cjs"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "When project-history, decision, research, archived-history evidence or the generated history publications change; regenerate and validate the history outputs."
+    },
+    {
+      "id": "DOC-HYPARAM-001",
+      "title": "Hyparam ecosystem research",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/HYPARAM-ECOSYSTEM-RESEARCH.md",
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "conformance/compatibility-targets.json"
+      ],
+      "output_paths": [
+        "docs/HYPARAM-ECOSYSTEM-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-MID-001",
+      "title": "Middle-layer contract reconciliation",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+        "conformance/middle-layer-resource-execution-reconciliation.json",
+        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
+      ],
+      "output_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against current source and tests",
+        "Contract design procedure and architecture review"
+      ],
+      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change, and when MID-002 is reconciled or accepted."
+    },
+    {
+      "id": "DOC-MIGRATION-STATUS-001",
+      "title": "Migration and documentation status report",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/AUDIT-AND-TESTING-STRATEGY.md"
+      ],
+      "output_paths": [
+        "docs/MIGRATION-AND-DOCUMENTATION-STATUS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-NATIVE-API-001",
+      "title": "Evidence-linked multi-language native API catalog",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "conformance/native-api/sources.json",
+        "conformance/strategy-records.schema.json",
+        "types/util-bigeasy.d.ts",
+        "src/node/canvas/src/Canvas.h",
+        "src/util/protobufjs/upstream/google/protobuf/api.proto",
+        "test/scripts/native-api-extract.test.cjs"
+      ],
+      "output_paths": [
+        "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
+        "conformance/native-api/catalog.json",
+        "docs/NATIVE-API-CATALOG.md",
+        "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md"
+      ],
+      "generator": "scripts/docs/native-api-extract.cjs",
+      "validation": [
+        "node scripts/docs/native-api-extract.cjs --check",
+        "node --test test/scripts/native-api-extract.test.cjs"
+      ],
+      "status": "partially_generated_and_audited",
+      "update_trigger": "When a public declaration, native header/Doxygen artifact, rustdoc JSON, WebAssembly WAT/WIT artifact, schema, evidence link, source revision or catalog version changes; regenerate the machine catalog and both Markdown publications, run focused extractor tests, and retain the PR preview artifact."
+    },
+    {
+      "id": "DOC-PACKAGE-BOUNDARY-001",
+      "title": "Published package boundary and dependency provenance evidence",
+      "authority": "machine_registry_and_ci",
+      "status": "mixed_machine_and_ci_evidence",
+      "source_paths": [
+        "binaries/webgpu/manifest.json",
+        "binaries/webrtc/manifest.json",
+        "conformance/package-boundary-evidence.json",
+        "package-lock.json",
+        "package.json",
+        "scripts/dependencies/audit-provenance.cjs",
+        "scripts/dependencies/verify-package-boundary.cjs",
+        "vendor/manifest.json",
+        "vendor/package-lock.json",
+        "vendor/package.json"
+      ],
+      "output_paths": [
+        "conformance/package-boundary-evidence.json",
+        "conformance/dependency-provenance.json"
+      ],
+      "generator": "scripts/dependencies/verify-package-boundary.cjs and scripts/dependencies/audit-provenance.cjs; CI captures their structured output as conformance evidence.",
+      "validation": [
+        "node scripts/dependencies/verify-package-boundary.cjs",
+        "node scripts/dependencies/audit-provenance.cjs",
+        "CI Vendor and native-provider provenance job"
+      ],
+      "update_trigger": "Regenerate whenever package contents, lifecycle behavior, dependency closure, vendor/native-provider manifests, binary integrity metadata or package export smoke tests change."
+    },
+    {
+      "id": "DOC-PHYS-001",
+      "title": "Physics domain architecture and engine research",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "output_paths": [
+        "docs/PHYSICS-ARCHITECTURE-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-PROJECT-GUIDES-001",
+      "title": "Project contribution and feature guides",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "CONTRIBUTING.md",
+        "FEATURES.md",
+        "README.md",
+        "src/**",
+        "test/**"
+      ],
+      "output_paths": [
+        "CONTRIBUTING.md",
+        "FEATURES.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-PV-001",
+      "title": "PeculiarVentures ecosystem audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md",
+        "conformance/compatibility-targets.json",
+        "conformance/architecture-migration-plan.json"
+      ],
+      "output_paths": [
+        "docs/PECULIARVENTURES-ECOSYSTEM-AUDIT.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-RAPIDS-001",
+      "title": "RAPIDS engineering and portable ecosystem research",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+        "conformance/architecture-migration-plan.json"
+      ],
+      "output_paths": [
+        "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-README-001",
+      "title": "Public project overview",
+      "authority": "human_authored_with_machine_references",
+      "source_paths": [
+        "README.md",
+        "conformance/core-architecture.json",
+        "package.json"
+      ],
+      "output_paths": [
+        "README.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation link checks",
+        "README architecture cross-reference review"
+      ],
+      "status": "human_authored_summary",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-REFERENCE-001",
+      "title": "API, runtime and engineering reference documentation",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "package.json",
+        "src/**",
+        "types/**",
+        "test/**",
+        "bench/**",
+        "binaries/**",
+        "browser-tests/**"
+      ],
+      "output_paths": [
+        "docs/COMPONENTS.md",
+        "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md",
+        "docs/CONTRACT-DESIGN-PROCEDURE.md",
+        "docs/CRYPTO.md",
+        "docs/EXAMPLES.md",
+        "docs/LANGUAGE-NEUTRAL-PRIMITIVES.md",
+        "docs/LIBRARY-BOUNDARY-CONTRACTS.md",
+        "docs/LIMITATIONS.md",
+        "docs/PACKAGE-RUNTIME-CONTRACTS.md",
+        "docs/PERFORMANCE.md",
+        "docs/REPORTS.md",
+        "docs/SOURCE-LAYOUT.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation ownership review",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-REL-STATUS-001",
+      "title": "Roadmap-derived release version and maturity metadata",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/release-policy.json",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "README.md",
+        "scripts/update-release-status.cjs",
+        "test/scripts/update-release-status.test.cjs"
+      ],
+      "output_paths": [
+        "package.json",
+        "package-lock.json",
+        "conformance/release-status.json"
+      ],
+      "generator": "scripts/update-release-status.cjs",
+      "validation": [
+        "npm run release:status:check",
+        "node --test test/scripts/update-release-status.test.cjs"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Regenerate stable package release metadata and the non-packaged release-status report whenever the roadmap work registry, release policy, package version, or README release-status block changes."
+    },
+    {
+      "id": "DOC-REPOSITORY-GOV-001",
+      "title": "Repository enforcement guidance",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        ".github/workflows/**",
+        ".github/ai-development-policy.json",
+        "AGENTS.md",
+        "conformance/ci/failure-queue.json",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        ".github/prompts/ci-failure-diagnosis.prompt.yml"
+      ],
+      "output_paths": [
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+        "docs/OWNERSHIP-AND-ROLES.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation ownership review",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-RESEARCH-AUDIT-001",
+      "title": "Durable research, audit and multi-agent operating records",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
+        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
+      ],
+      "output_paths": [
+        "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+        "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+        "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+        "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
+        "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation registry and inventory validation",
+        "Review each audit's evidence, scope, date, limitations and follow-up references when updated"
+      ],
+      "update_trigger": "Update when any registered research/audit evidence, operating policy, concurrency or isolation decisions, portability findings, vendor/staging provenance or follow-up status changes."
+    },
+    {
+      "id": "DOC-RESEARCH-INDEX-001",
+      "title": "Research and documentation navigation",
+      "authority": "human_authored_navigation",
+      "source_paths": [
+        "docs/RESEARCH-INDEX.md",
+        "conformance/documentation-registry.json"
+      ],
+      "output_paths": [
+        "docs/RESEARCH-INDEX.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation link checks"
+      ],
+      "status": "manual_navigation",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-ROADMAP-001",
+      "title": "Roadmap and work coordination",
+      "authority": "machine_registry",
+      "source_paths": [
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "output_paths": [
+        "docs/CHATGPT-ENGINEERING-ROADMAP.md",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Roadmap registry schema and lease-integrity checks"
+      ],
+      "status": "machine_registry_with_manual_publications",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-ROADMAP-GUIDANCE-001",
+      "title": "Roadmap and execution guidance",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/implementation-audit-plan.json"
+      ],
+      "output_paths": [
+        "docs/QUALITY-ROADMAP.md",
+        "docs/ROADMAP-WORKFLOW.md",
+        "docs/STRATEGY-EXECUTION-PROTOCOL.md",
+        "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
+        "docs/UTIL-EXPANSION-ROADMAP.md",
+        "docs/EARTH-ROADMAP.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation ownership review",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-SCI-001",
+      "title": "Scientific computing foundations audit",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/sci-001-scientific-computing-audit.json",
+        "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md"
+      ],
+      "output_paths": [
+        "docs/SCI-001-SCIENTIFIC-COMPUTING-AUDIT.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-STANDARDS-001",
+      "title": "ECMAScript and Web-platform compatibility inventories",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "conformance/compatibility-targets.json",
+        "conformance/**",
+        "src/es/**",
+        "src/web/**",
+        "test/**"
+      ],
+      "output_paths": [
+        "docs/ECMASCRIPT-COMPATIBILITY.md",
+        "docs/WEB-PLATFORM-COMPATIBILITY.md"
+      ],
+      "generator": "conformance/generate-ecmascript-inventory.cjs and conformance/generate-web-platform-inventory.cjs",
+      "validation": [
+        "npm run test:generated",
+        "npm run test:compat"
+      ],
+      "status": "generated_and_validated",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-TESTEVIDENCE-001",
+      "title": "Test execution and quality evidence",
+      "authority": "machine_registry_and_ci",
+      "source_paths": [
+        "docs/TEST-RUN-LEDGER.md",
+        ".github/workflows/**",
+        "reports/**"
+      ],
+      "output_paths": [
+        "docs/TEST-RUN-LEDGER.md",
+        "reports/**"
+      ],
+      "generator": "CI evidence publication and existing report generators",
+      "validation": [
+        "CI workflow result and artifact integrity"
+      ],
+      "status": "mixed_machine_and_ci_evidence",
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-TS-CONTRACT-001",
+      "title": "TypeScript declaration-to-runtime signature audit evidence",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/typescript-contracts/runtime-signature-audit.json"
+      ],
+      "output_paths": [
+        "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md"
+      ],
+      "generator": null,
+      "validation": [
+        "JSON parse and evidence-path checks",
+        "npm run test:types",
+        "API accuracy and exact-head CI"
+      ],
+      "status": "machine_source_with_manual_narrative",
+      "update_trigger": "Update when TS-022 source-to-declaration mappings, runtime observations, dispositions or verification evidence change."
+    },
+    {
+      "id": "DOC-TS-POLICY-001",
+      "title": "TypeScript type-safety and escape-hatch policy",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "types/**",
+        "conformance/typescript-contracts/**"
+      ],
+      "output_paths": [
+        "docs/TYPE-SAFETY-POLICY.md"
+      ],
+      "generator": null,
+      "validation": [
+        "npm run test:types",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever public declaration policy, escape-hatch exceptions, conformance fixtures or ownership changes."
+    },
+    {
+      "id": "DOC-TS-ROOT-CONTRACT-001",
+      "title": "Format-specific CommonJS and ESM root TypeScript contracts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "package.json",
+        "types/index.d.cts",
+        "types/index.d.mts",
+        "index.cjs",
+        "index.mjs",
+        "test/lazy-root.test.cjs",
+        "conformance/typescript-contracts/root.cts",
+        "conformance/typescript-contracts/root.mts"
+      ],
+      "output_paths": [
+        "docs/ROOT-TYPESCRIPT-CONTRACTS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "node scripts/test-root-declarations.cjs",
+        "node --test test/lazy-root.test.cjs",
+        "Root TypeScript declarations workflow"
+      ],
+      "update_trigger": "Review when root CJS/ESM exports, conditional type targets, runtime result shapes or root consumer contract tests change."
+    },
+    {
+      "id": "DOC-WEBXR-001",
+      "title": "WebXR and 3D ecosystem research",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/WEBXR-ECOSYSTEM-RESEARCH.md",
+        "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
+        "conformance/compatibility-targets.json"
+      ],
+      "output_paths": [
+        "docs/WEBXR-ECOSYSTEM-RESEARCH.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
     }
   ],
   "known_gaps": [
