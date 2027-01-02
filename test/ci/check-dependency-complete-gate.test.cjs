@@ -9,7 +9,7 @@ const policy = {
   always_required_jobs:['impact-plan','documentation','vendor-provenance'],
   planner_known_jobs:['documentation','node','focused-node','browsers','report','test-ledger'],
   acceptable_results:['success','skipped'],failure_results:['failure','cancelled','timed_out'],
-  replacement_job_groups:[['node','focused-node']],
+  replacement_job_groups:[],
   provenance_fields:['commit','runId','runAttempt','event','ref','jobs']
 };
 function makeLedger(selected, overrides={}) {
@@ -49,9 +49,12 @@ test('focused-node replaces node and passes when focused job succeeds',()=>{
  const r=evaluateLedger(policy,makeLedger(['documentation','focused-node','test-ledger'],{'focused-node':{result:'success'}}));
  assert.deepEqual(r.failures,[]);
 });
-test('planner selecting both replacement jobs fails',()=>{
- const r=evaluateLedger(policy,makeLedger(['node','focused-node','test-ledger']));
- assert.ok(r.failures.some(x=>x.includes('mutually exclusive')));
+test('mixed plans may select full Node and focused utility jobs additively',()=>{
+ const r=evaluateLedger(policy,makeLedger(
+  ['documentation','node','focused-node','test-ledger'],
+  {node:{result:'success'},'focused-node':{result:'success'}}
+ ));
+ assert.deepEqual(r.failures,[]);
 });
 test('always-required job cannot be skipped',()=>{
  const r=evaluateLedger(policy,makeLedger(['documentation','test-ledger'],{documentation:{result:'skipped'}}));
