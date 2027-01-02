@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:47:28.519Z",
+  "updated_at": "2027-01-02T07:47:28.349Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -6240,6 +6240,55 @@
       "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T07:47:28.519Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53268076824",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53268076824,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53268076824",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "7f24b73d06944407564e4e168ff0fa9b31db7ce9",
+      "failed_jobs": [
+        "test-api",
+        "Browser API parity (firefox)",
+        "Browser API parity (chromium)",
+        "Browser API parity (webkit)"
+      ],
+      "job_results": [
+        {
+          "name": "test-api",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962122708"
+        },
+        {
+          "name": "Browser API parity (firefox)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123037"
+        },
+        {
+          "name": "Browser API parity (chromium)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123045"
+        },
+        {
+          "name": "Browser API parity (webkit)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123138"
+        }
+      ],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962122708",
+        "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123037",
+        "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123045",
+        "https://github.com/jslegers/crossjs/actions/runs/53268076824/job/164962123138"
+      ],
+      "recorded_at": "2027-01-02T07:47:28.349Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
