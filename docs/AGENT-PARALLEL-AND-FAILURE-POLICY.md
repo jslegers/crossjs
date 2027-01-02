@@ -134,6 +134,8 @@ Human input may be requested only after the agent has inspected the complete rec
 
 Every switch and skipped candidate must include a concrete reason and be persisted in the canonical repository records. Never represent a queued, action-required, cancelled, skipped or unavailable check as passed. Resume the loop after each new commit or workflow result.
 
+**Regression enforcement:** `test/scripts/agent-autonomy-policy.test.cjs` asserts the machine-readable no-idle gate, autonomous work-selection rules, and the matching `AGENTS.md` and policy-document requirements. The full per-Node coverage runner discovers every `*.test.cjs`/`*.test.mjs` file under `test/`, so this policy regression runs on each supported Node.js matrix job.
+
 ## Autonomous execution-order continuation (mandatory)
 
 The roadmap registry's recommended priority order is authoritative. A blocked or completed assignment is not a reason to idle while another safe item can proceed.
