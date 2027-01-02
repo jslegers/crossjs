@@ -102,6 +102,11 @@ test('vendor provenance records retain source revisions and auditable metadata',
   ));
   assert.equal(report.vendorPackages.find(record => record.name === 'delta-api').upstreamCommit,
     'c06c3fad1c46606b88decb6412ffdb54330a97e0');
+  const gpu = report.vendorPackages.find(record => record.name === 'gpu.js');
+  assert.equal(gpu.upstreamCommit, 'f432419abe138b0900aad3631e1a59a89092adce');
+  assert.match(gpu.notes, /gpujs-MIT\.txt/);
+  assert.ok(fs.existsSync(path.join(root, 'src/util/licenses/gpujs-MIT.txt')));
+  assert.ok(fs.existsSync(path.join(root, 'src/util/gpu/UPSTREAM.json')));
 });
 
 
@@ -125,7 +130,10 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(dawn.optional, true);
   assert.equal(dawn.category, 'impossible-in-js-host-capability');
   assert.equal(dawn.version, '0.6.2');
-  assert.equal(dawn.license, 'BSD-3-Clause');
+  assert.equal(dawn.license, 'MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)');
+  assert.equal(dawn.packageLicense, 'MIT');
+  assert.equal(dawn.binaryLicense, 'BSD-3-Clause');
+  assert.match(dawn.licenseNote, /no standalone upstream LICENSE file/);
   assert.equal(dawn.upstreamCommit, '9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513');
   assert.equal(dawn.assets.length, 5);
   assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));
