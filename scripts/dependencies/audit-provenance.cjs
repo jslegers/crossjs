@@ -290,6 +290,45 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     };
   });
   const nativeProviders = buildNativeProviderInventory(root, packages);
+  const optionalExternalProviderCandidates = [
+    {
+      id: 'headless-gl',
+      packageNames: ['gl'],
+      source: 'src/web/webgl.js',
+      loader: 'loadHeadlessGL',
+      activation: 'resolveWebGL after a host-native canvas context is unavailable and backend is not native',
+      requiredByDefault: false,
+      bundled: false,
+      rootDependencyDeclared: ['dependencies', 'optionalDependencies', 'peerDependencies']
+        .some(section => Boolean(packageJson[section]?.gl)),
+      absenceBehavior: 'loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.',
+      licenseClaim: 'BSD-2-Clause',
+      licenseEvidenceStatus: 'source-comment-only; upstream license text and immutable source revision are not recorded',
+      version: null,
+      upstreamCommit: null,
+      platformQualification: 'not-established',
+      disposition: 'consumer-provided optional native provider; not required by the default CrossJS package path'
+    },
+    {
+      id: 'wasmtime-node-bindings',
+      packageNames: ['wasmtime', '@bytecodealliance/wasmtime'],
+      source: 'src/web/wasmtime-bridge.js',
+      loader: 'tryLoadWasmtime',
+      activation: 'explicit call to tryLoadWasmtime; runWasiModule uses host WebAssembly and CrossJS WASI imports without this provider',
+      requiredByDefault: false,
+      bundled: false,
+      rootDependencyDeclared: ['dependencies', 'optionalDependencies', 'peerDependencies']
+        .some(section => ['wasmtime', '@bytecodealliance/wasmtime']
+          .some(name => Boolean(packageJson[section]?.[name]))),
+      absenceBehavior: 'tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.',
+      licenseClaim: null,
+      licenseEvidenceStatus: 'not-established',
+      version: null,
+      upstreamCommit: null,
+      platformQualification: 'not-established',
+      disposition: 'consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path'
+    }
+  ];
   const unregisteredVendorReferences = runtimeReferences.filter(reference =>
     reference.packageName && !reference.manifestRecordPresent
   );
@@ -392,6 +431,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       nativeProviderCount: nativeProviders.length,
       nativeProvidersWithStructuredBinaryIntegrity: nativeProviders.filter(provider => provider.assets.length > 0 && provider.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/i.test(asset.sha256 || ''))).length,
       nativeProviderMetadataGaps: nativeProviders.reduce((count, provider) => count + provider.metadataGaps.length, 0),
+      optionalExternalProviderCandidateCount: optionalExternalProviderCandidates.length,
       vendorRuntimeReferences: runtimeReferences.length,
       unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
       unregisteredVendorDependencyClosurePackages: unregisteredVendorPackages.length,
@@ -434,6 +474,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     undici,
     peerDependencies: peerCandidates,
     nativeProviders,
+    optionalExternalProviderCandidates,
     vendorPackages: packages.map(record => ({
       name: record.name,
       packageName: record.packageName || null,
