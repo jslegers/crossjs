@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:09:00.000Z",
+  "updated_at": "2027-01-02T08:09:30.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7666,7 +7666,7 @@
     },
     {
       "id": "CI-FAIL-53270185224",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53270185224,
@@ -7680,11 +7680,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:08:22.636Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded pending workflow run; not a validation failure. Non-cancelling concurrency permits active runs to finish, but GitHub retains only the newest pending run in a concurrency group. Queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:09:30.000Z"
     },
     {
       "id": "CI-FAIL-53270185150",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53270185150,
@@ -7698,11 +7699,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:08:23.379Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded pending workflow run; not a validation failure. Non-cancelling concurrency permits active runs to finish, but GitHub retains only the newest pending run in a concurrency group. Queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:09:30.000Z"
     },
     {
       "id": "CI-FAIL-53270185240",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270185240,
@@ -7716,7 +7718,8 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:08:23.466Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded pending workflow run; not a validation failure. Non-cancelling concurrency permits active runs to finish, but GitHub retains only the newest pending run in a concurrency group. Queue-only commits are now excluded from broad workflows.",
+      "resolved_at": "2027-01-02T08:09:30.000Z"
     }
   ]
 }
