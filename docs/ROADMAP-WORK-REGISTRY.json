@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:30:00Z",
+  "updated_at": "2027-01-02T07:35:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1787,7 +1787,13 @@
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Generic collections migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit passed. Release metadata, documentation ownership, API source references/order and documentation-inventory lexical ordering have been repaired on the shared branch; exact-head docs/API/full CI reruns remain pending."
+        "summary": "Generic collections remain migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit previously passed. Reconciled the absolute migration-priority directive in the canonical development-first policy, machine-readable priority_decision and migration plan; corrected the registry's sole PR reference to #218; added GOV-001 with explicit enforcement acceptance criteria and blocked status. Documentation inventory outputs remain consistent at 274 candidates, 259 owned, 15 excluded and zero unowned, but were not regenerated in this session. Exact-head documentation integrity, API accuracy and full CI gates remain pending; release:status:check failed on prior head 759a6133c867ac0798336727a7c936cc03e15d8b because package.json is stale. No vendor/staging changes made.",
+        "changed_paths": [
+          "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Policy/registry/plan commits: 0120da7a7720ebf26a586bc7c49dadeacdb437df, 37983c8e797ea788fc7ee9558d66ca935000aae2, 4b904604e69b7cca5995b7d7c68457456e4b9ee8. Current shared PR head at last check bb96848ec9b07b809552ba9735aae181a0b89f6c (75 ahead, 0 behind main). No pull_request run is yet visible for that exact head; only Development lane policy push run 53258192802 is in progress. Do not treat prior-head results as qualification."
       },
       "takeover_history": [
         {
