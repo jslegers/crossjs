@@ -220,6 +220,32 @@ test('native providers have explicit optionality, capability selection, fallback
     ['pixman-1', 'cairo', 'libpng', 'pangocairo', 'freetype2']);
 });
 
+test('optional WebGL and Wasmtime loaders are classified as consumer-provided providers', () => {
+  const report = buildReport(root);
+  assert.equal(report.summary.optionalExternalProviderCandidateCount, 2);
+  const gl = report.optionalExternalProviderCandidates.find(provider => provider.id === 'headless-gl');
+  const wasmtime = report.optionalExternalProviderCandidates.find(provider => provider.id === 'wasmtime-node-bindings');
+  assert.ok(gl && wasmtime);
+  assert.deepEqual(gl.packageNames, ['gl']);
+  assert.equal(gl.source, 'src/web/webgl.js');
+  assert.equal(gl.requiredByDefault, false);
+  assert.equal(gl.bundled, false);
+  assert.equal(gl.rootDependencyDeclared, false);
+  assert.match(gl.absenceBehavior, /returns null/);
+  assert.equal(gl.licenseClaim, 'BSD-2-Clause');
+  assert.equal(gl.licenseEvidenceStatus, 'source-comment-only; upstream license text and immutable source revision are not recorded');
+  assert.equal(gl.platformQualification, 'not-established');
+  assert.deepEqual(wasmtime.packageNames, ['wasmtime', '@bytecodealliance/wasmtime']);
+  assert.equal(wasmtime.source, 'src/web/wasmtime-bridge.js');
+  assert.equal(wasmtime.requiredByDefault, false);
+  assert.equal(wasmtime.bundled, false);
+  assert.equal(wasmtime.rootDependencyDeclared, false);
+  assert.match(wasmtime.activation, /explicit call to tryLoadWasmtime/);
+  assert.match(wasmtime.absenceBehavior, /returns module=null/);
+  assert.equal(wasmtime.licenseEvidenceStatus, 'not-established');
+  assert.equal(wasmtime.platformQualification, 'not-established');
+});
+
 test('TypeScript source files are included in literal vendor-loader scans', () => {
   const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-provenance-'));
   try {
