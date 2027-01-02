@@ -79,7 +79,7 @@ function createOgcImplicitTileSource(options = {}) {
     fail('EARTH_3DTILES_TILE_DESCRIPTOR_FACTORY_REQUIRED', 'Traversal requires an explicit tile descriptor factory for CRS-aware bounds and tile semantics.');
   }
   const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-  const rootWorldTransform = options.rootWorldTransform || identity;
+  const rootWorldTransform = (options.rootWorldTransform || identity).slice();
   if (!Array.isArray(rootWorldTransform) || rootWorldTransform.length !== 16 || !rootWorldTransform.every(Number.isFinite)) {
     fail('EARTH_3DTILES_INVALID_ROOT_WORLD_TRANSFORM', 'Implicit source root world transform must contain sixteen finite column-major values.');
   }
