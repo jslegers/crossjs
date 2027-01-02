@@ -53,11 +53,16 @@ npm run handoff:recover -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --i
 node scripts/agent-handoff.cjs create --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
 node scripts/agent-handoff.cjs verify .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
 node scripts/agent-handoff.cjs recover .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
+node scripts/agent-handoff.cjs duplicates
 ```
 
 Create writes a local capsule only. Inspect it, then commit the capsule files on the shared development branch through the existing workflow. It never pushes or claims remote durability. After the capsule commit is pushed, a clean clone should verify the fetched capsule and recover the bundle into a disposable repository to establish readback/recovery evidence.
 
 Recover imports objects under refs/crossjs/handoffs/<handoff-id>. It does not create a branch, check out a commit, alter the index or working tree, or merge source changes. The integrator reviews recovered commits and integrates them through the shared development lane using the existing process.
+
+
+
+The `duplicates` command verifies archived capsules and reports repeated `(taskId, headCommit)` identities. Integrators should review the reported capsule paths and integrate a given source head at most once; duplicate capsules remain preserved as evidence rather than being deleted.
 
 ## Protocol
 
