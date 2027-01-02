@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:00.818Z",
+  "updated_at": "2027-01-02T10:25:47.510Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4184,15 +4184,15 @@
         "owner": "ChatGPT",
         "session_id": "arch-mig-016-util-async-audit-20270102-1019Z",
         "claimed_at": "2027-01-02T10:22:49.745Z",
-        "heartbeat_at": "2027-01-02T10:24:51.518Z",
-        "expires_at": "2027-01-02T11:54:51.518Z",
+        "heartbeat_at": "2027-01-02T10:25:47.510Z",
+        "expires_at": "2027-01-02T11:55:47.510Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 234,
         "takeover": true
       },
-      "updated_at": "2027-01-02T10:24:51.518Z",
+      "updated_at": "2027-01-02T10:25:47.510Z",
       "progress": {
-        "summary": "New disjoint migration audit created after the existing recommended migration sequence had no unblocked implementation slot. Repository audit found src/util/async.cjs and generated src/util/async.mjs are exported through ./util/async and six functions are exposed via src/util/export-map.cjs, but no matching test/util async suite exists and types/util.d.ts contains no declarations for these exports. Runtime uses ambient setTimeout/clearTimeout and AbortSignal in sleep/retry/debounceAsync. Active ARCH-MIG-007 owns types/util.d.ts and scripts/generate-esm.cjs, so this item is deliberately limited to behavior tests and a machine-readable capability audit.\n\n2027-01-02T10:22:49.745Z: Reclaimed after the previous lease expired at 2027-01-02T08:36:35.925Z. ARCH-MIG-004 and TS-022 are both complete; no active owner lease remains. Continuing only the disjoint behavior-test and machine-readable capability-audit scope. types/util.d.ts, package.json, generated ESM files and scripts/generate-esm.cjs remain out of scope.\n\n2027-01-02T10:24:51.518Z: Added test/util/async.test.cjs with behavior coverage for all six public functions and CommonJS/ESM parity. Coverage includes promiseProps resolution/rejection and key ordering; sleep validation, pre-abort and in-flight abort; retry additional-attempt counting, retryIf, validation and cancellation; mapLimit ordering, bounded concurrency, invalid limits and failure stop-scheduling; flowAsync argument/this propagation and sync/async chaining; debounceAsync batching, last-call context/arguments and shared rejection. Added conformance/async-capability-audit.json recording ambient timer dependencies, AbortSignal behavior, cancellation limits, edge cases, recommended mixed shared/host-capability classification and the missing declaration handoff to ARCH-MIG-007. No runtime, generated ESM, package exports or type declarations were modified.",
+        "summary": "New disjoint migration audit created after the existing recommended migration sequence had no unblocked implementation slot. Repository audit found src/util/async.cjs and generated src/util/async.mjs are exported through ./util/async and six functions are exposed via src/util/export-map.cjs, but no matching test/util async suite exists and types/util.d.ts contains no declarations for these exports. Runtime uses ambient setTimeout/clearTimeout and AbortSignal in sleep/retry/debounceAsync. Active ARCH-MIG-007 owns types/util.d.ts and scripts/generate-esm.cjs, so this item is deliberately limited to behavior tests and a machine-readable capability audit.\n\n2027-01-02T10:22:49.745Z: Reclaimed after the previous lease expired at 2027-01-02T08:36:35.925Z. ARCH-MIG-004 and TS-022 are both complete; no active owner lease remains. Continuing only the disjoint behavior-test and machine-readable capability-audit scope. types/util.d.ts, package.json, generated ESM files and scripts/generate-esm.cjs remain out of scope.\n\n2027-01-02T10:24:51.518Z: Added test/util/async.test.cjs with behavior coverage for all six public functions and CommonJS/ESM parity. Coverage includes promiseProps resolution/rejection and key ordering; sleep validation, pre-abort and in-flight abort; retry additional-attempt counting, retryIf, validation and cancellation; mapLimit ordering, bounded concurrency, invalid limits and failure stop-scheduling; flowAsync argument/this propagation and sync/async chaining; debounceAsync batching, last-call context/arguments and shared rejection. Added conformance/async-capability-audit.json recording ambient timer dependencies, AbortSignal behavior, cancellation limits, edge cases, recommended mixed shared/host-capability classification and the missing declaration handoff to ARCH-MIG-007. No runtime, generated ESM, package exports or type declarations were modified.\n\n2027-01-02T10:25:47.510Z: Rechecked the declaration premise instead of carrying forward the stale read-only finding. All six async declarations are already present in types/util.d.ts at lines 110-125, added by completed ARCH-MIG-007 commit 8a68916f8aa33dcf3544b900b0efaa2c8468c5d3. The existing conformance/typescript-contracts/util.mts fixture already exercises promiseProps, sleep, retry, mapLimit, flowAsync and debounceAsync. Updated conformance/async-capability-audit.json to mark the declaration gap resolved with exact commit/line/fixture evidence. No handoff or declaration edits are needed.",
         "changed_paths": [
           "test/util/async.test.cjs",
           "conformance/async-capability-audit.json"
@@ -4201,7 +4201,7 @@
         "next_steps": [
           "Run test/util/async.test.cjs through the normal utility runner on the exact shared-development head and repair any behavior or parity failures.",
           "After focused tests pass, record exact CI run/job evidence and set the audit's exactHeadCiStatus to qualified.",
-          "Hand off the six missing declarations in types/util.d.ts to ARCH-MIG-007 only after its lease releases; do not edit declarations, package.json or generated ESM here.",
+          "Keep types/util.d.ts and package.json unchanged; the declarations and TypeScript fixture coverage are already supplied by ARCH-MIG-007.",
           "If the release-status workflow failure remains after ARCH-MIG-006's lease expires, pick up that unblocked repair as the next work item rather than waiting for human reassignment.",
           "Complete ARCH-MIG-016, release its lease, then resume ARCH-MIG-015 once ARCH-MIG-008's package-included changes stabilize."
         ]

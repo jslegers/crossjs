@@ -67,8 +67,8 @@
   "declarationGap": {
     "path": "types/util.d.ts",
     "publicSubpath": "./util/async",
-    "status": "missing",
-    "missingExports": [
+    "status": "resolved",
+    "declaredExports": [
       "promiseProps",
       "sleep",
       "retry",
@@ -76,8 +76,23 @@
       "flowAsync",
       "debounceAsync"
     ],
-    "owner": "ARCH-MIG-007",
-    "disposition": "Do not edit types/util.d.ts, package.json or generated ESM files in ARCH-MIG-016; hand off declaration signatures to ARCH-MIG-007 after its ownership lease releases."
+    "evidence": {
+      "commit": "8a68916f8aa33dcf3544b900b0efaa2c8468c5d3",
+      "lineRange": {
+        "start": 110,
+        "end": 125
+      },
+      "typeFixture": "conformance/typescript-contracts/util.mts",
+      "fixtureCoverage": [
+        "promiseProps",
+        "sleep",
+        "retry",
+        "mapLimit",
+        "flowAsync",
+        "debounceAsync"
+      ]
+    },
+    "disposition": "ARCH-MIG-007 added all six declarations and the existing TypeScript utility fixture exercises all six. No declaration handoff is required; ARCH-MIG-016 does not modify types/util.d.ts, package.json or generated ESM."
   },
   "evidence": {
     "behaviorTests": "test/util/async.test.cjs",
