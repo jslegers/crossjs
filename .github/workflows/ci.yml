@@ -184,7 +184,7 @@ jobs:
           if [ "${{ matrix.node }}" = "22" ]; then
             # Run the real prepack lifecycle once on the canonical packaging host.
             npm pack --json > /tmp/crossjs-pack.json
-            TARBALL="$(node -e "process.stdout.write(JSON.parse(require('node:fs').readFileSync('/tmp/crossjs-pack.json', 'utf8'))[0].filename)")"
+            TARBALL="$(node -e "const fs=require('node:fs'); const parse=require('$GITHUB_WORKSPACE/scripts/lib/parse-npm-pack-output.cjs'); process.stdout.write(parse(fs.readFileSync('/tmp/crossjs-pack.json', 'utf8'))[0].filename)")"
             node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
             mkdir -p /tmp/crossjs-consumer
             cd /tmp/crossjs-consumer
