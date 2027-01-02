@@ -108,13 +108,20 @@ test('subtree parser rejects available children without parents and content on u
     childSubtreeAvailability: { constant: 0 }
   }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 0, fetch }),
   error => error.code === 'EARTH_3DTILES_INVALID_TILE_AVAILABILITY_HIERARCHY');
+  const contentBytes = new Uint8Array(16);
+  contentBytes[0] = 0b00000001; // Root tile is available; its child is not.
+  contentBytes[8] = 0b00000010; // Content is incorrectly marked available on that child.
   await assert.rejects(parseOgcSubtree(JSON.stringify({
-    buffers: [{ uri: 'tiles.bin', byteLength: 8 }],
-    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 8 }],
+    buffers: [{ uri: 'content.bin', byteLength: 16 }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: 8 },
+      { buffer: 0, byteOffset: 8, byteLength: 8 }
+    ],
     tileAvailability: { bitstream: 0 },
-    contentAvailability: [{ constant: 1 }],
+    contentAvailability: [{ bitstream: 1 }],
     childSubtreeAvailability: { constant: 0 }
-  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1, fetch }),
+  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1,
+    fetch: async () => response(contentBytes) }),
   error => error.code === 'EARTH_3DTILES_INVALID_CONTENT_AVAILABILITY_HIERARCHY');
 });
 
