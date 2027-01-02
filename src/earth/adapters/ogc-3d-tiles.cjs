@@ -198,17 +198,20 @@ function createOgc3DTilesAdapter(options = {}) {
     });
 
     if (tile.implicitTiling !== undefined) {
-      if (transformRelativeTo !== 'tileset' || (Array.isArray(tile.children) && tile.children.length > 0)) {
-        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING_SCOPE', 'Implicit tiling is declared on the root tile and replaces explicit child declarations.', { tileId });
-      }
       const implicit = tile.implicitTiling;
       if (!isRecord(implicit) ||
           !['QUADTREE', 'OCTREE'].includes(implicit.subdivisionScheme) ||
           !Number.isInteger(implicit.subtreeLevels) || implicit.subtreeLevels < 1 ||
-          !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < 1 ||
+          !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < implicit.subtreeLevels ||
           !isRecord(implicit.subtrees) ||
           typeof implicit.subtrees.uri !== 'string' || implicit.subtrees.uri.length === 0) {
-        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, positive levels and subtree URI template.', { tileId });
+        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, availableLevels >= subtreeLevels > 0 and a subtree URI template.', { tileId });
+      }
+      if (Object.prototype.hasOwnProperty.call(tile, 'children') ||
+          Object.prototype.hasOwnProperty.call(tile, 'metadata') ||
+          contents.some(content => Object.prototype.hasOwnProperty.call(content, 'boundingVolume')) ||
+          Object.prototype.hasOwnProperty.call(tile.boundingVolume || {}, 'sphere')) {
+        fail('EARTH_3DTILES_INVALID_IMPLICIT_ROOT', 'An implicit root omits children, metadata, content bounding volumes and sphere tile bounds.', { tileId });
       }
       implicitTiling = {
         subdivisionScheme: implicit.subdivisionScheme === 'QUADTREE' ? 'quadtree' : 'octree',
