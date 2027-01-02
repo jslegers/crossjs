@@ -5460,8 +5460,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js performance hooks API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. The source is an explicit node: builtin passthrough and the public package subpath is declared; native availability is host/Node-version dependent and tested through the export suite.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/perf_hooks.cjs",
         "src/node/perf_hooks.mjs",
@@ -5469,7 +5469,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/perf_hooks resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/perf_hooks: require -> ./src/node/perf_hooks.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:perf_hooks; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:perf_hooks; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/perf_hooks.mjs",
@@ -5485,8 +5489,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js performance hooks API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. The source is an explicit node: builtin passthrough and the public package subpath is declared; native availability is host/Node-version dependent and tested through the export suite.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/perf_hooks.mjs",
         "src/node/perf_hooks.cjs",
@@ -5494,7 +5498,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/perf_hooks resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/perf_hooks: import -> ./src/node/perf_hooks.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:perf_hooks; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:perf_hooks; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/process-facade.cjs",
@@ -6053,8 +6061,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js repl API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. The source is an explicit node: builtin passthrough and the public package subpath is declared; native availability is host/Node-version dependent and tested through the export suite.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/repl.cjs",
         "src/node/repl.mjs",
@@ -6062,7 +6070,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/repl resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/repl: require -> ./src/node/repl.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:repl; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:repl; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/repl.mjs",
@@ -6078,8 +6090,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js repl API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. The source is an explicit node: builtin passthrough and the public package subpath is declared; native availability is host/Node-version dependent and tested through the export suite.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/repl.mjs",
         "src/node/repl.cjs",
@@ -6087,7 +6099,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/repl resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/repl: import -> ./src/node/repl.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:repl; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:repl; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/sea-browser.cjs",
@@ -7063,8 +7079,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js test/reporters builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/test-reporters.cjs",
         "src/node/test-reporters.mjs",
@@ -7072,7 +7088,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/test/reporters resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/test/reporters: require -> ./src/node/test-reporters.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:test/reporters; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test/reporters; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/test-reporters.mjs",
@@ -7088,8 +7108,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js test/reporters builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/test-reporters.mjs",
         "src/node/test-reporters.cjs",
@@ -7097,7 +7117,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/test/reporters resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/test/reporters: import -> ./src/node/test-reporters.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:test/reporters; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test/reporters; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/test.cjs",
@@ -7113,8 +7137,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js test builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/test.cjs",
         "src/node/test.mjs",
@@ -7122,7 +7146,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/test resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/test: require -> ./src/node/test.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:test; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/test.mjs",
@@ -7138,8 +7166,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js test builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/test.mjs",
         "src/node/test.cjs",
@@ -7147,7 +7175,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/test resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/test: import -> ./src/node/test.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:test; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:test; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/timers-promises-browser.cjs",
@@ -7221,8 +7253,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js timers/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/timers-promises.cjs",
         "src/node/timers-promises.mjs",
@@ -7230,7 +7262,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/timers/promises resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/timers/promises: require -> ./src/node/timers-promises.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:timers/promises; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:timers/promises; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/timers-promises.mjs",
@@ -7246,8 +7282,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js timers/promises builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/timers-promises.mjs",
         "src/node/timers-promises.cjs",
@@ -7255,7 +7291,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/timers/promises resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/timers/promises: import -> ./src/node/timers-promises.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:timers/promises; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:timers/promises; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/timers.cjs",
@@ -7513,8 +7553,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js trace_events builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/trace_events.cjs",
         "src/node/trace_events.mjs",
@@ -7522,7 +7562,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/trace_events resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/trace_events: require -> ./src/node/trace_events.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:trace_events; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:trace_events; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/trace_events.mjs",
@@ -7538,8 +7582,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js trace_events builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/trace_events.mjs",
         "src/node/trace_events.cjs",
@@ -7547,7 +7591,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/trace_events resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/trace_events: import -> ./src/node/trace_events.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:trace_events; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:trace_events; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/tty-browser.cjs",
@@ -7621,8 +7669,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js tty builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/tty.cjs",
         "src/node/tty.mjs",
@@ -7630,7 +7678,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/tty resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/tty: require -> ./src/node/tty.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:tty; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:tty; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/tty.mjs",
@@ -7646,8 +7698,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js tty builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/tty.mjs",
         "src/node/tty.cjs",
@@ -7655,7 +7707,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/tty resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/tty: import -> ./src/node/tty.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:tty; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:tty; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/url-browser.cjs",
@@ -8285,8 +8341,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js v8 builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/v8.cjs",
         "src/node/v8.mjs",
@@ -8294,7 +8350,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/v8 resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/v8: require -> ./src/node/v8.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:v8; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:v8; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/v8.mjs",
@@ -8310,8 +8370,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js v8 builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/v8.mjs",
         "src/node/v8.cjs",
@@ -8319,7 +8379,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/v8 resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/v8: import -> ./src/node/v8.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:v8; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:v8; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/vm-browser.cjs",
@@ -8393,8 +8457,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js vm builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/vm.cjs",
         "src/node/vm.mjs",
@@ -8402,7 +8466,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/vm resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/vm: require -> ./src/node/vm.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:vm; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:vm; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/vm.mjs",
@@ -8418,8 +8486,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js vm builtin API without reimplementing host semantics; browser/worker conditions use explicit unavailable facades where provided.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/vm.mjs",
         "src/node/vm.cjs",
@@ -8427,7 +8495,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/vm resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/vm: import -> ./src/node/vm.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:vm; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:vm; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/wasi-browser.cjs",
@@ -8512,8 +8584,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Directly re-export node:wasi; this is native host API compatibility, not the CrossJS JavaScript WASI subset.",
-      "confidence": "High; the module directly re-exports the native node:wasi provider.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -8524,9 +8596,17 @@
         }
       ],
       "sourceEvidence": [
-        "src/node/wasi.cjs"
+        "src/node/wasi.cjs",
+        "package.json",
+        "test/node/exports.test.mjs",
+        "src/node/wasi.mjs"
       ],
-      "reviewedSourceBlobSha": "ec56c71355b26487921ff2975e0d424ba4e1a1be"
+      "reviewedSourceBlobSha": "ec56c71355b26487921ff2975e0d424ba4e1a1be",
+      "consumers": "Public package subpath ./node/wasi resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/wasi: require -> ./src/node/wasi.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:wasi; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:wasi; no Node runtime implementation is copied or vendored.",
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS passthrough wrapper around node:wasi; no source generation."
     },
     {
       "path": "src/node/wasi.mjs",
@@ -8542,15 +8622,20 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node WASI runtime API.",
-      "confidence": "Medium. The source module and public Node subpath are explicit; host-provider vs compatibility responsibility is grounded in implementation form. API edge-case conformance remains in focused Node/browser tests.",
-      "evidenceStatus": "source-and-public-entry-boundary-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability and behavioral compatibility remain separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/wasi.mjs",
         "package.json",
-        "test/node/exports.test.mjs"
+        "test/node/exports.test.mjs",
+        "src/node/wasi.cjs"
       ],
       "generatedSourceOutputRelationship": "Native Node WASI host provider; does not implement a portable WASI runtime.",
-      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics."
+      "note": "Provisional env ownership from explicit Node host passthrough or compatibility implementation semantics.",
+      "consumers": "Public package subpath ./node/wasi resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers select the separately reviewed -browser facade; no direct internal consumer beyond the package/root feature facade is asserted.",
+      "publicExposure": "Explicit package export ./node/wasi: import -> ./src/node/wasi.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:wasi; behavior, platform dependencies and version support are supplied by the running Node.js host. The browser/worker condition intentionally resolves to a separate explicit unavailable facade; no cross-runtime implementation is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license. It delegates to the host Node built-in node:wasi; no Node runtime implementation is copied or vendored."
     },
     {
       "path": "src/node/worker_threads-browser.cjs",
@@ -32447,9 +32532,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 673,
-      "remainingRuntimeModules": 320,
-      "newlyReconciledFamily": "20 additional Node API CJS/ESM modules covering URL/path/OS/stream, process/timers and compatibility subsets",
+      "fullyReconciledRuntimeModules": 693,
+      "remainingRuntimeModules": 300,
+      "newlyReconciledFamily": "20 additional Node native built-in CJS/ESM passthrough modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -32830,8 +32915,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 673,
-      "remainingRuntimeModules": 320,
+      "fullyReconciledRuntimeModules": 693,
+      "remainingRuntimeModules": 300,
       "fields": [
         "consumers",
         "publicExposure",
@@ -32979,6 +33064,23 @@
       ],
       "finding": "Node path/os/url/stream native passthroughs are distinguished from portable process/timers facades and CrossJS-owned readline, StringDecoder, util and querystring subsets. Generated CJS-to-ESM relationships are retained from explicit source comments/generator records.",
       "limitations": "Metadata and routing evidence only; detailed Node version parity and edge semantics remain separate conformance work."
+    },
+    "nodeApiFourthReview": {
+      "reviewed": 20,
+      "modules": [
+        "repl",
+        "perf_hooks",
+        "test",
+        "test-reporters",
+        "timers-promises",
+        "trace_events",
+        "tty",
+        "v8",
+        "vm",
+        "wasi"
+      ],
+      "finding": "Ten additional Node API CJS/ESM pairs are thin native Node built-in passthroughs (REPL, perf_hooks, test/reporters, timers/promises, trace_events, TTY, V8, VM and WASI), with browser/worker unavailable facades separately exported.",
+      "limitations": "This verifies routing and ownership boundaries only; it does not assert Node-version feature availability or browser equivalents."
     }
   },
   "topDownBottomUpConflicts": [
