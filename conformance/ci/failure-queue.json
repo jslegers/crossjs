@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:15:00.000Z",
+  "updated_at": "2027-01-02T08:15:30.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7850,7 +7850,7 @@
     },
     {
       "id": "CI-FAIL-53270632992",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53270632992,
@@ -7864,11 +7864,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:13:08.667Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded pending PR workflow run while the non-cancelling push validation wave was starting; not an actionable code failure.",
+      "resolved_at": "2027-01-02T08:15:30.000Z"
     },
     {
       "id": "CI-FAIL-53270682681",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53270682681,
@@ -7882,7 +7883,8 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:14:00.657Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded pending PR workflow run while the non-cancelling push validation wave was starting; not an actionable code failure.",
+      "resolved_at": "2027-01-02T08:15:30.000Z"
     }
   ]
 }
