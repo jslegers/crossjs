@@ -241,7 +241,7 @@ test('OGC malformed tile transforms fail without truncation or coercion', () => 
     error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
 });
 
-test('OGC implicit tiling root descriptor preserves scheme, levels and URI templates', () => {
+test('OGC implicit tiling root descriptor preserves scheme, levels and URI templates', async () => {
   const adapter = makeAdapter();
   const root = adapter.normalizeRoot({ root: tile({
     content: { uri: 'content/{level}/{x}/{y}.glb' },
@@ -257,7 +257,7 @@ test('OGC implicit tiling root descriptor preserves scheme, levels and URI templ
     subtreeUriTemplate: 'subtrees/{level}/{x}/{y}.subtree',
     contentUriTemplates: ['content/{level}/{x}/{y}.glb']
   });
-  assert.throws(() => adapter.getContent(root.id, root.contents[0].id),
+  await assert.rejects(adapter.getContent(root.id, root.contents[0].id),
     error => error.code === 'EARTH_3DTILES_IMPLICIT_CONTENT_ADDRESS_REQUIRED');
 });
 
