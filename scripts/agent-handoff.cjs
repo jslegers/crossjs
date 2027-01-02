@@ -1,21 +1,494 @@
 #!/usr/bin/env node
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
-const RECORDS='.agent/handoffs/records',ID=/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/;
-function fail(s){throw new Error(s);}
-function git(root,args){const r=spawnSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});if(r.error)fail(r.error.message);if(r.status!==0)fail('git '+args.join(' ')+' failed: '+(r.stderr||r.stdout||'').trim());return(r.stdout||'').trim();}
-function tryGit(root,args){return spawnSync('git',args,{cwd:root,encoding:'utf8'}).status;}
-function rootOf(cwd){return git(cwd,['rev-parse','--show-toplevel']);}
-function hash(file){return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');}
-function safeId(v,label){if(typeof v!=='string'||!ID.test(v))fail(label+' is invalid');return v;}
-function inside(parent,candidate){const r=path.relative(parent,candidate);return r!==''&&r!=='..'&&!r.startsWith('..'+path.sep)&&!path.isAbsolute(r);}
-function artifactSource(root,rel){if(typeof rel!=='string'||!rel||path.isAbsolute(rel))fail('Artifact path must be repository-relative');const abs=path.resolve(root,rel);if(!inside(root,abs))fail('Artifact escapes repository: '+rel);let p=root;for(const part of path.relative(root,abs).split(path.sep)){if(part==='.git')fail('Git internals cannot be artifacts');p=path.join(p,part);if(fs.lstatSync(p).isSymbolicLink())fail('Symlink artifacts are not supported: '+rel);}if(!fs.statSync(abs).isFile())fail('Artifact is not a regular file: '+rel);return abs;}
-function heads(root,bundle){return git(root,['bundle','list-heads',bundle]).split(/\r?\n/).filter(Boolean).map(s=>{const m=/^([0-9a-f]{40,64})\s+(.+)$/.exec(s);if(!m)fail('Invalid bundle head: '+s);return{sha:m[1],ref:m[2]};});}
-function shape(m){const e=[];if(!m||typeof m!=='object'||Array.isArray(m))return['manifest must be an object'];const allowed=['schemaVersion','handoffId','taskId','contributor','repository','baseCommit','headCommit','commits','changedPaths','createdAt','toolchain','bundle','artifacts'];for(const k of Object.keys(m))if(!allowed.includes(k))e.push('unknown manifest property '+k);if(m.schemaVersion!==1)e.push('schemaVersion must equal 1');for(const f of ['handoffId','taskId'])if(typeof m[f]!=='string'||!ID.test(m[f]))e.push(f+' is invalid');if(typeof m.contributor!=='string'||!m.contributor.trim())e.push('contributor is required');if(m.repository!=='CrossJS')e.push('repository must be CrossJS');for(const f of ['baseCommit','headCommit'])if(typeof m[f]!=='string'||!/^[0-9a-f]{40,64}$/.test(m[f]))e.push(f+' must be a full Git object ID');if(!Array.isArray(m.commits)||m.commits.some(x=>typeof x!=='string'||!/^[0-9a-f]{40,64}$/.test(x)))e.push('commits must contain full Git object IDs');if(!Array.isArray(m.changedPaths)||m.changedPaths.some(x=>typeof x!=='string'||!x||path.isAbsolute(x)||x.split(/[\\/]/).includes('..')))e.push('changedPaths are invalid');if(typeof m.createdAt!=='string'||Number.isNaN(Date.parse(m.createdAt)))e.push('createdAt is invalid');if(!m.toolchain||typeof m.toolchain.node!=='string'||typeof m.toolchain.git!=='string'||Object.keys(m.toolchain||{}).some(k=>!['node','git'].includes(k)))e.push('toolchain is invalid');if(!m.bundle||m.bundle.path!=='commits.bundle'||!/^[0-9a-f]{64}$/.test(m.bundle.sha256||'')||!Number.isSafeInteger(m.bundle.sizeBytes)||m.bundle.sizeBytes<1||Object.keys(m.bundle||{}).some(k=>!['path','sha256','sizeBytes'].includes(k)))e.push('bundle metadata is invalid');if(!Array.isArray(m.artifacts))e.push('artifacts must be an array');else{const seen=new Set();for(const a of m.artifacts){if(!a||typeof a.path!=='string'||!a.path.startsWith('artifacts/')||a.path.split(/[\\/]/).includes('..')||Object.keys(a||{}).some(k=>!['path','sha256','sizeBytes'].includes(k)))e.push('artifact path is invalid');else if(seen.has(a.path))e.push('duplicate artifact '+a.path);else seen.add(a.path);if(!a||!/^[0-9a-f]{64}$/.test(a.sha256||'')||!Number.isSafeInteger(a.sizeBytes)||a.sizeBytes<1)e.push('artifact metadata is invalid');}}return e;}
-function createHandoff(o){const root=rootOf(o.repoRoot||process.cwd()),task=safeId(o.taskId,'taskId');if(typeof o.contributor!=='string'||!o.contributor.trim())fail('contributor is required');const base=git(root,['rev-parse','--verify',o.base+'^{commit}']),head=git(root,['rev-parse','--verify',o.head+'^{commit}']);if(tryGit(root,['merge-base','--is-ancestor',base,head])!==0)fail('baseCommit must be an ancestor of headCommit');const id=safeId(o.handoffId||new Date().toISOString().replace(/[-:.TZ]/g,'')+'-'+head.slice(0,12),'handoffId');const rel=path.join(RECORDS,task,id),dest=path.resolve(root,rel);if(!inside(root,dest)||fs.existsSync(dest))fail('Handoff destination exists or is unsafe');fs.mkdirSync(path.dirname(dest),{recursive:true});const tmp=dest+'.tmp-'+process.pid;fs.mkdirSync(tmp);try{const bundle=path.join(tmp,'commits.bundle'),tempRef='refs/crossjs/handoff-build/'+id+'/'+process.pid,baseRef=tempRef+'/base',headRef=tempRef+'/head';try{git(root,['update-ref',baseRef,base]);git(root,['update-ref',headRef,head]);git(root,['bundle','create',bundle,baseRef,headRef]);}finally{tryGit(root,['update-ref','-d',baseRef]);tryGit(root,['update-ref','-d',headRef]);}git(root,['bundle','verify',bundle]);const hs=heads(root,bundle);if(!hs.some(x=>x.sha===base)||!hs.some(x=>x.sha===head))fail('Bundle does not advertise base and head');const commits=git(root,['rev-list','--reverse',base+'..'+head]).split(/\r?\n/).filter(Boolean),changed=git(root,['diff','--name-only','-z',base,head]).split('\0').filter(Boolean).sort(),artifacts=[];for(const input of o.artifacts||[]){const src=artifactSource(root,input),relPath=path.join('artifacts',path.relative(root,src)),target=path.join(tmp,relPath);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(src,target,fs.constants.COPYFILE_EXCL);artifacts.push({path:relPath.split(path.sep).join('/'),sha256:hash(target),sizeBytes:fs.statSync(target).size});}const m={schemaVersion:1,handoffId:id,taskId:task,contributor:o.contributor.trim(),repository:'CrossJS',baseCommit:base,headCommit:head,commits,changedPaths:changed,createdAt:new Date().toISOString(),toolchain:{node:process.version,git:git(root,['--version'])},bundle:{path:'commits.bundle',sha256:hash(bundle),sizeBytes:fs.statSync(bundle).size},artifacts};const e=shape(m);if(e.length)fail('Generated manifest invalid: '+e.join('; '));fs.writeFileSync(path.join(tmp,'manifest.json'),JSON.stringify(m,null,2)+'\n',{flag:'wx'});fs.renameSync(tmp,dest);return{root,relativePath:rel.split(path.sep).join('/'),absolutePath:dest,manifest:m};}catch(e){fs.rmSync(tmp,{recursive:true,force:true});throw e;}}
-function validateHandoff(o){const root=rootOf(o.repoRoot||process.cwd()),capsule=path.resolve(root,o.capsulePath),records=path.resolve(root,RECORDS);if(!inside(records,capsule))fail('Capsule must be inside '+RECORDS);const realRecords=fs.realpathSync(records),realCapsule=fs.realpathSync(capsule);if(!inside(root,realRecords)||!inside(realRecords,realCapsule)||fs.lstatSync(capsule).isSymbolicLink())fail('Capsule path resolves outside the repository handoff archive');const mp=path.join(capsule,'manifest.json'),bp=path.join(capsule,'commits.bundle');if(!fs.existsSync(mp)||!fs.existsSync(bp)||fs.lstatSync(mp).isSymbolicLink()||fs.lstatSync(bp).isSymbolicLink())fail('Capsule missing regular manifest.json or commits.bundle');const m=JSON.parse(fs.readFileSync(mp,'utf8')),e=shape(m);if(e.length)fail(e.join('; '));if(path.basename(capsule)!==m.handoffId||path.basename(path.dirname(capsule))!==m.taskId)fail('Capsule path does not match manifest IDs');if(hash(bp)!==m.bundle.sha256||fs.statSync(bp).size!==m.bundle.sizeBytes)fail('Bundle hash or size mismatch');git(root,['bundle','verify',bp]);const hs=heads(root,bp);if(!hs.some(x=>x.sha===m.baseCommit)||!hs.some(x=>x.sha===m.headCommit))fail('Bundle does not advertise declared base/head');for(const a of m.artifacts){const p=path.resolve(capsule,a.path);if(!inside(capsule,p)||!fs.existsSync(p)||fs.lstatSync(p).isSymbolicLink()||!fs.statSync(p).isFile()||!inside(capsule,fs.realpathSync(p)))fail('Missing/unsafe artifact '+a.path);if(hash(p)!==a.sha256||fs.statSync(p).size!==a.sizeBytes)fail('Artifact hash or size mismatch: '+a.path);}return{status:'passed',handoffId:m.handoffId,taskId:m.taskId,baseCommit:m.baseCommit,headCommit:m.headCommit,commits:m.commits.length,artifacts:m.artifacts.length};}
-function recoverHandoff(o){const source=rootOf(o.capsuleRepo||process.cwd()),capsule=path.resolve(source,o.capsulePath),m=JSON.parse(fs.readFileSync(path.join(capsule,'manifest.json'),'utf8'));validateHandoff({repoRoot:source,capsulePath:path.relative(source,capsule)});const target=rootOf(o.targetRepo),bundle=path.join(capsule,'commits.bundle');git(target,['bundle','verify',bundle]);const h=heads(target,bundle).find(x=>x.sha===m.headCommit);if(!h)fail('Bundle does not advertise headCommit');const ref='refs/crossjs/handoffs/'+m.handoffId;if(tryGit(target,['show-ref','--verify','--quiet',ref])===0)fail('Recovery ref already exists: '+ref);git(target,['fetch','--no-tags',bundle,h.ref+':'+ref]);const recovered=git(target,['rev-parse',ref+'^{commit}']);if(recovered!==m.headCommit)fail('Recovered commit does not match manifest');const actual=git(target,['rev-list','--reverse',m.baseCommit+'..'+m.headCommit]).split(/\r?\n/).filter(Boolean);if(JSON.stringify(actual)!==JSON.stringify(m.commits))fail('Recovered commit sequence does not match manifest');return{status:'passed',ref,headCommit:recovered,checkoutPerformed:false};}
-function parseArgs(a){const p=[],v={};for(let i=0;i<a.length;i++){if(!a[i].startsWith('--')){p.push(a[i]);continue;}const k=a[i].slice(2);if(k==='artifact'){v.artifacts=v.artifacts||[];if(!a[i+1]||a[i+1].startsWith('--'))fail('--artifact requires path');v.artifacts.push(a[++i]);}else{if(!a[i+1]||a[i+1].startsWith('--'))fail('--'+k+' requires value');v[k.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]=a[++i];}}return{positional:p,values:v};}
-function main(a){const cmd=a[0],x=parseArgs(a.slice(1));if(cmd==='create'){const r=createHandoff(x.values);console.log(JSON.stringify({status:'created-local-capsule',path:r.relativePath,handoffId:r.manifest.handoffId},null,2));}else if(cmd==='verify'){if(!x.positional[0])fail('verify requires capsule path');console.log(JSON.stringify(validateHandoff({capsulePath:x.positional[0]}),null,2));}else if(cmd==='recover'){if(!x.positional[0]||!x.values.into)fail('recover requires capsule path and --into');console.log(JSON.stringify(recoverHandoff({capsulePath:x.positional[0],targetRepo:x.values.into}),null,2));}else{console.log('CrossJS handoff: create | verify <capsule-path> | recover <capsule-path> --into <clean-clone>');if(cmd)process.exitCode=1;}}
-if(require.main===module){try{main(process.argv.slice(2));}catch(e){console.error('Agent handoff failed: '+e.message);process.exitCode=1;}}
-module.exports={createHandoff,validateHandoff,recoverHandoff,validateManifestShape:shape};
+
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { spawnSync } = require('node:child_process');
+
+const RECORDS_ROOT = path.join('.agent', 'handoffs', 'records');
+const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/;
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function git(repoRoot, args, options = {}) {
+  const result = spawnSync('git', args, {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024
+  });
+  if (result.error) fail('Could not execute Git: ' + result.error.message);
+  if (result.status !== 0) {
+    fail('git ' + args.join(' ') + ' failed: ' + (result.stderr || result.stdout || '').trim());
+  }
+  const output = result.stdout || '';
+  return options.trim === false ? output : output.trim();
+}
+
+function gitStatus(repoRoot, args) {
+  const result = spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8' });
+  if (result.error) fail('Could not execute Git: ' + result.error.message);
+  return result.status;
+}
+
+function repositoryRoot(cwd) {
+  return git(cwd, ['rev-parse', '--show-toplevel']);
+}
+
+function sha256(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+function safeId(value, label) {
+  if (typeof value !== 'string' || !ID_PATTERN.test(value)) {
+    fail(label + ' must be a 1-128 character identifier using letters, digits, dot, underscore or hyphen');
+  }
+  return value;
+}
+
+function isInside(parent, candidate) {
+  const relative = path.relative(parent, candidate);
+  return relative !== '' &&
+    relative !== '..' &&
+    !relative.startsWith('..' + path.sep) &&
+    !path.isAbsolute(relative);
+}
+
+function resolveArtifactSource(root, relativePath) {
+  if (typeof relativePath !== 'string' || !relativePath || path.isAbsolute(relativePath)) {
+    fail('Artifact path must be a non-empty repository-relative path');
+  }
+
+  const absolutePath = path.resolve(root, relativePath);
+  if (!isInside(root, absolutePath)) fail('Artifact path escapes the repository: ' + relativePath);
+
+  let cursor = root;
+  for (const part of path.relative(root, absolutePath).split(path.sep)) {
+    if (part === '.git') fail('Git internals cannot be included as handoff artifacts');
+    cursor = path.join(cursor, part);
+    if (fs.lstatSync(cursor).isSymbolicLink()) {
+      fail('Symlink artifacts are not supported: ' + relativePath);
+    }
+  }
+
+  if (!fs.statSync(absolutePath).isFile()) fail('Artifact must be a regular file: ' + relativePath);
+  return absolutePath;
+}
+
+function listBundleHeads(root, bundlePath) {
+  return git(root, ['bundle', 'list-heads', bundlePath])
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map(line => {
+      const match = /^([0-9a-f]{40,64})\s+(.+)$/.exec(line);
+      if (!match) fail('Unrecognized Git bundle head: ' + line);
+      return { sha: match[1], ref: match[2] };
+    });
+}
+
+function validateManifestShape(manifest) {
+  const errors = [];
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+    return ['manifest must be an object'];
+  }
+
+  const allowed = [
+    'schemaVersion', 'handoffId', 'taskId', 'contributor', 'repository',
+    'baseCommit', 'headCommit', 'commits', 'changedPaths', 'createdAt',
+    'toolchain', 'bundle', 'artifacts'
+  ];
+  for (const key of Object.keys(manifest)) {
+    if (!allowed.includes(key)) errors.push('unknown manifest property: ' + key);
+  }
+
+  if (manifest.schemaVersion !== 1) errors.push('schemaVersion must equal 1');
+  for (const field of ['handoffId', 'taskId']) {
+    if (typeof manifest[field] !== 'string' || !ID_PATTERN.test(manifest[field])) {
+      errors.push(field + ' is invalid');
+    }
+  }
+  if (typeof manifest.contributor !== 'string' || !manifest.contributor.trim()) {
+    errors.push('contributor is required');
+  }
+  if (manifest.repository !== 'CrossJS') errors.push('repository must be CrossJS');
+
+  for (const field of ['baseCommit', 'headCommit']) {
+    if (typeof manifest[field] !== 'string' || !/^[0-9a-f]{40,64}$/.test(manifest[field])) {
+      errors.push(field + ' must be a full Git object ID');
+    }
+  }
+  if (!Array.isArray(manifest.commits) ||
+      manifest.commits.some(value => typeof value !== 'string' || !/^[0-9a-f]{40,64}$/.test(value))) {
+    errors.push('commits must contain full Git object IDs');
+  }
+  if (!Array.isArray(manifest.changedPaths) ||
+      manifest.changedPaths.some(value =>
+        typeof value !== 'string' || !value || path.isAbsolute(value) ||
+        value.split(/[\\/]/).includes('..'))) {
+    errors.push('changedPaths must contain safe repository-relative paths');
+  }
+  if (typeof manifest.createdAt !== 'string' || Number.isNaN(Date.parse(manifest.createdAt))) {
+    errors.push('createdAt must be an ISO date-time');
+  }
+
+  const toolchainKeys = ['node', 'git'];
+  if (!manifest.toolchain ||
+      typeof manifest.toolchain.node !== 'string' ||
+      typeof manifest.toolchain.git !== 'string' ||
+      Object.keys(manifest.toolchain).some(key => !toolchainKeys.includes(key))) {
+    errors.push('toolchain must contain only Node.js and Git versions');
+  }
+
+  const bundleKeys = ['path', 'sha256', 'sizeBytes'];
+  if (!manifest.bundle ||
+      manifest.bundle.path !== 'commits.bundle' ||
+      !/^[0-9a-f]{64}$/.test(manifest.bundle.sha256 || '') ||
+      !Number.isSafeInteger(manifest.bundle.sizeBytes) ||
+      manifest.bundle.sizeBytes < 1 ||
+      Object.keys(manifest.bundle).some(key => !bundleKeys.includes(key))) {
+    errors.push('bundle metadata is invalid');
+  }
+
+  if (!Array.isArray(manifest.artifacts)) {
+    errors.push('artifacts must be an array');
+  } else {
+    const seen = new Set();
+    for (const artifact of manifest.artifacts) {
+      const artifactKeys = ['path', 'sha256', 'sizeBytes'];
+      if (!artifact ||
+          typeof artifact.path !== 'string' ||
+          !artifact.path.startsWith('artifacts/') ||
+          artifact.path.split(/[\\/]/).includes('..') ||
+          Object.keys(artifact).some(key => !artifactKeys.includes(key))) {
+        errors.push('artifact path or properties are invalid');
+        continue;
+      }
+      if (seen.has(artifact.path)) errors.push('duplicate artifact path: ' + artifact.path);
+      seen.add(artifact.path);
+      if (!/^[0-9a-f]{64}$/.test(artifact.sha256 || '') ||
+          !Number.isSafeInteger(artifact.sizeBytes) ||
+          artifact.sizeBytes < 0) {
+        errors.push('artifact metadata is invalid: ' + artifact.path);
+      }
+    }
+  }
+
+  return errors;
+}
+
+function createHandoff(options) {
+  const root = repositoryRoot(options.repoRoot || process.cwd());
+  const taskId = safeId(options.taskId, 'taskId');
+  if (typeof options.contributor !== 'string' || !options.contributor.trim()) {
+    fail('contributor is required');
+  }
+
+  const base = git(root, ['rev-parse', '--verify', options.base + '^{commit}']);
+  const head = git(root, ['rev-parse', '--verify', options.head + '^{commit}']);
+  if (gitStatus(root, ['merge-base', '--is-ancestor', base, head]) !== 0) {
+    fail('baseCommit must be an ancestor of headCommit');
+  }
+
+  const generatedId = new Date().toISOString().replace(/[-:.TZ]/g, '') + '-' + head.slice(0, 12);
+  const handoffId = safeId(options.handoffId || generatedId, 'handoffId');
+  const relativeDirectory = path.join(RECORDS_ROOT, taskId, handoffId);
+  const destination = path.resolve(root, relativeDirectory);
+  if (!isInside(root, destination) || fs.existsSync(destination)) {
+    fail('Handoff destination already exists or is unsafe: ' + relativeDirectory);
+  }
+
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  const temporary = destination + '.tmp-' + process.pid;
+  if (fs.existsSync(temporary)) fail('Temporary handoff path already exists');
+  fs.mkdirSync(temporary);
+
+  try {
+    const bundlePath = path.join(temporary, 'commits.bundle');
+    const temporaryRef = 'refs/crossjs/handoff-build/' + handoffId + '/' + process.pid;
+    const baseRef = temporaryRef + '/base';
+    const headRef = temporaryRef + '/head';
+
+    try {
+      git(root, ['update-ref', baseRef, base]);
+      git(root, ['update-ref', headRef, head]);
+      git(root, ['bundle', 'create', bundlePath, baseRef, headRef]);
+    } finally {
+      gitStatus(root, ['update-ref', '-d', baseRef]);
+      gitStatus(root, ['update-ref', '-d', headRef]);
+    }
+
+    git(root, ['bundle', 'verify', bundlePath]);
+    const bundleHeads = listBundleHeads(root, bundlePath);
+    if (!bundleHeads.some(item => item.sha === base) || !bundleHeads.some(item => item.sha === head)) {
+      fail('Created bundle does not advertise both base and head commits');
+    }
+
+    const commits = git(root, ['rev-list', '--reverse', base + '..' + head])
+      .split(/\r?\n/)
+      .filter(Boolean);
+    const changedPaths = git(root, ['diff', '--name-only', '-z', base, head], { trim: false })
+      .split('\0')
+      .filter(Boolean)
+      .sort();
+
+    const artifacts = [];
+    for (const input of options.artifacts || []) {
+      const source = resolveArtifactSource(root, input);
+      const relativePath = path.join('artifacts', path.relative(root, source));
+      const target = path.join(temporary, relativePath);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(source, target, fs.constants.COPYFILE_EXCL);
+      artifacts.push({
+        path: relativePath.split(path.sep).join('/'),
+        sha256: sha256(target),
+        sizeBytes: fs.statSync(target).size
+      });
+    }
+
+    const manifest = {
+      schemaVersion: 1,
+      handoffId,
+      taskId,
+      contributor: options.contributor.trim(),
+      repository: 'CrossJS',
+      baseCommit: base,
+      headCommit: head,
+      commits,
+      changedPaths,
+      createdAt: new Date().toISOString(),
+      toolchain: {
+        node: process.version,
+        git: git(root, ['--version'])
+      },
+      bundle: {
+        path: 'commits.bundle',
+        sha256: sha256(bundlePath),
+        sizeBytes: fs.statSync(bundlePath).size
+      },
+      artifacts
+    };
+
+    const errors = validateManifestShape(manifest);
+    if (errors.length) fail('Generated manifest is invalid: ' + errors.join('; '));
+    fs.writeFileSync(
+      path.join(temporary, 'manifest.json'),
+      JSON.stringify(manifest, null, 2) + '\n',
+      { flag: 'wx' }
+    );
+    fs.renameSync(temporary, destination);
+
+    return {
+      root,
+      relativePath: relativeDirectory.split(path.sep).join('/'),
+      absolutePath: destination,
+      manifest
+    };
+  } catch (error) {
+    fs.rmSync(temporary, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+function validateHandoff(options) {
+  const root = repositoryRoot(options.repoRoot || process.cwd());
+  const capsule = path.resolve(root, options.capsulePath);
+  const records = path.resolve(root, RECORDS_ROOT);
+  if (!isInside(records, capsule)) fail('Capsule must be inside ' + RECORDS_ROOT);
+
+  const realRecords = fs.realpathSync(records);
+  const realCapsule = fs.realpathSync(capsule);
+  if (!isInside(root, realRecords) ||
+      !isInside(realRecords, realCapsule) ||
+      fs.lstatSync(capsule).isSymbolicLink()) {
+    fail('Capsule path resolves outside the repository handoff archive');
+  }
+
+  const manifestPath = path.join(capsule, 'manifest.json');
+  const bundlePath = path.join(capsule, 'commits.bundle');
+  if (!fs.existsSync(manifestPath) ||
+      !fs.existsSync(bundlePath) ||
+      fs.lstatSync(manifestPath).isSymbolicLink() ||
+      fs.lstatSync(bundlePath).isSymbolicLink()) {
+    fail('Capsule must contain regular manifest.json and commits.bundle files');
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const errors = validateManifestShape(manifest);
+  if (errors.length) fail(errors.join('; '));
+  if (path.basename(capsule) !== manifest.handoffId ||
+      path.basename(path.dirname(capsule)) !== manifest.taskId) {
+    fail('Capsule path does not match manifest taskId/handoffId');
+  }
+  if (sha256(bundlePath) !== manifest.bundle.sha256 ||
+      fs.statSync(bundlePath).size !== manifest.bundle.sizeBytes) {
+    fail('Bundle hash or size mismatch');
+  }
+
+  git(root, ['bundle', 'verify', bundlePath]);
+  const bundleHeads = listBundleHeads(root, bundlePath);
+  if (!bundleHeads.some(item => item.sha === manifest.baseCommit) ||
+      !bundleHeads.some(item => item.sha === manifest.headCommit)) {
+    fail('Bundle does not advertise the declared base and head');
+  }
+
+  for (const artifact of manifest.artifacts) {
+    const artifactPath = path.resolve(capsule, artifact.path);
+    if (!isInside(capsule, artifactPath) ||
+        !fs.existsSync(artifactPath) ||
+        fs.lstatSync(artifactPath).isSymbolicLink() ||
+        !fs.statSync(artifactPath).isFile() ||
+        !isInside(capsule, fs.realpathSync(artifactPath))) {
+      fail('Missing or unsafe artifact: ' + artifact.path);
+    }
+    if (sha256(artifactPath) !== artifact.sha256 ||
+        fs.statSync(artifactPath).size !== artifact.sizeBytes) {
+      fail('Artifact hash or size mismatch: ' + artifact.path);
+    }
+  }
+
+  return {
+    status: 'passed',
+    handoffId: manifest.handoffId,
+    taskId: manifest.taskId,
+    baseCommit: manifest.baseCommit,
+    headCommit: manifest.headCommit,
+    commits: manifest.commits.length,
+    artifacts: manifest.artifacts.length
+  };
+}
+
+function recoverHandoff(options) {
+  const source = repositoryRoot(options.capsuleRepo || process.cwd());
+  const capsule = path.resolve(source, options.capsulePath);
+  validateHandoff({
+    repoRoot: source,
+    capsulePath: path.relative(source, capsule)
+  });
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(capsule, 'manifest.json'), 'utf8'));
+  const target = repositoryRoot(options.targetRepo);
+  const bundlePath = path.join(capsule, 'commits.bundle');
+  git(target, ['bundle', 'verify', bundlePath]);
+
+  const advertisedHead = listBundleHeads(target, bundlePath)
+    .find(item => item.sha === manifest.headCommit);
+  if (!advertisedHead) fail('Bundle does not advertise headCommit');
+
+  const destinationRef = 'refs/crossjs/handoffs/' + manifest.handoffId;
+  if (gitStatus(target, ['show-ref', '--verify', '--quiet', destinationRef]) === 0) {
+    fail('Recovery ref already exists: ' + destinationRef);
+  }
+
+  git(target, [
+    'fetch', '--no-tags', bundlePath,
+    advertisedHead.ref + ':' + destinationRef
+  ]);
+
+  const recovered = git(target, ['rev-parse', destinationRef + '^{commit}']);
+  if (recovered !== manifest.headCommit) fail('Recovered commit does not match manifest headCommit');
+
+  const recoveredCommits = git(target, [
+    'rev-list', '--reverse', manifest.baseCommit + '..' + manifest.headCommit
+  ]).split(/\r?\n/).filter(Boolean);
+  if (JSON.stringify(recoveredCommits) !== JSON.stringify(manifest.commits)) {
+    fail('Recovered commit sequence does not match manifest');
+  }
+
+  return {
+    status: 'passed',
+    ref: destinationRef,
+    headCommit: recovered,
+    checkoutPerformed: false
+  };
+}
+
+function parseArguments(argumentsList) {
+  const positional = [];
+  const values = {};
+
+  for (let index = 0; index < argumentsList.length; index++) {
+    const token = argumentsList[index];
+    if (!token.startsWith('--')) {
+      positional.push(token);
+      continue;
+    }
+
+    const key = token.slice(2);
+    if (key === 'artifact') {
+      values.artifacts = values.artifacts || [];
+      if (!argumentsList[index + 1] || argumentsList[index + 1].startsWith('--')) {
+        fail('--artifact requires a path');
+      }
+      values.artifacts.push(argumentsList[++index]);
+      continue;
+    }
+
+    if (!argumentsList[index + 1] || argumentsList[index + 1].startsWith('--')) {
+      fail('--' + key + ' requires a value');
+    }
+    values[key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())] = argumentsList[++index];
+  }
+
+  return { positional, values };
+}
+
+function usage() {
+  return [
+    'CrossJS repository-contained handoff',
+    '',
+    '  node scripts/agent-handoff.cjs create --task-id ID --contributor ID --base SHA --head SHA [--id ID] [--artifact PATH ...]',
+    '  node scripts/agent-handoff.cjs verify <capsule-path>',
+    '  node scripts/agent-handoff.cjs recover <capsule-path> --into <existing-clean-repository>',
+    '',
+    'create writes a local capsule only; commit it through the shared development workflow.',
+    'recover imports objects into refs/crossjs/handoffs/<id> and never checks out a branch.'
+  ].join('\n');
+}
+
+function main(argumentsList) {
+  const command = argumentsList[0];
+  const parsed = parseArguments(argumentsList.slice(1));
+
+  if (command === 'create') {
+    const result = createHandoff(parsed.values);
+    console.log(JSON.stringify({
+      status: 'created-local-capsule',
+      path: result.relativePath,
+      handoffId: result.manifest.handoffId
+    }, null, 2));
+  } else if (command === 'verify') {
+    if (!parsed.positional[0]) fail('verify requires a capsule path');
+    console.log(JSON.stringify(validateHandoff({
+      capsulePath: parsed.positional[0]
+    }), null, 2));
+  } else if (command === 'recover') {
+    if (!parsed.positional[0] || !parsed.values.into) {
+      fail('recover requires a capsule path and --into');
+    }
+    console.log(JSON.stringify(recoverHandoff({
+      capsulePath: parsed.positional[0],
+      targetRepo: parsed.values.into
+    }), null, 2));
+  } else {
+    console.log(usage());
+    if (command) process.exitCode = 1;
+  }
+}
+
+if (require.main === module) {
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.error('Agent handoff failed: ' + error.message);
+    process.exitCode = 1;
+  }
+}
+
+module.exports = {
+  createHandoff,
+  validateHandoff,
+  recoverHandoff,
+  validateManifestShape
+};
