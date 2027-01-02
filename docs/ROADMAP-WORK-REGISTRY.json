@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:14:00Z",
+  "updated_at": "2027-01-02T01:25:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3050,7 +3050,7 @@
       "lease": null,
       "owner": null,
       "progress": {
-        "summary": "Four candidate ecosystem profiles and the OGC 3D Tiles 1.1 mapping remain draft. Added concrete neutral scene-tile descriptors, per-content payloads, CRS-bound spatial-volume variants, typed traversal fixture and structural regression assertions. Ten cross-ecosystem conformance cases remain planned; no adapter implementation or compatibility claim is made.",
+        "summary": "Four ecosystem candidate profiles and the shared OGC 3D Tiles 1.1 mapping remain draft. Added portable hierarchical scene-tile contracts and an initial pure-JavaScript node normalizer covering root/child IDs, metre-valued geometric error, ADD/REPLACE inheritance, multiple URI-addressed contents and injected CRS-aware volume mapping. Unsupported transforms, viewer request volumes and implicit tiling fail explicitly. Metadata/feature identity, content fetching, subtree availability and view-dependent refinement remain unimplemented. No compatibility claim is made.",
         "changed_paths": [
           "conformance/earth/scene-terrain-contracts.d.ts",
           "conformance/earth/scene-terrain-contracts.mts",
@@ -3059,9 +3059,13 @@
           "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
           "test/earth/earth-scene-terrain-contracts.test.cjs",
           "test/earth/earth-adapter-profiles.test.cjs",
-          "conformance/documentation-registry.json"
+          "conformance/documentation-registry.json",
+          "src/earth/adapters/ogc-3d-tiles.cjs",
+          "test/earth/ogc-3d-tiles-adapter.test.cjs",
+          "conformance/earth/component-architecture.json",
+          "package.json"
         ],
-        "verification": "Strict TypeScript compilation and exact-head CI are pending. Structural regression tests and compile-time fixtures are wired into the test:types path; do not treat them as executed until the corresponding workflow passes."
+        "verification": "Focused Node.js tests and strict TypeScript fixtures are wired into npm run test:types. Exact-head CI has not yet been observed; do not mark the adapter slice tested until the corresponding workflow passes."
       }
     }
   ]
