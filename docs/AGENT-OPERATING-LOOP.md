@@ -12,6 +12,10 @@
 
 Agents must never write directly to `main`. Humans should avoid direct edits to `main`; normal changes are developed and validated on the one shared development branch and promoted through its single open PR. Repository policy is portable and repository-native; do not require GitHub Issues, rulesets, branch protection, external repositories or external package dependencies.
 
+## Repository-first communication
+
+The repository is the system of record; chat is notification-only. Do not send routine progress narration, status-only updates, repeated summaries, approval requests for routine choices, or requests for human reassignment while safe work remains. Persist findings, decisions, blockers, work switches and validation evidence in canonical repository records, then continue the loop. Notify the maintainer only after a meaningful milestone is complete, when a consequential human-only decision/permission blocks the next action, or after a fresh full audit proves no autonomous work remains. A human-only blocker affects only that action; continue disjoint safe work.
+
 ## Mandatory no-idle execution loop
 
 Every agent session, and every time an assigned task becomes blocked or complete, must execute this loop:
