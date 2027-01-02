@@ -92,6 +92,21 @@ function run() {
     process.exitCode = result.status || 1;
     return;
   }
+  // Resolve the package root under NodeNext's distinct import/require conditions.
+  const rootArgs = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
+    '--noEmit', '--strict', '--skipLibCheck', '--target', 'ES2022',
+    '--module', 'NodeNext', '--moduleResolution', 'NodeNext',
+    '--lib', 'ES2022,DOM,DOM.Iterable',
+    path.join(root, 'conformance/typescript-contracts/root.mts'),
+    path.join(root, 'conformance/typescript-contracts/root.cts')];
+  const rootResult = spawnSync(command, rootArgs, { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
+  if (rootResult.stdout) process.stdout.write(rootResult.stdout);
+  if (rootResult.stderr) process.stderr.write(rootResult.stderr);
+  if (rootResult.error) throw rootResult.error;
+  if (rootResult.status !== 0) {
+    process.exitCode = rootResult.status || 1;
+    return;
+  }
   // Declaration files are skipped by the package-wide --skipLibCheck pass.
   // Compile the design-only Earth declarations separately with full checking.
   const earthArgs = ['--yes', '--package', 'typescript@5.9.3', '--', 'tsc',
@@ -117,7 +132,7 @@ function run() {
     compiler: 'TypeScript 5.9.3',
     scopedPackageExports: inventory.rows.length,
     declarationTargets: inventory.declarations.length,
-    explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts'],
+    explicitContractFiles: ['conformance/typescript-contracts/util.mts', 'conformance/typescript-contracts/polyfills.mts', 'conformance/typescript-contracts/node.mts', 'conformance/typescript-contracts/root.mts', 'conformance/typescript-contracts/root.cts'],
     designContractFiles: ['conformance/earth/core-geodesy-contracts.d.ts', 'conformance/earth/geometry-contracts.d.ts', 'conformance/earth/discretization-contracts.d.ts', 'conformance/earth/contracts.mts'],
     status: 'passed',
     earthDesignDeclarations: 'strict-check-passed'
