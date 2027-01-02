@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:18:05.389Z",
+  "updated_at": "2027-01-02T07:18:11.083Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2266,7 +2266,7 @@
       ],
       "recorded_at": "2027-01-02T07:15:54.269Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
     },
     {
       "id": "CI-FAIL-53264974191",
@@ -2294,7 +2294,7 @@
       ],
       "recorded_at": "2027-01-02T07:16:31.080Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
     },
     {
       "id": "CI-FAIL-53265126217",
@@ -2322,7 +2322,7 @@
       ],
       "recorded_at": "2027-01-02T07:17:22.415Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
     },
     {
       "id": "CI-FAIL-53265126154",
