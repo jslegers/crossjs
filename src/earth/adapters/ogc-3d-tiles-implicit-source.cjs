@@ -176,7 +176,7 @@ function createOgcImplicitTileSource(options = {}) {
     if (!descriptor || typeof descriptor.id !== 'string' || !Array.isArray(descriptor.contents) ||
         !Array.isArray(descriptor.worldTransform) || descriptor.worldTransform.length !== 16 || !descriptor.worldTransform.every(Number.isFinite) ||
         !descriptor.worldTransform.every((value, index) => value === rootWorldTransform[index])) {
-      fail('EARTH_3DTILES_INVALID_TILE_DESCRIPTOR', 'Tile descriptor factory must return an Earth scene tile descriptor with the implicit root's composed world transform.');
+      fail('EARTH_3DTILES_INVALID_TILE_DESCRIPTOR', 'Tile descriptor factory must return an Earth scene tile descriptor with the implicit root\'s composed world transform.');
     }
     return descriptor;
   }
