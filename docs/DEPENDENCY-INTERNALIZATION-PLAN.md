@@ -162,3 +162,19 @@ ARCH-MIG-003 remains open until all of the following are evidenced on the exact 
 7. Exact-head CI is green. No local test or package-build result is substituted for CI evidence.
 
 ARCH-MIG-004 must remain unclaimed until ARCH-MIG-002 and ARCH-MIG-003 meet their acceptance criteria. Once unblocked, it reconciles each source module's final target owner, split-layer dependencies, public export/declaration preservation and migration order; it must not convert provisional inventory assignments into source moves without dependency and test evidence.
+
+
+## 9. Follow-up publication and peer-dependency decisions
+
+**Source-level decision recorded on 2027-01-02; exact-head packaging verification remains pending.**
+
+The root package no longer advertises `gpu.js` or `indexeddb` as optional peer dependencies. Both implementations are already internalized and the production source resolves CrossJS-owned modules:
+
+- `src/util/gpu.cjs` lazily loads the bundled `src/util/gpu/vendor.js` implementation. It does not resolve a consumer-installed `gpu.js` package.
+- `src/web/indexeddb.js` loads its local `./indexeddb/indexeddb.js` backend and its local lifecycle support. It does not resolve a consumer-installed `indexeddb` package.
+
+The two peer declarations and their optional metadata have therefore been removed from `package.json` and the root package-lock entry. This is a package-metadata cleanup; it does not remove either internalized implementation or alter the CrossJS runtime loader paths.
+
+The top-level `vendor/` directory is development/research staging, not a production runtime dependency. It has been removed from the root package `files` allowlist, including the now-redundant per-package negation entries. The provider-packaging verifier now fails if any path under the top-level `vendor/` tree appears in the npm pack file list. The source checkout retains `vendor/` for audit, research and development workflows.
+
+The generated dependency-provenance snapshot now records zero external peer dependencies and that the top-level vendor tree is excluded by the package allowlist. This is **not** tarball evidence: `tarballInclusionVerified` remains false until the normal lifecycle-aware `npm pack --dry-run --json` verifier passes on the exact candidate head and a consumer-install smoke test is recorded. ARCH-MIG-003 remains open until that CI evidence and the remaining native provider/platform/absence-path requirements pass.
