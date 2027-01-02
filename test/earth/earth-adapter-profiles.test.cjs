@@ -49,6 +49,7 @@ test('the first shared OGC 3D Tiles mapping preserves semantics and records open
   assert.ok(mapping);
   assert.equal(mapping.standardVersion, '1.1 (OGC 22-025r4)');
   assert.equal(mapping.compatibilityClaim, 'none');
+  assert.ok(mapping.earthContracts.includes('ogc-3d-tiles-metadata-contracts'));
   assert.deepEqual(mapping.participatingEcosystems.sort(),
     ['cesiumjs', 'luciad-fusion', 'luciad-lightspeed', 'luciad-ria']);
   assert.equal(mapping.conformancePlan.length, 10);
