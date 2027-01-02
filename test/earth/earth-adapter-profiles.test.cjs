@@ -71,3 +71,20 @@ test('OGC 3D Tiles mappings resolve to concrete neutral scene-tile contracts', (
   assert.match(declaration, /getChildren\(tileId: EarthSceneTileId/);
   assert.match(declaration, /getContent\(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId/);
 });
+
+test('OGC 3D Tiles adapter implementation has JSON/binary subtree traversal and metadata boundaries', () => {
+  const root = path.join(__dirname, '../../src/earth/adapters');
+  for (const file of ['ogc-3d-tiles-subtree.cjs', 'ogc-3d-tiles-implicit-source.cjs', 'ogc-3d-tiles-metadata.cjs']) {
+    assert.ok(require('node:fs').existsSync(path.join(root, file)), 'missing adapter module ' + file);
+  }
+  const subtree = require('node:fs').readFileSync(path.join(root, 'ogc-3d-tiles-subtree.cjs'), 'utf8');
+  assert.match(subtree, /getBigUint64\(8, true\)/);
+  assert.match(subtree, /parseOgcSubtree/);
+  const source = require('node:fs').readFileSync(path.join(root, 'ogc-3d-tiles-implicit-source.cjs'), 'utf8');
+  assert.match(source, /getChildren/);
+  assert.match(source, /childSubtreeAvailability/);
+  const mapping = profiles.sharedMappings[0];
+  assert.ok(mapping.semantics.some(item => item.sourceConcept === 'Viewer request volumes'));
+  assert.ok(mapping.semantics.some(item => item.sourceConcept === 'Feature identity'));
+  assert.ok(mapping.knownGaps.some(item => item.id === '3DTILES-GAP-004'));
+});
