@@ -395,7 +395,7 @@ The 37 executable runtime modules under `src/es/` now have all five deep invento
 - **Provenance:** CrossJS-owned modules are covered by the repository MIT license. The separate core-js 3.51.0 bundle is third-party MIT material with its license retained at `src/es/core-js.LICENSE`; the CrossJS wrappers and the bundled source are not conflated.
 - **Verification boundary:** this reconciliation closes inventory metadata, not behavioral conformance. Test262 coverage, per-method edge semantics and cross-realm behavior remain governed by their own tests and compatibility evidence.
 
-The five-field deep-evidence count is now **740/993 runtime modules complete**, with **253/993 remaining**. The 993/993 provisional owner count is a separate measure and must not be used as a substitute for this deeper evidence gate.
+The five-field deep-evidence count is now **854/993 runtime modules complete**, with **139/993 remaining**. The 993/993 provisional owner count is a separate measure and must not be used as a substitute for this deeper evidence gate.
 
 #### Recursive source-baseline refresh and OGC 3D Tiles adapter family
 
@@ -424,6 +424,8 @@ All **47 native source modules** now have module-level consumer, exposure, host,
 This closes source-level ownership/build/provenance metadata only. It does not claim successful native builds on every target, exact-head binary packaging, runtime fallback qualification or full Canvas/WebRTC conformance.
 
 The remaining Node-side compatibility and provider families have also been reconciled at module level: native Node built-in passthroughs (including I/O, network, crypto, process/runtime diagnostics and Node-only facilities), CrossJS-owned compatibility subsets (EventEmitter, Buffer, assert, process facade, readline, StringDecoder, timers, util, querystring and Punycode), and generated/adapted Deno and almostnode components. The Deno-derived diagnostics-channel and util sources are traced through `scripts/build-node-components.cjs` and `scripts/generate-esm.cjs`, with Deno and almostnode MIT notices retained. These records distinguish host passthrough, compatibility implementation, canonical source and generated output; they do not imply complete Node API parity.
+
+The full `src/util/` runtime family is now evidence-reconciled, including generic utilities, dtype/storage/NDArray/table/series/spatial modules, ML/Tensor/compute aggregators, TensorFlow.js and Transformers.js selected-source bundles, runtime feature registry/loaders, VirtualFS, package installer, persistence, Worker/sandbox adapters, Web Crypto and WebGPU/Dawn resolution. Two provenance issues remain explicitly open within this family: GPU.js 2.24.2's source header identifies MIT, but the full license text and immutable upstream commit are not retained; and the selected TensorFlow.js/Transformers.js sources have retained Apache-2.0 licenses but no immutable upstream revision/version pinned in the build metadata. These gaps are recorded, not silently treated as legally complete.
 
 These are evidence-backed provisional boundary decisions. They do not authorize a new public Earth export, a layer change, or source movement.
 3. **ECMAScript behavior belongs in compat, not foundation or domain.** Even where polyfills contain generic algorithms (ToLength, iterator closing, numeric coercion), those helpers implement observable language semantics. Only independently reusable helpers that do not encode ECMAScript-specific behavior could be considered for shared.

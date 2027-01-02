@@ -11,8 +11,8 @@
  *
  * | Feature        | Browser     | Node 18+           | Deno        | Fallback                          |
  * |----------------|-------------|--------------------|-------------|-----------------------------------|
- * | fetch          | native      | native              | native      | optional external undici          |
- * | WebSocket      | native      | native when present | native      | optional external undici          |
+ * | fetch          | native      | native              | native      | —                                 |
+ * | WebSocket      | native      | native when present | native      | —                                 |
  * | WebAssembly    | native      | native             | native      | —                                 |
  * | Wasmtime (WASI)| n/a         | CLI / host WASI    | host WASI   | runWasiModule on host Wasm        |
  * | Streams        | native      | native             | native      | installMinimalStreams             |
@@ -44,8 +44,8 @@ export function platformMatrix() {
       htmlCssDom: "native full engine"
     },
     node: {
-      fetch: "native or optional external Undici",
-      webSocket: "native or optional external Undici",
+      fetch: "native only",
+      webSocket: "native only",
       webAssembly: "host Wasm + WASI (zero dep)",
       webGpu: "optional native bindings; else external Playwright+Chromium",
       wasmtime: "optional CLI on PATH",

@@ -10,9 +10,15 @@ describe('earth scaffold (EARTH-000)', () => {
     assert.match(earth.VERSION, /earth/);
     const caps = earth.getCapabilities({ global: { navigator: {} } });
     assert.equal(caps.name, 'earth');
-    assert.deepEqual(caps.backends, ['js']);
+    const expectedBackends = ['js'];
+    if (typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function') {
+      expectedBackends.push('wasm');
+    }
+    assert.deepEqual(caps.backends, expectedBackends);
     assert.equal(caps.hasWebGPU, false);
-    assert.equal(caps.hasWASM, typeof WebAssembly === 'object');
+    assert.equal(caps.hasWASM, expectedBackends.includes('wasm'));
+    assert.equal(Object.isFrozen(caps), true);
+    assert.equal(Object.isFrozen(caps.backends), true);
   });
 
   it('detects WebGPU when navigator.gpu is present', () => {

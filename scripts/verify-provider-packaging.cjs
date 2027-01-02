@@ -33,6 +33,17 @@ function verifySha256(relativePath, expectedSize, expectedSha256) {
   if (packedFile.size !== bytes.length) throw new Error('Packed provider artifact size mismatch: ' + relativePath);
 }
 
+function verifyPackedBinary(relativePath) {
+  const absolute = path.join(root, relativePath);
+  if (!fs.existsSync(absolute)) throw new Error('Expected provider artifact is absent: ' + relativePath);
+  const bytes = fs.readFileSync(absolute);
+  // The manifest size/SHA identify the compressed WebRTC release archive. The
+  // fetcher verifies that archive before extracting this native addon, so those
+  // archive values must not be compared to the extracted .node file.
+  const packedFile = requirePacked(relativePath);
+  if (packedFile.size !== bytes.length) throw new Error('Packed provider artifact size mismatch: ' + relativePath);
+}
+
 const forbiddenStagingPrefixes = [
   'vendor/node_modules/@webqit/realdom/',
   'vendor/node_modules/@webqit/observer/',
@@ -81,7 +92,7 @@ if (nodeMajor >= 20) {
   const asset = webrtc.assets.find(item => item.target === 'linux-x64-glibc');
   if (!asset) throw new Error('WebRTC manifest does not declare the linux-x64-glibc CI target');
   const relativePath = 'binaries/webrtc/linux-x64-glibc/' + webrtc.module;
-  verifySha256(relativePath, asset.size, asset.sha256);
+  verifyPackedBinary(relativePath);
 }
 
 console.log('Provider package contents verified: ' + pack.files.length + ' files; RealDOM source/licenses and host native provider artifacts are present.');

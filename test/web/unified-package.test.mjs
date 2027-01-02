@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import Cross, {
   web,
   installAll,
@@ -35,9 +36,12 @@ test("unified mode both installs pure polyfills and web", () => {
 });
 
 test("capabilities merges web featureReport", () => {
-  assert.equal(version, "1.0.0-rc.21");
+  const expectedVersion = JSON.parse(
+    readFileSync(new URL("../../package.json", import.meta.url), "utf8")
+  ).version;
+  assert.equal(version, expectedVersion);
   const c = capabilities();
-  assert.equal(c.version, "1.0.0-rc.21");
+  assert.equal(c.version, expectedVersion);
   assert.ok(c.features);
   assert.ok(c.web === null || typeof c.web === "object");
 });

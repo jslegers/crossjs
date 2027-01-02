@@ -177,3 +177,17 @@ The first exact-head run's documentation job exposed an unrelated but real regis
 Several full-matrix PR CI runs were superseded by subsequent commits to the shared branch before their required jobs completed. With the previous `cancel-in-progress: true` policy, GitHub cancelled in-flight matrix jobs; the always-run test ledger then correctly rejected the cancelled required results under the fail-closed gate. These were superseded-run cancellations, not evidence that the newly added gate unit tests failed.
 
 Changed the CI workflow concurrency policy to `cancel-in-progress: false`. For a given PR concurrency group, the active validation is now allowed to finish; GitHub retains only the newest pending run when additional commits arrive. This reduces wasted work and creates a usable exact-head qualification window without running an unbounded queue of full matrices. The ledger continues to reject genuinely cancelled required jobs. The exact-head run after this change must still complete and pass before ENG-CI-001 is qualified.
+
+
+### Integration finding — WebRTC archive metadata was applied to the extracted addon
+
+The full-matrix CI run exposed a pre-existing packaging-verification defect on Node 20/22/24. `scripts/fetch-webrtc-binaries.cjs` verifies the downloaded compressed release archive against `binaries/webrtc/manifest.json` (`asset.size` and `asset.sha256`) and then extracts `webrtc_node.node`. `scripts/verify-provider-packaging.cjs` incorrectly reuses those archive size/hash fields to validate the extracted native addon, so it deterministically reports a size mismatch even though the archive was verified and extraction succeeded. The two artifacts are different byte sequences and sizes.
+
+The corrective scope is limited to the packaging verifier: keep archive integrity verification in the fetcher, and validate the extracted addon by requiring its presence and confirming the npm-pack file entry reports the same size as the extracted working-tree file. Do not compare the extracted addon against compressed-archive metadata. This finding expands ENG-CI-001's owned file scope to include `scripts/verify-provider-packaging.cjs`; the expansion is recorded in the roadmap registry before editing that file.
+
+
+### WebRTC verifier correction implemented — 2027-01-02
+
+Implemented the scoped correction in `scripts/verify-provider-packaging.cjs` (commit `51d4c6b80c629dfd4399bbfac19fcb825228ef60`): Dawn's raw binary continues to be checked against its raw-file manifest size/SHA, while the extracted WebRTC `.node` addon is now checked for presence and for equality between its working-tree size and the npm-pack file entry size. The WebRTC compressed archive remains authenticated by `scripts/fetch-webrtc-binaries.cjs` against the pinned archive size/SHA before extraction. No archive metadata is compared to the extracted addon.
+
+The full-matrix run that exposed the defect used the pre-correction merge ref, so its Node 20/22/24 packaging failures are not a test of this correction. The corrected verifier is present in the shared branch and carried into PR #205. Subsequent CI runs on intermediate heads have been superseded before reaching the Node packaging checks; the latest PR #205 head must complete those checks and the test-ledger gate before this fix is accepted.

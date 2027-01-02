@@ -12,6 +12,23 @@ var testRoot = path.join(root, 'test');
 var extensions = /\.test\.(?:cjs|mjs|js)$/;
 var files = [];
 
+// This runner is also invoked after earlier CI steps that may have failed.
+// Prepare generated runtime artifacts and the public API audit independently so
+// the complete-suite coverage result is not polluted by missing build outputs.
+function runPrerequisite(script) {
+  childProcess.execFileSync(process.execPath, [script], {
+    cwd: root,
+    stdio: 'inherit'
+  });
+}
+[
+  'scripts/build-urlpattern-polyfill.mjs',
+  'scripts/build-protobufjs.mjs',
+  'scripts/build-gltf.mjs',
+  'scripts/build.cjs',
+  'scripts/audit-public-api.cjs'
+].forEach(runPrerequisite);
+
 function collect(directory) {
   fs.readdirSync(directory, { withFileTypes: true })
     .sort(function (a, b) { return a.name.localeCompare(b.name); })
