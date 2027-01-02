@@ -46,18 +46,72 @@ export declare const TextEncoder: typeof globalThis.TextEncoder;
 export declare const TextDecoder: typeof globalThis.TextDecoder;
 export declare const AbortController: typeof globalThis.AbortController;
 export declare const AbortSignal: typeof globalThis.AbortSignal;
-export declare const URL: typeof import('./url.js').URL;
-export declare const URLSearchParams: typeof import('./url.js').URLSearchParams;
-export declare const ReadableStream: typeof import('./web.js').ReadableStream;
-export declare const WritableStream: typeof import('./web.js').WritableStream;
-export declare const TransformStream: typeof import('./web.js').TransformStream;
-export declare const fetch: typeof import('./web.js').fetch;
-export declare const Headers: typeof import('./web.js').Headers;
-export declare const Request: typeof import('./web.js').Request;
-export declare const Response: typeof import('./web.js').Response;
-export declare const Blob: typeof import('./web.js').Blob;
-export declare const File: typeof import('./web.js').File;
-export declare const FormData: typeof import('./web.js').FormData;
+export declare class URLSearchParams implements Iterable<[string, string]> {
+  constructor(init?: string | Record<string, string> | Iterable<[string, string]> | URLSearchParams);
+  append(name: string, value: string): void; delete(name: string, value?: string): void;
+  get(name: string): string | null; getAll(name: string): string[]; has(name: string, value?: string): boolean;
+  set(name: string, value: string): void; sort(): void; toString(): string;
+  entries(): IterableIterator<[string, string]>; keys(): IterableIterator<string>; values(): IterableIterator<string>;
+  forEach(callback: (value: string, name: string, params: URLSearchParams) => void, thisArg?: unknown): void;
+}
+export declare class URL {
+  constructor(input: string, base?: string | URL);
+  href: string; protocol: string; username: string; password: string;
+  host: string; hostname: string; port: string; pathname: string; search: string; hash: string;
+  readonly searchParams: URLSearchParams; toString(): string; toJSON(): string;
+}
+export declare class ReadableStream<R = any> {
+  constructor(source?: any, strategy?: any); readonly locked: boolean;
+  getReader(options?: { mode?: 'byob' }): any; cancel(reason?: any): Promise<void>;
+  pipeTo(destination: WritableStream, options?: any): Promise<void>;
+  pipeThrough<T>(transform: TransformStream<R, T>): ReadableStream<T>;
+  tee(): [ReadableStream<R>, ReadableStream<R>];
+}
+export declare class WritableStream<W = any> {
+  constructor(sink?: any, strategy?: any); readonly locked: boolean; getWriter(): any;
+}
+export declare class TransformStream<I = any, O = any> {
+  constructor(transformer?: any, writableStrategy?: any, readableStrategy?: any);
+  readonly readable: ReadableStream<O>; readonly writable: WritableStream<I>;
+}
+export declare class Headers implements Iterable<[string, string]> {
+  constructor(init?: any); append(name: string, value: string): void; set(name: string, value: string): void;
+  get(name: string): string | null; has(name: string): boolean; delete(name: string): void;
+  forEach(callback: (value: string, name: string, headers: Headers) => void, thisArg?: unknown): void;
+}
+export declare class Request {
+  constructor(input: string | Request, init?: any);
+  url: string; method: string; headers: Headers; signal: AbortSignal; mode: string;
+  referrer: string; referrerPolicy: string; integrity: string; keepalive: boolean;
+  body: any; bodyUsed: boolean; text(): Promise<string>; json(): Promise<any>;
+  arrayBuffer(): Promise<ArrayBuffer>; clone(): Request;
+}
+export declare class Response {
+  constructor(body?: any, init?: any);
+  status: number; statusText: string; headers: Headers; ok: boolean; url: string;
+  body: any; bodyUsed: boolean; text(): Promise<string>; json(): Promise<any>;
+  arrayBuffer(): Promise<ArrayBuffer>; clone(): Response;
+  static error(): Response; static redirect(url: string, status?: number): Response;
+}
+export declare class Blob {
+  constructor(parts?: Iterable<any>, options?: { type?: string });
+  readonly size: number; readonly type: string; arrayBuffer(): Promise<ArrayBuffer>;
+  text(): Promise<string>; stream(): ReadableStream<Uint8Array>;
+  slice(start?: number, end?: number, type?: string): Blob;
+}
+export declare class File extends Blob {
+  constructor(parts: Iterable<any>, name: string, options?: { type?: string; lastModified?: number });
+  readonly name: string; readonly lastModified: number;
+}
+export declare class FormData implements Iterable<[string, string | File]> {
+  constructor(form?: any); append(name: string, value: string | Blob, filename?: string): void;
+  delete(name: string): void; get(name: string): string | File | null; getAll(name: string): Array<string | File>;
+  has(name: string): boolean; set(name: string, value: string | Blob, filename?: string): void;
+  entries(): IterableIterator<[string, string | File]>; encodeMultipart(boundary?: string): Promise<Blob>;
+  streamMultipart(boundary?: string): ReadableStream<Uint8Array>;
+  static parseMultipart(input: BufferSource | string, contentType: string): FormData;
+}
+export declare function fetch(input: string | Request, init?: any): Promise<Response>;
 export declare const coreJS: {
   version: string;
   detect(target?: object): boolean;
