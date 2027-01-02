@@ -446,6 +446,12 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
   assert.equal(detectedDuplicates[0].taskId, 'PILOT-001');
   assert.equal(detectedDuplicates[0].headCommit, first.head);
   assert.equal(detectedDuplicates[0].handoffs.length, 2);
+  const duplicateScan = spawnSync(process.execPath, [
+    require.resolve('../../scripts/agent-handoff.cjs'),
+    'duplicates'
+  ], { cwd: first.clone, encoding: 'utf8' });
+  assert.equal(duplicateScan.status, 0, duplicateScan.stderr || duplicateScan.stdout);
+  assert.equal(JSON.parse(duplicateScan.stdout).duplicates.length, 1);
 
   const recoveryTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-pilot-recovery-'));
   git(recoveryTarget, ['init']);
