@@ -18,7 +18,8 @@ export type EarthSpatialVolume =
 
 export interface EarthSceneTileContentDescriptor {
   readonly id: EarthSceneTileContentId;
-  readonly mediaType: string;
+  readonly uri: string;
+  readonly mediaType?: string;
   /** Content bounds are distinct from the tile-wide enclosing volume. */
   readonly bounds?: EarthSpatialVolume;
 }
