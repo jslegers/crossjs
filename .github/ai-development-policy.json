@@ -297,14 +297,14 @@
   },
   "failureDiagnosis": {
     "automatedWorkflow": ".github/workflows/ci-failure-queue.yml",
-    "trigger": "Tracked workflow conclusion failure, timed_out, or cancelled updates the repository-owned failure-queue artifact. Any PR comment is an optional pointer only; the queue artifact is authoritative.",
+    "trigger": "Tracked workflow conclusion failure, timed_out, or cancelled on the shared development head must be recorded in the repository-owned failure-queue artifact. No PR or issue comment is required or used as a handoff.",
     "queueArtifact": "conformance/ci/failure-queue.json",
     "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
     "diagnosticPrompt": ".github/prompts/ci-failure-diagnosis.prompt.yml",
-    "output": "Repository-owned conformance/ci/failure-queue.json is authoritative; any PR comment is an optional pointer and contains no unique durable finding or handoff.",
+    "output": "Repository-owned conformance/ci/failure-queue.json is the sole canonical failure event, claim, diagnosis and resolution record. Workflow summaries/artifacts may provide transient display but contain no unique durable handoff.",
     "modifiesRepository": false,
     "treatsLogsAsUntrustedData": true,
-    "agentObligation": "Before claiming a new roadmap milestone, inspect repository-owned failure-queue entries and either claim/repair them or record an explicit non-blocking reason in repository artifacts."
+    "agentObligation": "Whenever an agent is idle or its assigned work is blocked, inspect the repository-owned failure queue, recent tracked workflow results and blocked work dependencies; autonomously claim and repair the highest-priority failure that unblocks assigned work, respecting leases and file ownership. Do not wait for human triage or reassignment for routine repairs."
   },
   "autonomy": {
     "schemaVersion": 1,
@@ -338,7 +338,10 @@
       "stop-and-escalate-for-consequential-ambiguity-or-unresolved-high-risk",
       "drain-or-claim-open-ci-failure-queue-before-new-p0-p1-milestones",
       "push-only-to-shared-branch-rely-on-ensure-development-pr",
-      "human-owns-production-merge-agents-own-development-implementation"
+      "human-owns-production-merge-agents-own-development-implementation",
+      "idle-agents-autonomously-repair-workflow-failures-blocking-assigned-work",
+      "no-human-reassignment-for-routine-workflow-diagnosis-repair-and-validation",
+      "respect-active-leases-and-single-owner-file-boundaries-during-blocker-repair"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -352,6 +355,49 @@
         "whether-permissions-or-thresholds-should-change"
       ],
       "policyChangesRequireMaintainerApproval": true
+    },
+    "idleAgentWork": {
+      "enabled": true,
+      "trigger": [
+        "assigned-work-has-no-safe-executable-next-step",
+        "agent-has-completed-current-assignment-and-is-idle"
+      ],
+      "firstPriority": "repair-open-workflow-failures-blocking-the-agent-assigned-work-or-its-dependency-chain",
+      "fallbackPriority": "highest-priority-open-workflow-failure-ranked-by-blocked-assigned-work-unblocked",
+      "humanReassignmentRequired": false,
+      "inspect": [
+        "repository-owned-failure-queue",
+        "recent-tracked-workflow-results-for-shared-development-head",
+        "roadmap-registry-blocked-items-and-dependencies"
+      ],
+      "claimBeforeEdit": true,
+      "maxConcurrentFailureClaimsPerAgent": 1,
+      "ownership": [
+        "respect-active-leases",
+        "respect-single-owner-file-scopes",
+        "coordinate-overlap-through-durable-handoff",
+        "take-disjoint-diagnostic-or-test-slice-when-repair-overlaps-active-owner"
+      ],
+      "persistence": [
+        "machine-readable-queue-entry",
+        "diagnosis-and-affected-work-items",
+        "repair-commit-and-exact-head-validation-evidence"
+      ],
+      "resolutionRequires": "affected-checks-pass-on-resulting-shared-development-head-and-evidence-is-recorded",
+      "blockedEscalation": [
+        "record-exact-unavailable-secret-or-permission",
+        "record-required-consequential-maintainer-decision",
+        "record-unsafe-or-destructive-action",
+        "continue-with-another-safe-blocker-where-possible"
+      ],
+      "guardrails": [
+        "no-main-writes",
+        "no-new-branches-or-pull-requests",
+        "no-merge-release-deployment-or-repository-administration",
+        "never-weaken-tests-or-suppress-failures",
+        "never-claim-unrun-checks-passed",
+        "no-github-issues-or-pr-comments-as-canonical-handoffs"
+      ]
     }
   },
   "humanAiIterativeDelivery": {
