@@ -35,6 +35,20 @@ const exactAligned: Series<bigint> = exactSeries.add(Series.from<bigint>([3n], {
 exactSeries.add(1);
 // @ts-expect-error Number Series arithmetic does not accept BigInt operands.
 series.add(1n);
+// @ts-expect-error BigInt and number Series operands throw for non-missing values.
+exactSeries.add(series);
+// @ts-expect-error Number and BigInt Series operands throw for non-missing values.
+series.subtract(exactSeries);
+const textSeries = Series.from<string>(['6', '8']);
+const textConcat: Series<unknown> = textSeries.add(Series.from<string>(['2', '4']));
+const textDifference: Series<unknown> = textSeries.subtract(Series.from<string>(['2', '4']));
+const textScalar: Series<unknown> = textSeries.add(1);
+const textBigIntConcat: Series<unknown> = textSeries.add(1n);
+// @ts-expect-error String subtraction with a BigInt scalar throws at runtime.
+textSeries.subtract(1n);
+const mixedSeries = Series.from<unknown>([1, 'x']);
+const mixedResult: Series<unknown> = mixedSeries.add(Series.from<unknown>([2, 'y']));
+void [textConcat, textDifference, textScalar, textBigIntConcat, mixedResult];
 const table = Table.fromColumns({ value: column }, { index });
 const selected: Table = table.loc('a');
 const heterogeneous = Table.fromRows([
