@@ -190,7 +190,9 @@
     "adapterProfileRegistry": "conformance/earth/ecosystem-adapter-profiles.json",
     "contractDeclarationDirectory": "conformance/earth/",
     "ecosystemCompatibilityDecisions": "conformance/earth/ecosystem-compatibility-decisions.json",
-    "ecosystemInteroperabilityFixture": "conformance/earth/ecosystem-interoperability-contracts.mts"
+    "ecosystemInteroperabilityFixture": "conformance/earth/ecosystem-interoperability-contracts.mts",
+    "ogc3DTilesAdapter": "src/earth/adapters/ogc-3d-tiles.cjs",
+    "ogc3DTilesAdapterTests": "test/earth/ogc-3d-tiles-adapter.test.cjs"
   },
   "integrationBoundaries": {
     "adapterBoundary": {
@@ -227,7 +229,26 @@
           "3DTILES-GAP-003",
           "3DTILES-GAP-004",
           "3DTILES-GAP-005"
-        ]
+        ],
+        "implementation": {
+          "path": "src/earth/adapters/ogc-3d-tiles.cjs",
+          "maturity": "initial-partial",
+          "behaviours": [
+            "root and child descriptor normalization",
+            "geometric error in metres",
+            "ADD/REPLACE refinement inheritance",
+            "multiple URI-addressed contents",
+            "injected CRS-aware volume mapping"
+          ],
+          "explicitUnsupported": [
+            "tile transforms",
+            "viewer request volumes",
+            "implicit tiling and subtree availability",
+            "metadata and feature identity",
+            "view-dependent refinement"
+          ],
+          "compatibilityClaim": "none"
+        }
       }
     ]
   }
