@@ -732,7 +732,7 @@
         {
           "id": "3DTILES-GAP-003",
           "topic": "Implicit tiling and subtree availability",
-          "reason": "Root scheme/level/template metadata, URI expansion, Morton/level availability indexing and LSB-first bit access are represented; parsing subtree JSON/binary buffer views and integrating availability into complete tile traversal remain incomplete."
+          "reason": "Root scheme/level/template metadata, URI expansion, Morton/level availability indexing and bounded LSB-first bit access are represented; parsing subtree JSON/binary buffer views and integrating availability into complete tile traversal remain incomplete."
         },
         {
           "id": "3DTILES-GAP-004",
