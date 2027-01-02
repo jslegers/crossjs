@@ -187,16 +187,7 @@
     "failOnUnclassified": false,
     "failOnVendorReview": false
   },
-  "computedLoaderMappings": [
-    {
-      "from": "src/web/http-adapters.js",
-      "expression": "undiciSpecifier",
-      "to": "vendor/node_modules/undici/index.js",
-      "kind": "computed-dynamic-import",
-      "evidence": "manual-source-inspection",
-      "reason": "The module defines undiciSpecifier as ../../vendor/node_modules/undici/index.js and passes it to import()."
-    }
-  ],
+  "computedLoaderMappings": [],
   "packageImportOverrides": [
     {
       "fromPrefix": "src/util/io/gltf/upstream/",
@@ -209,26 +200,39 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "202ac42ab217ee1bf799a63d2aa3363424de68cd",
-    "sourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
+    "sourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
+    "sourceTreeSha": "71aea770327419824feb263726af605bd9a24da3",
     "counts": {
-      "trackedSrcFiles": 1220,
-      "runtimeModules": 1017,
-      "jsTsModules": 970,
+      "trackedSrcFiles": 1225,
+      "runtimeModules": 993,
+      "jsTsModules": 946,
       "nativeModules": 47,
-      "supportingArtifacts": 203
+      "supportingArtifacts": 232
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 1017,
-      "ownerAssigned": 1017,
+      "runtimeModules": 993,
+      "ownerAssigned": 993,
       "unresolved": 0,
-      "supportingArtifacts": 203,
+      "supportingArtifacts": 232,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
+    },
+    "deepEvidenceReconciliation": {
+      "fields": [
+        "consumers",
+        "publicExposure",
+        "hostPlatform",
+        "vendorProvenanceLicense",
+        "generatedSourceOutputRelationship"
+      ],
+      "fullyReconciled": 423,
+      "remaining": 570,
+      "status": "in-progress",
+      "note": "All runtime modules have provisional owner decisions, but only 423 of 993 have all five deeper evidence fields reconciled. This is not a conformance or dependency-edge completion claim."
     }
   }
 }
