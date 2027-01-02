@@ -38,7 +38,7 @@ Run npm run test:types:root for the focused NodeNext declaration check. The runt
 
 ## Exact-head qualification evidence
 
-The dedicated Root TypeScript declarations workflow passed on shared-development commit `53c1af27aa4e9c5802e6ef5bd4d74f0413187512` in run [53269088046](https://github.com/jslegers/crossjs/actions/runs/53269088046):
+The dedicated Root TypeScript declarations workflow passed on shared-development commit `a53796d2a3453a65efd1c658815b467ce2bf4165` in run [53269207256](https://github.com/jslegers/crossjs/actions/runs/53269088046):
 
 - TypeScript 5.9.3 NodeNext compilation passed for both root.mts and root.cts, including negative assertions.
 - The complete package TypeScript contract suite passed (128 scoped exports; 146 declaration targets).
