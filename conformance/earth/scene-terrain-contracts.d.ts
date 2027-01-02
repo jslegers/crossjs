@@ -3,7 +3,7 @@
  * Design-only declarations; not a published or implemented API.
  */
 import type { EarthCRSDefinition, EarthCoordinateValue } from './core-geodesy-contracts.js';
-import type { EarthSceneTileTransform } from './scene-tile-transform-contracts.js';
+import type { EarthSceneTileTransform, EarthSceneTileMatrix4 } from './scene-tile-transform-contracts.js';
 import type { EarthImplicitTilingDescriptor } from './implicit-tiling-contracts.js';
 import type { EarthGeometryBounds } from './geometry-contracts.js';
 import type { EarthDataAvailability, EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthResourceMetadata, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
@@ -18,12 +18,29 @@ export type EarthSpatialVolume =
   | { readonly kind: 'sphere'; readonly crs: EarthCRSDefinition; readonly center: EarthCoordinateValue; readonly radius: number; readonly radiusUnit: EarthSpatialLinearUnit }
   | { readonly kind: 'oriented-box'; readonly crs: EarthCRSDefinition; readonly center: EarthCoordinateValue; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number]; readonly axisUnit: EarthSpatialLinearUnit };
 
+export interface EarthMetadataEntity {
+  readonly classId: string;
+  readonly properties: Readonly<Record<string, unknown>>;
+  readonly extensions?: Readonly<Record<string, unknown>>;
+  readonly extras?: unknown;
+}
+export interface EarthFeatureIdentity {
+  readonly contentId: EarthSceneTileContentId;
+  readonly featureIdSetId: string;
+  readonly featureId: string | number;
+}
+export interface EarthFeatureReference {
+  readonly identity: EarthFeatureIdentity;
+  readonly metadata?: EarthMetadataEntity;
+}
 export interface EarthSceneTileContentDescriptor {
   readonly id: EarthSceneTileContentId;
   readonly uri: string;
   readonly mediaType?: string;
   /** Content bounds are distinct from the tile-wide enclosing volume. */
   readonly bounds?: EarthSpatialVolume;
+  readonly group?: number;
+  readonly metadata?: EarthMetadataEntity;
 }
 export interface EarthSceneTileDescriptor {
   readonly id: EarthSceneTileId;
@@ -33,7 +50,12 @@ export interface EarthSceneTileDescriptor {
   readonly geometricErrorUnit: 'metre';
   /** Optional source-local transform; composition follows parent-world × local. */
   readonly transform?: EarthSceneTileTransform;
-  /** Present only on the explicit implicit-tiling root descriptor. */
+  /** Fully composed tileset/world transform; parent-world multiplied by local. */
+  readonly worldTransform: EarthSceneTileMatrix4;
+  /** Camera must be inside this volume before this tile's content is requested. */
+  readonly viewerRequestVolume?: EarthSpatialVolume;
+  readonly metadata?: EarthMetadataEntity;
+  /** Present only on a tile that begins an implicit subtree. */
   readonly implicitTiling?: EarthImplicitTilingDescriptor;
   /** Omitted refinement inherits the parent value at the source-format boundary. */
   readonly refinement: 'add' | 'replace';
