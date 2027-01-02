@@ -33,6 +33,7 @@ test('JSON subtree resolves external buffers relative to its own URI and normali
   assert.equal(result.tileMetadata, 0);
   assert.deepEqual(result.contentMetadata, [0]);
   assert.equal(result.propertyTables.length, 1);
+  assert.deepEqual(result.subtreeMetadata, { classId: 'subtree', properties: { version: 1 } });
 });
 
 test('binary subtree reads the 24-byte little-endian header and internal buffer', async () => {
