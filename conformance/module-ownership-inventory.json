@@ -12,7 +12,7 @@
     "trackedSrcFiles": 1225,
     "runtimeModules": 993,
     "jsTsModules": 946,
-    "nativeModules": 0,
+    "nativeModules": 47,
     "supportingArtifacts": 232
   },
   "columns": [
@@ -31327,7 +31327,7 @@
     "trackedSrcFiles": 1225,
     "runtimeModules": 993,
     "jsTsModules": 946,
-    "nativeModules": 0,
+    "nativeModules": 47,
     "supportingArtifacts": 232,
     "addedRuntimeModules": [
       "src/earth/adapters/ogc-3d-tiles.cjs",
