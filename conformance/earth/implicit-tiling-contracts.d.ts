@@ -21,9 +21,14 @@ export interface EarthSubtreeDescriptor {
   readonly tileAvailability: EarthSubtreeAvailability;
   readonly contentAvailability: readonly EarthSubtreeAvailability[];
   readonly childSubtreeAvailability: EarthSubtreeAvailability;
+  readonly propertyTables?: readonly unknown[];
+  readonly tileMetadata?: number;
+  readonly contentMetadata?: readonly (number | null)[];
+  readonly subtreeMetadata?: import('./scene-terrain-contracts.js').EarthMetadataEntity;
 }
 export interface EarthImplicitTileSource {
   getSubtree(address: EarthImplicitTileAddress, options?: { readonly signal?: AbortSignal }): Promise<EarthSubtreeDescriptor | undefined>;
   getTile(address: EarthImplicitTileAddress, options?: { readonly signal?: AbortSignal }): Promise<import('./scene-terrain-contracts.js').EarthSceneTileDescriptor | undefined>;
+  getChildren(address: EarthImplicitTileAddress, options?: { readonly signal?: AbortSignal }): Promise<readonly import('./scene-terrain-contracts.js').EarthSceneTileDescriptor[]>;
   getContent(address: EarthImplicitTileAddress, contentIndex: number, options?: { readonly signal?: AbortSignal }): Promise<import('./scene-terrain-contracts.js').EarthSceneTilePayload | undefined>;
 }
