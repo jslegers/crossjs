@@ -143,9 +143,11 @@ function createOgc3DTilesAdapter(options = {}) {
   };
 
   const tileContentIndex = new Map();
+  const tileWorldTransformIndex = new Map();
+  const identityTransform = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
   const contentKey = (tileId, contentId) => JSON.stringify([tileId, contentId]);
 
-  function normalizeTile(tile, tileId, inheritedRefinement, transformRelativeTo) {
+  function normalizeTile(tile, tileId, inheritedRefinement, transformRelativeTo, parentId) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
     let transform;
     let implicitTiling;
@@ -229,11 +231,20 @@ function createOgc3DTilesAdapter(options = {}) {
       return tileId + '/' + index;
     });
 
+    const localMatrix = transform ? transform.matrix : identityTransform();
+    const parentWorld = transformRelativeTo === 'tileset'
+      ? identityTransform()
+      : tileWorldTransformIndex.get(parentId);
+    if (!parentWorld) {
+      fail('EARTH_3DTILES_PARENT_TRANSFORM_CONTEXT_REQUIRED', 'Child normalization requires its already-normalized parent world transform.', { tileId, parentId });
+    }
+    const worldTransform = composeOgc3DTilesTransforms(parentWorld, localMatrix);
     const descriptor = {
       id: tileId,
       bounds: mapVolume(tile.boundingVolume, { tileId, scope: 'tile' }),
       geometricError: tile.geometricError,
       geometricErrorUnit: 'metre',
+      worldTransform,
       ...(transform ? { transform } : {}),
       ...(implicitTiling ? { implicitTiling } : {}),
       ...(refinement ? { refinement } : {}),
@@ -243,6 +254,7 @@ function createOgc3DTilesAdapter(options = {}) {
     for (const content of normalizedContents) {
       tileContentIndex.set(contentKey(tileId, content.id), content);
     }
+    tileWorldTransformIndex.set(tileId, worldTransform);
     return descriptor;
   }
 
@@ -328,7 +340,7 @@ function createOgc3DTilesAdapter(options = {}) {
       if (!Number.isInteger(childIndex) || childIndex < 0) {
         fail('EARTH_3DTILES_INVALID_CHILD_INDEX', 'childIndex must be a non-negative integer.');
       }
-      return normalizeTile(tile, parentId + '/' + childIndex, inheritedRefinement, 'parent');
+      return normalizeTile(tile, parentId + '/' + childIndex, inheritedRefinement, 'parent', parentId);
     },
     getContent
   });
