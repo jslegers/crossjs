@@ -12027,7 +12027,7 @@
     },
     {
       "id": "CI-FAIL-53293892472",
-      "status": "open",
+      "status": "claimed",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53293892472,
@@ -12085,8 +12085,16 @@
         "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
       ],
       "recorded_at": "2027-01-02T12:01:32.622Z",
-      "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-provenance-repair-20270102-1624Z",
+        "claimed_at": "2027-01-02T16:24:00Z",
+        "heartbeat_at": "2027-01-02T16:24:00Z",
+        "expires_at": "2027-01-02T17:54:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. \n\n2027-01-02T16:24Z: Claimed for autonomous repair under docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md. Exact failure is stale generated provenance: package-boundary evidence currently records 60,388,300 bytes / SHA-256 eeb3d9ebcd8d007a57c24bc31cdef426a94346bf57bfb236742ba7838957da07 / 1,510 files, while the committed dependency-provenance snapshot records 60,389,483 bytes / SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 / 1,510 files. The vendor job's exact-head run 53293892472 failed the generated snapshot equality assertion at test/vendor/dependency-provenance.test.cjs:304. Next: regenerate conformance/dependency-provenance.json from current inputs using scripts/dependencies/audit-provenance.cjs, verify --check, run focused provenance tests, then obtain exact-head CI evidence before resolution."
     },
     {
       "id": "CI-FAIL-53269703092",
