@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -62,12 +65,34 @@ test('tracked vendor installation is excluded and js-pytorch provenance is immut
     const pytorch = JSON.parse(readFileSync(root + 'vendor/js-pytorch/manifest.json', 'utf8'));
     const note = readFileSync(root + 'vendor/js-pytorch/README.md', 'utf8');
     assert.equal(manifest.stagingMaterialization.status, 'excluded-from-repository');
-    assert.match(gitignore, /^\\/vendor\\/node_modules\\/$/m);
+    assert.match(gitignore, /^\/vendor\/node_modules\/$/m);
+    assert.equal(existsSync(root + 'vendor/node_modules'), false);
     assert.match(pytorch.sourceRevision, /7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0/);
     assert.equal(pytorch.readme.kind, 'curated-local-staging-note');
     assert.equal(pytorch.readme.upstreamReadmeIncluded, false);
     assert.match(note, /curated CrossJS staging note/);
     assert.equal(vendorJSON.dependencies['@eduardoleao052/gpu'], undefined);
+});
+
+
+test('clean disposable vendor install materializes every locked direct dependency', { timeout: 180000 }, () => {
+    const temp = mkdtempSync(join(tmpdir(), 'crossjs-vendor-install-'));
+    const vendorDir = join(temp, 'vendor');
+    try {
+        mkdirSync(vendorDir, { recursive: true });
+        writeFileSync(join(temp, 'package.json'), JSON.stringify({ name: 'crossjs', version: '0.0.0', private: true }));
+        cpSync(root + 'vendor/package.json', join(vendorDir, 'package.json'));
+        cpSync(root + 'vendor/package-lock.json', join(vendorDir, 'package-lock.json'));
+        const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--prefix', vendorDir, '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: temp, encoding: 'utf8', timeout: 150000 });
+        assert.equal(result.status, 0, result.stderr || result.stdout || 'npm ci failed');
+        for (const [name] of Object.entries(vendorJSON.dependencies)) {
+            if (name === 'crossjs') continue;
+            const installed = JSON.parse(readFileSync(join(vendorDir, 'node_modules', name, 'package.json'), 'utf8'));
+            assert.equal(installed.version, lockJSON.packages[`node_modules/${name}`].version, name);
+        }
+    } finally {
+        rmSync(temp, { recursive: true, force: true });
+    }
 });
 
 test('SQL clients, drivers and replication packages stay outside vendor staging', () => {
