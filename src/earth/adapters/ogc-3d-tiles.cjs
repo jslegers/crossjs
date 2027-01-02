@@ -113,6 +113,7 @@ function createOgc3DTilesAdapter(options = {}) {
   function normalizeTile(tile, tileId, inheritedRefinement, transformRelativeTo) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
     let transform;
+    let implicitTiling;
     if (tile.transform !== undefined) {
       if (!Array.isArray(tile.transform) || tile.transform.length !== 16 || !tile.transform.every(Number.isFinite)) {
         fail('EARTH_3DTILES_INVALID_TRANSFORM', 'A tile transform must contain sixteen finite column-major values.', { tileId });
@@ -161,6 +162,25 @@ function createOgc3DTilesAdapter(options = {}) {
       return descriptor;
     });
 
+    if (tile.implicitTiling !== undefined) {
+      const implicit = tile.implicitTiling;
+      if (!isRecord(implicit) ||
+          !['QUADTREE', 'OCTREE'].includes(implicit.subdivisionScheme) ||
+          !Number.isInteger(implicit.subtreeLevels) || implicit.subtreeLevels < 1 ||
+          !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < 1 ||
+          !isRecord(implicit.subtrees) ||
+          typeof implicit.subtrees.uri !== 'string' || implicit.subtrees.uri.length === 0) {
+        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, positive levels and subtree URI template.', { tileId });
+      }
+      implicitTiling = {
+        subdivisionScheme: implicit.subdivisionScheme === 'QUADTREE' ? 'quadtree' : 'octree',
+        subtreeLevels: implicit.subtreeLevels,
+        availableLevels: implicit.availableLevels,
+        subtreeUriTemplate: implicit.subtrees.uri,
+        contentUriTemplates: normalizedContents.map(content => content.uri)
+      };
+    }
+
     const children = tile.children === undefined ? [] : tile.children;
     if (!Array.isArray(children)) fail('EARTH_3DTILES_INVALID_CHILDREN', 'Tile children must be an array.', { tileId });
     const childIds = children.map((child, index) => {
@@ -174,6 +194,7 @@ function createOgc3DTilesAdapter(options = {}) {
       geometricError: tile.geometricError,
       geometricErrorUnit: 'metre',
       ...(transform ? { transform } : {}),
+      ...(implicitTiling ? { implicitTiling } : {}),
       ...(refinement ? { refinement } : {}),
       ...(childIds.length ? { children: childIds } : {}),
       contents: normalizedContents
@@ -190,6 +211,9 @@ function createOgc3DTilesAdapter(options = {}) {
     }
     const descriptor = tileContentIndex.get(contentKey(tileId, contentId));
     if (!descriptor) return undefined;
+    if (/\\{(?:level|x|y|z)\\}/.test(descriptor.uri)) {
+      fail('EARTH_3DTILES_IMPLICIT_CONTENT_ADDRESS_REQUIRED', 'Implicit content URI templates require an explicit implicit-tile address.', { tileId, contentId });
+    }
     if (requestOptions.signal && requestOptions.signal.aborted) {
       fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
     }
@@ -253,9 +277,6 @@ function createOgc3DTilesAdapter(options = {}) {
       }
       if (tileset.root.refine !== 'ADD' && tileset.root.refine !== 'REPLACE') {
         fail('EARTH_3DTILES_ROOT_REFINEMENT_REQUIRED', 'The root tile must declare ADD or REPLACE refinement.');
-      }
-      if (tileset.root.implicitTiling !== undefined) {
-        fail('EARTH_3DTILES_UNSUPPORTED_IMPLICIT_TILING', 'Implicit tiling and subtree availability are not represented by the current Earth scene-tile contract.');
       }
       return normalizeTile(tileset.root, 'root', undefined, 'tileset');
     },
