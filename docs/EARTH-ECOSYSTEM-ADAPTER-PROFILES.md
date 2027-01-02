@@ -40,7 +40,7 @@ All entries currently stop at stage 1. No adapter compatibility is claimed.
 
 The first cross-ecosystem mapping is the open OGC 3D Tiles 1.1 standard (22-025r4). It covers hierarchical 3D content and point clouds and is documented across CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. The standard defines content delivery and tile hierarchy, not a mandatory visualization algorithm; Earth therefore maps the data contract without inheriting a vendor renderer or internal tile-selection implementation. [OGC 3D Tiles standard](https://www.ogc.org/standards/3DTiles/).
 
-The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`, `EarthSceneTileContentDescriptor`, `EarthSceneTilePayload` and `EarthSceneTileSource` in `conformance/earth/scene-terrain-contracts.d.ts`. Spatial bounds use the discriminated `EarthSpatialVolume` union. The typed fixture exercises root discovery, child traversal and per-content retrieval. This is a contract draft, not an adapter implementation or a conformance pass.
+The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`, `EarthSceneTileContentDescriptor`, `EarthSceneTilePayload` and `EarthSceneTileSource` in `conformance/earth/scene-terrain-contracts.d.ts`. Spatial bounds use the discriminated `EarthSpatialVolume` union. The typed fixture exercises root discovery, child traversal and per-content retrieval. This remains a neutral contract draft; the separate pure-JavaScript OGC adapter helpers are implementation work, not a cross-ecosystem conformance pass.
 
 Initial mappings:
 
@@ -72,7 +72,7 @@ The machine-readable profile assigns these cases `3DTILES-TEST-001` through `3DT
 
 A small pure-JavaScript node normalizer now lives at `src/earth/adapters/ogc-3d-tiles.cjs`. It maps root/child identity, non-negative metre-valued geometric error, ADD/REPLACE refinement inheritance and multiple URI-addressed contents into the neutral scene-tile descriptors. Bounding-volume conversion is an explicit injected function; the adapter does not guess CRS, axis order or units.
 
-The focused adapter tests now cover root/child normalization, inherited refinement, multiple contents, cancellable payload retrieval, response metadata, fixture-based region conversion, delegated sphere/box conversion, preserved local transforms and implicit-tiling root metadata. Tile transforms are retained and a parent-world × local matrix composition primitive is tested; automatic ancestor-chain propagation is not yet integrated. Implicit address expansion and subtree availability decoding are not implemented. Viewer request volumes, metadata/feature identity and view-dependent refinement remain gaps. The tests are wired into `npm run test:types`, but no execution result is claimed until the latest CI run completes.
+The focused adapter tests now cover root/child normalization, inherited refinement, multiple contents, cancellable payload retrieval, response metadata, fixture-based region conversion, delegated sphere/box conversion, world-transform propagation, viewer request-volume mapping/evaluation, metadata entities and feature identity. Implicit subtree JSON and binary parsing now resolves external buffers relative to the subtree resource, validates buffer views and availability, and feeds an availability-aware source for tile discovery, child traversal and content retrieval. These are implementation slices with focused fixtures; no cross-ecosystem compatibility claim is made until the tests execute and independent ecosystem observations are recorded.
 
 ### Content retrieval boundary and spatial-volume fixtures
 
@@ -80,13 +80,13 @@ The adapter now exposes `getContent(tileId, contentId, { signal })`. It resolves
 
 Fixture tests now cover relative URI resolution, content bytes and metadata, response-derived media types, cancellation forwarding, unknown content and failed HTTP responses. The first volume mapper converts OGC region tuples from radians/metres into a supplied three-axis geographic CRS, preserving axis order and anti-meridian wrapping. Sphere and box conversion remains delegated to an explicit Cartesian mapper because their coordinate frame depends on tile transforms and the declared Cartesian CRS. Fixtures cover axis-order conversion, wrapped longitude intervals, and sphere/box mapper delegation. These tests are present in the suite but have not yet been observed passing in CI.
 
-**Known contract gaps before a conformant adapter can be claimed:**
+**Remaining gaps before a conformant adapter can be claimed:**
 
-1. Automatic ancestor-chain world-transform propagation through tile traversal (local matrices and a composition primitive are implemented).
-2. Viewer request volumes.
-3. Implicit address expansion, subtree URI resolution and subtree/content availability decoding (root metadata is now retained).
-4. 3D Tiles metadata classes, property tables and feature identifiers.
-5. A renderer-neutral view-dependent screen-space-error policy.
+1. Apply composed world transforms to tile/content/viewer volumes and renderer-facing coordinates; matrix-chain propagation is implemented.
+2. Integrate viewer request-volume evaluation into a camera-aware request scheduler; the neutral volume and predicate boundary are implemented.
+3. Decode binary property-table values and subtree tile/content metadata, beyond preserving their table references.
+4. Extract feature-ID sets and per-feature metadata from supported content formats; stable content-local feature identity contracts are in place.
+5. Define and test a renderer-neutral view-dependent screen-space-error policy.
 
 These gaps are recorded as `3DTILES-GAP-001` through `3DTILES-GAP-005` in the machine-readable profile. They are intentionally not hidden behind lossy conversions. This mapping is documentation evidence only; black-box observations, version-pinned fixtures and conformance tests are still required for each ecosystem.
 
