@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:27:54.871Z",
+  "updated_at": "2027-01-02T07:27:56.203Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2854,6 +2854,41 @@
       "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T07:27:54.871Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53266199189",
+      "status": "open",
+      "workflow": "Development lane policy",
+      "conclusion": "cancelled",
+      "run_id": 53266199189,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53266199189",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "2fe92139c460af07e62750eb7bfbd79eeeca4b87",
+      "failed_jobs": [
+        "Development lane policy",
+        "Enforce one shared development branch"
+      ],
+      "job_results": [
+        {
+          "name": "Development lane policy",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53266199189/job/164956139472"
+        },
+        {
+          "name": "Enforce one shared development branch",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53266199189/job/164956139823"
+        }
+      ],
+      "summary": "Development lane policy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53266199189/job/164956139472",
+        "https://github.com/jslegers/crossjs/actions/runs/53266199189/job/164956139823"
+      ],
+      "recorded_at": "2027-01-02T07:27:56.203Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
