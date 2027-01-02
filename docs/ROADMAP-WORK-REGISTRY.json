@@ -4911,7 +4911,7 @@
           {
             "kind": "source",
             "path": "src/shared/random.cjs",
-            "sha": "",
+            "sha": "c20db4e091af30117f9975116a3132642c2f60de",
             "note": "Canonical host-neutral algorithm; no provider imports."
           },
           {
@@ -4923,7 +4923,7 @@
           {
             "kind": "source",
             "path": "src/util/random.cjs",
-            "sha": "",
+            "sha": "e07c9b080ec26398cd9916700766012fdd5580c5",
             "note": "Environment-owned secure entropy facade."
           },
           {
@@ -4935,7 +4935,7 @@
           {
             "kind": "browser",
             "path": "src/util/random-browser.mjs",
-            "sha": "",
+            "sha": "719cbbf73e8c119ed37d2a704eb56d48724d6710",
             "note": "Uses shared default export inside wrapper; no Node crypto."
           },
           {
