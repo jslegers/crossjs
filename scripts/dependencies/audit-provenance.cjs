@@ -105,7 +105,7 @@ function buildNativeProviderInventory(root, vendorPackages) {
   const canvasBinding = fs.readFileSync(path.join(root, 'src/node/canvas/binding.gyp'), 'utf8');
   const webrtcRecord = vendorPackages.find(item => item.name === '@webrtc-node/webrtc');
   const dawnRecord = vendorPackages.find(item => item.name === 'webgpu');
-  const canvasVersion = canvasReadme.match(/node-canvas\) ([0-9]+\.[0-9]+\.[0-9]+)/)?.[1] || null;
+  const canvasVersion = canvasReadme.match(/node-canvas\][^\n]*\n([0-9]+\.[0-9]+\.[0-9]+)/)?.[1] || null;
   const canvasCommit = canvasLicense.match(/commit ([0-9a-f]{40})/i)?.[1] || null;
   const canvasSystemLibraries = ['cairo', 'pango', 'freetype', 'libpng', 'jpeg', 'gif', 'rsvg']
     .filter(name => canvasBinding.toLowerCase().includes(name));
