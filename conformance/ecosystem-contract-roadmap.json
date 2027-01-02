@@ -10,7 +10,7 @@
   },
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pullRequest": 197,
+    "pullRequest": 211,
     "policy": "Use the existing shared development branch and PR; no feature branch or parallel development PR.",
     "coordination": "The shared work registry remains authoritative. Check active leases and file-scope overlap before claiming or editing."
   },
@@ -419,6 +419,91 @@
       "noSourceRelocationAuthorization": true,
       "noPublicApiChangeAuthorization": true,
       "noProductionDependencyChangeAuthorization": true
+    }
+  },
+  "draftDisposition": {
+    "status": "incorporated; source-directory-removal-approved",
+    "reviewedAt": "2027-01-02",
+    "totalFiles": 8,
+    "canonicalRecords": [
+      "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+      "conformance/ecosystem-contract-roadmap.json",
+      "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+      "conformance/ecosystem-contract-full-review.json",
+      "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
+      "conformance/middle-layer-resource-execution-reconciliation.json"
+    ],
+    "mappings": [
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/PROPOSAL.md",
+        "destination": [
+          "ECO-CONTRACT-001",
+          "ECO-CONTRACT-REVIEW-001"
+        ],
+        "disposition": "accepted-with-modification"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/proposal.json",
+        "destination": [
+          "ECO-CONTRACT-001",
+          "ECO-PROFILE-001",
+          "ECO-CONFORMANCE-001",
+          "ECO-COMPOSE-001",
+          "ECO-PROVIDER-001"
+        ],
+        "disposition": "accepted-with-modification"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/contract.ts",
+        "destination": [
+          "ECO-CONTRACT-001",
+          "ECO-CONTRACT-002"
+        ],
+        "disposition": "accepted-with-modification"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.mjs",
+        "destination": [
+          "ECO-CONTRACT-003"
+        ],
+        "disposition": "prototype-not-adopted"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/generate-markdown.test.mjs",
+        "destination": [
+          "ECO-CONTRACT-003"
+        ],
+        "disposition": "test-requirements-retained; inspected-not-executed"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/profile-validation.mjs",
+        "destination": [
+          "ECO-CONTRACT-002"
+        ],
+        "disposition": "prototype-not-adopted"
+      },
+      {
+        "source": "drafts/session-33a1e866/ecosystem-contract/profile-validation.test.mjs",
+        "destination": [
+          "ECO-CONTRACT-002"
+        ],
+        "disposition": "test-requirements-retained; inspected-not-executed"
+      },
+      {
+        "source": "drafts/ecosystem-contract-refinement/contracts.d.ts",
+        "destination": [
+          "MID-002"
+        ],
+        "disposition": "design-requirements-reconciled; no-public-declaration-adopted"
+      }
+    ],
+    "verification": {
+      "sourceReview": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
+      "machineReview": "conformance/ecosystem-contract-full-review.json",
+      "findings": 16,
+      "prototypeTestsExecuted": false,
+      "typescriptCompilationExecuted": false,
+      "note": "The review was static. No generator/validator test pass or TypeScript compile pass is claimed."
     }
   }
 }
