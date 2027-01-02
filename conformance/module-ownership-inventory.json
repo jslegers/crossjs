@@ -20661,8 +20661,8 @@
     },
     {
       "path": "src/util/random.cjs",
-      "blobSha": "e07c9b080ec26398cd9916700766012fdd5580c5",
-      "bytes": 856,
+      "blobSha": "689b2ae51e2530906c3c34a364014242271e1408",
+      "bytes": 840,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -20737,8 +20737,8 @@
     },
     {
       "path": "src/util/random.mjs",
-      "blobSha": "0fd983d823dd6e94f8738045fd5fb48889fe5475",
-      "bytes": 1227,
+      "blobSha": "86251b072732fdfacac087ede0d3e12ff4288767",
+      "bytes": 1211,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Initial exact-head documentation test exposed a browser ESM top-level binding collision after importing shared names. Fixed by consuming the shared default export inside the wrapper; rerun generator, random regression and architecture checks."
+      "validation": "Architecture layer audit passed with 0 unclassified runtime files and 0 upward edges. Documentation integrity passed after the browser ESM binding fix. API accuracy identified generated docs drift caused only by a changed util.random JSDoc summary; restored the original public summary and synchronized generated random.mjs. Fresh API and full CI qualification pending."
     }
   ]
 }
