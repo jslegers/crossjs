@@ -213,7 +213,6 @@ function buildCatalog(root = ROOT) {
       license_review: record.license_review,
       source_sha256: crypto.createHash('sha256').update(source).digest('hex'),
       evidence: record.evidence,
-      license_review: record.license_review,
       symbol_count: symbols.length,
       symbols
     };
@@ -236,7 +235,7 @@ function renderMarkdown(catalog) {
   for (const record of catalog.records) {
     lines.push('', '## ' + record.id, '', 'Source: [' + record.path + '](' + record.path + ')  ', 'Evidence: ' + record.evidence.map(e => '[' + e.kind + '](' + e.path + ')').join(', '), 'License review: ' + record.license_review.status + ' — ' + record.license_review.note + (record.license_review.evidence.length ? '; evidence: ' + record.license_review.evidence.map(e => '[' + e.kind + '](' + e.path + ')').join(', ') : ''), '', 'Symbols: ' + (record.symbols.map(x => "'" + x.name + "'").join(', ') || 'none'));
   }
-  lines.push('', '## Extractor boundaries', '', '- JavaScript and TypeScript are declaration inventories; runtime behavior still requires tests.', '- C/C++ headers are conservatively parsed; Doxygen XML is preferred for richer native references.', '- Rust input is rustdoc JSON from a pinned toolchain; record the exact toolchain and source revision.', '- WebAssembly input is WAT emitted from a pinned binary/toolchain; imports/exports do not prove runtime capability.', '- WIT, JSON Schema and Protocol Buffers are contract/schema inputs, not implementation conformance evidence.', '- CI publishes a PR preview artifact. Versioned Markdown is retained under docs/api/<catalog-version>/.', '');
+  lines.push('', '## Extractor boundaries', '', '- JavaScript and TypeScript are declaration inventories; runtime behavior still requires tests.', '- C/C++ headers are conservatively parsed; Doxygen XML is preferred for richer native references.', '- Rust input is rustdoc JSON from a pinned toolchain; record the exact toolchain and source revision.', '- WebAssembly input is WAT emitted from a pinned binary/toolchain; imports/exports do not prove runtime capability.', '- WIT, JSON Schema and Protocol Buffers are contract/schema inputs, not implementation conformance evidence.', '- CI publishes a PR preview artifact. Versioned Markdown is retained under `docs/api/<catalog-version>/`.', '');
   return lines.join('\n');
 }
 function generate(root = ROOT, check = false) {
