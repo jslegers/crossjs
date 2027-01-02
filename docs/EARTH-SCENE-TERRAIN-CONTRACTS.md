@@ -32,7 +32,7 @@ These contracts cover capabilities shared by geospatial clients and visualizatio
 - Child discovery and content retrieval are asynchronous and accept cancellation. The source contract does not impose a renderer, GPU resource, cache policy or view-dependent selection algorithm.
 - Source geometric error is kept distinct from screen-space error. Screen-space refinement needs camera and viewport inputs and remains a separate policy.
 - Tile-local transforms are retained as column-major 4×4 matrices, tagged as tileset-relative for the root or parent-relative for children. Composition is defined as parent-world × local and remains a separate operation; the adapter does not claim to compute world matrices yet.
-- Implicit tiling has a separate contract for quadtree/octree addressing, subtree URI templates and constant/bitstream availability descriptors. The initial adapter preserves root scheme, level counts and URI templates, but does not yet resolve implicit addresses or decode subtree availability.
+- Implicit tiling has a separate contract for quadtree/octree addressing, subtree URI templates and constant/bitstream availability descriptors. Helpers now expand address templates, compute Morton/level availability indices and read LSB-first availability bits. Parsing subtree JSON/binary buffer views and integrating availability into a full tile traversal remain separate work.
 - Viewer request volumes and metadata/feature identity remain explicit gaps; no adapter may silently discard them while claiming complete compatibility.
 
 ## Terrain
