@@ -47,5 +47,7 @@ jobs:
           npm --version
       - name: Verify CommonJS and ESM root declarations
         run: node scripts/test-root-declarations.cjs
+      - name: Build generated URLPattern runtime required by the root entry
+        run: node scripts/build-urlpattern-polyfill.mjs
       - name: Verify CommonJS and ESM root runtime parity
         run: node --test test/lazy-root.test.cjs
