@@ -318,7 +318,7 @@
     "maximumAutomaticRepairIterations": 3,
     "automaticWorkSelection": true,
     "automaticDependencyUnblocking": true,
-    "reporting": "milestone",
+    "reporting": "repository_first_milestone_or_blocker_notification",
     "approvalRequiredFor": [
       "merge",
       "release",
@@ -347,7 +347,11 @@
       "if-no-work-is-executable-perform-a-new-evidence-based-repository-audit",
       "minimize-human-involvement-and-continue-other-safe-work-while-decisions-are-pending",
       "persist-all-work-switches-skipped-candidates-and-audit-findings-in-repository-records",
-      "no-human-input-until-no-open-autonomous-work-remains"
+      "no-human-input-until-no-open-autonomous-work-remains",
+      "repository-is-system-of-record-chat-is-not-work-log",
+      "no-routine-progress-or-status-only-chat-messages",
+      "do-not-pause-for-routine-human-review-or-reassignment",
+      "notify-only-for-completed-milestones-consequential-human-gates-or-no-work-remains"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -486,6 +490,22 @@
       ],
       "forbidIdleOrWaitForRoutineReassignment": true,
       "neverTreatUnrunOrActionRequiredChecksAsPassed": true
+    },
+    "communicationPolicy": {
+      "systemOfRecord": "repository-owned-machine-readable-records-with-markdown-companions",
+      "chatRole": "notification-only",
+      "routineProgressMessages": false,
+      "statusOnlyMessages": false,
+      "repeatSummaries": false,
+      "requestHumanReassignment": false,
+      "askForRoutineApproval": false,
+      "notifyWhen": [
+        "meaningful-milestone-complete",
+        "consequential-human-only-decision-or-permission-blocks-next-action",
+        "fresh-full-audit-proves-no-autonomous-work-remains"
+      ],
+      "blockedActionBehavior": "Persist the exact blocker and continue disjoint safe work; do not pause the overall execution loop.",
+      "evidenceBeforeNotification": true
     }
   },
   "humanAiIterativeDelivery": {
@@ -514,7 +534,11 @@
       "critical-or-high-risk"
     ],
     "productionReadyRequiresHumanAndAiAgreement": true,
-    "mergeReleaseDeploymentRemainSeparateApprovalGates": true
+    "mergeReleaseDeploymentRemainSeparateApprovalGates": true,
+    "dialogueMode": "event_driven_not_per_milestone",
+    "decisionBriefLocation": "repository_owned_records",
+    "routineHumanReviewRequired": false,
+    "continueAutonomouslyUntilTechnicalAcceptance": true
   },
   "knowledgeRetention": {
     "policy": "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
