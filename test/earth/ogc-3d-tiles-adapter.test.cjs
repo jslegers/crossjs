@@ -38,6 +38,8 @@ test('OGC ADD and REPLACE refinement normalize and omitted child refinement inhe
   assert.equal(root.refinement, 'add');
   const child = adapter.normalizeChild(tile({ refine: undefined }), root.id, 0, root.refinement);
   assert.equal(child.refinement, 'add');
+  assert.throws(() => adapter.normalizeChild(tile({ refine: undefined }), root.id, 2),
+    error => error.code === 'EARTH_3DTILES_REFINEMENT_CONTEXT_REQUIRED');
   const replacement = adapter.normalizeChild(tile({ refine: 'REPLACE' }), root.id, 1, root.refinement);
   assert.equal(replacement.refinement, 'replace');
 });
