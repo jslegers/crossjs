@@ -48,3 +48,16 @@ Evidence was read from the shared development branch at the time of audit. The f
 The production dependency boundary is clean and the canonical staging package/lockfile pair is consistent. The tracked `vendor/node_modules` snapshot is partial relative to that canonical staging lock; clean-install/materialization evidence is still required. js-pytorch source files and license are now verified against upstream tag v0.7.2, but the manifest's immutable revision field remains stale.
 
 This audit authorizes no vendor cleanup, dependency installation, package removal, source integration, lockfile regeneration, or production dependency change. Those actions require a separately scoped follow-up and disposable-environment evidence.
+
+
+## Follow-up reconciliation — 2027-01-02
+
+The follow-up work item `VENDOR-STAGING-RECONCILE-001` is active on the shared development branch.
+
+- Removed all 323 tracked files under `vendor/node_modules/` and added the path to `.gitignore`. The directory is now explicitly a disposable local cache; `vendor/package-lock.json` remains the only installation authority. No dependency or source package was removed from the canonical staging package.
+- Added `stagingDependencyInventory` to `vendor/manifest.json`. It enumerates all 47 direct third-party dependencies with requested range, exact lock-resolved version, resolved npm tarball URL and integrity hash. The 36 dependencies without a separate upstream source record are explicitly identified as direct staging dependencies rather than silently described as dependency closure. License metadata for those records remains a follow-up review item.
+- Updated `vendor/js-pytorch/manifest.json` to pin tag `v0.7.2` to commit `7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0`; staged LICENSE and five TypeScript source files were previously verified by Git blob identity. The README is now explicitly marked as a curated CrossJS integration note, not upstream content.
+- Added tests for direct dependency lock provenance, exclusion of the tracked cache, js-pytorch revision/README identity, and a disposable `npm ci --prefix vendor` materialization check. Exact-head CI has not yet executed these new tests.
+- No third-party dependency was added to root `package.json`; `@eduardoleao052/gpu` remains absent. No upstream source was integrated.
+
+The clean-install test is the remaining proof for all 47 direct dependencies. License review for the 36 separately unregistered direct dependencies also remains open; this reconciliation does not claim that their license metadata has been audited.
