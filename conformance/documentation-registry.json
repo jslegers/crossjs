@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:59:11.741Z",
+  "updated_at": "2027-01-02T07:51:28.376Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -382,7 +382,11 @@
         "conformance/geospatial-compatibility-targets.json",
         "src/es/**",
         "src/node/**",
-        "src/web/**"
+        "src/web/**",
+        "src/env/node/**",
+        "types/node-*.d.ts",
+        "test/node/**",
+        "package.json"
       ],
       "output_paths": [
         "docs/ALMOSTNODE-COMPATIBILITY.md",
@@ -390,14 +394,16 @@
         "docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md",
         "docs/ECOSYSTEM-RESEARCH-BASELINE.md",
         "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md",
-        "docs/NODE-COMPATIBILITY.md"
+        "docs/NODE-COMPATIBILITY.md",
+        "docs/ENVIRONMENT-PROVIDERS.md"
       ],
       "generator": null,
       "validation": [
         "Documentation ownership review",
-        "node scripts/docs/documentation-inventory.cjs --check"
+        "node scripts/docs/documentation-inventory.cjs --check",
+        "Provider contract tests in test/node/environment-providers.test.mjs"
       ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change."
     },
     {
       "id": "DOC-REFERENCE-001",
