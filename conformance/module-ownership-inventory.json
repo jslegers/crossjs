@@ -21677,17 +21677,25 @@
       ],
       "targetLayer": "env",
       "responsibility": "Selects native browser Canvas first, optional Node/Cairo canvas second and the dependency-free software renderer as the final fallback.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained host/provider selector; Node provider is loaded lazily through a variable dynamic import.",
-      "note": "Provider selection is capability-based; native Canvas wins and the software renderer is explicitly partial."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM host/provider selector; CJS package bridge is a separate dynamic-import wrapper and is not generated from this module.",
+      "note": "Provider selection is capability-based; native Canvas wins and the software renderer is explicitly partial.",
+      "consumers": "Public ./web/canvas ESM entrypoint; selects native browser Canvas first, lazily loads the internal Node Canvas provider when running under Node, and falls back to the first-party software Canvas renderer.",
+      "publicExposure": "Explicit package export ./web/canvas: import -> ./src/web/canvas.js; CommonJS require -> ./src/web/cjs/canvas.cjs bridge.",
+      "hostPlatform": "Cross-runtime provider selector. Browser path uses native document.createElement('canvas'); Node path uses an injected/lazy importer for src/web/canvas/node/index.js and native Cairo addon; software renderer is the portable fallback. Provider choice and failure behavior are explicit.",
+      "vendorProvenanceLicense": "CrossJS-authored provider selector under repository MIT license. The optional node-canvas implementation is a separately pinned internalized upstream component with its own MIT notice."
     },
     {
       "path": "src/web/canvas/DOMMatrix.js",
@@ -21703,16 +21711,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides the Node Canvas DOMMatrix/DOMPoint implementation used by the native Canvas provider and build-generated browser geometry module.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/DOMMatrix.js",
         "src/web/geometry.js",
         "scripts/build-canvas.cjs",
-        "src/node/canvas/LICENSE"
+        "src/node/canvas/LICENSE",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/index.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/README.md",
+        "test/web/canvas"
       ],
-      "generatedSourceOutputRelationship": "Canonical node-canvas DOMMatrix source; scripts/build-canvas.cjs emits src/web/geometry.js.",
-      "note": "Upstream node-canvas MIT source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b."
+      "generatedSourceOutputRelationship": "Canonical internalized node-canvas DOMMatrix source; scripts/build-canvas.cjs emits src/web/geometry.js.",
+      "note": "Upstream node-canvas MIT source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b.",
+      "consumers": "Canonical node-canvas DOMMatrix/DOMPoint source consumed by scripts/build-canvas.cjs to generate src/web/geometry.js; also used by the internal Node Canvas provider.",
+      "publicExposure": "No direct package export for this source file. Generated geometry helpers are consumed internally by the Web API surface; the public Canvas API is ./web/canvas.",
+      "hostPlatform": "Portable JavaScript DOMMatrix/DOMPoint geometry implementation used by Node Canvas and generated browser geometry facade; no native provider required for its matrix math.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, MIT; upstream license retained at src/node/canvas/LICENSE."
     },
     {
       "path": "src/web/canvas/node/index.js",
@@ -21728,18 +21747,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Aggregates the Node Canvas native bindings, Canvas/Image/context constructors, image loading, font registration and PNG/PDF/JPEG streams.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
-        "src/web/canvas/node/index.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/bindings.js",
@@ -21755,18 +21782,26 @@
       ],
       "targetLayer": "env",
       "responsibility": "Loads the platform-prebuilt or locally built Node-API Canvas addon and applies DOM tag/string compatibility patches.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/bindings.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/canvas.js",
@@ -21782,18 +21817,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides the node-canvas Canvas constructor, 2D context creation, image encoding streams and drawing API facade.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/canvas.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/context2d.js",
@@ -21809,18 +21853,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Exposes the native Cairo/Pango CanvasRenderingContext2D binding through the node-canvas API.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/context2d.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/DOMMatrix.js",
@@ -21836,18 +21889,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements node-canvas DOMMatrix and DOMPoint geometry classes for native Canvas transforms.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/DOMMatrix.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/image.js",
@@ -21863,18 +21925,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides node-canvas Image source loading, decoding and error/event behavior over the native image binding.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/image.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/jpegstream.js",
@@ -21890,18 +21961,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Adapts native synchronous JPEG encoding callbacks to a Node Readable stream.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/jpegstream.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/pattern.js",
@@ -21917,18 +21997,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Exposes the native CanvasPattern binding with Canvas-compatible string tagging.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/pattern.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/pdfstream.js",
@@ -21944,18 +22033,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Adapts native PDF surface encoding callbacks to a Node Readable stream.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/pdfstream.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/canvas/node/lib/pngstream.js",
@@ -21971,18 +22069,27 @@
       ],
       "targetLayer": "env",
       "responsibility": "Adapts native PNG encoding callbacks and palette validation to a Node Readable stream.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
+      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
       "sourceEvidence": [
         "src/web/canvas/node/lib/pngstream.js",
         "src/web/canvas/node/index.js",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/LICENSE",
         "src/node/canvas/src/init.cc",
-        "test/web/canvas"
+        "test/web/canvas",
+        "package.json",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/node/canvas/README.md",
+        "scripts/build-canvas.cjs"
       ],
-      "generatedSourceOutputRelationship": "Internalized node-canvas JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b; CrossJS patches are recorded in the native binding resolver.",
-      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary."
+      "generatedSourceOutputRelationship": "Pinned upstream node-canvas JavaScript source retained as hand-maintained internalized source; no CrossJS code generator emits this module. It is loaded by the private Node Canvas provider.",
+      "note": "Optional Node host provider over the native Canvas addon; preserve node-canvas MIT notice and Cairo/Pango system dependency boundary.",
+      "consumers": "Internal Node Canvas provider module consumed by src/web/canvas/node/index.js and the lazy Node branch in src/web/canvas.js. It participates in the pinned node-canvas JavaScript source closure and delegates to the native addon where required.",
+      "publicExposure": "No direct package export for this Node-only provider module. It is reachable only through the public ./web/canvas selector when the Node provider is selected.",
+      "hostPlatform": "Node.js-only Canvas provider implementation. It uses Node module/stream/file APIs and the node-canvas Node-API native addon linked to Cairo/Pango/FreeType; it is not a browser implementation.",
+      "vendorProvenanceLicense": "Internalized node-canvas 3.2.5 JavaScript source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and notice retained at src/node/canvas/LICENSE. CrossJS patches are limited to the binding resolver and recorded in the source/build review."
     },
     {
       "path": "src/web/cjs/abort.cjs",
@@ -34281,9 +34388,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 885,
-      "remainingRuntimeModules": 108,
-      "newlyReconciledFamily": "31 pinned WebRTC upstream TypeScript provider modules",
+      "fullyReconciledRuntimeModules": 897,
+      "remainingRuntimeModules": 96,
+      "newlyReconciledFamily": "12 Canvas selector/provider JavaScript modules and DOMMatrix source/build boundary",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -34664,8 +34771,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 885,
-      "remainingRuntimeModules": 108,
+      "fullyReconciledRuntimeModules": 897,
+      "remainingRuntimeModules": 96,
       "fields": [
         "consumers",
         "publicExposure",
@@ -34978,6 +35085,14 @@
       "license": "MPL-2.0",
       "finding": "All WebRTC TypeScript source modules are pinned to the same upstream revision and traced through the bundled JS provider output, Node-only facade and eight-target native addon manifest.",
       "limitations": "This is provenance/build ownership evidence, not proof of each target binary's build or full browser/native WebRTC behavioral parity."
+    },
+    "canvasProviderJavaScriptReview": {
+      "reviewed": 12,
+      "upstreamVersion": "node-canvas 3.2.5",
+      "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
+      "license": "MIT",
+      "finding": "Public Canvas selector, Node-only internalized JavaScript provider closure and DOMMatrix build source are traced to the exact upstream revision and native addon loader. Browser-native and software Canvas paths remain separate.",
+      "limitations": "This evidence does not establish full Canvas API parity or success on all Cairo/Pango platform builds."
     }
   },
   "topDownBottomUpConflicts": [
