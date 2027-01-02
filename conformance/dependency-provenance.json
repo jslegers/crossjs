@@ -36,10 +36,10 @@
     "tarballEvidenceRequired": "npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests"
   },
   "summary": {
-    "vendorManifestRecords": 24,
+    "vendorManifestRecords": 25,
     "nativeProviderCount": 3,
     "nativeProvidersWithStructuredBinaryIntegrity": 2,
-    "nativeProviderMetadataGaps": 7,
+    "nativeProviderMetadataGaps": 8,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -238,36 +238,41 @@
       "category": "performance-accelerator",
       "optional": true,
       "selection": "Explicit native build; JavaScript adapter loads addon when present.",
-      "unavailableBehavior": "Native addon absence leaves the software Canvas fallback available.",
-      "fallback": "Software Canvas implementation under src/web/canvas.",
+      "unavailableBehavior": "Native addon load failure is caught; SoftwareCanvas remains available.",
+      "fallback": "src/web/canvas-2d.js:SoftwareCanvas",
       "source": [
         "src/node/canvas/src/",
         "src/node/canvas/binding.gyp",
         "src/node/canvas/README.md"
       ],
-      "manifest": null,
+      "manifest": "vendor/manifest.json#node-canvas.nativeProvider",
       "upstream": "https://github.com/Automattic/node-canvas",
       "version": "3.2.5",
       "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
       "license": "MIT",
-      "abi": "Node-API via node-addon-api; exact N-API target is not recorded in binding metadata",
+      "abi": "node-addon-api; exact N-API target is not declared",
       "targets": [],
       "assets": [],
       "systemLibraries": [
+        "pixman-1",
         "cairo",
-        "pango",
-        "freetype",
         "libpng",
-        "jpeg",
+        "pangocairo",
+        "freetype2",
+        "libjpeg",
         "gif",
-        "rsvg"
+        "librsvg-2.0"
       ],
       "metadataGaps": [
-        "no machine-readable provider manifest",
-        "system-library minimum versions and supported platform matrix are not structured",
-        "native build and runtime linkage qualification evidence remains open"
+        "supported platform matrix is not qualified",
+        "no prebuilt binary assets; provider is source-built against host libraries",
+        "system-library minimum versions and runtime linkage closure are not structured",
+        "exact Node-API/N-API target and native build/runtime qualification evidence remain open"
       ],
-      "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
+      "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest.",
+      "buildCommand": "npm run build:canvas",
+      "runtimeAdapter": "src/web/canvas.js",
+      "qualificationStatus": "unqualified"
     }
   ],
   "vendorPackages": [
