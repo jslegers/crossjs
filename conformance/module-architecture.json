@@ -238,19 +238,19 @@
       "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
     },
     "dependencyEdgeReconciliation": {
-      "adjudicatedSplitOwnerEdges": 100,
+      "adjudicatedSplitOwnerEdges": 99,
       "unadjudicatedAmbiguousEdges": 0,
       "upwardDependencies": 0,
       "sharedDependencyViolations": 0,
       "invalidOverrides": 0,
-      "lastVerifiedLayerlessTargetEdges": 5,
-      "expectedLayerlessTargetEdgesAfterRootReclass": 0,
-      "expectedCompositionRootEdgesAfterRuntimeIndexReclass": 215,
+      "staleOverrides": 0,
+      "layerlessTargetEdges": 0,
+      "compositionRootEdges": 215,
       "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
-      "lastVerifiedAuditHead": "9b82a63a5643ba201d2b59e18952932eb012d2f9",
-      "lastVerifiedWorkflowRun": 53236083244,
-      "lastVerifiedArtifactId": 18439614015,
-      "status": "pending-exact-head-workflow-approval-after-runtime-index-root-reclassification"
+      "lastVerifiedAuditHead": "81d6bc1f006dc1c4b7ff0fe0180198389bb3ceba",
+      "lastVerifiedWorkflowRun": 53236435840,
+      "lastVerifiedArtifactId": 18440058122,
+      "status": "verified-report-only; stale override check added for final rerun"
     }
   },
   "dependencyEdgeOverrides": [
@@ -338,15 +338,6 @@
     {
       "from": "src/util/runtime/feature-loader.cjs",
       "to": "src/util/runtime/feature-registry.cjs",
-      "kind": "require-call",
-      "fromLayer": "foundation",
-      "toLayer": "foundation",
-      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the foundation responsibility of its target.",
-      "evidence": "exact-source-and-import-edge-review-2027-01-02"
-    },
-    {
-      "from": "src/util/runtime/index.cjs",
-      "to": "src/util/runtime/feature-loader.cjs",
       "kind": "require-call",
       "fromLayer": "foundation",
       "toLayer": "foundation",

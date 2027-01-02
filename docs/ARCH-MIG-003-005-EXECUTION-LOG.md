@@ -301,7 +301,7 @@ The report-only architecture audit at PR #209 head `d0c04e124ef7f2dfc5e55b743f34
 
 ### Per-edge ownership adjudication
 
-All 100 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
+All 99 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
 - requires each selected source/target owner to be declared by the corresponding module inventory record;
 - applies the same shared-root and layer-order checks as for single-owner edges;
 - reports valid selections as `adjudicatedDependencyEdges`, not as unexamined ambiguities;
@@ -331,7 +331,7 @@ ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact 
 
 ### Follow-up audit correction
 
-The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 100 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
+The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 99 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
 
 
 ### Layerless composition-root reconciliation
@@ -388,3 +388,8 @@ For the first async_hooks move, acceptance assertions are:
 - A single revert restores the original two native passthrough modules and leaves the public package surface unchanged.
 
 ARCH-MIG-004 contract reconciliation is source-backed and recorded. Its final audit gate remains the exact-head report after the last composition-root ownership updates; until that workflow is approved and passes, ARCH-MIG-004 remains claimed and ARCH-MIG-005 source moves remain gated.
+
+
+### Stale-override integrity
+
+The exact-head report on 81d6bc1 reported 99 adjudicated edges from a 100-entry configuration. The unused entry was the old runtime/index.cjs → feature-loader.cjs edge: its source is now correctly a layerless runtime namespace root, so it is classified as a composition-root edge and no longer requires a split-owner override. The stale rule is removed. The auditor now tracks matched overrides and reports any configured rule with no matching runtime graph edge as stale; a focused test proves stale rules are surfaced. Final override count is 99, with zero stale rules required for ARCH-MIG-004 closeout.

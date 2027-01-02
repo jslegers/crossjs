@@ -99,4 +99,7 @@ test('per-edge split-owner overrides are validated and remove false ambiguity wi
  const invalid={...localConfig,dependencyEdgeOverrides:[{...localConfig.dependencyEdgeOverrides[0],fromLayer:'foundation'}]};
  const bad=auditArchitecture({graph,allPaths:graph.files.map(x=>x.path),config:invalid,architecture,packageJson:{files:['src/']},moduleInventory:inventory});
  assert.equal(bad.unclassifiedDependencyEdges.length,1);assert.match(bad.unclassifiedDependencyEdges[0].overrideError,/not declared/);
+ const stale={...localConfig,dependencyEdgeOverrides:[{from:'src/missing.mjs',to:'src/env/provider.mjs',kind:'import-statement',fromLayer:'env',toLayer:'env',reason:'stale'}]};
+ const staleReport=auditArchitecture({graph,allPaths:graph.files.map(x=>x.path),config:stale,architecture,packageJson:{files:['src/']},moduleInventory:inventory});
+ assert.equal(staleReport.staleDependencyEdgeOverrides.length,1);
 });
