@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:43:00Z",
+  "updated_at": "2027-01-02T07:45:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1253,10 +1253,10 @@
         "owner": "ChatGPT",
         "session_id": "ts-025-qualification-20270102-0718",
         "claimed_at": "2027-01-02T07:18:00Z",
-        "heartbeat_at": "2027-01-02T07:18:00Z",
+        "heartbeat_at": "2027-01-02T07:45:00Z",
         "expires_at": "2027-01-02T08:48:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 218
+        "pr": 220
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -1268,7 +1268,7 @@
           "test/util/series.test.mjs",
           "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md"
         ],
-        "verification": "API accuracy run 53258219108 passed (test-api and Chromium/Firefox/WebKit parity) at PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Documentation integrity run 53258217537, architecture layer audit 53258217482, handoff workflow 53258217489 and development-lane policy 53258217478 passed at the same head. Full CI run 53258217476 remains in progress; do not mark TS-025 done until Node 18/20/22/24 runtime tests complete."
+        "verification": "The implementation and runtime/type fixtures were included in PR #218 and merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. API accuracy run 53258219108 passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Post-merge evidence note is in PR #220; exact-head API accuracy run 53258659981 and full CI run 53258659956 are in progress/pending at head af15d38fc3cb25f80aa0e8f439a15233b75de43f. Do not mark TS-025 done until Node 18/20/22/24 runtime tests complete."
       }
     },
     {
@@ -1784,10 +1784,10 @@
         "owner": "ChatGPT",
         "session_id": "arch-mig-007-resume-20270102-0703",
         "claimed_at": "2027-01-02T07:03:00Z",
-        "heartbeat_at": "2027-01-02T07:43:00Z",
+        "heartbeat_at": "2027-01-02T07:45:00Z",
         "expires_at": "2027-01-02T08:33:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 218,
+        "pr": 220,
         "takeover": true
       },
       "updated_at": "2027-01-02T05:05:30Z",
@@ -1806,7 +1806,7 @@
           "package.json",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Documentation architecture integrity run 53258217537 passed; architecture layer audit 53258217482 passed; agent-handoff capability run 53258217489 passed; API accuracy run 53258219108 passed. Full CI run 53258217476 is executing the Node 18/20/22/24 matrix and remaining runtime jobs. Registry and generated documentation are validated; module ownership source snapshot metadata is refreshed and its existing ownership counts are unchanged."
+        "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed."
       },
       "takeover_history": [
         {
