@@ -12027,7 +12027,7 @@
     },
     {
       "id": "CI-FAIL-53293892472",
-      "status": "open",
+      "status": "claimed",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53293892472,
@@ -12085,8 +12085,16 @@
         "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
       ],
       "recorded_at": "2027-01-02T12:01:32.622Z",
-      "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. \n\n2027-01-02T16:24Z: Claimed for autonomous repair under docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md. Exact failure is stale generated provenance: package-boundary evidence currently records 60,388,300 bytes / SHA-256 eeb3d9ebcd8d007a57c24bc31cdef426a94346bf57bfb236742ba7838957da07 / 1,510 files, while the committed dependency-provenance snapshot records 60,389,483 bytes / SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 / 1,510 files. The vendor job's exact-head run 53293892472 failed the generated snapshot equality assertion at test/vendor/dependency-provenance.test.cjs:304. Next: regenerate conformance/dependency-provenance.json from current inputs using scripts/dependencies/audit-provenance.cjs, verify --check, run focused provenance tests, then obtain exact-head CI evidence before resolution.\n\n2027-01-02T16:30Z: Paused this claim after committing the evidence-derived snapshot refresh in c0f94f2da0c610fa458b3cc6d0a9de40d9155299. Exact-head CI run 53324539517 is still validating; vendor job 165141023478 remains in progress, so this incident is deliberately left open and unresolved. Switched to the newly surfaced generated-documentation failure, which must be fixed before the same full matrix can qualify."
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-vendor-provenance-validation-20270102-1635Z",
+        "claimed_at": "2027-01-02T16:35:15Z",
+        "heartbeat_at": "2027-01-02T16:35:15Z",
+        "expires_at": "2027-01-02T18:05:15Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. \n\n2027-01-02T16:24Z: Claimed for autonomous repair under docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md. Exact failure is stale generated provenance: package-boundary evidence currently records 60,388,300 bytes / SHA-256 eeb3d9ebcd8d007a57c24bc31cdef426a94346bf57bfb236742ba7838957da07 / 1,510 files, while the committed dependency-provenance snapshot records 60,389,483 bytes / SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 / 1,510 files. The vendor job's exact-head run 53293892472 failed the generated snapshot equality assertion at test/vendor/dependency-provenance.test.cjs:304. Next: regenerate conformance/dependency-provenance.json from current inputs using scripts/dependencies/audit-provenance.cjs, verify --check, run focused provenance tests, then obtain exact-head CI evidence before resolution.\n\n2027-01-02T16:30Z: Paused this claim after committing the evidence-derived snapshot refresh in c0f94f2da0c610fa458b3cc6d0a9de40d9155299. Exact-head CI run 53324539517 is still validating; vendor job 165141023478 remains in progress, so this incident is deliberately left open and unresolved. Switched to the newly surfaced generated-documentation failure, which must be fixed before the same full matrix can qualify.\n\n2027-01-02T16:35Z: Reclaimed for final exact-head validation after the generated documentation incidents were resolved. The original stale-snapshot mismatch was corrected in conformance/dependency-provenance.json (commit c0f94f2da0c610fa458b3cc6d0a9de40d9155299). Vendor/native-provider provenance job 165141023478 in CI run 53324539517 passed on that head, confirming the regenerated package-boundary evidence matches. The same run's Node 18/20/22/24 jobs failed only because the generated documentation architecture and inventory were still stale; those artifacts are now regenerated and exact-head Documentation architecture integrity run 53325597150/job 165144149027 passed on head b0180b5bed897717a80207ea3a46d8de9c4465f4. Final resolution awaits full CI run 53325597235 on b0180b5bed897717a80207ea3a46d8de9c4465f4, including vendor/native-provider and Node 18/20/22/24 matrix success."
     },
     {
       "id": "CI-FAIL-53269703092",
