@@ -200,12 +200,12 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352",
-    "sourceTreeSha": "4f58cd006d833c42f3224db9f480e9744bc3139e",
+    "sourceHead": "ef80e544225376aca191044a7f7b79234fa09a68",
+    "sourceTreeSha": "ef80e544225376aca191044a7f7b79234fa09a68",
     "counts": {
-      "trackedSrcFiles": 1245,
-      "runtimeModules": 1007,
-      "jsTsModules": 960,
+      "trackedSrcFiles": 1253,
+      "runtimeModules": 1015,
+      "jsTsModules": 968,
       "nativeModules": 47,
       "supportingArtifacts": 238
     },
@@ -213,14 +213,14 @@
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 1007,
-      "ownerAssigned": 1007,
+      "runtimeModules": 1015,
+      "ownerAssigned": 1015,
       "unresolved": 0,
       "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules.",
-      "singleOwnerModules": 946,
+      "singleOwnerModules": 954,
       "multiOwnerModules": 41,
       "layerlessCompositionRoots": 20
     },
@@ -232,7 +232,7 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 1007,
+      "fullyReconciled": 1015,
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 993 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
@@ -258,9 +258,9 @@
       "verifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
       "workflowRun": 53237716932,
       "artifactId": 18441346766,
-      "status": "Previous exact-head report predates ARCH-MIG-007 bytes/object extraction; rerun required before treating edge counts as current.",
+      "status": "Prior exact-head report predates the new src/foundation primitive/dtype/storage modules and src/compat profile entrypoints; rerun the architecture layer audit before treating dependency-edge counts as current.",
       "previousVerifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "pendingSourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352"
+      "pendingSourceHead": "ef80e544225376aca191044a7f7b79234fa09a68"
     }
   },
   "dependencyEdgeOverrides": [
