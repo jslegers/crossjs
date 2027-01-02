@@ -50,7 +50,7 @@ test('Node async_hooks facade preserves native CommonJS and ESM identity', async
   assert.equal(facadeCjs, nativeCjs);
   const nativeEsm = await import('node:async_hooks');
   const facadeEsm = await import('../../src/node/async_hooks.mjs');
-  assert.equal(facadeEsm.default, nativeEsm);
+  assert.equal(facadeEsm.default, nativeEsm.default);
   for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `async_hooks export ${name}`);
 });
 
@@ -60,7 +60,7 @@ test('Node OS facade preserves native CommonJS and ESM identity', async () => {
   assert.equal(facadeCjs, nativeCjs);
   const nativeEsm = await import('node:os');
   const facadeEsm = await import('../../src/node/os.mjs');
-  assert.equal(facadeEsm.default, nativeEsm);
+  assert.equal(facadeEsm.default, nativeEsm.default);
   for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `os export ${name}`);
   assert.equal(pkg.exports['./node/os'].browser.import, './src/node/os-browser.mjs');
   assert.equal(pkg.exports['./node/os'].browser.require, './src/node/os-browser.cjs');
