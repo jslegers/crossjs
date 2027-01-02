@@ -95,3 +95,33 @@ The ledger-ordering subtask has historical exact-head evidence on PR #202 head `
 - Resolve why the current PR head has no CI run before using a new run as acceptance evidence.
 
 No workflow implementation changes are made in this audit update. Human review of this first draft and the proposed scope is required before the next implementation iteration.
+
+
+## Owner authorization and refreshed CI findings — 2027-01-02
+
+The repository owner approved proceeding with the proposed dependency-complete gate direction, subject to documenting findings before implementation. The approval authorizes implementation of the documented fail-closed behavior and verified immutable action pins; it does not authorize weakening branch protection, treating historical runs as current evidence, or claiming CI success without exact-head results.
+
+### Refreshed shared-branch evidence
+
+PR #203 is open against `main`. Its current head at this audit snapshot is `6faf946c453a9a1a500b1a402082518ea2729db0` (the earlier audit head `917eb659...` is stale). The exact-head workflow lookup returned:
+
+| Workflow | Run | Observed state |
+|---|---:|---|
+| Development lane policy | 53223833214 | completed / success |
+| CI | 53223833229 | queued |
+| Documentation architecture integrity | 53223833233 | in progress |
+| Architecture layer audit | 53223833217 | completed / success |
+| API accuracy | 53223833226 | completed / cancelled |
+
+This supersedes the earlier statement that no CI run was visible for the then-current head. A CI run is now queued for the actual PR head, but no full CI pass is established. Earlier cancelled CI/API runs remain failure-queue evidence and must not be silently treated as green. Re-query run/job outcomes and the failure queue before declaring the gate qualified.
+
+### Implementation order authorized by this review
+
+1. Re-fetch the current PR head, registry and active leases; preserve the one shared branch / one PR rule and avoid overlapping claimed file scopes.
+2. Implement planner-aware skip validation, validate selected job names and the `node` / `focused-node` replacement group, and reject unknown ledger statuses.
+3. Wire the dependency-gate checker tests into the CI workflow and add positive/negative coverage for planner outputs and all fail-closed states.
+4. Verify every mutable third-party action reference against its upstream repository and pin only verified immutable commit SHAs, retaining readable version comments. Do not guess SHAs.
+5. Investigate current-head CI trigger/run behavior and artifact provenance. Keep reusable workflow extraction, cross-run artifact reuse, caching and retries separately scoped unless evidence shows they are required for the gate's minimum acceptance criteria.
+6. Run targeted tests and obtain exact-head CI evidence. If a run is cancelled or missing, record the reason and do not claim success.
+
+The audit findings above are the implementation baseline. No runtime/workflow change is implied by this documentation update itself.
