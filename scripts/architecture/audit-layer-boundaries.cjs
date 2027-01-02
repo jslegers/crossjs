@@ -32,7 +32,7 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson,modul
  const files=allPaths.filter(f=>isRuntimeSource(f)).map(f=>{
   const x=classifyWithInventory(f,config,moduleInventory),g=graphFiles.get(f);
   x.generated=g?g.generated===true:false;
-  x.vendor=(g?g.vendor===true:false)||(config.vendorPrefixes||[]).some(p=>f.startsWith(p))||/(?:^|\\/)vendor(?:\\/|$)/.test(f);
+  x.vendor=(g?g.vendor===true:false)||(config.vendorPrefixes||[]).some(p=>f.startsWith(p))||/(?:^|\/)vendor(?:\/|$)/.test(f);
   x.vendorReview=x.vendor;x.productionShippedCandidate=x.role==='runtime';
   if(x.vendor)x.provenanceStatus='review-required';
   return x;
