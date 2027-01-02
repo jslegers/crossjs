@@ -36,6 +36,7 @@ test('implicit source connects subtree availability to child traversal and conte
       assert.deepEqual(context.worldTransform, rootWorldTransform);
       return {
         id: [address.level, address.x, address.y].join('/'),
+        worldTransform: context.worldTransform,
         contents: [{ id: [address.level, address.x, address.y].join('/') + '#0', mediaType: 'application/octet-stream' }]
       };
     },
@@ -79,7 +80,7 @@ test('implicit source returns absent tiles and content without issuing payload r
   const source = createOgcImplicitTileSource({
     implicitTiling: { ...tiling, contentUriTemplates: [] },
     baseUrl: 'https://example.test/tileset.json',
-    createTileDescriptor: address => ({ id: String(address.level), contents: [] }),
+    createTileDescriptor: (address, context) => ({ id: String(address.level), worldTransform: context.worldTransform, contents: [] }),
     fetch: async url => {
       requests.push(url);
       if (url.endsWith('/tiles.bin')) return binaryResponse(new Uint8Array([1, 0, 0, 0, 0, 0, 0, 0]));
@@ -99,7 +100,7 @@ test('implicit source returns absent tiles and content without issuing payload r
 test('implicit source enforces available level limit and cancellation', async () => {
   const source = createOgcImplicitTileSource({
     implicitTiling: tiling,
-    createTileDescriptor: address => ({ id: String(address.level), contents: [] }),
+    createTileDescriptor: (address, context) => ({ id: String(address.level), worldTransform: context.worldTransform, contents: [] }),
     fetch: async () => { throw new Error('should not fetch'); }
   });
   assert.equal(await source.getTile({ subdivisionScheme: 'quadtree', level: 4, x: 0, y: 0 }), undefined);
