@@ -57,9 +57,9 @@ function mortonIndex(address) {
   const arity = validateAddress(address);
   let result = 0n;
   for (let bit = 0; bit < address.level; bit++) {
-    result |= (BigInt((address.x >> bit) & 1) << BigInt(arity * bit));
-    result |= (BigInt((address.y >> bit) & 1) << BigInt(arity * bit + 1));
-    if (arity === 3) result |= (BigInt((address.z >> bit) & 1) << BigInt(arity * bit + 2));
+    result |= (((BigInt(address.x) >> BigInt(bit)) & 1n) << BigInt(arity * bit));
+    result |= (((BigInt(address.y) >> BigInt(bit)) & 1n) << BigInt(arity * bit + 1));
+    if (arity === 3) result |= (((BigInt(address.z) >> BigInt(bit)) & 1n) << BigInt(arity * bit + 2));
   }
   if (result > BigInt(Number.MAX_SAFE_INTEGER)) {
     fail('EARTH_3DTILES_AVAILABILITY_INDEX_OVERFLOW', 'Morton index exceeds the safe integer range.');
@@ -74,7 +74,9 @@ function getOgcImplicitTileAvailabilityIndex(address, subtreeLevels) {
   const n = address.subdivisionScheme === 'quadtree' ? 4n : 8n;
   const level = BigInt(address.level);
   const offset = (n ** level - 1n) / (n - 1n);
-  return Number(offset + BigInt(mortonIndex(address)));
+  const index = offset + BigInt(mortonIndex(address));
+  if (index > BigInt(Number.MAX_SAFE_INTEGER)) fail('EARTH_3DTILES_AVAILABILITY_INDEX_OVERFLOW', 'Availability index exceeds the safe integer range.');
+  return Number(index);
 }
 function getOgcChildSubtreeAvailabilityIndex(address, subtreeLevels) {
   validateAddress(address);
