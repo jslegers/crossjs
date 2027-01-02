@@ -802,7 +802,9 @@
         "conformance/earth/tessellation-contracts.d.ts",
         "conformance/earth/spatial-contracts.d.ts",
         "test/earth/earth-scene-terrain-contracts.test.cjs",
-        "test/earth/earth-adapter-profiles.test.cjs"
+        "test/earth/earth-adapter-profiles.test.cjs",
+        "src/earth/adapters/ogc-3d-tiles.cjs",
+        "test/earth/ogc-3d-tiles-adapter.test.cjs"
       ],
       "output_paths": [
         "docs/EARTH-*-CONTRACTS.md",
