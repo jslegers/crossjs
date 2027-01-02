@@ -54,6 +54,7 @@ function createOgc3DTilesVolumeMapper(options = {}) {
   };
 
   return (volume, context = {}) => {
+    if (!isRecord(volume)) fail('EARTH_3DTILES_INVALID_VOLUME', 'A spatial volume must be an object.', context);
     if (Object.prototype.hasOwnProperty.call(volume, 'region')) {
       const region = volume.region;
       if (!Array.isArray(region) || region.length !== 6 || !region.every(Number.isFinite)) {
