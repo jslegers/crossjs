@@ -27,11 +27,13 @@ These contracts cover capabilities shared by geospatial clients and visualizatio
 ## Hierarchical scene tiles
 
 - Tile descriptors carry a stable neutral identity, an explicit CRS-bound spatial volume, non-negative geometric error in metres, resolved refinement (children inherit the parent value when omitted in the source), child identities and zero or more content descriptors.
-- Tile-wide bounds and per-content bounds remain separate. Each content descriptor has its own media type; payload retrieval is addressed by tile and content identity, so multiple resources are not collapsed into one assumed payload.
+- Tile-wide bounds and per-content bounds remain separate. Each content descriptor preserves its URI and optional declared media type; retrieval resolves the actual response media type and returns an opaque payload addressed by tile and content identity.
 - Bounds, spheres and oriented boxes are represented as distinct volume variants. The oriented-box half-axis tuple is row-major 3×3 and its unit is explicit; the sphere radius also declares its unit.
 - Child discovery and content retrieval are asynchronous and accept cancellation. The source contract does not impose a renderer, GPU resource, cache policy or view-dependent selection algorithm.
 - Source geometric error is kept distinct from screen-space error. Screen-space refinement needs camera and viewport inputs and remains a separate policy.
-- Tile transforms, viewer request volumes, implicit subdivision/subtree availability and metadata/feature identity remain explicit gaps; no adapter may silently discard them while claiming complete compatibility.
+- Tile-local transforms are retained as column-major 4×4 matrices, tagged as tileset-relative for the root or parent-relative for children. Composition is defined as parent-world × local and remains a separate operation; the adapter does not claim to compute world matrices yet.
+- Implicit tiling has a separate contract for quadtree/octree addressing, subtree URI templates and constant/bitstream availability descriptors. The initial adapter preserves root scheme, level counts and URI templates, but does not yet resolve implicit addresses or decode subtree availability.
+- Viewer request volumes and metadata/feature identity remain explicit gaps; no adapter may silently discard them while claiming complete compatibility.
 
 ## Terrain
 
@@ -49,8 +51,10 @@ The interfaces intentionally avoid translating vendor-specific camera, map, laye
 
 ## TypeScript artifacts
 
-- Design-only declarations: conformance/earth/scene-terrain-contracts.d.ts
-- Compile-time usage fixture: conformance/earth/scene-terrain-contracts.mts
-- Machine-readable decisions: conformance/earth/scene-terrain-decisions.json
+- Scene and terrain declarations: `conformance/earth/scene-terrain-contracts.d.ts`
+- Transform extension and fixture: `conformance/earth/scene-tile-transform-contracts.d.ts`, `conformance/earth/scene-tile-transform-contracts.mts`
+- Implicit-tiling extension and fixture: `conformance/earth/implicit-tiling-contracts.d.ts`, `conformance/earth/implicit-tiling-contracts.mts`
+- Scene and terrain compile-time fixture: `conformance/earth/scene-terrain-contracts.mts`
+- Machine-readable decisions: `conformance/earth/scene-terrain-decisions.json`
 
 These are proposals, not implemented or published APIs.
