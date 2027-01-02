@@ -13,6 +13,7 @@ on:
       - scripts/test-root-declarations.cjs
       - scripts/test-typescript-contracts.cjs
       - test/lazy-root.test.cjs
+      - .github/workflows/typescript-root-contracts.yml
   pull_request:
     branches:
       - main
@@ -25,6 +26,7 @@ on:
       - scripts/test-root-declarations.cjs
       - scripts/test-typescript-contracts.cjs
       - test/lazy-root.test.cjs
+      - .github/workflows/typescript-root-contracts.yml
 
 permissions:
   contents: read
