@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createOgc3DTilesAdapter, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
+const { createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
 
 const mappedVolume = Object.freeze({ kind: 'bounds' });
 function makeAdapter(calls = []) {
@@ -165,4 +165,65 @@ test('OGC content retrieval distinguishes missing descriptors and failed respons
   assert.equal(await adapter.getContent(root.id, 'unknown-content'), undefined);
   await assert.rejects(adapter.getContent(root.id, root.contents[0].id),
     error => error.code === 'EARTH_3DTILES_CONTENT_HTTP_ERROR');
+});
+
+const regionCrsLonLatHeight = {
+  id: 'fixture:WGS84-3D', name: 'Fixture WGS84 lon-lat-height',
+  kind: 'geographic',
+  axes: [
+    { name: 'longitude', direction: 'east', kind: 'angular', unit: 'radian' },
+    { name: 'latitude', direction: 'north', kind: 'angular', unit: 'radian' },
+    { name: 'ellipsoidal height', direction: 'up', kind: 'linear', unit: 'metre' }
+  ]
+};
+const regionCrsLatLonHeight = {
+  ...regionCrsLonLatHeight,
+  id: 'fixture:WGS84-lat-lon-height',
+  axes: [regionCrsLonLatHeight.axes[1], regionCrsLonLatHeight.axes[0], regionCrsLonLatHeight.axes[2]]
+};
+
+test('OGC region fixture converts radians and heights into CRS axis order', () => {
+  const mapVolume = createOgc3DTilesVolumeMapper({ regionCRS: regionCrsLatLonHeight });
+  const result = mapVolume({ region: [-1, -0.5, 1, 0.75, -20, 180] });
+  assert.equal(result.kind, 'bounds');
+  assert.deepEqual(result.bounds.minimum, [-0.5, -1, -20]);
+  assert.deepEqual(result.bounds.maximum, [0.75, 1, 180]);
+  assert.equal(result.bounds.crs, regionCrsLatLonHeight);
+  assert.equal(result.bounds.wrapsAxes, undefined);
+});
+
+test('OGC anti-meridian region fixture preserves a wrapped longitude interval', () => {
+  const mapVolume = createOgc3DTilesVolumeMapper({ regionCRS: regionCrsLonLatHeight });
+  const result = mapVolume({ region: [2.8, -0.2, -2.9, 0.2, 0, 100] });
+  assert.deepEqual(result.bounds.wrapsAxes, [0]);
+  assert.deepEqual(result.bounds.minimum, [2.8, -0.2, 0]);
+  assert.deepEqual(result.bounds.maximum, [-2.9, 0.2, 100]);
+});
+
+test('OGC sphere and box fixture conversion delegates without losing source values', () => {
+  const source = [];
+  const sphere = { sphere: [10, 20, 30, 40] };
+  const box = { box: [1, 2, 3, 4, 0, 0, 0, 5, 0, 0, 0, 6] };
+  const mapVolume = createOgc3DTilesVolumeMapper({
+    regionCRS: regionCrsLonLatHeight,
+    mapCartesianVolume(value, context) {
+      source.push({ value, context });
+      return value.sphere
+        ? { kind: 'sphere', crs: regionCrsLonLatHeight, center: { crs: regionCrsLonLatHeight, ordinates: [10, 20, 30] }, radius: 40, radiusUnit: 'metre' }
+        : { kind: 'oriented-box', crs: regionCrsLonLatHeight, center: { crs: regionCrsLonLatHeight, ordinates: [1, 2, 3] }, halfAxes: [4,0,0,0,5,0,0,0,6], axisUnit: 'metre' };
+    }
+  });
+  assert.equal(mapVolume(sphere).kind, 'sphere');
+  assert.equal(mapVolume(box).kind, 'oriented-box');
+  assert.deepEqual(source.map(item => item.value), [sphere, box]);
+});
+
+test('OGC invalid region fixtures fail rather than normalizing malformed coordinates', () => {
+  const mapVolume = createOgc3DTilesVolumeMapper({ regionCRS: regionCrsLonLatHeight });
+  assert.throws(() => mapVolume({ region: [0, 0, 1, 1, 0] }),
+    error => error.code === 'EARTH_3DTILES_INVALID_REGION');
+  assert.throws(() => mapVolume({ region: [0, 2, 1, 1, 0, 10] }),
+    error => error.code === 'EARTH_3DTILES_INVALID_REGION');
+  assert.throws(() => createOgc3DTilesVolumeMapper({ regionCRS: { ...regionCrsLonLatHeight, axes: [] } }),
+    error => error.code === 'EARTH_3DTILES_INVALID_REGION_CRS');
 });
