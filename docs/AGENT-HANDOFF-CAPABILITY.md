@@ -18,7 +18,7 @@ The handoff subsystem preserves independently produced commits and research arti
 
 ## First-draft layout
 
-\`\`\`text
+```text
 .agent/
   handoffs/
     README.md
@@ -36,7 +36,7 @@ scripts/
 test/
   scripts/
     agent-handoff.test.cjs
-\`\`\`
+```
 
 The schema is versioned independently from the CLI. The manifest records task/contributor identity, repository identity, base/head commits, ordered commit IDs, changed paths, creation time, toolchain, bundle hash/size, and hashes/sizes of attached evidence files.
 
@@ -44,11 +44,11 @@ The schema is versioned independently from the CLI. The manifest records task/co
 
 Use the script directly; it has no runtime package dependencies:
 
-\`\`\`sh
+```sh
 node scripts/agent-handoff.cjs create --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
 node scripts/agent-handoff.cjs verify .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
 node scripts/agent-handoff.cjs recover .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
-\`\`\`
+```
 
 Create writes a local capsule only. Inspect it, then commit the capsule files on the shared development branch through the existing workflow. It never pushes or claims remote durability. After the capsule commit is pushed, a clean clone should verify the fetched capsule and recover the bundle into a disposable repository to establish readback/recovery evidence.
 
@@ -86,8 +86,8 @@ The first draft stores a self-contained bundle of base/head reachable history. T
 
 ## Validation
 
-\`\`\`sh
+```sh
 node --test test/scripts/agent-handoff.test.cjs
-\`\`\`
+```
 
 The tests use disposable local Git repositories and exercise creation, hash validation, clean-repository recovery without checkout, invalid identifiers and ancestry rejection. Exact-head test execution and CI are required before calling this capability validated.
