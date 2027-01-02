@@ -11,22 +11,22 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 - 1,229 tracked files under `src/`.
 - 991 runtime modules: 944 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 937 runtime modules have one target layer; 40 have explicit multi-layer ownership; 14 are explicit layerless composition roots.
+- 936 runtime modules have one target layer; 41 have explicit multi-layer ownership; 14 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
 
 | Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
 |---|---:|---|---|
-| `shared` | 244 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
-| `env` (L0) | 229 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
+| `shared` | 243 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
+| `env` (L0) | 231 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
 | `compat` (L1) | 239 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
 | `interoperability` (L4) | 251 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
 | `ecosystems` (L5) | 0 | Versioned compatibility profiles over CrossJS contracts | Reserved target root; no current runtime module is assigned to this layer |
 
-These figures are ownership memberships, not a declaration that all dependencies have been proven legal. The report-only architecture audit remains the source of static dependency-edge evidence. No upward/shared violation is silently waived by this map.
+These figures are ownership memberships, not a declaration that all dependencies have been proven legal. The report-only architecture audit remains the source of static dependency-edge evidence. No upward/shared violation is silently waived by this map. The BigEasy `memento` module is classified as `env` because its source imports Node filesystem/path facilities and composes filesystem-backed `amalgamate` and `journalist` components.
 
 ## 2. Semantic ownership decisions
 
@@ -50,6 +50,8 @@ Forty modules have multiple target layers because their current files combine fa
 - Node API facade plus host provider: `src/node/{cluster,console,constants,dgram,http,net,stream,wasi}.cjs`.
 - Shared byte/text primitives plus format translation: `src/util/io/portable.cjs`.
 - Foundation capability contract plus env loader: `src/util/runtime/feature-loader.cjs`.
+- Compat installers, interoperability capability reporting and env runtime observations: `src/web/install.js`.
+- Compat bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution: `src/web/platform.js`.
 - Foundation/provider/domain compute registry responsibilities: `src/util/ml/compute.cjs`.
 - Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.
 - Shared deterministic random behavior plus env secure entropy: `src/util/random.cjs` and generated ESM companion.
@@ -76,7 +78,7 @@ ecosystems -> interoperability -> domain -> foundation -> compat -> env
 - Cross-layer files are transitional ownership splits, not permanent dependency exceptions. Each physical split must retain a facade at the old import path until all consumers and declarations have migrated.
 - No blanket exception is granted for `src/util/`, `src/node/` or `src/web/` legacy prefixes. Module-level inventory decisions override those provisional directory hints.
 
-**Validation status:** the architecture auditor is report-only. Static graph findings, computed loaders, generated imports and package-import aliases must be reviewed on the exact PR head before declaring every dependency legal. Any retained edge exception must identify source, target, reason, owner, test and removal trigger in the decision record. Unknown edges remain open.
+**Validation status:** the architecture auditor remains report-only, but 81 previously ambiguous split-owner edges now have exact per-edge source/target owner selections in `conformance/module-architecture.json`. The auditor validates that each selected owner exists in the module inventory and applies the ordinary dependency-order rules. Three shared-to-env violations were resolved by correcting the `memento` owner to env. Potential split-owner upward/shared edges are adjudicated by source responsibility; no blanket exception is granted. Computed loaders and package-import aliases remain separately reviewed. Any retained edge exception must identify source, target, reason, owner, test and removal trigger in the decision record. Unknown edges remain open.
 
 ## 4. Migration order and facade/rollback policy
 

@@ -234,5 +234,736 @@
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
     }
-  }
+  },
+  "dependencyEdgeOverrides": [
+    {
+      "from": "src/util/gpu.cjs",
+      "to": "src/web/webgl.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/gpu.cjs",
+      "to": "src/web/webgpu.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/gpu.mjs",
+      "to": "src/web/webgl.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/gpu.mjs",
+      "to": "src/web/webgpu.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/io/portable.cjs",
+      "to": "src/util/bytes.cjs",
+      "kind": "require-call",
+      "fromLayer": "shared",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the shared responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/io/portable.cjs",
+      "to": "src/util/errors.cjs",
+      "kind": "require-call",
+      "fromLayer": "shared",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the shared responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/io/zip.cjs",
+      "to": "src/util/io/portable.cjs",
+      "kind": "require-call",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/random.cjs",
+      "to": "src/util/crypto.cjs",
+      "kind": "require-call",
+      "fromLayer": "env",
+      "toLayer": "env",
+      "reason": "This import is emitted by the env responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/random.mjs",
+      "to": "src/util/crypto.mjs",
+      "kind": "import-statement",
+      "fromLayer": "env",
+      "toLayer": "env",
+      "reason": "This import is emitted by the env responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/runtime/feature-loader.cjs",
+      "to": "src/util/runtime/feature-registry.cjs",
+      "kind": "require-call",
+      "fromLayer": "foundation",
+      "toLayer": "foundation",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the foundation responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/util/runtime/index.cjs",
+      "to": "src/util/runtime/feature-loader.cjs",
+      "kind": "require-call",
+      "fromLayer": "foundation",
+      "toLayer": "foundation",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the foundation responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/array.js",
+      "to": "src/util/array.mjs",
+      "kind": "import-statement",
+      "fromLayer": "shared",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the shared responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/base64.js",
+      "to": "src/util/bytes.mjs",
+      "kind": "import-statement",
+      "fromLayer": "shared",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the shared responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/canvas-2d.js",
+      "to": "src/web/base64.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/abort.cjs",
+      "to": "src/web/abort.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/array.cjs",
+      "to": "src/web/array.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/base64.cjs",
+      "to": "src/web/base64.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/broadcast-channel.cjs",
+      "to": "src/web/broadcast-channel.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/cache.cjs",
+      "to": "src/web/cache.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/eventsource.cjs",
+      "to": "src/web/eventsource.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/fetch-http.cjs",
+      "to": "src/web/fetch-http.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/indexeddb.cjs",
+      "to": "src/web/indexeddb.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/locks.cjs",
+      "to": "src/web/locks.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/message-channel.cjs",
+      "to": "src/web/message-channel.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/performance-api.cjs",
+      "to": "src/web/performance-api.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/permissions-stub.cjs",
+      "to": "src/web/permissions-stub.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/platform.cjs",
+      "to": "src/web/platform.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/queue-microtask.cjs",
+      "to": "src/web/queue-microtask.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/storage-persist.cjs",
+      "to": "src/web/storage-persist.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/storage.cjs",
+      "to": "src/web/storage.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/structured-clone.cjs",
+      "to": "src/web/structured-clone.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/wasm.cjs",
+      "to": "src/web/wasm.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/wasmtime-bridge.cjs",
+      "to": "src/web/wasmtime-bridge.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/webcrypto.cjs",
+      "to": "src/web/webcrypto.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/webgl.cjs",
+      "to": "src/web/webgl.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/webgpu.cjs",
+      "to": "src/web/webgpu.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/worker-node.cjs",
+      "to": "src/web/worker-node.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/xhr.cjs",
+      "to": "src/web/xhr.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/abort.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/broadcast-channel.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/locks.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/queue-microtask.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/structured-clone.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the foundation responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/eventsource.js",
+      "to": "src/web/fetch-http.js",
+      "kind": "dynamic-import",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/fetch-http.js",
+      "to": "src/web/fetch.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/fetch-http.js",
+      "to": "src/web/headers.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/fetch-http.js",
+      "to": "src/web/resolver-cache.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/fetch.js",
+      "to": "src/web/headers.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/abort.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/base64.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/broadcast-channel.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/eventsource.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/fetch-http.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/locks.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/message-channel.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/performance-api.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/permissions-stub.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/queue-microtask.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/storage-persist.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/structured-clone.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/wasm.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/wasmtime-bridge.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/webcrypto.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/webgpu.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/xhr.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/dom-min.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/fetch-http.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/install.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/node-adapters.js",
+      "kind": "import-statement",
+      "fromLayer": "env",
+      "toLayer": "env",
+      "reason": "This import is emitted by the env responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/streams-min.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/streams.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/wasmtime-bridge.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/webgpu.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/websocket.js",
+      "kind": "import-statement",
+      "fromLayer": "env",
+      "toLayer": "env",
+      "reason": "This import is emitted by the env responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/storage-persist.js",
+      "to": "src/web/internal/storage-write-queue.js",
+      "kind": "import-statement",
+      "fromLayer": "shared",
+      "toLayer": "shared",
+      "reason": "This import is emitted by the shared responsibility of a multi-owner source and consumes the shared responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/storage-persist.js",
+      "to": "src/web/node-adapters.js",
+      "kind": "import-statement",
+      "fromLayer": "env",
+      "toLayer": "env",
+      "reason": "This import is emitted by the env responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/wasmtime-bridge.js",
+      "to": "src/web/wasm.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "This import is emitted by the interoperability responsibility of a multi-owner source and consumes the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/webcrypto.js",
+      "to": "src/util/crypto.mjs",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "env",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/webgpu.js",
+      "to": "src/util/webgpu.mjs",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "env",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/worker-node.js",
+      "to": "src/web/node-adapters.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "env",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/xhr.js",
+      "to": "src/web/fetch-http.js",
+      "kind": "dynamic-import",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    }
+  ]
 }

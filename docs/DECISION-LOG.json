@@ -750,6 +750,33 @@
         "The roadmap priority taxonomy or milestone schema changes",
         "A release scope or versioning convention is explicitly approved by maintainers"
       ]
+    },
+    {
+      "id": "DEC-ARCH-002",
+      "title": "Adjudicate dependencies from multi-owner files per edge",
+      "status": "trial",
+      "decision": "For a multi-owner source or target file, classify each static dependency edge using the specific source and target responsibility involved. Store an exact from/to/kind owner-pair override, require both owners to exist in the module inventory, and run the same dependency-order checks as ordinary edges. Do not waive a violation merely because a file is multi-owner.",
+      "motivation": "The source inventory contains transitional files that combine compatibility facades, environment providers and interoperability adapters. A cross-product of all file owners creates false upward/shared findings even when a particular import belongs to a legal responsibility pair.",
+      "alternatives": [
+        "Treat every cross-product pair as a real violation",
+        "Allow blanket exceptions for all multi-owner files",
+        "Record and validate exact per-edge owner pairs"
+      ],
+      "evidence": [
+        "Exact-head report-only architecture audit run 53234941208 at d0c04e124ef7f2dfc5e55b743f343e92aa72715a",
+        "Source review of 81 ambiguous dependency edges",
+        "Source-tree hash equality between inventory head d106b42edf569dcc7730456e7225cc456a924eb9 and main baseline ea16f9c6043ff48ef4dac3dd659a987bce256f6e"
+      ],
+      "consequences": [
+        "Every adjudicated edge names a declared source and target layer",
+        "Shared-to-nonshared and lower-to-higher edges remain violations even with an override",
+        "Ownership splits remain provisional until source files are physically separated under later migration milestones",
+        "No public export or runtime behavior changes"
+      ],
+      "revisit_when": [
+        "A source file is split into one-owner modules and its per-edge override can be removed",
+        "A new dependency edge appears and lacks a source-backed owner pair"
+      ]
     }
   ]
 }

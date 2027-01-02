@@ -89,3 +89,14 @@ test('report-only markdown does not claim compliance or authorize moves',()=>{
  const r=auditArchitecture({graph:{files:[],edges:[],cycles:[],unresolved:[]},allPaths:[],config,architecture,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});
  assert.match(renderMarkdown(r),/report-only/);assert.match(renderMarkdown(r),/not a conformance verdict or authorization/);
 });
+
+test('per-edge split-owner overrides are validated and remove false ambiguity without waiving layer rules',()=>{
+ const localConfig={...config,dependencyEdgeOverrides:[{from:'src/util/split.mjs',to:'src/env/provider.mjs',kind:'import-statement',fromLayer:'env',toLayer:'env',reason:'The secure-provider branch belongs to env.',evidence:'source-review'}]};
+ const inventory={runtimeModules:[{path:'src/util/split.mjs',targetLayers:['shared','env'],targetOwnerDecision:'split',ownershipStatus:'reviewed',evidenceStatus:'reviewed',confidence:'High'},{path:'src/env/provider.mjs',targetLayers:['env'],targetOwnerDecision:'env',ownershipStatus:'reviewed',evidenceStatus:'reviewed',confidence:'High'}],supportingArtifacts:[]};
+ const graph={files:[{path:'src/util/split.mjs'},{path:'src/env/provider.mjs'}],edges:[{from:'src/util/split.mjs',to:'src/env/provider.mjs',kind:'import-statement'}],cycles:[],unresolved:[]};
+ const r=auditArchitecture({graph,allPaths:graph.files.map(x=>x.path),config:localConfig,architecture,packageJson:{files:['src/']},moduleInventory:inventory});
+ assert.equal(r.ambiguousOwnershipEdges.length,0);assert.equal(r.adjudicatedDependencyEdges.length,1);assert.equal(r.sharedDependencyViolations.length,0);assert.equal(r.upwardDependencies.length,0);assert.equal(r.adjudicatedDependencyEdges[0].fromLayer,'env');
+ const invalid={...localConfig,dependencyEdgeOverrides:[{...localConfig.dependencyEdgeOverrides[0],fromLayer:'foundation'}]};
+ const bad=auditArchitecture({graph,allPaths:graph.files.map(x=>x.path),config:invalid,architecture,packageJson:{files:['src/']},moduleInventory:inventory});
+ assert.equal(bad.unclassifiedDependencyEdges.length,1);assert.match(bad.unclassifiedDependencyEdges[0].overrideError,/not declared/);
+});
