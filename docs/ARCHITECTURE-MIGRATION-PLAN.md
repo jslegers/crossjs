@@ -323,3 +323,45 @@ Added \`test/util/random.test.mjs\`, automatically discovered by \`scripts/run-u
 - CommonJS/ESM parity for the default alphabet and deterministic \`customRandom\`.
 
 No runtime source, public declarations, package exports, generator mappings or external dependencies changed in this test-first slice. The future source split should place the injected-byte algorithm in the layerless shared root, keep secure entropy selection in the environment/provider boundary, and retain \`src/util/random\` as the existing public facade. That implementation follow-on must reconcile the module ownership inventory after ARCH-MIG-008 releases its scope and preserve the current CJS/ESM package routes.
+
+
+## ARCH-MIG-022 — portable I/O responsibility boundary audit — 2027-01-02
+
+**Disposition:** Read-only source/consumer/test audit. The 685-line \`src/util/io/portable.cjs\` combines several responsibilities already recorded as a shared/interoperability split in the module ownership inventory. No runtime or generated source is changed by this audit.
+
+### Current implementation surface
+
+The module imports only byte conversion/concatenation and \`ParseError\`, but it combines:
+
+- UTF-8 encode/decode and JSON serialization/deserialization;
+- CSV delimiter detection, parsing, typing and serialization;
+- byte-source iteration/collection, URL/Response/Blob/ReadableStream/async-iterable support, fetch and abort forwarding;
+- JSON/CSV load/save convenience functions;
+- gzip/zlib/deflate/Brotli/Zstd provider selection, CompressionStream/DecompressionStream integration, and native Snappy/LZ4 decoding;
+- an injected filesystem adapter exposing byte/text/JSON/CSV read/write methods.
+
+The current module is public through the util I/O aggregation and is consumed by \`src/util/io/index.cjs/.mjs\`. \`src/util/io/zip.cjs\` imports compression helpers from the portable module. The generator has explicit mappings for \`util/io/portable\` and \`util/io/index\`; package/API aggregation and declarations must remain stable.
+
+### Current tests and evidence
+
+- \`test/util/io.test.mjs\`: UTF-8, JSON, copied byte writes, and CJS/ESM/package subpath parity.
+- \`test/util/io-csv.test.mjs\`: delimiter detection, quoted/newline parsing, dynamic typing, and CSV serialization.
+- \`test/util/io-streams.test.mjs\`: byte source forms, collection limits, abort behavior, injected fetch, loaders, native compression streams, Snappy/LZ4, codec aliases and injected CompressionStream.
+- \`test/util/io-adapter.test.mjs\`: injected filesystem contract and frozen adapter behavior.
+- \`src/util/io/zip.cjs\`: ZIP format implementation reuses portable compression/decompression.
+- Module ownership record: \`src/util/io/portable.cjs\` has \`targetLayers: ["shared","interoperability"]\`, no single target layer, and a medium-confidence split decision.
+
+### Boundary findings and proposed staged decomposition
+
+1. **Interoperability-owned codecs:** JSON/CSV serialization semantics, CSV typing/quoting, compression format identification, Snappy/LZ4 decoding, and ZIP/BZip2/glTF adapters are format/representation contracts. They should not become generic shared-root semantics.
+2. **Environment-owned byte transport:** Fetch/Response/Blob/ReadableStream integration, CompressionStream/DecompressionStream selection, Node zlib fallback, and injected filesystem binding are host/provider capabilities. Provider absence and injected-realm behavior must remain explicit; an injected global must not silently fall back to host Node codecs.
+3. **Shared byte primitives:** keep byte-span normalization and concatenation in the existing shared byte module. Do not duplicate those helpers in the I/O adapters.
+4. **Public util I/O facade:** retain \`src/util/io/index.cjs/.mjs\` and existing public I/O names. A compatibility/composition facade may aggregate format codecs and environment transport, but should not own codec or host-provider semantics.
+5. **Zip dependency:** after the split, ZIP must depend on the canonical compression interop/provider boundary, not on the broad public portable util facade. Preserve exact compressed-format, output-limit and error behavior.
+6. **Testing:** retain the existing four test families and add boundary tests for injected global/provider isolation, absent host codecs, format detection, byte limits, abort propagation, and CJS/ESM/public aggregation identity. Full CI and API/declaration evidence are required.
+
+The recommended implementation is staged rather than a flag-day rewrite: extract compression/provider selection and byte transport boundaries first; separate JSON/CSV codecs only where a clear consumer contract exists; keep the public facade stable throughout. The module's current size alone is not a reason to split every function into a separate file.
+
+### Implementation gate
+
+ARCH-MIG-023 is the follow-on implementation item. It depends on ARCH-MIG-008 (ownership inventory and generator scope), ARCH-MIG-010 (interoperability adapter boundary) and completion of this audit. No source relocation or provider contract change is authorized by ARCH-MIG-022. Preserve public I/O exports, CJS/ESM parity, injected-provider behavior and existing ZIP/CSV/JSON/compression semantics; record exact-head dependency graph, API and full CI evidence before closeout.
