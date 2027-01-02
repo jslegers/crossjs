@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import random from '../../src/util/random.mjs';
 import randomBrowser from '../../src/util/random-browser.mjs';
@@ -70,4 +71,11 @@ test('shared and browser random facades use the same host-neutral identifier alg
   assert.equal(random.DEFAULT_ALPHABET, sharedRandom.DEFAULT_ALPHABET);
   assert.equal(randomBrowser.DEFAULT_ALPHABET, sharedRandom.DEFAULT_ALPHABET);
   assert.equal(typeof randomBrowser.secureBytes, 'function');
+});
+
+test('shared random primitives remain host-neutral and browser facade excludes Node crypto', () => {
+  const sharedSource = readFileSync(new URL('../../src/shared/random.cjs', import.meta.url), 'utf8');
+  const browserSource = readFileSync(new URL('../../src/util/random-browser.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(sharedSource, /\b(?:require|import)\s*\(/);
+  assert.doesNotMatch(browserSource, /node:crypto|from\s+['"]node:/);
 });
