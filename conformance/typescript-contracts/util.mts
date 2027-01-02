@@ -1,5 +1,5 @@
 import {
-  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry,
   parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
@@ -87,7 +87,10 @@ const inferredWhen: Promise<number> = when(Promise.resolve(1), value => value + 
 const recoveredWhen: Promise<number | string> = when(Promise.resolve(1), value => value + 1, () => 'fallback');
 const rejectOnlyWhen: Promise<number | string> = when(Promise.resolve(1), undefined, () => 'fallback');
 const awaitedLimitedMap: Promise<string[]> = mapLimit([1, 2], 2, async value => String(value));
-void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredWhen, recoveredWhen, rejectOnlyWhen, awaitedLimitedMap];
+declare const customThenable: PromiseLike<string>;
+const awaitedThenableMap: Promise<string[]> = mapLimit([1, 2], 2, () => customThenable);
+const retriedThenable: Promise<string> = retry(() => customThenable);
+void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredWhen, recoveredWhen, rejectOnlyWhen, awaitedLimitedMap, awaitedThenableMap, retriedThenable];
 
 
 import { zip as zipArrays, zipToObject, indexOf as arrayIndexOf, lastIndexOf as arrayLastIndexOf, contains as arrayContains, forEach as arrayForEach, Arrays as ArrayUtilities } from '../../types/util-array';
