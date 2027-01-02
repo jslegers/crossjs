@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T10:12:14.003Z",
+  "generatedAt": "2027-01-02T10:21:45.056Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "ef80e544225376aca191044a7f7b79234fa09a68",
-  "sourceTreeSha": "ef80e544225376aca191044a7f7b79234fa09a68",
+  "sourceHead": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
+  "sourceTreeSha": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1253,
-    "runtimeModules": 1015,
-    "jsTsModules": 968,
+    "trackedSrcFiles": 1256,
+    "runtimeModules": 1017,
+    "jsTsModules": 970,
     "nativeModules": 47,
-    "supportingArtifacts": 238
+    "supportingArtifacts": 239
   },
   "columns": [
     "path",
@@ -1742,6 +1742,74 @@
       "publicExposure": "No direct public subpath; behavior is exposed indirectly through existing utility and data APIs.",
       "hostPlatform": "Host-neutral logical dtype metadata over ECMAScript typed arrays; no allocation provider or execution target.",
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/feature-registry.cjs",
+      "blobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
+      "bytes": 11046,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the immutable host-neutral capability registry: feature identity/domain/status, public loader targets, native probes, globals and installer metadata; performs no loading or host probing.",
+      "confidence": "High for canonical data, consumers, generation and host boundary from source/generator/test evidence; dependency-edge gate remains separate.",
+      "evidenceStatus": "canonical-registry-source-and-legacy-facade-identity-tested",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated immutable CommonJS registry view from src/foundation/feature-registry.json by scripts/generate-feature-registry.cjs.",
+      "consumers": "Consumed by the legacy util/runtime registry facades and the separate CJS/ESM feature-loader runtime; root feature orchestration consumes the loader API.",
+      "publicExposure": "No new foundation package subpath. The existing ./util/runtime/* wildcard exposes the legacy registry facade and runtime loader API.",
+      "hostPlatform": "Host-neutral declarative capability metadata only. It describes globals and loader paths but does not probe host state, resolve paths or import modules.",
+      "vendorProvenanceLicense": "CrossJS-authored declarative metadata under repository MIT license; no third-party implementation source is embedded."
+    },
+    {
+      "path": "src/foundation/feature-registry.mjs",
+      "blobSha": "d0e16544100149c487fb34c6eadd5215104f5437",
+      "bytes": 11061,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the immutable host-neutral capability registry: feature identity/domain/status, public loader targets, native probes, globals and installer metadata; performs no loading or host probing.",
+      "confidence": "High for canonical data, consumers, generation and host boundary from source/generator/test evidence; dependency-edge gate remains separate.",
+      "evidenceStatus": "canonical-registry-source-and-legacy-facade-identity-tested",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM registry view from src/foundation/feature-registry.json by scripts/generate-feature-registry.cjs.",
+      "consumers": "Consumed by the legacy util/runtime registry facades and the separate CJS/ESM feature-loader runtime; root feature orchestration consumes the loader API.",
+      "publicExposure": "No new foundation package subpath. The existing ./util/runtime/* wildcard exposes the legacy registry facade and runtime loader API.",
+      "hostPlatform": "Host-neutral declarative capability metadata only. It describes globals and loader paths but does not probe host state, resolve paths or import modules.",
+      "vendorProvenanceLicense": "CrossJS-authored declarative metadata under repository MIT license; no third-party implementation source is embedded."
     },
     {
       "path": "src/foundation/primitives/index.cjs",
@@ -21007,14 +21075,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Maintains feature registration and capability metadata independent of a particular feature implementation.",
+      "responsibility": "Preserves the legacy util/runtime registry import path while delegating to the foundation-owned immutable capability registry.",
       "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-registry-facade-identity-tested;generated-from-canonical-foundation-json",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21025,24 +21093,23 @@
         }
       ],
       "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
         "src/util/runtime/feature-registry.cjs",
-        "package.json",
-        "src/util/runtime/feature-registry.json",
         "scripts/generate-feature-registry.cjs",
-        "test/runtime-features.test.mjs",
-        "test/util/runtime.test.mjs",
-        "test/util/virtual-fs.test.mjs",
-        "test/util/runtime-package-installer.test.mjs",
-        "test/util/runtime-sandbox.test.mjs",
-        "test/util/runtime-worker.test.mjs",
-        "test/util/webgpu.test.mjs"
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs"
       ],
       "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
       "consumers": "Generated CommonJS feature metadata imported by feature-loader.cjs and root feature orchestration.",
       "publicExposure": "Available through ./util/runtime/* wildcard require; public runtime API exposes the registry through runtime index/feature loader.",
       "hostPlatform": "Host-neutral frozen metadata describing feature domains, status, CJS/ESM loader paths, globals and native mappings.",
       "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json.",
-      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json."
+      "generatedSourceOutputRelationship": "Generated compatibility facade importing the foundation-owned CJS/ESM registry; canonical data is src/foundation/feature-registry.json.",
+      "note": "Legacy runtime registry path retained for compatibility; the runtime loader remains separate from the foundation metadata contract."
     },
     {
       "path": "src/util/runtime/feature-registry.mjs",
@@ -21052,32 +21119,27 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Defines the authoritative runtime feature registry, including domain, status, CJS/ESM paths, globals and native feature mappings.",
+      "responsibility": "Preserves the legacy util/runtime registry import path while delegating to the foundation-owned immutable capability registry.",
       "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-registry-facade-identity-tested;generated-from-canonical-foundation-json",
       "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
         "src/util/runtime/feature-registry.mjs",
-        "src/util/runtime/index.cjs",
-        "src/util/runtime/index.mjs",
-        "package.json",
-        "test/util/runtime",
-        "src/util/runtime/feature-registry.json",
         "scripts/generate-feature-registry.cjs",
-        "test/runtime-features.test.mjs",
-        "test/util/runtime.test.mjs",
-        "test/util/virtual-fs.test.mjs",
-        "test/util/runtime-package-installer.test.mjs",
-        "test/util/runtime-sandbox.test.mjs",
-        "test/util/runtime-worker.test.mjs",
-        "test/util/webgpu.test.mjs"
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "generatedSourceOutputRelationship": "Generated compatibility facade importing the foundation-owned CJS/ESM registry; canonical data is src/foundation/feature-registry.json.",
+      "note": "Legacy runtime registry path retained for compatibility; the runtime loader remains separate from the foundation metadata contract.",
       "consumers": "Generated ESM feature metadata imported by feature-loader.mjs.",
       "publicExposure": "Available through ./util/runtime/* wildcard import; public runtime API re-exports the registry.",
       "hostPlatform": "Host-neutral frozen metadata; it describes host capabilities but does not probe or instantiate them.",
@@ -33190,6 +33252,26 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/foundation/feature-registry.json",
+      "blobSha": "c9e06377e9b5d2290ff735cc1f686f281ff21c55",
+      "bytes": 10790,
+      "extension": "json",
+      "kind": "other",
+      "currentRoot": "foundation",
+      "artifactRole": "canonical-machine-readable-contract",
+      "responsibility": "Canonical declarative feature/capability registry data used to generate immutable CJS/ESM views and the separate runtime loader table.",
+      "evidenceStatus": "canonical-source-generator-and-consumer-reviewed",
+      "confidence": "High. Canonical source and generated outputs are explicit in scripts/generate-feature-registry.cjs.",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ]
+    },
+    {
       "path": "src/node/canvas/binding.gyp",
       "blobSha": "858b6e5230d8095aed2e5e60fb0a28ab224d5e5d",
       "bytes": 7572,
@@ -35485,10 +35567,14 @@
       "extension": "json",
       "kind": "other",
       "currentRoot": "util",
-      "artifactRole": "package-or-provenance-metadata",
-      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
-      "evidenceStatus": "tracked-path-and-component-context-reviewed",
-      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+      "artifactRole": "generated-source-output-metadata",
+      "responsibility": "Generated legacy JSON mirror of the canonical foundation capability registry source; consumed only for compatibility/tooling and never edited independently.",
+      "evidenceStatus": "generated-mirror-source-relationship-verified",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit.",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "scripts/generate-feature-registry.cjs"
+      ]
     },
     {
       "path": "src/web/api-manifest.js",
