@@ -72,7 +72,7 @@ The machine-readable profile assigns these cases `3DTILES-TEST-001` through `3DT
 
 A small pure-JavaScript node normalizer now lives at `src/earth/adapters/ogc-3d-tiles.cjs`. It maps root/child identity, non-negative metre-valued geometric error, ADD/REPLACE refinement inheritance and multiple URI-addressed contents into the neutral scene-tile descriptors. Bounding-volume conversion is an explicit injected function; the adapter does not guess CRS, axis order or units.
 
-The focused adapter tests now cover root/child normalization, inherited refinement, multiple contents, cancellable payload retrieval, response metadata, fixture-based region conversion, delegated sphere/box conversion, preserved local transforms and implicit-tiling root metadata. Tile transforms are retained but not yet composed; implicit address expansion and subtree availability decoding are not implemented. Viewer request volumes, metadata/feature identity and view-dependent refinement remain gaps. The tests are wired into `npm run test:types`, but no execution result is claimed until the latest CI run completes.
+The focused adapter tests now cover root/child normalization, inherited refinement, multiple contents, cancellable payload retrieval, response metadata, fixture-based region conversion, delegated sphere/box conversion, preserved local transforms and implicit-tiling root metadata. Tile transforms are retained and a parent-world × local matrix composition primitive is tested; automatic ancestor-chain propagation is not yet integrated. Implicit address expansion and subtree availability decoding are not implemented. Viewer request volumes, metadata/feature identity and view-dependent refinement remain gaps. The tests are wired into `npm run test:types`, but no execution result is claimed until the latest CI run completes.
 
 ### Content retrieval boundary and spatial-volume fixtures
 
@@ -82,7 +82,7 @@ Fixture tests now cover relative URI resolution, content bytes and metadata, res
 
 **Known contract gaps before a conformant adapter can be claimed:**
 
-1. World-transform composition across parent/child 4×4 matrices (local transforms are now retained).
+1. Automatic ancestor-chain world-transform propagation through tile traversal (local matrices and a composition primitive are implemented).
 2. Viewer request volumes.
 3. Implicit address expansion, subtree URI resolution and subtree/content availability decoding (root metadata is now retained).
 4. 3D Tiles metadata classes, property tables and feature identifiers.
