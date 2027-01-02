@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:24:13.238Z",
+  "updated_at": "2027-01-02T00:25:21.653Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -496,8 +496,8 @@
         "owner": "ChatGPT",
         "session_id": "chatgpt-mid001-20270102-autonomous",
         "claimed_at": "2027-01-02T00:24:13.238Z",
-        "heartbeat_at": "2027-01-02T00:24:13.238Z",
-        "expires_at": "2027-01-02T01:54:13.241Z",
+        "heartbeat_at": "2027-01-02T00:25:21.653Z",
+        "expires_at": "2027-01-02T01:55:21.653Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 203,
         "takeover": false
@@ -505,13 +505,65 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed for contract reconciliation. Beginning source-backed convergence across dtype/value validity, storage/layout, columns/tables/Series, Tensor and compute/provider capabilities. No runtime/API changes are authorized by this milestone; deliverable is the scoped design document plus explicit open decisions and composition-test requirements.",
-        "evidence": [],
+        "summary": "Completed the first source-backed middle-layer reconciliation draft in docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md. The draft assigns semantic ownership, accepts LogicalColumn and TensorView as structural contracts rather than runtime classes, separates logical dtype/physical storage/storage domain/execution target/layout, classifies conversions, and specifies OperationSpec/ProviderCapabilities boundaries plus async/failure/fallback semantics. Mapped the composition matrix to existing suites: storage-column, nd-array, series, ml-compute, ml-tensor and ml-tensor-worker. This is a design draft only; no runtime or public API changed. Remaining qualification: confirm no uncovered test gaps, exact-head CI, and any composition tests still required.",
+        "evidence": [
+          {
+            "kind": "source",
+            "path": "src/util/dtype.cjs",
+            "sha": "573624443b7d51d4018971c1dd51621ca7a4c638"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/storage.cjs",
+            "sha": "0ed118add72157f7008ffeacedabb2b70f754e0e"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/nd-array.cjs",
+            "sha": "dbf61ae0302113687efe3367056d5b5bcd961062"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/column.cjs",
+            "sha": "85a38973ec4259d002732331a28fe9ef70406b5f"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/table.cjs",
+            "sha": "19d32af918d26789f5221ed0694cebc73eed8c59"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/series.cjs",
+            "sha": "35f7c832d0bbca5f3d038e9b19b5a5f3d038e9b19b5a5f3d038e9b19"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/ml/tensor.cjs",
+            "sha": "19a4f498d7d750290f51d3d3b8a057ab3f0f9e17"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/ml/compute.cjs",
+            "sha": "2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5"
+          },
+          {
+            "kind": "tests",
+            "paths": [
+              "test/util/storage-column.test.mjs",
+              "test/util/nd-array.test.mjs",
+              "test/util/series.test.mjs",
+              "test/util/ml-compute.test.mjs",
+              "test/util/ml-tensor.test.mjs",
+              "test/util/ml-tensor-worker.test.mjs"
+            ]
+          }
+        ],
         "next_steps": [
-          "Map existing guarantees and limitations from source/tests/declarations",
-          "Reconcile semantic ownership and boundary contracts",
-          "Specify conversion, operation/provider, async and failure semantics",
-          "Record composition-test matrix and unresolved decisions"
+          "Review the draft for contradictions against the normative architecture and existing data contracts",
+          "Close or explicitly defer composition-matrix gaps using source evidence",
+          "Wait for exact-head CI and record actual results",
+          "Complete MID-001 only when every acceptance criterion has evidence; otherwise retain draft status"
         ]
       }
     },
