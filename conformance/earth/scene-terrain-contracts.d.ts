@@ -6,6 +6,47 @@ import type { EarthCRSDefinition, EarthCoordinateValue } from './core-geodesy-co
 import type { EarthGeometryBounds } from './geometry-contracts.js';
 import type { EarthDataAvailability, EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthResourceMetadata, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
 
+
+export type EarthSceneTileId = string & { readonly __earthSceneTileId: unique symbol };
+export type EarthSceneTileContentId = string & { readonly __earthSceneTileContentId: unique symbol };
+
+/** Bounds are explicitly CRS-bound; adapters must convert source axis order and units. */
+export type EarthSpatialVolume =
+  | { readonly kind: 'bounds'; readonly bounds: EarthGeometryBounds }
+  | { readonly kind: 'sphere'; readonly crs: EarthCRSDefinition; readonly center: EarthCoordinateValue; readonly radius: number; readonly radiusUnit: EarthSpatialLinearUnit }
+  | { readonly kind: 'oriented-box'; readonly crs: EarthCRSDefinition; readonly center: EarthCoordinateValue; readonly halfAxes: readonly [number, number, number, number, number, number, number, number, number]; readonly axisUnit: EarthSpatialLinearUnit };
+
+export interface EarthSceneTileContentDescriptor {
+  readonly id: EarthSceneTileContentId;
+  readonly mediaType: string;
+  /** Content bounds are distinct from the tile-wide enclosing volume. */
+  readonly bounds?: EarthSpatialVolume;
+}
+export interface EarthSceneTileDescriptor {
+  readonly id: EarthSceneTileId;
+  readonly bounds: EarthSpatialVolume;
+  /** Source geometric error is a non-negative distance, not a screen-space threshold. */
+  readonly geometricError: number;
+  readonly geometricErrorUnit: 'metre';
+  /** Omitted refinement inherits the parent value at the source-format boundary. */
+  readonly refinement?: 'add' | 'replace';
+  readonly children?: readonly EarthSceneTileId[];
+  readonly contents: readonly EarthSceneTileContentDescriptor[];
+}
+export interface EarthSceneTilePayload {
+  readonly tileId: EarthSceneTileId;
+  readonly contentId: EarthSceneTileContentId;
+  readonly mediaType: string;
+  readonly data: ArrayBuffer | ArrayBufferView;
+  readonly bounds?: EarthSpatialVolume;
+  readonly etag?: string;
+}
+export interface EarthSceneTileSource {
+  getRoot(options?: { readonly signal?: AbortSignal }): Promise<EarthSceneTileDescriptor>;
+  getChildren(tileId: EarthSceneTileId, options?: { readonly signal?: AbortSignal }): Promise<readonly EarthSceneTileDescriptor[]>;
+  getContent(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId, options?: { readonly signal?: AbortSignal }): Promise<EarthSceneTilePayload | undefined>;
+}
+
 export type EarthViewMode = '2d' | '2.5d' | '3d';
 export interface EarthViewport {
   readonly width: number;
