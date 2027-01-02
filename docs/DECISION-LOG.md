@@ -332,3 +332,14 @@ For files that combine multiple responsibilities, dependency ownership is assign
 - Evidence: `docs/CORE-ARCHITECTURE.md`; `conformance/core-architecture.json`; `docs/FOUNDATION-CONTRACTS.md`; `docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md`; `docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md`; `docs/EARTH-PORT-ARCHITECTURE.md`; `docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md`; `conformance/module-architecture.json`; `conformance/module-ownership-inventory.json`; exact-tree architecture audit run 53286486331.
 - Maintainer disposition: pending. No normative status or machine architecture authority was changed. Post-approval reconciliation is not authorized by this agent recommendation.
 - Revisit when: the maintainer records approve, approve-with-conditions, defer or reject for the exact reviewed proposal revision; or new bottom-up evidence materially changes architectural feasibility.
+
+
+## DEC-REL-002 — Separate stable package metadata from volatile roadmap status
+- Status: trial; validate through the release-status generator and package-boundary CI before treating this as a settled convention.
+- Decision: keep `package.json` release metadata limited to the maturity-derived version, status, and source references. Generate detailed work-item counts, blockers, and priority breakdown in `conformance/release-status.json`, which is not part of the npm package files allowlist.
+- Motivation: ordinary work-item registration, claim, and completion transitions can change roadmap metrics without changing release maturity. Storing those metrics in `package.json` changes the npm tarball hash and repeatedly invalidates package-boundary and dependency-provenance evidence, serializing otherwise independent agent work.
+- Alternatives: retain volatile metrics in `package.json` and refresh package evidence after every registry transition; remove detailed metrics; or separate stable package metadata from a generated non-packaged report.
+- Rationale: preserve full machine-readable release evidence and the existing CI freshness gate without making package identity depend on routine registry bookkeeping.
+- Evidence: repeated exact-head release-status failures after registry-only transitions; CI run 53289851040 produced package SHA-256 `32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0` at 60,389,483 bytes before later roadmap metadata changes invalidated it.
+- Consequences: `package.json` changes only when version/status changes; `conformance/release-status.json` is regenerated whenever the registry/policy changes; `release:status:check` validates both outputs.
+- Revisit when: package consumers require additional release metadata beyond version/status, or the release maturity policy/publication process changes.

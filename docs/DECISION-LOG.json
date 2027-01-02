@@ -859,6 +859,33 @@
         "reviewStatus": "complete-agent-review-awaiting-maintainer-disposition",
         "postApprovalReconciliation": "not-authorized"
       }
+    },
+    {
+      "id": "DEC-REL-002",
+      "title": "Separate stable package release metadata from volatile roadmap status",
+      "status": "trial",
+      "decision": "Keep package.json crossjs.release limited to version, status, and source references. Publish work-item counts, blockers, and priority breakdown in a generated, non-packaged conformance/release-status.json report. Update package.json only when the maturity-derived version or status changes.",
+      "motivation": "Claims, completions, and newly registered work items change roadmap counts and blockers without necessarily changing release maturity. Persisting these volatile fields in package.json changes the npm tarball hash and invalidates package-boundary and dependency-provenance evidence, creating a serialization bottleneck for concurrent agents.",
+      "alternatives": [
+        "Keep all roadmap metrics in package.json and regenerate package-boundary evidence after every registry change",
+        "Remove detailed roadmap metrics entirely",
+        "Store volatile metrics in a non-packaged generated report while keeping stable version/status metadata in package.json"
+      ],
+      "evidence": [
+        "Repeated exact-head release-status failures after registry-only transitions",
+        "CI run 53289851040 on package head a7b7902 generated tarball SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 at 60389483 bytes; subsequent roadmap transitions changed package.json metadata and invalidated the evidence",
+        "The package files allowlist excludes docs/ROADMAP-WORK-REGISTRY.json and conformance/release-status.json"
+      ],
+      "consequences": [
+        "Ordinary work-item registration, claim, and completion transitions do not change the npm tarball while version/status remain unchanged",
+        "conformance/release-status.json becomes the generated report for counts, blockers, and incompleteByPriority",
+        "release:status:check validates both stable package metadata and the volatile report",
+        "Package-boundary evidence changes only when packaged content or maturity version/status changes"
+      ],
+      "revisit_when": [
+        "Package consumers require additional release metadata beyond version/status",
+        "Release maturity policy or package publication process changes"
+      ]
     }
   ]
 }
