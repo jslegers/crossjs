@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { readFileSync } from 'node:fs';
 
 import nativeAsyncHooks from 'node:async_hooks';
 import * as asyncHooks from '../../src/node/async_hooks.mjs';
