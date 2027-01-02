@@ -304,3 +304,22 @@ The compatibility algorithms are implemented twice: once in \`src/util/array.cjs
 ### Implementation gate and acceptance
 
 ARCH-MIG-019 owns the source extraction and tests. It depends on ARCH-MIG-006 (compatibility target directory/ownership coordination), ARCH-MIG-008 (module ownership inventory and dependency-edge reconciliation), and completion of this audit. No source move or generated-file edit is authorized by ARCH-MIG-017. The implementation must preserve all existing public exports, package subpaths, CJS/ESM behavior, Web facade identity and standalone ES shim independence; exact-head API, generated-file, dependency-graph and full CI evidence are required before closing the follow-on item.
+
+
+## ARCH-MIG-020 — secure random helper test-first boundary — 2027-01-02
+
+\`src/util/random.cjs\` mixes two responsibilities in a small public module:
+
+- \`customRandom(randomBytes, alphabet, size)\` is host-neutral and receives its entropy source as an injected function. It performs rejection sampling over an arbitrary byte source.
+- \`secureBytes\` selects Web Crypto or Node crypto; \`customAlphabet\` and \`nanoid\` bind the generic generator to this host-provided entropy source.
+
+The current module imports \`secureRandomBytes\` from \`src/util/crypto.cjs\` and falls back to \`node:crypto.randomBytes\`. Its generated ESM companion is \`src/util/random.mjs\`. The module is recorded as a shared/environment split in the ownership inventory. Existing \`test/util/crypto.test.mjs\` covers the crypto provider and \`secureRandomBytes\`, but there was no dedicated test for the public random/nanoid utility API.
+
+Added \`test/util/random.test.mjs\`, automatically discovered by \`scripts/run-util-tests.cjs\`, with deterministic coverage for:
+- injected byte-source output and rejection of out-of-range alphabet samples;
+- provider, alphabet and output-size validation;
+- \`secureBytes\` output length/type using the host secure provider;
+- \`customAlphabet\` and \`nanoid\` alphabet/size constraints;
+- CommonJS/ESM parity for the default alphabet and deterministic \`customRandom\`.
+
+No runtime source, public declarations, package exports, generator mappings or external dependencies changed in this test-first slice. The future source split should place the injected-byte algorithm in the layerless shared root, keep secure entropy selection in the environment/provider boundary, and retain \`src/util/random\` as the existing public facade. That implementation follow-on must reconcile the module ownership inventory after ARCH-MIG-008 releases its scope and preserve the current CJS/ESM package routes.
