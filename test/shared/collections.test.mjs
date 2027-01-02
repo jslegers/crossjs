@@ -27,7 +27,7 @@ test('shared collection module has no host-specific initialization requirement',
 
 test('shared collection source is layerless and keeps comparator helpers private', () => {
   const source = readFileSync(new URL('../../src/shared/collections.cjs', import.meta.url), 'utf8');
-  assert.doesNotMatch(source, /\\brequire\\s*\\(|^\\s*import\\s/m);
+  assert.doesNotMatch(source, /\brequire\s*\(|^\s*import\s/m);
   assert.deepEqual(Object.keys(sharedCjs).sort(), [
     'ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet'
   ]);
