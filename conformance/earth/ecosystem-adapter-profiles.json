@@ -714,8 +714,8 @@
         },
         {
           "sourceConcept": "Tile content resources and media types",
-          "targetContract": "EarthSceneTileDescriptor.contentMediaTypes and EarthSceneTilePayload",
-          "mapping": "Preserve each content resource as a separate payload with its media type and opaque bytes; do not assume one content per tile."
+          "targetContract": "EarthSceneTileDescriptor.contents[].uri/mediaType and EarthSceneTilePayload",
+          "mapping": "Preserve each content resource as a separately identified URI-bearing descriptor. Keep declared media type when present; otherwise resolve the actual media type from the fetched response payload."
         }
       ],
       "knownGaps": [
