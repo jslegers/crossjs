@@ -192,7 +192,11 @@
     "ecosystemCompatibilityDecisions": "conformance/earth/ecosystem-compatibility-decisions.json",
     "ecosystemInteroperabilityFixture": "conformance/earth/ecosystem-interoperability-contracts.mts",
     "ogc3DTilesAdapter": "src/earth/adapters/ogc-3d-tiles.cjs",
-    "ogc3DTilesAdapterTests": "test/earth/ogc-3d-tiles-adapter.test.cjs"
+    "ogc3DTilesAdapterTests": "test/earth/ogc-3d-tiles-adapter.test.cjs",
+    "sceneTileTransformTypes": "conformance/earth/scene-tile-transform-contracts.d.ts",
+    "sceneTileTransformFixture": "conformance/earth/scene-tile-transform-contracts.mts",
+    "implicitTilingTypes": "conformance/earth/implicit-tiling-contracts.d.ts",
+    "implicitTilingFixture": "conformance/earth/implicit-tiling-contracts.mts"
   },
   "integrationBoundaries": {
     "adapterBoundary": {
