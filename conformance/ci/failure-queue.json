@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:27:54.722Z",
+  "updated_at": "2027-01-02T07:27:55.043Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2808,6 +2808,34 @@
       "summary": "Architecture layer audit concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T07:27:54.722Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53266199068",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "cancelled",
+      "run_id": 53266199068,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53266199068",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "2fe92139c460af07e62750eb7bfbd79eeeca4b87",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53266199068/job/164956150585"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53266199068/job/164956150585"
+      ],
+      "recorded_at": "2027-01-02T07:27:55.043Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
