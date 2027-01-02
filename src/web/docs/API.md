@@ -453,7 +453,7 @@ DOMParser subset using parseHTML (text/html only).
 
 ### `dom-realtime.js` (dom-realtime)
 
-Optional reactive DOM utilities powered by the vendored @webqit/realdom 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment. The adapter disables upstream prototype polyfills by default. It also uses a demand-driven requestAnimationFrame scheduler and exposes destroy().
+Optional reactive DOM utilities powered by the source-internalized @webqit/realdom 2.1.40 implementation. Importing this module does not load RealDOM or patch the host. Call installRealDOM() explicitly in a real DOM environment. The adapter disables upstream prototype polyfills by default. It also uses a demand-driven requestAnimationFrame scheduler and exposes destroy().
 
 **Functions:** `realDOMSupport`, `loadRealDOM`, `installRealDOM`, `getRealDOM`, `destroyRealDOM`
 
@@ -472,7 +472,7 @@ This is a capability check, not a claim of full DOM standards conformance.
 #### loadRealDOM
 
 ```
-Loads the internalized RealDOM module without initializing it.
+Loads the source-internalized RealDOM module without initializing it.
 The optional importer exists for deterministic tests and custom bundlers.
 
 @function loadRealDOM
@@ -572,9 +572,17 @@ Handles streaming UTF-8, SSE fields, Last-Event-ID and automatic reconnection.
 
 ### `fetch-http.js` (fetch-http)
 
-HTTP resolution: host-native Fetch first, vendored Undici second.
+HTTP resolution: host-native Fetch only; unavailable when the host lacks Fetch.
 
 **Functions:** `httpSupport`, `resolveHttpFetch`, `ensureHttp`
+
+#### httpSupport
+
+```
+@module fetch-http
+HTTP resolution: host-native Fetch only; unavailable when the host lacks Fetch.
+/
+```
 
 ### `fetch.js` (fetch)
 
@@ -643,9 +651,20 @@ Prefer native Headers when present.
 
 ### `http-adapters.js` (http-adapters)
 
-Vendored Node HTTP adapters. CrossJS owns its Web API behavior. Network transports are host-native first; Undici is loaded from CrossJS's vendored source.
+Deprecated Undici adapter compatibility surface. CrossJS no longer loads external Undici JavaScript at runtime. HTTP and WebSocket resolution use host-native APIs only; missing capabilities are reported explicitly by their resolvers.
 
 **Functions:** `loadExternalUndici`, `getExternalUndiciFetch`, `getExternalUndiciWebSocket`, `resetExternalUndiciCache`
+
+#### loadExternalUndici
+
+```
+Deprecated Undici adapter compatibility surface.
+
+CrossJS no longer loads external Undici JavaScript at runtime. HTTP and
+WebSocket resolution use host-native APIs only; missing capabilities are
+reported explicitly by their resolvers.
+/
+```
 
 ### `indexeddb.js` (web.indexeddb)
 
@@ -1062,13 +1081,13 @@ Transfer lists and platform-specific host objects require native support.
 
 ### `undici-vendor.js` (undici-vendor)
 
-Install "undici" as an optional dependency to use the Node fallback.
+CrossJS no longer loads external Undici JavaScript at runtime.
 
 #### _resetUndiciCache
 
 ```
 @deprecated Compatibility aliases for the former bundled Undici adapter.
-Install "undici" as an optional dependency to use the Node fallback.
+CrossJS no longer loads external Undici JavaScript at runtime.
 /
 ```
 
@@ -1373,7 +1392,7 @@ Create a peer connection using the host or bundled Node provider.
 
 ### `websocket.js` (websocket)
 
-WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
+WebSocket resolution — host-native provider only.
 
 **Functions:** `webSocketSupport`, `resolveWebSocket`, `getWebSocket`, `installWebSocket`
 
@@ -1381,7 +1400,7 @@ WebSocket resolution — native first, vendored Undici fallback on supported Nod
 
 ```
 @module websocket
-WebSocket resolution — native first, vendored Undici fallback on supported Node versions.
+WebSocket resolution — host-native provider only.
 /
 ```
 
@@ -1411,7 +1430,7 @@ Worker bridge for Node via worker_threads (not SharedWorker) */
 #### createXMLHttpRequest
 
 ```
-XMLHttpRequest on top of fetch (native or vendored undici) */
+XMLHttpRequest on top of host-native Fetch */
 ```
 
 

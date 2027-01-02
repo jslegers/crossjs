@@ -4,7 +4,7 @@
 **Machine-readable source:** [../conformance/core-architecture.json](../conformance/core-architecture.json).  
 **Change procedure:** [ARCHITECTURE-EVOLUTION-PROTOCOL.md](ARCHITECTURE-EVOLUTION-PROTOCOL.md).
 
-This is the operational summary for ChatGPT and other coding agents. Read the full core architecture before proposing or implementing a milestone that affects architecture, dependencies, execution providers, compatibility surfaces or domain contracts.
+This is the operational summary for ChatGPT and other coding agents. Read the full core architecture before proposing or implementing a milestone that affects architecture, dependencies, execution providers, compatibility surfaces or domain contracts. Also read [the detailed unified foundational architecture proposal](CROSSJS-FOUNDATIONAL-ARCHITECTURE.md) when work spans scientific computing/RAPIDS-inspired capabilities, EARTH/geospatial capabilities, shared foundation contracts, providers or cross-domain composition. Until formally adopted, the proposal is design guidance subordinate to the normative core architecture; do not treat it as implementation evidence or permission to change public APIs, dependencies or source layout.
 
 ## Mandatory architecture model
 

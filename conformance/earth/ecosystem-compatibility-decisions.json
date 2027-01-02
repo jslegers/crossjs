@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-ECOSYSTEM-COMPATIBILITY-001",
+  "status": "draft",
+  "product": "earth",
+  "decision": "Keep Earth core cross-platform and ecosystem-neutral; use ecosystem references to derive independently authored compatibility contracts and boundary adapters.",
+  "context": [
+    "CrossJS is first and foremost a cross-platform implementation.",
+    "LuciadFusion capabilities should be prioritized when shared with or interoperable with CesiumJS, LuciadRIA and/or LuciadLightspeed.",
+    "Server-specific Fusion operations are lower priority and must not shape Earth core."
+  ],
+  "ecosystems": [
+    {
+      "id": "cesiumjs",
+      "role": "first-class compatibility and implementation reference",
+      "referencePolicy": "Implementation code may be studied or reused only within the applicable project, dependency and asset licenses; preserve required notices and attribution.",
+      "documentation": "https://cesium.com/learn/cesiumjs/ref-doc/",
+      "versionPolicy": "Pin exact package/API version per compatibility profile.",
+      "licenseEvidence": {
+        "projectLicense": "Apache-2.0",
+        "source": "https://cesium.com/platform/cesiumjs/",
+        "qualification": "Verify licenses for each dependency, dataset, model, font, texture and other asset separately."
+      }
+    },
+    {
+      "id": "luciad-ria",
+      "role": "first-class compatibility candidate",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/index.html",
+      "observedDocumentationVersion": "2026.1 documentation stream; pin exact API reference version per profile"
+    },
+    {
+      "id": "luciad-lightspeed",
+      "role": "first-class compatibility candidate",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html",
+      "observedDocumentationStream": "2026.1",
+      "exactApiVersion": "to-be-verified-per-profile"
+    },
+    {
+      "id": "luciad-fusion",
+      "role": "first-class compatibility candidate scoped to shared capabilities",
+      "referencePolicy": "Public documentation and black-box observations only. Independently author contracts and tests. Do not use, copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "documentation": "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/",
+      "observedDocumentationStream": "2026.1",
+      "exactApiVersion": "to-be-verified-per-profile",
+      "priorityPolicy": {
+        "high": "Portable geospatial data, metadata, features, geometry, raster, elevation, tiling, LOD, service interoperability and client-consumable resource contracts.",
+        "lower": "Server deployment, administration, operational monitoring, product-specific orchestration and server-only security configuration."
+      }
+    }
+  ],
+  "architecture": {
+    "core": "Portable, environment-neutral geospatial values and data semantics.",
+    "adapters": "Ecosystem-specific mappings at explicit boundaries; no vendor class hierarchy leakage into core.",
+    "environmentProviders": [
+      "browser",
+      "node",
+      "worker",
+      "desktop",
+      "other-supported-hosts"
+    ],
+    "serverSpecificFeatures": "Optional integrations only; must not be required by or dictate Earth core.",
+    "adapterBoundary": {
+      "layer": "outer interoperability boundary",
+      "mayDependOn": [
+        "core",
+        "geodesy",
+        "geometry",
+        "spatial",
+        "scene",
+        "terrain",
+        "io",
+        "runtime"
+      ],
+      "coreMayDependOnAdapters": false,
+      "vendorSdkDependenciesOptional": true,
+      "responsibility": "Map versioned ecosystem public capabilities to neutral Earth contracts; preserve explicit lossy mappings, unsupported semantics and provenance."
+    }
+  },
+  "evidenceStages": [
+    "source-evidence",
+    "black-box-observation",
+    "inferred-contract",
+    "crossjs-contract",
+    "compatibility-profile",
+    "independent-implementation"
+  ],
+  "contractArtifact": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+  "humanReadableArtifact": "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+  "nonGoals": [
+    "Mechanically translate Luciad Java APIs into TypeScript.",
+    "Use Luciad implementation code, examples, proprietary assets or codebase.",
+    "Make Earth core depend on a server runtime.",
+    "Treat host API availability as proof that an Earth provider is implemented.",
+    "Claim proposed contracts are implemented or compatibility verified."
+  ],
+  "sharedCapabilityPriorities": {
+    "P0": [
+      "CRS and transformations",
+      "geometry and feature models",
+      "raster, rendered map imagery and elevation data",
+      "tile matrices, LOD and streaming",
+      "scene tiles, point clouds and mesh payload interoperability",
+      "resource metadata, attribution and availability",
+      "portable layer composition and service discovery",
+      "camera and view transforms, scene and layer composition, terrain tile sources"
+    ],
+    "P1": [
+      "catalogue discovery and metadata query",
+      "format and service capability negotiation",
+      "portable preprocessing descriptions",
+      "cache validation, paging and cancellation"
+    ],
+    "P3": [
+      "server deployment and topology",
+      "server administration and monitoring",
+      "product-specific job orchestration",
+      "server-only user and role administration"
+    ]
+  },
+  "luciadFusionEvidence": {
+    "documentationVersion": "2026.1 documentation stream; exact API/REST version to be verified per profile",
+    "officialSources": [
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+      "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html"
+    ],
+    "sharedEvidence": [
+      "WMS",
+      "WFS",
+      "WCS",
+      "WMTS",
+      "CSW",
+      "OGC 3D Tiles",
+      "LTS elevation and coverage",
+      "MBTiles",
+      "point clouds",
+      "reality meshes",
+      "I3S",
+      "raster and vector data",
+      "rendered map imagery"
+    ],
+    "scopeRule": "Use Fusion to inform portable client-consumable data and streaming contracts; server product operations remain lower priority.",
+    "productSpecificAdapters": [
+      "LTS",
+      "HSPC",
+      "ECWP",
+      "PANORAMICS"
+    ],
+    "protocolPolicy": "Prefer independently specified OGC and other open standards for shared contracts. Product-specific Fusion protocols remain optional adapter candidates and must not shape Earth core."
+  },
+  "decisions": [
+    {
+      "id": "EARTH-ECO-001",
+      "title": "Ecosystem-neutral Earth core",
+      "decision": "Keep vendor/product class hierarchies outside Earth core. Implement portable geospatial semantics and map concrete ecosystems through explicit adapters.",
+      "rationale": "CrossJS must work across browser, Node.js, workers, desktop and other supported JavaScript hosts; compatibility must not dictate internal architecture."
+    },
+    {
+      "id": "EARTH-ECO-002",
+      "title": "Clean-room restrictions for Luciad products",
+      "decision": "Use LuciadRIA, LuciadLightspeed and LuciadFusion public documentation and independently observed black-box behaviour only. Do not copy, adapt, import or translate implementation code, examples or proprietary assets.",
+      "rationale": "Respect the project owner's stated licensing boundary while still authoring compatible interfaces, contracts and tests."
+    },
+    {
+      "id": "EARTH-ECO-003",
+      "title": "License-aware CesiumJS reference use",
+      "decision": "CesiumJS implementation code may be studied or reused only within the applicable CesiumJS, dependency and asset licenses, with required notices and attribution.",
+      "rationale": "Avoid treating the primary project license as automatically covering every dependency or asset."
+    },
+    {
+      "id": "EARTH-ECO-004",
+      "title": "Fusion shared-capability priority",
+      "decision": "Prioritize LuciadFusion only where its capabilities are shared with or interoperable with CesiumJS, LuciadRIA and/or LuciadLightspeed. Keep deployment, administration, orchestration and server-only configuration lower priority.",
+      "rationale": "Fusion is a useful source of client-consumable data and service contracts, not a reason to make CrossJS Earth server-centric."
+    },
+    {
+      "id": "EARTH-ECO-005",
+      "title": "Portable resource and data-source contracts",
+      "decision": "Model features, raster, elevation, tile, rendered map image, scene-tile and point-cloud access as environment-neutral source contracts with explicit CRS, metadata, availability, cancellation and streaming semantics.",
+      "rationale": "The same contracts should support local, in-memory and remote sources across supported hosts."
+    },
+    {
+      "id": "EARTH-ECO-006",
+      "title": "Lazy scene-tile traversal",
+      "decision": "Expose scene-tile root metadata separately from child traversal and tile-content retrieval.",
+      "rationale": "Large hierarchical datasets must be traversable incrementally without eagerly materializing their complete metadata tree or content."
+    },
+    {
+      "id": "EARTH-ECO-007",
+      "title": "Evidence-to-implementation separation",
+      "decision": "Track public source evidence, black-box observation, inferred contract, CrossJS contract, compatibility profile and independent implementation as separate stages.",
+      "rationale": "This prevents documented capabilities or hypotheses from being misrepresented as verified compatibility or completed implementation."
+    },
+    {
+      "id": "EARTH-ECO-008",
+      "title": "Portable scene, view and terrain contracts",
+      "decision": "Define camera/view transforms, scene/layer composition and terrain tile sources as host-neutral contracts, independent of DOM and graphics APIs.",
+      "rationale": "These capabilities are shared by geospatial clients and are directly relevant to CesiumJS, LuciadRIA and LuciadLightspeed; Fusion contributes only reusable data-delivery contracts."
+    },
+    {
+      "id": "EARTH-ECO-009",
+      "title": "Separate open standards from product-specific service protocols",
+      "decision": "Use OGC and independently specified formats/protocols as shared interoperability profiles; keep LTS, HSPC, ECWP and panoramic service protocols optional adapter candidates.",
+      "rationale": "Cross-platform core contracts should represent reusable geospatial capabilities rather than inherit a product-specific server protocol."
+    },
+    {
+      "id": "EARTH-ECO-010",
+      "title": "Evidence-led ecosystem adapter profiles",
+      "decision": "Maintain versioned, machine-readable profiles that map each ecosystem's documented capabilities to neutral Earth contract groups and explicitly track evidence stage, readiness, license policy and scope exclusions.",
+      "rationale": "Compatibility must be demonstrated incrementally. Public documentation is candidate evidence, not proof of equivalent behaviour, conformance or implementation."
+    },
+    {
+      "id": "EARTH-ECO-011",
+      "title": "Adapters sit above the portable Earth component model",
+      "decision": "Implement ecosystem adapters as an outer interoperability layer that depends on Earth contracts but is never a dependency of core geodesy, geometry, scene, terrain or rendering contracts.",
+      "rationale": "Vendor-specific API translation, protocol handling and compatibility gaps must not leak into or constrain the cross-platform core. The same Earth contracts must remain usable without any ecosystem SDK installed."
+    },
+    {
+      "id": "EARTH-ECO-012",
+      "title": "Use OGC 3D Tiles 1.1 as the first shared ecosystem mapping",
+      "decision": "Start cross-ecosystem adapter mapping with the open OGC 3D Tiles 1.1 standard and map hierarchy, geometric error, refinement, bounding volumes and content payloads into neutral Earth scene-tile contracts. Track transforms, viewer request volumes, implicit availability, metadata and view-dependent selection as explicit gaps.",
+      "rationale": "3D Tiles is a shared open interchange format across the four candidate ecosystems and gives Earth a standards-led compatibility baseline without adopting any vendor's renderer or internal tile-selection algorithm."
+    },
+    {
+      "id": "EARTH-ECO-013",
+      "title": "Versioned conformance plan for shared 3D Tiles mapping",
+      "decision": "Maintain explicit, planned, cross-ecosystem observation cases for 3D Tiles hierarchy, geometric error, refinement, bounding volumes, multiple content, transforms, viewer request volumes, implicit availability, metadata and view-dependent refinement.",
+      "rationale": "A compatibility profile must specify how it will be tested and must not progress from documented capability to observed or verified status without reproducible evidence."
+    }
+  ],
+  "provenanceAccessDate": "2027-01-02",
+  "capabilityEvidence": [
+    {
+      "ecosystem": "cesiumjs",
+      "sources": [
+        "https://cesium.com/platform/cesiumjs/",
+        "https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html",
+        "https://cesium.com/learn/cesiumjs-learn/cesiumjs-imagery/"
+      ],
+      "areas": [
+        "3D Tiles",
+        "terrain and imagery",
+        "vectors and geometry",
+        "time-dynamic visualization"
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
+    },
+    {
+      "ecosystem": "luciad-ria",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/guide/ria_tiers.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/articles/tutorial/tileset3dpainting/visualize_pointcloud.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadRIA/docs/reference/LuciadRIA/interfaces/_luciad_ria_model_RasterConfiguration.RasterConfiguration.html"
+      ],
+      "areas": [
+        "CRS transformations",
+        "geometry and feature data",
+        "imagery and elevation rasters",
+        "3D Tiles",
+        "point clouds and mesh layers"
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
+    },
+    {
+      "ecosystem": "luciad-lightspeed",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadLightspeed/docs/articles/guide/lls_tiers.html",
+        "https://dev.luciad.com/portal/reference/LuciadLightspeed/index.html"
+      ],
+      "areas": [
+        "geodesy and data models",
+        "raster and vector data",
+        "terrain",
+        "point clouds and reality meshes",
+        "3D Tiles and I3S"
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
+    },
+    {
+      "ecosystem": "luciad-fusion",
+      "sources": [
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/components.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/guide/lf_tiers.html",
+        "https://dev.luciad.com/portal/productDocumentation/LuciadFusion/docs/articles/tutorial/fusion/choose_technology.html"
+      ],
+      "areas": [
+        "feature, raster and elevation services",
+        "tile and coverage delivery",
+        "catalogues and metadata",
+        "3D Tiles, point clouds and reality meshes",
+        "I3S"
+      ],
+      "evidenceStatus": "public-documentation candidate evidence only; behaviour and compatibility not yet independently verified"
+    }
+  ],
+  "relatedContractArtifacts": {
+    "ecosystem": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+    "sceneAndTerrain": "conformance/earth/scene-terrain-contracts.d.ts",
+    "sceneAndTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
+    "sceneAndTerrainDocumentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+    "adapterProfiles": {
+      "types": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+      "fixture": "conformance/earth/ecosystem-adapter-profiles.mts",
+      "machineProfiles": "conformance/earth/ecosystem-adapter-profiles.json",
+      "documentation": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md"
+    },
+    "shared3DTilesMapping": {
+      "profile": "conformance/earth/ecosystem-adapter-profiles.json#EARTH-SHARED-3DTILES-001",
+      "documentation": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+      "contractTypes": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+      "fixture": "conformance/earth/ecosystem-adapter-profiles.mts"
+    },
+    "shared3DTilesConformancePlan": "conformance/earth/ecosystem-adapter-profiles.json#EARTH-SHARED-3DTILES-001.conformancePlan"
+  },
+  "compatibilityVerificationStatus": "draft-contracts-only; no ecosystem adapter conformance claim"
+}

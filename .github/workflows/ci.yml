@@ -12,7 +12,8 @@ on:
 # an older PR run; feature-branch push events are intentionally disabled above.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Let an active PR validation finish; GitHub retains only the newest pending run for this concurrency group.
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -36,6 +37,8 @@ jobs:
         env:
           CROSSJS_REQUIRE_DEPENDENCY_GRAPH: '1'
         run: node --test test/scripts/impact/*.test.cjs
+      - name: Test dependency-complete gate policy and ledger evaluation
+        run: node --test test/ci/check-dependency-complete-gate.test.cjs
       - name: Generate explainable CI impact plan
         id: plan
         env:
@@ -164,6 +167,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
+      - name: Build generated prerequisites used by runtime tests
+        run: npm run build:urlpattern-polyfill
       - name: Build the pinned WebRTC JavaScript backend
         run: node scripts/build-webrtc.cjs
       - name: Fetch and verify the host Dawn binary
@@ -171,8 +176,14 @@ jobs:
       - name: Fetch the bundled WebRTC binary on supported Node versions
         if: ${{ matrix.node != '18' }}
         run: node scripts/fetch-webrtc-binaries.cjs --target=linux-x64-glibc
+      - name: Verify native provider and internalized source package contents
+        env:
+          CROSSJS_NODE_VERSION: ${{ matrix.node }}
+        run: |
+          npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
+          node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
       - run: npm run test:api
-      - run: rm -rf reports/*.json reports/coverage/node-${{ matrix.node }}
+      - run: rm -rf reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
       - name: Full test suite and per-version code coverage
         timeout-minutes: 20
@@ -345,9 +356,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with: { deno-version: v2.x }
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version: latest }
       - run: npm ci
       - run: npm run test:runtimes

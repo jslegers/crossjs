@@ -7,13 +7,9 @@
       "version": "6.21.3",
       "license": "MIT",
       "upstream": "https://github.com/nodejs/undici",
-      "usedBy": [
-        "src/web/http-adapters.js",
-        "src/web/fetch-http.js",
-        "src/web/websocket.js"
-      ],
-      "status": "unresolved-loader-target",
-      "notes": "A literal loader in src/web/http-adapters.js targets vendor/node_modules/undici/index.js, but that file is absent from the tracked tree, vendor/package.json and vendor/package-lock.json. Native Fetch is preferred, but fetch-http.js and websocket.js call this fallback when host capabilities are missing. The fallback is not declared as an optional peer in the root package manifest. The recorded 6.21.3 version has no matching local package or lockfile integrity evidence; treat this as an unresolved compatibility gap, not a vendored implementation."
+      "usedBy": [],
+      "status": "not-used; external-runtime-fallback-removed",
+      "notes": "Undici is retained as a provenance/research record only. CrossJS no longer declares or dynamically imports it at runtime; Fetch and WebSocket resolvers use host-native providers and report unavailable capabilities explicitly. No Undici tarball, vendor installation or runtime dependency is claimed."
     },
     {
       "name": "webgpu",
@@ -128,8 +124,12 @@
       "upstream": "https://github.com/ConvergentMachines/delta-api",
       "upstreamCommit": "c06c3fad1c46606b88decb6412ffdb54330a97e0",
       "packageName": "@webqit/observer",
-      "status": "vendored-npm",
-      "notes": "Installed under vendor/node_modules as an npm package; upstream commit c06c3fad1c46606b88decb6412ffdb54330a97e0 is pinned in this manifest. Runtime dependency closure is recorded in vendor/package-lock.json. Kept as a dependency for incremental internalization; remove the npm package only after its source and required dependency closure have been internalized and tested."
+      "status": "source-internalized-runtime-closure; dev-staging-copy-excluded-from-package",
+      "notes": "The runtime source closure required by internalized RealDOM 2.1.40 is copied under src/web/vendor/@webqit/observer with its MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains development provenance only and is explicitly excluded from the published package.",
+      "usedBy": [
+        "src/web/vendor/@webqit/observer/**",
+        "src/web/vendor/@webqit/realdom/src/realtime/DOMLiveResult.js"
+      ]
     },
     {
       "name": "reflex-js",
@@ -157,11 +157,12 @@
       "version": "2.1.40",
       "license": "MIT",
       "upstream": "https://github.com/webqit/realdom",
-      "status": "vendored-and-loaded",
+      "status": "source-internalized; dev-staging-copy-excluded-from-package",
       "usedBy": [
-        "src/web/dom-realtime.js"
+        "src/web/dom-realtime.js",
+        "src/web/vendor/@webqit/realdom/**"
       ],
-      "notes": "Loaded lazily by src/web/dom-realtime.js from vendor/node_modules. Exact npm package version and tarball integrity are pinned in vendor/package-lock.json; no upstream Git commit SHA is currently recorded. Depends on @webqit/observer@^3.8.22 (recorded as delta-api) and @webqit/util@^0.8.19 (recorded separately). This remains a production runtime dependency pending source internalization and dependency-closure validation."
+      "notes": "RealDOM 2.1.40 runtime source is internalized under src/web/vendor/@webqit/realdom with its observer/util source closure, upstream MIT license, CROSSJS-PATCHES.md and exact npm tarball integrity recorded in UPSTREAM.json. src/web/dom-realtime.js imports the CrossJS-owned source path. The original npm package remains in vendor/node_modules for development provenance only and is explicitly excluded from the published package."
     },
     {
       "name": "util",
@@ -169,12 +170,13 @@
       "version": "0.8.19",
       "license": "MIT",
       "upstream": "https://github.com/webqit/util",
-      "status": "vendored-npm",
+      "status": "source-internalized-runtime-closure; dev-staging-copy-excluded-from-package",
       "usedBy": [
-        "vendor/node_modules/@webqit/realdom",
-        "vendor/node_modules/@webqit/observer"
+        "src/web/vendor/@webqit/util/arr/**",
+        "src/web/vendor/@webqit/util/js/**",
+        "src/web/vendor/@webqit/util/obj/**"
       ],
-      "notes": "Transitive runtime dependency of @webqit/realdom and @webqit/observer. Exact npm package version and tarball integrity are pinned in vendor/package-lock.json; no upstream Git commit SHA is currently recorded. Source is not yet internalized."
+      "notes": "The arr, js and obj source directories required by internalized RealDOM 2.1.40 and its observer closure are copied under src/web/vendor/@webqit/util with the MIT license and exact npm tarball integrity recorded in UPSTREAM.json. The vendor/node_modules package remains development provenance only and is explicitly excluded from the published package."
     },
     {
       "name": "js-pytorch",

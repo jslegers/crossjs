@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-SPATIAL-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "SPAT-001",
+      "decision": "Every spatial index is bound to one CRS and performs no implicit transformation.",
+      "why": "Coordinates must not be interpreted in an undeclared space."
+    },
+    {
+      "id": "SPAT-002",
+      "decision": "Broad-phase queries guarantee conservative candidate generation; exact queries evaluate the requested predicate.",
+      "why": "Candidate hits and confirmed geometric relationships are not interchangeable."
+    },
+    {
+      "id": "SPAT-003",
+      "decision": "Queries observe a single versioned snapshot and report its version.",
+      "why": "Result provenance must remain clear across later mutations."
+    },
+    {
+      "id": "SPAT-004",
+      "decision": "Mutations are atomic and version increments occur exactly once for a state change.",
+      "why": "Failed updates must not leave partial index state."
+    },
+    {
+      "id": "SPAT-005",
+      "decision": "Result ordering and truncation/completeness are explicit.",
+      "why": "Tree traversal order is an implementation detail."
+    },
+    {
+      "id": "SPAT-006",
+      "decision": "Nearest queries require an explicit measurement model and deterministic tie handling.",
+      "why": "Distance requires coordinate-space and unit semantics."
+    }
+  ],
+  "acceptanceTests": [
+    "CRS mismatch is rejected",
+    "bounds queries are conservative",
+    "broad phase has no false negatives",
+    "exact predicates agree with geometry operations",
+    "nearest results are ordered with deterministic ties",
+    "mutations are atomic and versioned",
+    "queries identify snapshot version",
+    "duplicate IDs require explicit replacement",
+    "limit marks results truncated and incomplete",
+    "cancellation never returns successful partial output",
+    "ordering is independent of tree traversal"
+  ],
+  "openQuestions": [
+    "Packed-static rebuild semantics.",
+    "Initial exact predicate guarantees.",
+    "Floating-point distance tie tolerance.",
+    "Wrapped multi-interval bounds representation."
+  ],
+  "artifacts": {
+    "markdown": "docs/EARTH-SPATIAL-CONTRACTS.md",
+    "typescript": "conformance/earth/spatial-contracts.d.ts",
+    "decisions": "conformance/earth/spatial-decisions.json"
+  }
+}

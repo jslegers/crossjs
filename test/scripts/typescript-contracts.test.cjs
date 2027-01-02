@@ -81,3 +81,52 @@ test('generates package self-reference imports as well as declaration-file impor
   assert.match(output, /from "crossjs\/node\/process"/);
   assert.match(output, /from "..\/types\/util"/);
 });
+
+
+test('includes design-only Earth declarations in the strict TypeScript compiler input', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/core-geodesy-contracts\.d\.ts/);
+  assert.match(script, /conformance\/earth\/geometry-contracts\.d\.ts/);
+});
+
+
+test('checks Earth design declarations without skipLibCheck', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /const earthArgs =/);
+  assert.match(script, /earthDesignDeclarations: 'strict-check-passed'/);
+});
+
+
+test('includes Earth usage fixtures in the full declaration check', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/contracts\.mts/);
+});
+
+
+test('includes Earth discretization declarations in the full type check', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  assert.match(script, /conformance\/earth\/discretization-contracts\.d\.ts/);
+});
+
+test('strict Earth declaration pass covers every contract and usage fixture', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-typescript-contracts.cjs'), 'utf8');
+  const strictPass = script.slice(script.indexOf('const earthArgs ='), script.indexOf('const earthResult ='));
+  for (const file of [
+    'core-geodesy-contracts.d.ts',
+    'geometry-contracts.d.ts',
+    'discretization-contracts.d.ts',
+    'tessellation-contracts.d.ts',
+    'spatial-contracts.d.ts',
+    'contracts.mts'
+  ]) assert.ok(strictPass.includes(file), 'strict Earth pass must include ' + file);
+});

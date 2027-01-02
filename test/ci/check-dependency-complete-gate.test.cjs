@@ -1,116 +1,82 @@
 'use strict';
-
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-
-const {
-  extractGateNeeds,
-  validatePolicy,
-  validateDependencyClosure,
-  evaluateLedger,
-  run
-} = require('../../scripts/ci/check-dependency-complete-gate.cjs');
-
-test('policy on branch is well-formed', () => {
-  const report = run();
-  assert.equal(report.ok, true, report.failures.join('; '));
-  assert.ok(report.requiredJobs.includes('node'));
-  assert.ok(report.gateNeeds.includes('node'));
-});
-
-test('extractGateNeeds reads test-ledger needs list', () => {
-  const workflow = fs.readFileSync(path.join(__dirname, '../../.github/workflows/ci.yml'), 'utf8');
-  const needs = extractGateNeeds(workflow, 'test-ledger');
-  assert.ok(needs.includes('impact-plan'));
-  assert.ok(needs.includes('report'));
-  assert.ok(needs.includes('browsers'));
-});
-
-test('validateDependencyClosure fails when a required job is missing from needs', () => {
-  const policy = {
-    schema_version: 1,
-    gate_job: 'gate',
-    required_jobs: ['a', 'b']
-  };
-  const workflow = [
-    'jobs:',
-    '  gate:',
-    '    needs:',
-    '      - a',
-    '    runs-on: ubuntu-24.04'
-  ].join('\n');
-  const result = validateDependencyClosure(policy, workflow);
-  assert.deepEqual(result.needs, ['a']);
-  assert.ok(result.failures.some(f => f.includes('"b"')));
-});
-
-test('evaluateLedger fails closed on required failure and missing provenance', () => {
-  const policy = {
-    required_jobs: ['node', 'browsers'],
-    failure_results: ['failure', 'cancelled', 'timed_out'],
-    provenance_fields: ['commit', 'runId', 'jobs']
-  };
-  const { failures } = evaluateLedger(policy, {
-    runId: '1',
-    jobs: {
-      node: { result: 'failure' },
-      browsers: { result: 'success' }
+const { extractGateNeeds, validatePolicy, validateDependencyClosure, evaluateLedger, run } =
+  require('../../scripts/ci/check-dependency-complete-gate.cjs');
+const policy = {
+  schema_version:1,gate_job:'test-ledger',planner_job:'impact-plan',planner_output:'execution_jobs',
+  required_jobs:['impact-plan','documentation','node','focused-node','browsers','vendor-provenance','report'],
+  always_required_jobs:['impact-plan','documentation','vendor-provenance'],
+  planner_known_jobs:['documentation','node','focused-node','browsers','report','test-ledger'],
+  acceptable_results:['success','skipped'],failure_results:['failure','cancelled','timed_out'],
+  replacement_job_groups:[['node','focused-node']],
+  provenance_fields:['commit','runId','runAttempt','event','ref','jobs']
+};
+function makeLedger(selected, overrides={}) {
+  return {
+    commit:'abc123',runId:'42',runAttempt:1,event:'pull_request',ref:'refs/pull/203/merge',
+    jobs:{
+      'impact-plan':{result:'success',outputs:{execution_jobs:JSON.stringify(selected)}},
+      documentation:{result:'success'},node:{result:'skipped'},'focused-node':{result:'skipped'},
+      browsers:{result:'skipped'},'vendor-provenance':{result:'success'},report:{result:'skipped'},...overrides
     }
-  });
-  assert.ok(failures.some(f => f.includes('node') && f.includes('failure')));
-  assert.ok(failures.some(f => f.includes('commit')));
-});
-
-test('evaluateLedger accepts success and intentional skips', () => {
-  const policy = {
-    required_jobs: ['node', 'browsers'],
-    failure_results: ['failure', 'cancelled', 'timed_out'],
-    provenance_fields: ['commit', 'runId']
   };
-  const { failures } = evaluateLedger(policy, {
-    commit: 'abc',
-    runId: '9',
-    jobs: {
-      node: { result: 'success' },
-      browsers: { result: 'skipped' }
-    }
-  });
-  assert.deepEqual(failures, []);
+}
+test('repository policy and gate dependency closure are valid',()=>{
+ const r=run(); assert.equal(r.ok,true,r.failures.join('; '));
+ assert.ok(r.gateNeeds.includes('focused-node')); assert.ok(r.gateNeeds.includes('vendor-provenance'));
 });
-
-test('validatePolicy rejects empty required_jobs', () => {
-  const failures = validatePolicy({ schema_version: 1, gate_job: 'x', required_jobs: [] });
-  assert.ok(failures.length > 0);
+test('extractGateNeeds reads block and inline needs lists',()=>{
+ assert.deepEqual(extractGateNeeds('jobs:\n  gate:\n    needs:\n      - a\n      - b','gate'),['a','b']);
+ assert.deepEqual(extractGateNeeds('jobs:\n  gate:\n    needs: [a, b]','gate'),['a','b']);
 });
-
-test('run with synthetic failing ledger exits closed', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eng-ci-'));
-  const ledgerPath = path.join(dir, 'ledger.json');
-  fs.writeFileSync(ledgerPath, JSON.stringify({
-    commit: 'deadbeef',
-    runId: '42',
-    runAttempt: 1,
-    event: 'push',
-    ref: 'refs/heads/dev',
-    jobs: {
-      'impact-plan': { result: 'success' },
-      documentation: { result: 'success' },
-      'apache-arrow-runtime': { result: 'skipped' },
-      'pyarrow-runtime': { result: 'skipped' },
-      node: { result: 'failure' },
-      'focused-node': { result: 'skipped' },
-      'vendor-provenance': { result: 'success' },
-      browsers: { result: 'skipped' },
-      'transformersjs-runtime': { result: 'skipped' },
-      runtimes: { result: 'skipped' },
-      'cloudflare-worker': { result: 'skipped' },
-      report: { result: 'skipped' }
-    }
-  }));
-  const report = run({ ledgerPath });
-  assert.equal(report.ok, false);
-  assert.ok(report.failures.some(f => f.includes('node') && f.includes('failure')));
+test('dependency closure rejects missing and unclassified dependencies',()=>{
+ const r=validateDependencyClosure({gate_job:'gate',required_jobs:['a']},'jobs:\n  gate:\n    needs: [a, b]');
+ assert.ok(r.failures.some(x=>x.includes('unclassified job "b"')));
+});
+test('policy rejects an always-required job outside required_jobs',()=>{
+ assert.ok(validatePolicy({...policy,always_required_jobs:['unknown']}).length);
+});
+test('docs-only plan permits skipped unselected matrix jobs',()=>{
+ assert.deepEqual(evaluateLedger(policy,makeLedger(['documentation','test-ledger'])).failures,[]);
+});
+test('full-matrix plan rejects skipped selected jobs',()=>{
+ const r=evaluateLedger(policy,makeLedger(['documentation','node','browsers','report','test-ledger']));
+ assert.ok(r.failures.some(x=>x.includes('node')&&x.includes('selected')));
+ assert.ok(r.failures.some(x=>x.includes('browsers')&&x.includes('selected')));
+});
+test('focused-node replaces node and passes when focused job succeeds',()=>{
+ const r=evaluateLedger(policy,makeLedger(['documentation','focused-node','test-ledger'],{'focused-node':{result:'success'}}));
+ assert.deepEqual(r.failures,[]);
+});
+test('planner selecting both replacement jobs fails',()=>{
+ const r=evaluateLedger(policy,makeLedger(['node','focused-node','test-ledger']));
+ assert.ok(r.failures.some(x=>x.includes('mutually exclusive')));
+});
+test('always-required job cannot be skipped',()=>{
+ const r=evaluateLedger(policy,makeLedger(['documentation','test-ledger'],{documentation:{result:'skipped'}}));
+ assert.ok(r.failures.some(x=>x.includes('always-required')));
+});
+test('malformed, missing, duplicate and unknown planner output fail closed',()=>{
+ for(const raw of [null,'not-json','["documentation","surprise"]','["documentation","documentation"]']) {
+  const l=makeLedger(['documentation','test-ledger']);
+  if(raw===null) delete l.jobs['impact-plan'].outputs.execution_jobs; else l.jobs['impact-plan'].outputs.execution_jobs=raw;
+  assert.ok(evaluateLedger(policy,l).failures.length);
+ }
+});
+test('unknown job result status fails closed',()=>{
+ const r=evaluateLedger(policy,makeLedger(['documentation','test-ledger'],{node:{result:'neutral'}}));
+ assert.ok(r.failures.some(x=>x.includes('unaccepted result "neutral"')));
+});
+test('failure, cancellation, timeout and missing required jobs fail',()=>{
+ for(const status of ['failure','cancelled','timed_out']) {
+  const r=evaluateLedger(policy,makeLedger(['documentation','node','test-ledger'],{node:{result:status}}));
+  assert.ok(r.failures.some(x=>x.includes(status)));
+ }
+ const l=makeLedger(['documentation','test-ledger']); delete l.jobs.browsers;
+ assert.ok(evaluateLedger(policy,l).failures.some(x=>x.includes('browsers')&&x.includes('missing')));
+});
+test('missing provenance fails closed',()=>{
+ const l=makeLedger(['documentation','test-ledger']); delete l.commit;
+ assert.ok(evaluateLedger(policy,l).failures.some(x=>x.includes('commit')));
 });

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-COMPONENT-ARCHITECTURE-001",
+  "status": "draft",
+  "product": "earth",
+  "purpose": "Define independently usable geospatial components and stable TypeScript contract boundaries before implementation choices are fixed.",
+  "principles": {
+    "implementationIndependence": "Public contracts describe observable behaviour and data exchange, not internal algorithms or source structure.",
+    "javascriptBaseline": "Pure JavaScript is the required correctness baseline.",
+    "optionalAcceleration": "WebAssembly and WebGPU are optional providers behind backend-neutral contracts.",
+    "runtimeTruthfulness": "A host runtime API being present does not imply that an Earth provider is implemented or registered.",
+    "explicitSemantics": [
+      "coordinate reference system",
+      "axis order",
+      "units",
+      "precision and tolerance space",
+      "ownership and mutation",
+      "errors",
+      "cancellation",
+      "resource lifecycle"
+    ],
+    "dependencyAcyclicity": true
+  },
+  "components": [
+    {
+      "id": "core",
+      "responsibility": "Shared numeric, coordinate, bounds, resource and error primitives",
+      "dependsOn": []
+    },
+    {
+      "id": "geodesy",
+      "responsibility": "Ellipsoids, coordinate reference systems, transformations and projections",
+      "dependsOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "geometry",
+      "responsibility": "Geometry models, topology and geometry operations",
+      "dependsOn": [
+        "core",
+        "geodesy"
+      ],
+      "geodesyDependency": "Only when an explicit transformation is requested."
+    },
+    {
+      "id": "discretize",
+      "responsibility": "Approximation of curves and boundaries under explicit error constraints",
+      "dependsOn": [
+        "core",
+        "geometry",
+        "geodesy"
+      ]
+    },
+    {
+      "id": "tessellate",
+      "responsibility": "Conversion of supported geometry into indexed mesh data",
+      "dependsOn": [
+        "core",
+        "geometry"
+      ],
+      "contract": "Polygon fill, winding, index layout, precision, degeneracy and atomic failure."
+    },
+    {
+      "id": "spatial",
+      "responsibility": "Bounds, intersection predicates, spatial indexes and queries",
+      "dependsOn": [
+        "core",
+        "geometry"
+      ],
+      "contract": "Conservative bounds, exact versus broad-phase predicates, snapshot consistency, stable ordering and query completeness."
+    },
+    {
+      "id": "scene",
+      "responsibility": "Cameras, views, layers, features and scene state",
+      "dependsOn": [
+        "core",
+        "geometry",
+        "spatial"
+      ]
+    },
+    {
+      "id": "render",
+      "responsibility": "Backend-neutral render descriptions, scheduling, resources and provider dispatch",
+      "dependsOn": [
+        "core",
+        "scene",
+        "tessellate",
+        "runtime"
+      ]
+    },
+    {
+      "id": "terrain",
+      "responsibility": "Elevation sampling, terrain surfaces, tile addressing and level-of-detail selection",
+      "dependsOn": [
+        "core",
+        "geodesy",
+        "geometry",
+        "spatial",
+        "io"
+      ]
+    },
+    {
+      "id": "io",
+      "responsibility": "Streaming data sources, parsers, serializers and format capability negotiation",
+      "dependsOn": [
+        "core"
+      ]
+    },
+    {
+      "id": "runtime",
+      "responsibility": "Backend discovery, provider registration and capability resolution",
+      "dependsOn": [
+        "core"
+      ]
+    }
+  ],
+  "backendContract": {
+    "required": [
+      "javascript"
+    ],
+    "optional": [
+      "wasm",
+      "webgpu"
+    ],
+    "availabilityFields": [
+      "runtimeSupported",
+      "providerRegistered",
+      "available",
+      "reason"
+    ],
+    "selectionRule": "Automatic selection may choose only a registered, implemented provider. Explicit selection failure must be observable and must not silently change backend unless the operation contract explicitly allows fallback."
+  },
+  "proposedPackageSurface": {
+    "aggregate": "crossjs/earth",
+    "subpaths": [
+      "crossjs/earth/core",
+      "crossjs/earth/geodesy",
+      "crossjs/earth/geometry",
+      "crossjs/earth/discretize",
+      "crossjs/earth/tessellate",
+      "crossjs/earth/spatial",
+      "crossjs/earth/scene",
+      "crossjs/earth/render",
+      "crossjs/earth/terrain",
+      "crossjs/earth/io"
+    ]
+  },
+  "nonGoals": [
+    "Freeze implementation algorithms before acceptance tests exist.",
+    "Require a browser or graphics API for core geospatial operations.",
+    "Expose backend-specific objects in geospatial contracts.",
+    "Claim that proposed contracts are already implemented."
+  ],
+  "openQuestions": [
+    "Initial CRS metadata subset and registry strategy.",
+    "Coordinate tuple versus typed-view representation and ownership guarantees.",
+    "Initial projection families based on concrete workflows.",
+    "Topology validity and repair guarantees.",
+    "Terrain addressing and vertical-reference baseline.",
+    "Resource ownership boundary between Earth and host applications."
+  ],
+  "artifacts": {
+    "humanReadable": "docs/EARTH-PORT-ARCHITECTURE.md",
+    "roadmap": "docs/EARTH-ROADMAP.md",
+    "discretizationContracts": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+    "discretizationTypescript": "conformance/earth/discretization-contracts.d.ts",
+    "discretizationDecisions": "conformance/earth/discretization-decisions.json",
+    "tessellationContracts": "docs/EARTH-TESSELLATION-CONTRACTS.md",
+    "tessellationTypescript": "conformance/earth/tessellation-contracts.d.ts",
+    "tessellationDecisions": "conformance/earth/tessellation-decisions.json",
+    "spatialContracts": "docs/EARTH-SPATIAL-CONTRACTS.md",
+    "spatialTypescript": "conformance/earth/spatial-contracts.d.ts",
+    "spatialDecisions": "conformance/earth/spatial-decisions.json",
+    "coreGeodesyContracts": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+    "coreGeodesyTypes": "conformance/earth/core-geodesy-contracts.d.ts",
+    "coreGeodesyDecisions": "conformance/earth/core-geodesy-decisions.json",
+    "geometryContracts": "docs/EARTH-GEOMETRY-CONTRACTS.md",
+    "geometryTypes": "conformance/earth/geometry-contracts.d.ts",
+    "geometryDecisions": "conformance/earth/geometry-decisions.json",
+    "ecosystemCompatibility": "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+    "ecosystemInteroperabilityTypes": "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+    "sceneTerrainContracts": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+    "sceneTerrainTypes": "conformance/earth/scene-terrain-contracts.d.ts",
+    "sceneTerrainFixture": "conformance/earth/scene-terrain-contracts.mts",
+    "sceneTerrainDecisions": "conformance/earth/scene-terrain-decisions.json",
+    "adapterProfiles": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+    "adapterProfileTypes": "conformance/earth/ecosystem-adapter-profiles.d.ts",
+    "adapterProfileFixture": "conformance/earth/ecosystem-adapter-profiles.mts",
+    "adapterProfileRegistry": "conformance/earth/ecosystem-adapter-profiles.json",
+    "contractDeclarationDirectory": "conformance/earth/",
+    "ecosystemCompatibilityDecisions": "conformance/earth/ecosystem-compatibility-decisions.json",
+    "ecosystemInteroperabilityFixture": "conformance/earth/ecosystem-interoperability-contracts.mts",
+    "ogc3DTilesAdapter": "src/earth/adapters/ogc-3d-tiles.cjs",
+    "ogc3DTilesAdapterTests": "test/earth/ogc-3d-tiles-adapter.test.cjs",
+    "sceneTileTransformTypes": "conformance/earth/scene-tile-transform-contracts.d.ts",
+    "sceneTileTransformFixture": "conformance/earth/scene-tile-transform-contracts.mts",
+    "implicitTilingTypes": "conformance/earth/implicit-tiling-contracts.d.ts",
+    "implicitTilingFixture": "conformance/earth/implicit-tiling-contracts.mts",
+    "ogc3DTilesImplicitHelpers": "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+    "ogc3DTilesImplicitTests": "test/earth/ogc-3d-tiles-implicit.test.cjs"
+  },
+  "integrationBoundaries": {
+    "adapterBoundary": {
+      "position": "outside-earth-core",
+      "dependsOn": [
+        "portable-earth-contracts"
+      ],
+      "coreDependsOnAdapters": false,
+      "responsibilities": [
+        "ecosystem-specific translation",
+        "provider lifecycle isolation",
+        "version-pinned conformance"
+      ],
+      "compatibilityEvidence": "Public documentation establishes candidate capability only; observed and tested claims require independent evidence.",
+      "candidateEcosystems": [
+        "cesiumjs",
+        "luciad-ria",
+        "luciad-lightspeed",
+        "luciad-fusion"
+      ],
+      "fusionPriority": "Shared client-consumable data delivery, catalogue and service semantics first; server administration, deployment and orchestration lower priority.",
+      "licensing": "CesiumJS implementation references only within applicable licenses; Luciad products public-documentation and black-box analysis only."
+    },
+    "sharedStandards": [
+      {
+        "id": "EARTH-SHARED-3DTILES-001",
+        "standard": "OGC 3D Tiles 1.1",
+        "profile": "conformance/earth/ecosystem-adapter-profiles.json",
+        "status": "draft",
+        "plannedConformanceCases": 10,
+        "knownGapIds": [
+          "3DTILES-GAP-001",
+          "3DTILES-GAP-002",
+          "3DTILES-GAP-003",
+          "3DTILES-GAP-004",
+          "3DTILES-GAP-005"
+        ],
+        "implementation": {
+          "path": "src/earth/adapters/ogc-3d-tiles.cjs",
+          "maturity": "initial-partial",
+          "behaviours": [
+            "root and child descriptor normalization",
+            "geometric error in metres",
+            "ADD/REPLACE refinement inheritance",
+            "multiple URI-addressed contents",
+            "injected cancellable content retrieval with response media type and ETag",
+            "fixtureable region conversion into explicit geographic CRS axes and units",
+            "delegated sphere and oriented-box conversion",
+            "column-major tile-local transform preservation with root/child reference frames",
+            "implicit-tiling root scheme, levels and URI-template preservation",
+            "pure parent-world multiplied by child-local column-major transform composition",
+            "implicit quadtree/octree URI template expansion",
+            "Morton and level-offset availability indexing",
+            "bounded LSB-first constant/bitstream availability reads"
+          ],
+          "explicitUnsupported": [
+            "automatic ancestor-chain transform propagation through hierarchy traversal",
+            "subtree JSON/binary buffer-view parsing and availability integration into complete tile traversal",
+            "viewer request volumes",
+            "metadata and feature identity",
+            "view-dependent refinement"
+          ],
+          "compatibilityClaim": "none"
+        }
+      }
+    ]
+  }
+}

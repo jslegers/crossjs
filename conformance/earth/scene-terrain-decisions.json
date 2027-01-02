@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "EARTH-SCENE-TERRAIN-CONTRACTS-001",
+  "status": "draft",
+  "decisions": [
+    {
+      "id": "EARTH-SCENE-001",
+      "decision": "Keep view state, camera pose and map/screen transforms independent of DOM and rendering backends.",
+      "rationale": "The same geospatial view semantics must be usable across browser, desktop, Node.js-driven rendering and other supported hosts."
+    },
+    {
+      "id": "EARTH-SCENE-002",
+      "decision": "Separate immutable layer source descriptors from scene-owned layer presentation state.",
+      "rationale": "One data source can be reused in multiple scenes and environments without conflating data identity with visibility or ordering."
+    },
+    {
+      "id": "EARTH-SCENE-003",
+      "decision": "Apply batches of scene operations atomically and version successful snapshots.",
+      "rationale": "Consumers need coherent scene snapshots and predictable synchronization across asynchronous renderers."
+    },
+    {
+      "id": "EARTH-TERRAIN-001",
+      "decision": "Represent terrain as a portable tile source using shared tile addressing, CRS and explicit vertical-reference semantics.",
+      "rationale": "Terrain delivery is a shared client capability; server processing and rendering are separate concerns."
+    },
+    {
+      "id": "EARTH-TERRAIN-002",
+      "decision": "Represent height samples as row-major typed arrays with explicit dimensions, no-data and vertical units.",
+      "rationale": "This provides a neutral data exchange boundary without prescribing terrain mesh generation or GPU upload."
+    },
+    {
+      "id": "EARTH-SCENE-004",
+      "decision": "Represent hierarchical 3D scene tiles through portable descriptors, asynchronous child discovery and independently addressed content payloads.",
+      "rationale": "Tile hierarchy and multi-content resources are shared data-delivery semantics; they should not require a renderer, GPU resource model or vendor-specific tile object."
+    },
+    {
+      "id": "EARTH-SCENE-005",
+      "decision": "Keep source geometric error as a non-negative metre-valued property and separate it from screen-space refinement policy.",
+      "rationale": "Source geometric error and view-dependent screen-space error have different units and dependencies; conflating them would make data descriptors dependent on camera and viewport state."
+    },
+    {
+      "id": "EARTH-SCENE-006",
+      "decision": "Model tile-wide and content-specific spatial volumes separately, with explicit CRS and linear units for sphere and oriented-box forms.",
+      "rationale": "The standard permits multiple bounding-volume forms and content-specific bounds; explicit units and coordinate references prevent silent axis/unit assumptions."
+    },
+    {
+      "id": "EARTH-SCENE-007",
+      "decision": "Keep tile transforms, viewer request volumes, implicit subdivision/availability and metadata/feature identity as explicit unresolved gaps until their neutral semantics are specified.",
+      "rationale": "This initial gap decision has been superseded for tile transforms and implicit tiling by EARTH-SCENE-008 and EARTH-SCENE-009. Viewer request volumes and metadata/feature identity remain unresolved."
+    },
+    {
+      "id": "EARTH-ECO-014",
+      "decision": "Require the OGC 3D Tiles adapter to receive an explicit CRS-aware bounding-volume mapper.",
+      "rationale": "Region, box and sphere conversion depends on CRS axes, units and transformation semantics. An injected mapping boundary prevents hidden assumptions and keeps the adapter renderer-neutral."
+    },
+    {
+      "id": "EARTH-ECO-015",
+      "decision": "Reject currently unsupported 3D Tiles transforms, viewer request volumes and implicit tiling rather than silently dropping them.",
+      "rationale": "The initial fail-closed policy remains for viewer request volumes. Tile transforms and implicit-tiling root metadata are now preserved by the adapter; composition, address expansion and availability decoding remain incomplete."
+    },
+    {
+      "id": "EARTH-ECO-016",
+      "decision": "Preserve multiple content resources as separately identified URI-bearing descriptors and resolve media type from declared metadata or the fetched payload.",
+      "rationale": "A tile may contain multiple independently addressable resources and the tileset JSON may omit response media types. The contract must preserve resource identity without inventing a MIME type."
+    },
+    {
+      "id": "EARTH-SCENE-008",
+      "decision": "Preserve OGC tile-local transforms as column-major 4x4 matrices and label root transforms as tileset-relative and child transforms as parent-relative.",
+      "rationale": "Retaining the original matrix and reference frame avoids lossy flattening. World composition is a distinct parent-world multiplied by local operation and should be tested independently."
+    },
+    {
+      "id": "EARTH-SCENE-009",
+      "decision": "Model implicit quadtree/octree addressing and subtree availability separately from explicit child arrays.",
+      "rationale": "Implicit subdivision and availability bitstreams have different address and storage semantics from explicit child descriptors; a dedicated contract avoids forcing them into the explicit hierarchy shape."
+    },
+    {
+      "id": "EARTH-ECO-017",
+      "decision": "Implement content retrieval behind an injected fetch and URI-resolution boundary, with cancellation and transport metadata preserved.",
+      "rationale": "The Earth adapter must not own a global network stack. Injected transport keeps the implementation usable across browser, Node and custom hosts and allows deterministic fixture testing."
+    },
+    {
+      "id": "EARTH-ECO-018",
+      "decision": "Convert OGC region bounds only when a three-axis geographic CRS is supplied; delegate sphere and box conversion to an explicit Cartesian mapper.",
+      "rationale": "Region coordinates are WGS 84 longitude/latitude radians and heights in metres, while sphere/box values are Cartesian and may depend on tile transforms. Explicit CRS and mapper boundaries prevent silent coordinate assumptions."
+    },
+    {
+      "id": "EARTH-SCENE-010",
+      "decision": "Compose column-major tile transforms using parent-world multiplied by child-local, while keeping ancestor-chain propagation outside the matrix primitive.",
+      "rationale": "A small pure matrix operation is independently testable and reusable. Separating it from hierarchy traversal keeps transform mathematics deterministic and avoids coupling scene descriptors to a particular traversal/cache implementation."
+    },
+    {
+      "id": "EARTH-SCENE-011",
+      "decision": "Use OGC Morton Z-order and per-level offsets for implicit tile availability indices, with child-subtree availability indexed at the level immediately below a subtree.",
+      "rationale": "Tile and content availability concatenate levels in Morton order, while child-subtree availability covers only the next level. Keeping the two index calculations separate prevents off-by-level errors."
+    },
+    {
+      "id": "EARTH-SCENE-012",
+      "decision": "Read packed availability bits least-significant-bit first and retain an explicit bit offset and bit length in the neutral availability descriptor.",
+      "rationale": "The OGC 3D Metadata boolean encoding defines bit i using byte floor(i/8) and bit i mod 8. Explicit ranges make shared buffer views and partial bitstreams safe to inspect."
+    },
+    {
+      "id": "EARTH-SCENE-013",
+      "decision": "Parse OGC subtree JSON and binary containers behind an injected resource boundary, with external buffer URIs resolved relative to the subtree resource.",
+      "rationale": "Subtree JSON buffer URIs are relative to the subtree file, while binary subtrees embed the first buffer after a fixed little-endian header. Keeping transport injected preserves host portability and makes fixtures deterministic."
+    },
+    {
+      "id": "EARTH-SCENE-014",
+      "decision": "Connect tile, content and child-subtree availability to implicit getTile/getChildren/getContent operations, and require an explicit tile-descriptor factory for spatial bounds and geometric semantics.",
+      "rationale": "Availability determines which implicit nodes and resources exist, but address subdivision alone cannot derive CRS-aware bounds or source-specific geometric error. The source delegates those semantics rather than guessing."
+    },
+    {
+      "id": "EARTH-SCENE-015",
+      "decision": "Preserve viewer request volumes separately from tile bounds and evaluate camera containment through an injected CRS-aware predicate.",
+      "rationale": "Viewer request volumes are request gates, not visibility bounds. A host-specific point-in-volume predicate avoids assuming camera CRS, coordinate frame or a geometry backend."
+    },
+    {
+      "id": "EARTH-SCENE-016",
+      "decision": "Preserve metadata entities and property-table references as neutral metadata descriptors; namespace feature IDs by content and feature-ID-set identity.",
+      "rationale": "Metadata may be associated with tileset, tiles, groups, contents and features. Retaining class/property payloads and table references avoids loss while binary table decoding and content-format feature extraction evolve independently."
+    },
+    {
+      "id": "EARTH-SCENE-017",
+      "decision": "Validate subtree availability bit lengths, available counts, parent-child consistency and content-to-tile availability before exposing traversal results.",
+      "rationale": "Malformed sparse availability must not create unreachable child tiles or content references. Early validation keeps traversal deterministic and prevents invalid data from leaking into renderer scheduling."
+    }
+  ],
+  "artifacts": {
+    "typescript": "conformance/earth/scene-terrain-contracts.d.ts",
+    "fixture": "conformance/earth/scene-terrain-contracts.mts",
+    "documentation": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md"
+  }
+}

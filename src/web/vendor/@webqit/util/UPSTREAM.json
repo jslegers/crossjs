@@ -1,0 +1,9 @@
+{
+  "name": "@webqit/util",
+  "version": "0.8.19",
+  "upstream": "https://github.com/webqit/util",
+  "license": "MIT",
+  "sourceTarball": "https://registry.npmjs.org/@webqit/util/-/util-0.8.19.tgz",
+  "integrity": "sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==",
+  "internalization": "The arr, js and obj source directories required by the RealDOM runtime closure were copied into CrossJS-owned src/web/vendor/@webqit/util."
+}

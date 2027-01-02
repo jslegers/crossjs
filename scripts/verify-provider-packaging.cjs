@@ -3,12 +3,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const parseNpmPackOutput = require('./lib/parse-npm-pack-output.cjs');
 
 const root = path.resolve(__dirname, '..');
 const packPath = process.argv[2];
 if (!packPath) throw new Error('Usage: node scripts/verify-provider-packaging.cjs <npm-pack-json>');
-const packOutput = parseNpmPackOutput(fs.readFileSync(path.resolve(packPath), 'utf8'));
+const parseNpmPackOutput = require('./lib/parse-npm-pack-output.cjs');
+const rawPackOutput = fs.readFileSync(path.resolve(packPath), 'utf8');
+const packOutput = parseNpmPackOutput(rawPackOutput);
 const pack = Array.isArray(packOutput) ? packOutput[0] : packOutput;
 if (!pack || !Array.isArray(pack.files)) throw new Error('npm pack output does not contain a files array');
 const packed = new Map(pack.files.map(file => [file.path.replace(/\\/g, '/'), file]));
@@ -42,6 +43,11 @@ for (const filePath of packed.keys()) {
     throw new Error('Development-only RealDOM staging package leaked into the published tarball: ' + filePath);
   }
 }
+for (const filePath of packed.keys()) {
+  if (filePath === 'vendor' || filePath.startsWith('vendor/')) {
+    throw new Error('Development-only top-level vendor staging tree leaked into the published tarball: ' + filePath);
+  }
+}
 
 for (const file of [
   'src/web/vendor/@webqit/realdom/src/index.js',
@@ -52,6 +58,14 @@ for (const file of [
   'src/web/vendor/@webqit/observer/UPSTREAM.json',
   'src/web/vendor/@webqit/util/LICENSE',
   'src/web/vendor/@webqit/util/UPSTREAM.json',
+  'src/node/canvas/binding.gyp',
+  'src/node/canvas/src/init.cc',
+  'src/node/canvas/LICENSE',
+  'src/web/webrtc/NOTICE.md',
+  'src/web/webrtc/upstream/LICENSE',
+  'src/web/webrtc/upstream/package.json',
+  'src/web/webgpu/node.mjs',
+  'src/web/webgpu.js',
   'binaries/webgpu/manifest.json',
   'binaries/webrtc/manifest.json'
 ]) requirePacked(file);

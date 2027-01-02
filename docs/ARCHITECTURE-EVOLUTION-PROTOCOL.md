@@ -142,3 +142,33 @@ An architecture change is not complete until:
 - Security, licensing, dependency and migration implications are addressed.
 - Independent review has no unresolved critical/high findings.
 - Roadmap, decision log and PR evidence are updated.
+
+
+
+## 5A. Formal review gate for foundational architecture adoption
+
+A proposal that establishes or materially unifies the repository's foundational architecture requires a dedicated maintainer adoption review. A detailed proposal, documentation link, agent instruction or machine-readable pointer is not itself an adoption decision.
+
+### Review preparation
+
+The proposal owner must identify the exact proposal commit and content hash; the normative baseline; affected domain contracts and architecture registries; current module ownership/dependency evidence; active roadmap work and leases; alternatives; unresolved questions; and all expected downstream artifacts. Reviewers must have access to both top-down design and bottom-up evidence. The review must evaluate layer coherence and dependency direction, domain independence, foundation/domain separation, provider neutrality, interoperability and ecosystem boundaries, contract identity and evidence governance, migration feasibility, security/licensing and enforceability.
+
+### Required maintainer decision
+
+The authorized maintainer must explicitly record one outcome: approved, approved with conditions, deferred or rejected. The decision must state whether conditional approval is effective immediately or gated on closure evidence. It must pin the exact proposal revision and record rationale, alternatives, conditions, unresolved questions, affected invariants, consequences and revisit triggers. Record the decision with a stable ID in both docs/DECISION-LOG.md and docs/DECISION-LOG.json.
+
+Approval must not be inferred from silence, informal comments, successful tests, a merged documentation change or a link from normative documents. Until an effective approval is recorded, the existing normative architecture and approved decisions take precedence. Agents must not promote proposal-only rules into implementation requirements or public guarantees.
+
+### Post-approval reconciliation
+
+After effective approval—and not before—create or activate a separately tracked reconciliation work package in the shared work registry. It must reconcile, in dependency order:
+
+1. Canonical contract catalogue, stable IDs/versions, ownership, dependencies and domain-specific references.
+2. Agent instructions and contributor guidance.
+3. Machine-readable architecture and conformance registries.
+4. Markdown and JSON decision logs, including explicit amendments/supersession.
+5. Architecture migration plan and relevant domain/ecosystem roadmaps.
+
+Each task must identify exact file scope, dependencies, owner, acceptance criteria and evidence. Check active leases before editing. Do not overwrite another active work scope or bypass the shared branch/PR policy. Validate that human, agent and machine-readable artifacts agree with the exact approved revision.
+
+Adoption does not itself complete migration or authorize source relocation, public API/export changes, production dependency changes, new compatibility claims or provider implementation. Those remain subject to their own contract, migration and approval gates. Maturity, runtime implementation and upstream conformance must remain separate status dimensions.

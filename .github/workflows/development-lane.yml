@@ -1,6 +1,8 @@
 name: Development lane policy
 
 on:
+  push:
+    branches: [dev/architecture-audit-quality]
   pull_request:
     types: [opened, reopened, synchronize, edited]
     branches: [main]
@@ -8,21 +10,130 @@ on:
     - cron: "23 6 * * 1"
   workflow_dispatch:
 
+# Repo setting required for ensure-development-pr:
+# Settings → Actions → General → Workflow permissions:
+#   Read and write permissions + Allow GitHub Actions to create and approve pull requests.
+# Agents still must not merge; humans merge into main.
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 concurrency:
-  group: development-lane-policy-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: development-lane-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  ensure-development-pr:
+    name: Ensure development PR exists
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open shared-lane PR when none is open
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const expectedHead = 'dev/architecture-audit-quality';
+            const head = context.eventName === 'push'
+              ? context.ref.replace(/^refs\/heads\//, '')
+              : expectedHead;
+            const base = 'main';
+
+            if (head !== expectedHead) {
+              core.info('Skipping ensure-PR: head ' + head + ' is not the shared development branch.');
+              return;
+            }
+
+            const { data: openPulls } = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              base,
+              head: `${owner}:${head}`,
+              per_page: 100
+            });
+
+            if (openPulls.length > 1) {
+              core.setFailed(
+                `Expected at most one open PR from ${head} into ${base}; found ${openPulls.length}: ` +
+                openPulls.map(pr => `#${pr.number}`).join(', ')
+              );
+              return;
+            }
+
+            if (openPulls.length === 1) {
+              core.info(`Development PR #${openPulls[0].number} already open; push updates that PR.`);
+              core.summary.addRaw(
+                `Development lane PR #${openPulls[0].number} is open: ${openPulls[0].html_url}`
+              );
+              await core.summary.write();
+              return;
+            }
+
+            try {
+              const { data: pull } = await github.rest.pulls.create({
+                owner,
+                repo,
+                head,
+                base,
+                title: 'CrossJS development lane',
+                body: [
+                  '## Shared development lane',
+                  '',
+                  'Automatically opened when `dev/architecture-audit-quality` has commits and no open PR into `main` exists.',
+                  '',
+                  '- **Agents:** push focused work to the shared branch; do not open feature branches or extra PRs.',
+                  '- **CI / failure queue:** treat red checks as blocking before new P0/P1 milestones.',
+                  '- **Humans:** merge into `main` only after review; Actions must not merge.',
+                  '',
+                  'Policy: `docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md`, `.github/ai-development-policy.json`.'
+                ].join('\n')
+              });
+              core.info(`Created development PR #${pull.number}: ${pull.html_url}`);
+              core.summary.addRaw(`Created development lane PR #${pull.number}: ${pull.html_url}`);
+              await core.summary.write();
+            } catch (error) {
+              const status = error.status || error.response?.status;
+              const message = error.message || String(error);
+              // Residual policy/token issues should not strand the shared branch.
+              if (status === 403) {
+                core.warning(
+                  'Could not create development PR (403). Confirm Actions workflow permissions allow creating pull requests. ' +
+                  message
+                );
+                core.summary.addRaw(
+                  '### Development PR not created (403)\n\n' +
+                  'Enable *Allow GitHub Actions to create and approve pull requests* under ' +
+                  'Settings → Actions → General → Workflow permissions, then re-run this workflow or open the PR manually.'
+                );
+                await core.summary.write();
+                return;
+              }
+              if (status === 422) {
+                // Race: another run opened the PR between list and create.
+                const { data: again } = await github.rest.pulls.list({
+                  owner,
+                  repo,
+                  state: 'open',
+                  base,
+                  head: `${owner}:${head}`,
+                  per_page: 10
+                });
+                if (again.length >= 1) {
+                  core.info(`Development PR already present after create race: #${again[0].number}`);
+                  return;
+                }
+              }
+              throw error;
+            }
+
   enforce-development-lane:
     name: Development lane policy
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Validate the single development lane
-        uses: actions/github-script@v7
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         with:
           script: |
             const expectedHead = 'dev/architecture-audit-quality';
@@ -40,6 +151,15 @@ jobs:
             const violations = [];
             const developmentPulls = openPulls.filter(pr => pr.base.ref === base);
 
+            // Include the triggering PR if the list API briefly lags open/reopen.
+            const current = context.payload.pull_request;
+            if (
+              current.base.ref === base &&
+              !developmentPulls.some(pr => pr.number === current.number)
+            ) {
+              developmentPulls.push(current);
+            }
+
             if (developmentPulls.length > 1) {
               violations.push(
                 `Expected at most one open development PR into ${base}; found ${developmentPulls.length}: ${developmentPulls.map(pr => `#${pr.number} (${pr.head.ref})`).join(', ')}.`
@@ -54,21 +174,18 @@ jobs:
               }
             }
 
-            if (context.eventName === 'pull_request') {
-              const current = context.payload.pull_request;
-              if (current.base.ref !== base) {
-                violations.push(`This policy only permits PRs targeting ${base}.`);
-              }
-              if (current.head.ref !== expectedHead || current.head.repo?.full_name !== `${owner}/${repo}`) {
-                violations.push(
-                  `PR #${current.number} must use ${owner}/${repo}:${expectedHead}; found ${current.head.repo?.full_name || 'unknown'}:${current.head.ref}.`
-                );
-              }
-              if (developmentPulls.length !== 1 || developmentPulls[0].number !== current.number) {
-                violations.push(
-                  `PR #${current.number} is not the sole open development PR into ${base}.`
-                );
-              }
+            if (current.base.ref !== base) {
+              violations.push(`This policy only permits PRs targeting ${base}.`);
+            }
+            if (current.head.ref !== expectedHead || current.head.repo?.full_name !== `${owner}/${repo}`) {
+              violations.push(
+                `PR #${current.number} must use ${owner}/${repo}:${expectedHead}; found ${current.head.repo?.full_name || 'unknown'}:${current.head.ref}.`
+              );
+            }
+            if (developmentPulls.length !== 1 || developmentPulls[0].number !== current.number) {
+              violations.push(
+                `PR #${current.number} is not the sole open development PR into ${base}.`
+              );
             }
 
             if (violations.length) {

@@ -1,12 +1,10 @@
 /**
  * @module fetch-http
- * HTTP resolution: host-native Fetch first, vendored Undici second.
+ * HTTP resolution: host-native Fetch only; unavailable when the host lacks Fetch.
  */
 import { resolveFetch, createFetchAdapter, getFetch } from "./fetch.js";
 import { installHeaders, createHeaders } from "./headers.js";
-import { getExternalUndiciFetch } from "./http-adapters.js";
 import { cached } from "./resolver-cache.js";
-import { isNode } from "./node-adapters.js";
 
 export function httpSupport(target = globalThis) {
   return {
@@ -15,7 +13,7 @@ export function httpSupport(target = globalThis) {
     Response: typeof target.Response === "function",
     Headers: typeof target.Headers === "function",
     WebSocket: typeof target.WebSocket === "function",
-    externalUndiciFallback: isNode()
+    externalUndiciFallback: false
   };
 }
 export async function resolveHttpFetch(target = globalThis) {
@@ -27,13 +25,8 @@ export async function resolveHttpFetch(target = globalThis) {
         Headers: target.Headers, FormData: target.FormData, WebSocket: target.WebSocket
       };
     }
-    if (isNode()) {
-      try { return await getExternalUndiciFetch(); }
-      catch { /* Optional peer dependency is deliberately not bundled. */ }
-    }
     throw new Error(
-      "No Fetch implementation available. Use a runtime with native Fetch " +
-      "or install 'undici' as an optional dependency in Node."
+      "No Fetch implementation available. CrossJS requires a host-native Fetch provider."
     );
   });
 }

@@ -187,16 +187,7 @@
     "failOnUnclassified": false,
     "failOnVendorReview": false
   },
-  "computedLoaderMappings": [
-    {
-      "from": "src/web/http-adapters.js",
-      "expression": "undiciSpecifier",
-      "to": "vendor/node_modules/undici/index.js",
-      "kind": "computed-dynamic-import",
-      "evidence": "manual-source-inspection",
-      "reason": "The module defines undiciSpecifier as ../../vendor/node_modules/undici/index.js and passes it to import()."
-    }
-  ],
+  "computedLoaderMappings": [],
   "packageImportOverrides": [
     {
       "fromPrefix": "src/util/io/gltf/upstream/",
@@ -209,16 +200,39 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "52a627722ec2bf617a1307400ccd2405e1c0c386",
-    "sourceTreeSha": "ca9a63c3aa7f3512cd6e32b620674ba7b332c26c",
+    "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
+    "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
     "counts": {
-      "trackedSrcFiles": 1088,
-      "runtimeModules": 904,
-      "jsTsModules": 857,
+      "trackedSrcFiles": 1225,
+      "runtimeModules": 993,
+      "jsTsModules": 946,
       "nativeModules": 47,
-      "supportingArtifacts": 184
+      "supportingArtifacts": 232
     },
-    "classificationStatus": "coverage-complete-ownership-unresolved",
-    "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted."
+    "classificationStatus": "complete-module-level-provisional-ownership",
+    "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
+    "ownershipReconciliation": {
+      "inventory": "conformance/module-ownership-inventory.json",
+      "runtimeModules": 993,
+      "ownerAssigned": 993,
+      "unresolved": 0,
+      "supportingArtifacts": 232,
+      "topDownBottomUpConflicts": 8,
+      "reconciledConflicts": 8,
+      "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
+    },
+    "deepEvidenceReconciliation": {
+      "fields": [
+        "consumers",
+        "publicExposure",
+        "hostPlatform",
+        "vendorProvenanceLicense",
+        "generatedSourceOutputRelationship"
+      ],
+      "fullyReconciled": 740,
+      "remaining": 253,
+      "status": "in-progress",
+      "note": "All 993 runtime modules have provisional owner decisions, but only 740 have all five deeper evidence fields reconciled. The current reviewed families include RealDOM, BigEasy, protobuf.js, I/O/glTF, ECMAScript, OGC 3D Tiles, Web CJS bridges/helpers, package/Earth entrypoints, all 42 browser-conditional Node API facade pairs (84 CJS/ESM modules), all 47 native Canvas/WebRTC source modules, and reviewed Node native passthrough/compatibility/generated-source families. This is not a conformance or dependency-edge completion claim."
+    }
   }
 }

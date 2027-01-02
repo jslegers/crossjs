@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:00.000Z",
+  "updated_at": "2027-01-02T00:58:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -326,7 +326,8 @@
       "output_paths": [
         "docs/AI-DEVELOPMENT.md",
         "docs/CHATGPT-CORE-ARCHITECTURE.md",
-        "docs/CHATGPT-QUALITY-FRAMEWORK.md"
+        "docs/CHATGPT-QUALITY-FRAMEWORK.md",
+        "docs/AGENT-OPERATING-LOOP.md"
       ],
       "generator": null,
       "validation": [
@@ -414,7 +415,8 @@
         "docs/ROADMAP-WORKFLOW.md",
         "docs/STRATEGY-EXECUTION-PROTOCOL.md",
         "docs/UTIL-DATA-MATH-GEOMETRY-ROADMAP.md",
-        "docs/UTIL-EXPANSION-ROADMAP.md"
+        "docs/UTIL-EXPANSION-ROADMAP.md",
+        "docs/EARTH-ROADMAP.md"
       ],
       "generator": null,
       "validation": [
@@ -439,7 +441,8 @@
       "output_paths": [
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
         "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
-        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md"
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/OWNERSHIP-AND-ROLES.md"
       ],
       "generator": null,
       "validation": [
@@ -458,7 +461,8 @@
         "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
       ],
       "output_paths": [
-        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md"
+        "docs/GIS-001-GEOMETRY-CRS-AUDIT.md",
+        "docs/EARTH-PORT-ARCHITECTURE.md"
       ],
       "generator": null,
       "validation": [
@@ -749,6 +753,116 @@
         "node scripts/docs/documentation-inventory.cjs --check"
       ],
       "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes."
+    },
+    {
+      "id": "DOC-REL-STATUS-001",
+      "title": "Roadmap-derived release version and maturity metadata",
+      "authority": "machine_registry",
+      "source_paths": [
+        "conformance/release-policy.json",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "README.md"
+      ],
+      "output_paths": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "generator": "scripts/update-release-status.cjs",
+      "validation": [
+        "npm run release:status:check",
+        "node --test test/scripts/update-release-status.test.cjs"
+      ],
+      "status": "machine_source_manual_markdown_sync",
+      "update_trigger": "Regenerate release metadata whenever the roadmap work registry, release policy, package version, or release-status README block changes."
+    },
+    {
+      "id": "DOC-EARTH-CONTRACTS-001",
+      "title": "Earth component architecture and TypeScript contract drafts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/earth/component-architecture.json",
+        "conformance/earth/contracts.mts",
+        "conformance/earth/core-geodesy-contracts.d.ts",
+        "conformance/earth/core-geodesy-decisions.json",
+        "conformance/earth/discretization-contracts.d.ts",
+        "conformance/earth/discretization-decisions.json",
+        "conformance/earth/ecosystem-adapter-profiles.json",
+        "conformance/earth/ecosystem-adapter-profiles.mts",
+        "conformance/earth/ecosystem-compatibility-decisions.json",
+        "conformance/earth/geometry-contracts.d.ts",
+        "conformance/earth/geometry-decisions.json",
+        "conformance/earth/scene-terrain-decisions.json",
+        "scripts/test-earth-typescript-contracts.cjs",
+        "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+        "conformance/earth/ecosystem-interoperability-contracts.mts",
+        "conformance/earth/scene-terrain-contracts.d.ts",
+        "conformance/earth/scene-terrain-contracts.mts",
+        "conformance/earth/ecosystem-adapter-profiles.d.ts",
+        "conformance/earth/tessellation-contracts.d.ts",
+        "conformance/earth/spatial-contracts.d.ts",
+        "test/earth/earth-scene-terrain-contracts.test.cjs",
+        "test/earth/earth-adapter-profiles.test.cjs",
+        "src/earth/adapters/ogc-3d-tiles.cjs",
+        "test/earth/ogc-3d-tiles-adapter.test.cjs",
+        "conformance/earth/scene-tile-transform-contracts.d.ts",
+        "conformance/earth/scene-tile-transform-contracts.mts",
+        "conformance/earth/implicit-tiling-contracts.d.ts",
+        "conformance/earth/implicit-tiling-contracts.mts",
+        "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+        "test/earth/ogc-3d-tiles-implicit.test.cjs"
+      ],
+      "output_paths": [
+        "docs/EARTH-*-CONTRACTS.md",
+        "docs/EARTH-ECOSYSTEM-*.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Documentation inventory coverage",
+        "node scripts/test-earth-typescript-contracts.cjs",
+        "JSON parse validation for conformance/earth/*.json",
+        "Strict TypeScript declaration and usage check for Earth discretization contracts",
+        "node scripts/test-earth-ecosystem-contracts.cjs",
+        "node scripts/test-earth-scene-terrain-contracts.cjs",
+        "node scripts/test-earth-adapter-profiles.cjs"
+      ],
+      "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
+    },
+    {
+      "id": "DOC-MID-001",
+      "title": "Middle-layer contract reconciliation",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "output_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against current source and tests",
+        "Contract design procedure and architecture review"
+      ],
+      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change."
+    },
+    {
+      "id": "DOC-FOUNDATION-ARCH-001",
+      "title": "Unified multi-domain foundational architecture proposal",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "output_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against normative core architecture",
+        "Architecture evolution protocol and maintainer review"
+      ],
+      "update_trigger": "Review when the proposed multi-domain architecture or its relationship to the normative core architecture changes."
     }
   ],
   "known_gaps": [],

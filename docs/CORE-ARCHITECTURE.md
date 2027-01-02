@@ -271,6 +271,7 @@ This document is the core logical architecture. Domain documents remain authorit
 - [Compute and interoperability architecture](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md) governs data, memory, compute and provider semantics.
 - [Geospatial compatibility architecture](GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md) governs geospatial semantics.
 - `conformance/core-architecture.json` is the machine-readable architecture registry. Update it with approved architectural changes.
+- [CrossJS foundational architecture](CROSSJS-FOUNDATIONAL-ARCHITECTURE.md) is the detailed unified multi-domain architecture proposal. It elaborates how scientific computing/RAPIDS-inspired capabilities, EARTH/geospatial capabilities and future domains share the six-layer platform. Until its formal adoption is recorded through the architecture evolution process, this proposal does not supersede this normative document or authorize implementation, source relocation, public exports or dependency changes.
 
 
 ## Physics as a first-class domain

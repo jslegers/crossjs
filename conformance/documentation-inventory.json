@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 223,
-  "owned_count": 208,
+  "candidate_count": 247,
+  "owned_count": 232,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -126,7 +126,8 @@
       "path": "README.md",
       "owners": [
         "DOC-README-001",
-        "DOC-PROJECT-GUIDES-001"
+        "DOC-PROJECT-GUIDES-001",
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },
@@ -308,6 +309,76 @@
         "DOC-RESEARCH-INDEX-001",
         "DOC-GOV-001",
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/component-architecture.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/core-geodesy-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/discretization-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/ecosystem-adapter-profiles.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/ecosystem-compatibility-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/geometry-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/scene-terrain-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/spatial-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/earth/tessellation-decisions.json",
+      "owners": [
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
@@ -546,6 +617,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/release-policy.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-REL-STATUS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/representation-evaluations.json",
       "owners": [
         "DOC-STANDARDS-001"
@@ -606,6 +685,13 @@
       "path": "conformance/web-platform-inventory.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/AGENT-OPERATING-LOOP.md",
+      "owners": [
+        "DOC-AI-GUIDANCE-001"
       ],
       "disposition": "owned"
     },
@@ -738,9 +824,23 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+      "owners": [
+        "DOC-MID-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/CORE-ARCHITECTURE.md",
       "owners": [
         "DOC-ARCH-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+      "owners": [
+        "DOC-FOUNDATION-ARCH-001"
       ],
       "disposition": "owned"
     },
@@ -839,6 +939,76 @@
       "path": "docs/DOCUMENTATION-INVENTORY.md",
       "owners": [
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-GEOMETRY-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-PORT-ARCHITECTURE.md",
+      "owners": [
+        "DOC-GIS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-ROADMAP.md",
+      "owners": [
+        "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-SPATIAL-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/EARTH-TESSELLATION-CONTRACTS.md",
+      "owners": [
+        "DOC-EARTH-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
@@ -1016,6 +1186,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/OWNERSHIP-AND-ROLES.md",
+      "owners": [
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/PACKAGE-RUNTIME-CONTRACTS.md",
       "owners": [
         "DOC-REFERENCE-001"
@@ -1092,7 +1269,8 @@
         "DOC-ROADMAP-GUIDANCE-001",
         "DOC-REPOSITORY-GOV-001",
         "DOC-PHYS-001",
-        "DOC-MIGRATION-STATUS-001"
+        "DOC-MIGRATION-STATUS-001",
+        "DOC-REL-STATUS-001"
       ],
       "disposition": "owned"
     },

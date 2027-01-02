@@ -36,31 +36,61 @@ All entries currently stop at stage 1. No adapter compatibility is claimed.
 
 “Candidate” means public documentation indicates relevant functionality; it does not assert equivalent semantics or complete API coverage.
 
-
 ## First shared standards profile: OGC 3D Tiles 1.1
 
-The first cross-ecosystem mapping is the open OGC 3D Tiles 1.1 standard (22-025r4). It is a useful shared profile because it covers hierarchical 3D content and point clouds and is documented across CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. The standard defines content delivery and tile hierarchy, not a mandatory visualization algorithm; Earth therefore maps the data contract without inheriting a vendor's renderer or refinement implementation. <Link url="https://www.ogc.org/standards/3DTiles/" title="OGC 3D Tiles standard"/>.
+The first cross-ecosystem mapping is the open OGC 3D Tiles 1.1 standard (22-025r4). It covers hierarchical 3D content and point clouds and is documented across CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. The standard defines content delivery and tile hierarchy, not a mandatory visualization algorithm; Earth therefore maps the data contract without inheriting a vendor renderer or internal tile-selection implementation. [OGC 3D Tiles standard](https://www.ogc.org/standards/3DTiles/).
+
+The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`, `EarthSceneTileContentDescriptor`, `EarthSceneTilePayload` and `EarthSceneTileSource` in `conformance/earth/scene-terrain-contracts.d.ts`. Spatial bounds use the discriminated `EarthSpatialVolume` union. The typed fixture exercises root discovery, child traversal and per-content retrieval. This remains a neutral contract draft; the separate pure-JavaScript OGC adapter helpers are implementation work, not a cross-ecosystem conformance pass.
 
 Initial mappings:
 
 - Tile hierarchy and lazy child loading → `EarthSceneTileDescriptor` and `EarthSceneTileSource.getChildren`.
+- Implicit quadtree/octree roots → `EarthImplicitTilingDescriptor` and `EarthImplicitTileSource`; `EarthSubtreeDescriptor` preserves tile/content/child-subtree availability and metadata references. `getChildren` only returns available descendants, including across subtree boundaries.
 - Non-negative geometric error in metres → `geometricError` plus explicit `geometricErrorUnit: 'metre'`. Screen-space error remains a view-dependent selection concern.
 - `ADD` / `REPLACE` refinement → neutral `add` / `replace`, preserving inherited refinement when omitted.
 - Region / oriented box / sphere → CRS-bound `EarthSpatialVolume` variants. Region coordinates require explicit WGS 84, radian and vertical-unit conversion; never treat them as degree-valued coordinates.
-- Per-content bounding volumes → `EarthSceneTilePayload.bounds`, separate from the tile-wide enclosing volume.
-- Multiple content resources → separate opaque payloads with preserved media types.
+- Per-content bounding volumes → `EarthSceneTileContentDescriptor.bounds`, separate from the tile-wide enclosing volume.
+- Multiple content resources → separate URI-bearing descriptors and independently retrieved opaque payloads; media type is taken from the response when available, otherwise from declared content metadata.
 
-The OGC specification defines geometric error in metres, both additive and replacement refinement, and region, box and sphere bounding volumes. It also defines implicit quadtree/octree tiling and subtree availability. <Link url="https://docs.ogc.org/cs/22-025r4/22-025r4.html" title="3D Tiles 1.1 specification"/>.
+The OGC specification defines geometric error in metres, additive and replacement refinement, and region, box and sphere bounding volumes. It also defines implicit quadtree/octree tiling and subtree availability. [3D Tiles 1.1 specification](https://docs.ogc.org/cs/22-025r4/22-025r4.html).
 
-**Known contract gaps before a conformant adapter can be claimed:**
+**Planned cross-ecosystem observations (not yet executed):**
 
-1. Tile-local and parent-to-child 4×4 transforms.
-2. Viewer request volumes.
-3. Explicit implicit-tiling subdivision and subtree/content availability.
-4. 3D Tiles metadata classes, property tables and feature identifiers.
-5. A renderer-neutral view-dependent screen-space-error policy.
+- Tile hierarchy and lazy child discovery.
+- Geometric-error units and separation from screen-space error.
+- ADD / REPLACE refinement and inherited child values.
+- Region, box and sphere conversion, including CRS, axis order and units.
+- Multiple content resources and content-specific bounds.
+- Tile transform composition and viewer request volumes.
+- Implicit tiling, subtree boundaries and availability.
+- Metadata classes, property tables and feature identity.
+- View-dependent refinement inputs and outcomes.
 
-These gaps are recorded as `3DTILES-GAP-001` through `3DTILES-GAP-005` in the machine-readable profile. They are intentionally not hidden behind lossy conversions. The initial mapping is documentation evidence only; black-box observations, version-pinned fixtures and conformance tests are still required for each ecosystem.
+The machine-readable profile assigns these cases `3DTILES-TEST-001` through `3DTILES-TEST-010`; each remains `planned` until evidence is collected. Run the same applicable cases against all four ecosystems and keep unsupported behaviours explicit.
+
+### First executable adapter slice
+
+A small pure-JavaScript node normalizer now lives at `src/earth/adapters/ogc-3d-tiles.cjs`. It maps root/child identity, non-negative metre-valued geometric error, ADD/REPLACE refinement inheritance and multiple URI-addressed contents into the neutral scene-tile descriptors. Bounding-volume conversion is an explicit injected function; the adapter does not guess CRS, axis order or units.
+
+The focused adapter tests now cover root/child normalization, inherited refinement, multiple contents, cancellable payload retrieval, response metadata, fixture-based region conversion, delegated sphere/box conversion, world-transform propagation, viewer request-volume mapping/evaluation, metadata entities and feature identity. Implicit subtree JSON and binary parsing now resolves external buffers relative to the subtree resource, validates buffer views and availability, and feeds an availability-aware source for tile discovery, child traversal and content retrieval. These are implementation slices with focused fixtures; no cross-ecosystem compatibility claim is made until the tests execute and independent ecosystem observations are recorded.
+
+The expanded implementation is split by responsibility: `src/earth/adapters/ogc-3d-tiles-subtree.cjs` parses subtree JSON/binary containers; `ogc-3d-tiles-implicit-source.cjs` integrates availability into traversal; and `ogc-3d-tiles-metadata.cjs` normalizes stable content-local feature identities. Focused fixtures live in `test/earth/ogc-3d-tiles-subtree.test.cjs`, `ogc-3d-tiles-implicit-source.test.cjs` and `ogc-3d-tiles-metadata.test.cjs`.
+
+### Content retrieval boundary and spatial-volume fixtures
+
+The adapter now exposes `getContent(tileId, contentId, { signal })`. It resolves relative content URIs against an optional tileset base URL (or a caller-supplied resolver), delegates network access to an injected fetch implementation, forwards cancellation, and returns an opaque `ArrayBuffer` payload with normalized media type, optional content bounds and ETag. HTTP, fetch, body-read, cancellation and missing-media-type failures have distinct error codes. Unknown tile/content identities return `undefined`.
+
+Fixture tests now cover relative URI resolution, content bytes and metadata, response-derived media types, cancellation forwarding, unknown content and failed HTTP responses. The first volume mapper converts OGC region tuples from radians/metres into a supplied three-axis geographic CRS, preserving axis order and anti-meridian wrapping. Sphere and box conversion remains delegated to an explicit Cartesian mapper because their coordinate frame depends on tile transforms and the declared Cartesian CRS. Fixtures cover axis-order conversion, wrapped longitude intervals, and sphere/box mapper delegation. These tests are present in the suite but have not yet been observed passing in CI.
+
+**Remaining gaps before a conformant adapter can be claimed:**
+
+1. Apply composed world transforms to tile/content/viewer volumes and renderer-facing coordinates; matrix-chain propagation is implemented.
+2. Integrate viewer request-volume evaluation into a camera-aware request scheduler; the neutral volume and predicate boundary are implemented.
+3. Decode binary property-table values and subtree tile/content metadata, beyond preserving their table references.
+4. Extract feature-ID sets and per-feature metadata from supported content formats; stable content-local feature identity contracts are in place.
+5. Define and test a renderer-neutral view-dependent screen-space-error policy.
+
+These gaps are recorded as `3DTILES-GAP-001` through `3DTILES-GAP-005` in the machine-readable profile. They are intentionally not hidden behind lossy conversions. This mapping is documentation evidence only; black-box observations, version-pinned fixtures and conformance tests are still required for each ecosystem.
 
 ## Ecosystem profiles
 

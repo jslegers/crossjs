@@ -8,11 +8,11 @@ This document distinguishes implemented and documented behavior from architectur
 
 ## 1. Project identity and operating constraints
 
-CrossJS is a JavaScript compatibility and utility library organized around ECMAScript, Node.js, Web-platform and cross-platform utility capabilities. The package describes itself as experimental release candidate `1.0.0-rc.21`; compatibility APIs may implement tested subsets rather than complete standards.
+CrossJS is a JavaScript compatibility and utility library organized around ECMAScript, Node.js, Web-platform and cross-platform utility capabilities. The package currently reports version `0.1.0-0.dev.0` and maturity `experimental`, derived from the roadmap release policy. Compatibility APIs may implement tested subsets rather than complete standards.
 
 - Production branch: `main`
 - Shared development branch: `dev/architecture-audit-quality`
-- PR #196 has been merged to main. The shared development branch was fast-forwarded to main before migration work; PR #197 is the sole open draft development PR.
+- PR #203 is the current sole open development PR from the shared branch into `main` (checked 2027-01-02). Earlier development PRs have been merged; consult the machine-readable roadmap registry for the current PR number rather than relying on this snapshot.
 - Repository workflow: one shared development branch and one open development PR; no parallel feature branches or competing PRs.
 - Runtime baseline declared by package metadata: Node.js >=18.
 
@@ -113,7 +113,7 @@ No test command was executed as part of this initial remote file inspection. The
 
 ## 7. Documentation consistency status
 
-The earlier PR #193 reference in the audit strategy was corrected. The current strategy identifies PR #196 and the shared branch dev/architecture-audit-quality as the sole active development lane. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
+The earlier PR #193 reference in the audit strategy was corrected. The current strategy uses the shared branch `dev/architecture-audit-quality` and PR #203 as the sole active development lane at the time of this update. The machine-readable roadmap registry is authoritative for the live PR number. This knowledge base is a living record and must be refreshed when branch state or evidence changes.
 
 ## 8. Evidence index
 

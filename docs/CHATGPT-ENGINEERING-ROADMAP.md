@@ -132,7 +132,7 @@ Acceptance:
 
 ## Operating constraints
 
-- Keep all work on the existing shared development branch and PR #196.
+- Keep all work on the existing shared development branch. The current integration PR number is recorded in `docs/ROADMAP-WORK-REGISTRY.json`; do not hard-code or create a parallel PR.
 - Do not create a feature branch or another PR.
 - Do not merge or mark the PR ready merely because documentation milestones are complete.
 - Run tests where an execution environment is available; otherwise report NOT RUN.
@@ -171,27 +171,7 @@ Acceptance:
 
 ## Explicit multi-session TODO backlog
 
-The machine-readable registry at `docs/ROADMAP-WORK-REGISTRY.json` is the canonical task list and claim state. Each item below has a stable ID, scope, dependencies and acceptance criteria in that registry. Agents must claim an item there before implementation.
-
-| TODO ID | Priority | Work item | Dependencies |
-|---|---|---|---|
-| TS-022 | P1 | Complete declaration-to-runtime signature, overload, callback and return-value audit | TS-021 |
-| TS-023 | P1 | Define and apply the `unknown` / generics / structural types / bounded `any` policy | TS-022 |
-| TS-024 | P1 | Resolve CommonJS and ESM root declaration differences | TS-022 |
-| TS-025 | P1 | Audit Series arithmetic generic result types and BigInt semantics | TS-022 |
-| QA-001 | P1 | Build impact-aware test planning and conservative CI job selection | — |
-| DATA-001 | P1 | Audit dtype taxonomy, promotion, casting, precision and overflow | — |
-| DATA-002 | P1 | Audit shape, strides, views, broadcasting and indexing | — |
-| DATA-003 | P1 | Audit ownership, readonly, memory domains, transfer and lifetime | — |
-| DATA-004 | P1 | Audit null, missing, NaN and nullable semantics across operations | — |
-| DATA-005 | P2 | Audit temporal precision, timezone and high-precision timestamp requirements | — |
-| GRAPH-001 | P1 | Generate the complete static/dynamic dependency graph | — |
-| GIS-001 | P2 | Inventory geometry and CRS contracts against GIS requirements | — |
-| DF-001 | P2 | Inventory DataFrame, Series and index semantics against pandas/Polars concepts | DATA-004 |
-| SCI-001 | P2 | Inventory scientific-computing foundations against NumPy/SciPy concepts | DATA-001, DATA-002 |
-| ML-001 | P2 | Audit tensor and compute execution contracts | DATA-001, DATA-002, DATA-003 |
-
-This is a research and contract-audit backlog, not a declaration of ecosystem parity or a commitment to implement every upstream feature.
+The machine-readable registry at [ROADMAP-WORK-REGISTRY.json](ROADMAP-WORK-REGISTRY.json) is the sole current source of task status, ownership, dependencies and claim state. The earlier static TODO table has been retired because its statuses became stale as milestones completed and new architecture, provider and ecosystem work was added. Consult the registry for the live milestone list; do not infer availability from this historical roadmap narrative.
 
 ## TypeScript compatibility rule
 

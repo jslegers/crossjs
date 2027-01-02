@@ -1,6 +1,6 @@
 {
   "name": "crossjs",
-  "version": "1.0.0-rc.21",
+  "version": "0.1.0-0.dev.0",
   "description": "CrossJS: four-component JavaScript compatibility library (ES, Node, Web) with cross-platform utilities.",
   "license": "MIT",
   "main": "./index.cjs",
@@ -18,7 +18,6 @@
     "runtime.cjs",
     "runtime.mjs",
     "src/",
-    "vendor/",
     "binaries/",
     "!src/web/docs/releases/",
     "!src/web/docs/CHANGELOG-upstream.md",
@@ -101,7 +100,7 @@
     "test:runtimes": "npm run build:urlpattern-polyfill && npm run build:gltf && node scripts/runtimes/run-matrix.mjs",
     "test:quality:local": "npm run test:web && npm run test:coverage-unit && npm run test:runtimes",
     "generate": "node scripts/build-util-vendor.cjs && node scripts/build-canvas.cjs && node scripts/build-node-components.cjs && node scripts/generate-feature-registry.cjs && node scripts/build-gltf.mjs && node scripts/generate-util-export-map.cjs && node scripts/generate-esm.cjs && node scripts/build-protobufjs.mjs",
-    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check && node conformance/generate-ecmascript-inventory.cjs --check && node conformance/generate-web-platform-inventory.cjs --check",
+    "test:generated": "node scripts/build-gltf.mjs && npm run build:protobufjs && node scripts/build-util-vendor.cjs --check && node scripts/build-canvas.cjs --check && node scripts/build-node-components.cjs --check && node scripts/generate-feature-registry.cjs --check && node scripts/generate-util-export-map.cjs --check && node scripts/generate-esm.cjs --check && node --test test/scripts/verify-generated-docs.test.cjs test/scripts/update-release-status.test.cjs && npm run docs:verify && node scripts/build-protobufjs.mjs --check && node scripts/build-gltf.mjs --check && node conformance/generate-ecmascript-inventory.cjs --check && node conformance/generate-web-platform-inventory.cjs --check && node --test test/scripts/parse-npm-pack-output.test.cjs",
     "bench": "node bench/suite.mjs",
     "prepare": "npm run setup:hooks",
     "test:web:browser:edge": "node browser-tests/web/smoke.mjs edge",
@@ -119,7 +118,7 @@
     "examples:node": "node src/node/examples/02-node-apis.mjs",
     "examples:bigeasy": "node src/util/examples/bigeasy.mjs && node src/util/examples/bigeasy-queue.mjs && node src/util/examples/bigeasy-errors.mjs && node src/util/examples/bigeasy-list.mjs",
     "test:crypto": "npm run build:gltf && node --test test/node-crypto.test.mjs",
-    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links",
+    "docs:verify": "npm run docs && npm run docs:web && node scripts/verify-generated-docs.cjs && npm run docs:links && npm run release:status:check",
     "build:urlpattern-polyfill": "node scripts/build-urlpattern-polyfill.mjs",
     "build:protobufjs": "node scripts/build-protobufjs.mjs",
     "build:gltf": "node scripts/build-gltf.mjs",
@@ -134,9 +133,11 @@
     "test:api:browser:webkit": "node browser-tests/api-export-parity.mjs webkit",
     "audit:integrity": "node scripts/audit-audit-integrity.cjs",
     "test:external-runtime": "node --test test/util/ml-transformersjs-runtime.test.mjs test/util/arrow-apache-arrow-runtime.test.mjs test/util/tensor-interoperability-conformance.test.mjs",
-    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs",
+    "test:types": "node --test test/scripts/typescript-contracts.test.cjs && node scripts/test-typescript-contracts.cjs && node scripts/test-earth-typescript-contracts.cjs && node --test test/earth/earth-ecosystem-contracts.test.cjs && node scripts/test-earth-ecosystem-contracts.cjs && node --test test/earth/earth-scene-terrain-contracts.test.cjs && node scripts/test-earth-scene-terrain-contracts.cjs && node --test test/earth/earth-adapter-profiles.test.cjs && node scripts/test-earth-adapter-profiles.cjs && node --test test/earth/ogc-3d-tiles-adapter.test.cjs && node --test test/earth/ogc-3d-tiles-implicit.test.cjs && node --test test/earth/ogc-3d-tiles-subtree.test.cjs test/earth/ogc-3d-tiles-implicit-source.test.cjs test/earth/ogc-3d-tiles-metadata.test.cjs",
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
-    "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs"
+    "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
+    "release:status": "node scripts/update-release-status.cjs",
+    "release:status:check": "node scripts/update-release-status.cjs --check"
   },
   "engines": {
     "node": ">=18"
@@ -1308,16 +1309,101 @@
     "node-addon-api": "7.1.1",
     "playwright": "1.63.0"
   },
-  "peerDependencies": {
-    "gpu.js": "^2.24.1",
-    "indexeddb": "0.0.1"
-  },
-  "peerDependenciesMeta": {
-    "gpu.js": {
-      "optional": true
-    },
-    "indexeddb": {
-      "optional": true
+  "crossjs": {
+    "release": {
+      "version": "0.1.0-0.dev.0",
+      "status": "experimental",
+      "roadmap": "docs/ROADMAP-WORK-REGISTRY.json",
+      "policy": "conformance/release-policy.json",
+      "blockingWorkItems": [
+        "ARCH-MIG-002",
+        "ARCH-MIG-003",
+        "ARCH-MIG-004",
+        "ARCH-MIG-005",
+        "ARCH-MIG-006",
+        "ARCH-MIG-007",
+        "ARCH-MIG-008",
+        "ARCH-MIG-009",
+        "ARCH-MIG-010",
+        "ARCH-MIG-012",
+        "ARCH-MIG-013",
+        "ARCH-MIG-014",
+        "ARCH-MIG-015",
+        "EARTH-001",
+        "EARTH-002",
+        "EARTH-DISC-001",
+        "EARTH-ECO-001",
+        "EARTH-SCENE-001",
+        "ENG-CI-001",
+        "ENG-DOC-001",
+        "GPU-MEM-001",
+        "MID-001",
+        "PHYS-001",
+        "PV-BINARY-001",
+        "PV-CRYPTO-001",
+        "PV-PKI-001",
+        "TS-022",
+        "TS-023",
+        "TS-024",
+        "TS-025"
+      ],
+      "counts": {
+        "total": 65,
+        "done": 28,
+        "incomplete": 37,
+        "byStatus": {
+          "available": 29,
+          "claimed": 8,
+          "blocked": 0,
+          "done": 28
+        }
+      },
+      "incompleteByPriority": {
+        "P0": [],
+        "P1": [
+          "ARCH-MIG-002",
+          "ARCH-MIG-003",
+          "ARCH-MIG-004",
+          "ARCH-MIG-005",
+          "ARCH-MIG-006",
+          "ARCH-MIG-007",
+          "ARCH-MIG-008",
+          "ARCH-MIG-009",
+          "ARCH-MIG-010",
+          "ARCH-MIG-012",
+          "ARCH-MIG-013",
+          "ARCH-MIG-014",
+          "ARCH-MIG-015",
+          "EARTH-001",
+          "EARTH-002",
+          "EARTH-DISC-001",
+          "EARTH-ECO-001",
+          "EARTH-SCENE-001",
+          "ENG-CI-001",
+          "ENG-DOC-001",
+          "GPU-MEM-001",
+          "MID-001",
+          "PHYS-001",
+          "PV-BINARY-001",
+          "PV-CRYPTO-001",
+          "PV-PKI-001",
+          "TS-022",
+          "TS-023",
+          "TS-024",
+          "TS-025"
+        ],
+        "P2": [
+          "ARCH-MIG-011",
+          "GPU-ALG-001",
+          "PV-FONT-001",
+          "PV-HARDWARE-001",
+          "PV-PDF-001"
+        ],
+        "P3": [
+          "HYPARAM-RESEARCH-001",
+          "PV-CV-001"
+        ]
+      }
     }
   }
 }
