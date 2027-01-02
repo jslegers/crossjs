@@ -1086,6 +1086,36 @@
         "CI Vendor and native-provider provenance job"
       ],
       "update_trigger": "Regenerate whenever package contents, lifecycle behavior, dependency closure, vendor/native-provider manifests, binary integrity metadata or package export smoke tests change."
+    },
+    {
+      "id": "DOC-FOUNDATION-CONTRACTS-001",
+      "title": "Foundation value, dtype and storage ownership contracts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "conformance/core-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "src/foundation/**",
+        "src/util/primitives/index.cjs",
+        "src/util/primitives/index.mjs",
+        "src/util/dtype.cjs",
+        "src/util/dtype.mjs",
+        "src/util/storage.cjs",
+        "src/util/storage.mjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs"
+      ],
+      "output_paths": [
+        "docs/FOUNDATION-CONTRACTS.md"
+      ],
+      "validation": [
+        "node scripts/generate-esm.cjs --check",
+        "npm run test:util",
+        "npm run test:api",
+        "Architecture layer audit"
+      ],
+      "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change."
     }
   ],
   "known_gaps": [
