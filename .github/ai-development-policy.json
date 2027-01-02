@@ -71,7 +71,7 @@
     "productionBranch": "main",
     "sharedDevelopmentBranch": "dev/architecture-audit-quality",
     "maximumOpenDevelopmentPullRequests": 1,
-    "developmentPullRequestNumber": null,
+    "developmentPullRequestNumber": 208,
     "developmentPullRequestDiscovery": "At most one open PR in the repository: dev/architecture-audit-quality into main. No PRs from other heads or into other bases.",
     "prohibitFeatureBranches": true,
     "prohibitParallelDevelopmentPullRequests": true,
