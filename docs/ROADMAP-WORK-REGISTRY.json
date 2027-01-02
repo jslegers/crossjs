@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:45:37.984Z",
+  "updated_at": "2027-01-02T10:05:36.317Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2081,7 +2081,7 @@
       "id": "ARCH-MIG-008",
       "title": "Establish L2 foundation contracts",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004",
         "ARCH-MIG-005",
@@ -2099,7 +2099,22 @@
         "Storage location distinct from execution target.",
         "Logical dtype distinct from physical storage.",
         "Ownership, mutability, lifetime, copying and transfer tested."
-      ]
+      ],
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-008-foundation-audit-20270102-1002Z",
+        "claimed_at": "2027-01-02T10:05:36.317Z",
+        "heartbeat_at": "2027-01-02T10:05:36.317Z",
+        "expires_at": "2027-01-02T11:35:36.317Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234,
+        "takeover": false
+      },
+      "updated_at": "2027-01-02T10:05:36.317Z",
+      "progress": {
+        "summary": " \n\n2027-01-02T10:02Z: Claimed as the first executable disjoint migration layer while ARCH-MIG-006 and ARCH-MIG-015 remain under unexpired leases. ARCH-MIG-006 is dependency-ready but skipped because its active owner has an unexpired lease through 10:15Z; ARCH-MIG-015 is likewise actively leased through 10:11Z. ARCH-MIG-008 depends only on completed ARCH-MIG-004, ARCH-MIG-005 and ARCH-MIG-007 and its foundation source/test/type/docs scope is disjoint. Begin with a read-only source ownership audit; preserve public compatibility facades and existing layer contracts."
+      }
     },
     {
       "id": "ARCH-MIG-009",
