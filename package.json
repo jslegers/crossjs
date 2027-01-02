@@ -1334,7 +1334,6 @@
         "EARTH-DISC-001",
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
-        "ECMA-TEST262-001",
         "ENG-CI-001",
         "GOV-001",
         "GPU-MEM-001",
@@ -1349,13 +1348,13 @@
       ],
       "counts": {
         "total": 72,
-        "done": 36,
-        "incomplete": 36,
+        "done": 37,
+        "incomplete": 35,
         "byStatus": {
-          "available": 30,
-          "claimed": 3,
+          "available": 28,
+          "claimed": 4,
           "blocked": 3,
-          "done": 36
+          "done": 37
         }
       },
       "incompleteByPriority": {
@@ -1378,7 +1377,6 @@
           "EARTH-DISC-001",
           "EARTH-ECO-001",
           "EARTH-SCENE-001",
-          "ECMA-TEST262-001",
           "ENG-CI-001",
           "GPU-MEM-001",
           "MID-001",

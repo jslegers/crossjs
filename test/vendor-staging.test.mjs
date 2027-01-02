@@ -40,6 +40,36 @@ test('vendor package manifest and lockfile have matching direct dependencies', (
     }
 });
 
+
+test('vendor manifest records exact provenance for every direct staging dependency', () => {
+    const manifest = JSON.parse(readFileSync(root + 'vendor/manifest.json', 'utf8'));
+    const inventory = manifest.stagingDependencyInventory;
+    assert.equal(inventory.length, 47);
+    assert.equal(new Set(inventory.map((entry) => entry.packageName)).size, 47);
+    for (const entry of inventory) {
+        assert.equal(entry.requestedRange, vendorJSON.dependencies[entry.packageName]);
+        const locked = lockJSON.packages[`node_modules/${entry.packageName}`];
+        assert.ok(locked, `missing lock entry for ${entry.packageName}`);
+        assert.equal(entry.resolvedVersion, locked.version);
+        assert.equal(entry.resolvedTarball, locked.resolved);
+        assert.equal(entry.integrity, locked.integrity);
+    }
+});
+
+test('tracked vendor installation is excluded and js-pytorch provenance is immutable', () => {
+    const manifest = JSON.parse(readFileSync(root + 'vendor/manifest.json', 'utf8'));
+    const gitignore = readFileSync(root + '.gitignore', 'utf8');
+    const pytorch = JSON.parse(readFileSync(root + 'vendor/js-pytorch/manifest.json', 'utf8'));
+    const note = readFileSync(root + 'vendor/js-pytorch/README.md', 'utf8');
+    assert.equal(manifest.stagingMaterialization.status, 'excluded-from-repository');
+    assert.match(gitignore, /^\\/vendor\\/node_modules\\/$/m);
+    assert.match(pytorch.sourceRevision, /7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0/);
+    assert.equal(pytorch.readme.kind, 'curated-local-staging-note');
+    assert.equal(pytorch.readme.upstreamReadmeIncluded, false);
+    assert.match(note, /curated CrossJS staging note/);
+    assert.equal(vendorJSON.dependencies['@eduardoleao052/gpu'], undefined);
+});
+
 test('SQL clients, drivers and replication packages stay outside vendor staging', () => {
     const manifest = JSON.parse(readFileSync(root + 'vendor/manifest.json', 'utf8'));
     const forbidden = [

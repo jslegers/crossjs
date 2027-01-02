@@ -1,6 +1,6 @@
 # Parallel agents and CI failure pickup
 
-**Status:** Working policy · 2027-01-01  
+**Status:** Adopted project policy · 2027-01-02  
 **Scope:** How multiple agents share one development lane, and how test/CI failures become first-class work before the next milestone.
 
 ## Audit summary (current state)
@@ -40,7 +40,9 @@ Whenever a tracked workflow on the shared development PR concludes **failure** (
 - Optional workflow artifact with a compact failure summary when available; the repository-owned queue remains authoritative.
 - Workflow artifact with a compact failure summary when available.
 
-Tracked workflows (initial set): `CI`, `Documentation governance`, `API accuracy`.
+Tracked workflows: `CI`, `Documentation architecture integrity`, `API accuracy`, `Architecture layer audit`, `Development lane policy`, `Agent handoff capability`, `Project history documentation`, `Native canvas`, and `Full WPT conformance`. The queue workflow ignores superseded runs whose PR head is no longer the current shared-development head.
+
+The workflow writes only the machine-readable queue file to the configured shared development branch. It accepts same-repository runs only, uses non-force Git updates with bounded retries, and ignores the validation run triggered by its own bookkeeping commit to prevent recursive queue writes. It does not post PR comments or use issue APIs.
 
 ### Agent obligation
 

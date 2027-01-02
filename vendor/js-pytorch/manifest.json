@@ -3,7 +3,7 @@
   "upstream": "https://github.com/eduardoleao052/js-pytorch",
   "upstreamPackageName": "js-pytorch",
   "upstreamVersion": "0.7.2",
-  "sourceRevision": "GitHub source snapshot retrieved for package version 0.7.2; immutable upstream commit not yet verified",
+  "sourceRevision": "Git tag v0.7.2 resolves to immutable commit 7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0; staged LICENSE and five TypeScript source files were independently verified by matching Git blob IDs.",
   "license": "MIT",
   "copyright": "Copyright (c) 2024 Eduardo Leitão da Cunha Opice Leão",
   "stagingStatus": "staged-not-integrated",
@@ -26,5 +26,11 @@
     "gpu": "must use CrossJS's existing internalized GPU.js 2.24.2; do not vendor or install @eduardoleao052/gpu",
     "filesystem": "layers.ts imports fs for model save/load; split serialization into Node-only adapter before exposing shared util API",
     "compatibility": "upstream source is TypeScript and uses nested vanilla arrays; integration must preserve CrossJS CJS/ESM and browser/Node import boundaries"
+  },
+  "readme": {
+    "path": "vendor/js-pytorch/README.md",
+    "kind": "curated-local-staging-note",
+    "upstreamReadmeIncluded": false,
+    "notes": "This README is CrossJS-authored integration guidance, not an upstream js-pytorch file. The upstream README was not copied into the staging snapshot."
   }
 }

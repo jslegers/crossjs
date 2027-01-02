@@ -272,7 +272,7 @@
       "production_data_or_external_side_effects_are_at_risk"
     ],
     "automated": false,
-    "automationBoundary": "Failure-queue events and development-lane PR ensure are automated. Diagnosis and code repair remain with development agents; shared-branch pushes stay agent-owned; merge to main stays human."
+    "automationBoundary": "The failure-queue workflow may commit only its machine-readable event to the configured shared development branch using a least-privilege token, same-repository checks and non-force Git updates. Diagnosis and code repair remain agent-owned; shared-branch implementation pushes remain agent-owned; merge to main remains human."
   },
   "security": {
     "leastPrivilege": true,
@@ -302,7 +302,7 @@
     "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
     "diagnosticPrompt": ".github/prompts/ci-failure-diagnosis.prompt.yml",
     "output": "Repository-owned conformance/ci/failure-queue.json is the sole canonical failure event, claim, diagnosis and resolution record. Workflow summaries/artifacts may provide transient display but contain no unique durable handoff.",
-    "modifiesRepository": false,
+    "modifiesRepository": true,
     "treatsLogsAsUntrustedData": true,
     "agentObligation": "Whenever an agent is idle or its assigned work is blocked, inspect the repository-owned failure queue, recent tracked workflow results and blocked work dependencies; autonomously claim and repair the highest-priority failure that unblocks assigned work, respecting leases and file ownership. Do not wait for human triage or reassignment for routine repairs."
   },

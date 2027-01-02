@@ -9,3 +9,4 @@ dist/
 .wrangler/
 src/node/canvas/build/
 src/node/canvas/prebuilds/
+/vendor/node_modules/

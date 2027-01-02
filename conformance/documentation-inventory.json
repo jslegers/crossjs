@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 275,
-  "owned_count": 260,
+  "candidate_count": 277,
+  "owned_count": 262,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -484,6 +484,20 @@
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-GIS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/governance/issue-204.json",
+      "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/governance/issue-219.json",
+      "owners": [
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
