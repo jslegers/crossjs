@@ -879,7 +879,6 @@ console.log('remaining:', [...pending]);
 **Source:** `src/util/bytes.cjs`
 
 Concatenate byte buffers and views into one newly allocated byte array.
-
 ### Function: `decodeBase64`
 
 **Module:** `util.bytes`
@@ -912,14 +911,12 @@ Encode bytes as standard or URL-safe Base64.
 **Source:** `src/util/bytes.cjs`
 
 Convert an ArrayBuffer or view to a byte view without copying.
-
 ### Module: `util.bytes`
 
 **Module:** `util.bytes`
 **Source:** `src/util/bytes.cjs`
 
 Public compatibility facade backed by layerless byte primitives.
-
 ### Class: `LRUCache`
 
 **Module:** `util.cache`
