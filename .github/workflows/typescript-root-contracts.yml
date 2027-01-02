@@ -1,0 +1,45 @@
+name: Root TypeScript declarations
+
+on:
+  push:
+    branches:
+      - dev/architecture-audit-quality
+    paths:
+      - package.json
+      - types/index.d.cts
+      - types/index.d.mts
+      - conformance/typescript-contracts/root.cts
+      - conformance/typescript-contracts/root.mts
+      - scripts/test-root-declarations.cjs
+      - scripts/test-typescript-contracts.cjs
+  pull_request:
+    branches:
+      - main
+    paths:
+      - package.json
+      - types/index.d.cts
+      - types/index.d.mts
+      - conformance/typescript-contracts/root.cts
+      - conformance/typescript-contracts/root.mts
+      - scripts/test-root-declarations.cjs
+      - scripts/test-typescript-contracts.cjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: root-types-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  root-types:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Report toolchain
+        run: |
+          node --version
+          npm --version
+      - name: Verify CommonJS and ESM root declarations
+        run: node scripts/test-root-declarations.cjs
