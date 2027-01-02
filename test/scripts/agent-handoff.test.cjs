@@ -127,6 +127,27 @@ test('rejects invalid manifest fields and unsafe identifiers', t => {
   t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
 });
 
+test('rejects identifiers that cannot safely form Git refs', t => {
+  const source = createRepository();
+  assert.throws(() => createHandoff({
+    repoRoot: source.root,
+    taskId: 'TEST-005',
+    handoffId: 'bad..id',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head
+  }), /handoffId/);
+  assert.throws(() => createHandoff({
+    repoRoot: source.root,
+    taskId: 'TEST-005',
+    handoffId: 'name.lock',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head
+  }), /handoffId/);
+  t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
+});
+
 test('rejects a base commit that is not an ancestor of the submitted head', t => {
   const source = createRepository();
 
