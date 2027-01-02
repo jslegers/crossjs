@@ -77,6 +77,11 @@ function createOgcImplicitTileSource(options = {}) {
   if (typeof options.createTileDescriptor !== 'function') {
     fail('EARTH_3DTILES_TILE_DESCRIPTOR_FACTORY_REQUIRED', 'Traversal requires an explicit tile descriptor factory for CRS-aware bounds and tile semantics.');
   }
+  const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  const rootWorldTransform = options.rootWorldTransform || identity;
+  if (!Array.isArray(rootWorldTransform) || rootWorldTransform.length !== 16 || !rootWorldTransform.every(Number.isFinite)) {
+    fail('EARTH_3DTILES_INVALID_ROOT_WORLD_TRANSFORM', 'Implicit source root world transform must contain sixteen finite column-major values.');
+  }
   const cache = new Map();
   function resolve(uri, baseUrl, context) {
     try {
@@ -141,7 +146,7 @@ function createOgcImplicitTileSource(options = {}) {
     const { local } = subtreeAndLocalAddress(address, tiling.subtreeLevels);
     const index = getOgcImplicitTileAvailabilityIndex(local, tiling.subtreeLevels);
     if (!readOgcSubtreeAvailability(subtree.tileAvailability, index)) return undefined;
-    const descriptor = await options.createTileDescriptor(address, { subtree, localAddress: local, tileAvailabilityIndex: index });
+    const descriptor = await options.createTileDescriptor(address, { subtree, localAddress: local, tileAvailabilityIndex: index, worldTransform: rootWorldTransform.slice() });
     if (!descriptor || typeof descriptor.id !== 'string' || !Array.isArray(descriptor.contents)) {
       fail('EARTH_3DTILES_INVALID_TILE_DESCRIPTOR', 'Tile descriptor factory must return an Earth scene tile descriptor.');
     }
@@ -150,7 +155,7 @@ function createOgcImplicitTileSource(options = {}) {
   async function getChildren(address, requestOptions = {}) {
     const parent = await getTile(address, requestOptions);
     if (!parent || address.level + 1 >= tiling.availableLevels) return [];
-    const { root, local } = subtreeAndLocalAddress(address, tiling.subtreeLevels);
+    const { local } = subtreeAndLocalAddress(address, tiling.subtreeLevels);
     const parentSubtree = await getSubtree(address, requestOptions);
     const candidates = childAddresses(address);
     const result = [];
