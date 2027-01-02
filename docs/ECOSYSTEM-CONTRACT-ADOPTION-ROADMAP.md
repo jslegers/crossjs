@@ -162,3 +162,37 @@ No production source move, public export, new dependency or compatibility claim 
 - Continue on `dev/architecture-audit-quality` and PR #197. Respect the shared work registry, active leases and file-scope boundaries; do not create another branch or PR.
 
 The machine-readable handoff is recorded alongside `ECO-CONTRACT-001` in `conformance/ecosystem-contract-roadmap.json`. The shared work registry remains authoritative for assignment and lease coordination; its corresponding pickup item must be registered or refreshed when its currently active registry editor releases that scope.
+
+
+
+## Foundational architecture adoption and gated reconciliation
+
+**Status: review preparation documented; adoption pending.** The detailed [CrossJS foundational architecture proposal](CROSSJS-FOUNDATIONAL-ARCHITECTURE.md) is the baseline for the next formal maintainer review. It is not yet normative. The existing core architecture and approved decision records remain authoritative until an explicit, effective maintainer decision is recorded under the [architecture evolution protocol](ARCHITECTURE-EVOLUTION-PROTOCOL.md).
+
+### Review gate
+
+The review must explicitly assess six-layer coherence and dependency direction; peer ownership of scientific computing and EARTH/geospatial domains; domain-neutral foundation scope; provider capability, storage and execution separation; interoperability versus ecosystem facade boundaries; stable contract identity and evidence governance; bottom-up migration feasibility; security/licensing; and enforceable conformance. The decision must be **approved**, **approved with conditions**, **deferred** or **rejected**, pin the exact proposal revision, and be recorded with a stable ID in both Markdown and JSON decision logs. Conditional approval must state whether it is effective immediately or only after specified closure evidence. Silence, links, tests or documentation merges do not imply approval.
+
+### Post-approval reconciliation work package
+
+The following sequence is a gated plan, not an authorization to start before an effective approval. Each milestone must be claimed and scoped in the shared work registry; dependencies, file scopes and active leases must be checked before editing.
+
+| ID | Milestone | Gate/dependencies | Required exit evidence |
+|---|---|---|---|
+| FARCH-REVIEW-001 | Formal foundational architecture adoption review | Proposal revision pinned; current normative baseline and bottom-up inventory available | Explicit maintainer outcome; stable decision ID; exact approved/deferred/rejected revision; rationale, alternatives, conditions and unresolved-question dispositions synchronized in docs/DECISION-LOG.md and .json |
+| FARCH-RECON-001 | Canonical contract catalogue reconciliation | Effective approval of FARCH-REVIEW-001 | Canonical IDs, versions, owners, layer assignments and dependency edges reconciled; domain-specific contract schemas retained and cross-referenced; duplicate/circular ownership decisions recorded; catalogue validation and traceability evidence |
+| FARCH-RECON-002 | Agent instruction reconciliation | Effective approval; FARCH-RECON-001 ownership vocabulary stable | Agent instructions consistently encode approved layer rules, review/approval boundaries, evidence requirements and no-implementation-without-authorization constraints; instruction audit identifies all changed entry points |
+| FARCH-RECON-003 | Machine-readable architecture reconciliation | Effective approval; FARCH-RECON-001 | conformance/core-architecture.json and related registries match approved revision; schema validation, deterministic checks and cross-reference tests pass; no proposal-only status remains ambiguous |
+| FARCH-RECON-004 | Decision-record reconciliation | Effective approval; FARCH-REVIEW-001 | Markdown/JSON decision logs contain the same decision and explicit amendment/supersession links; historical decisions preserved; consistency checks pass |
+| FARCH-RECON-005 | Migration and domain/ecosystem roadmap reconciliation | Effective approval; FARCH-RECON-001 through 004 | docs/ARCHITECTURE-MIGRATION-PLAN.md, relevant domain roadmaps and ecosystem roadmap reflect approved ownership and dependency order; milestones have non-overlapping file scopes, owners, acceptance/evidence and rollback safeguards; shared registry handoffs synchronized |
+| FARCH-RECON-006 | Cross-artifact architecture consistency audit | FARCH-RECON-001 through 005 | Independent review confirms human, agent, machine, contract, decision and roadmap artifacts agree with exact approved revision; all discrepancies dispositioned; no implementation or compatibility claims exceed evidence |
+
+### Guardrails
+
+- If the review is deferred or rejected, reconciliation milestones remain blocked; update only the review record and proposal status needed to reflect that outcome.
+- If approval is conditional, only work explicitly permitted by the decision may proceed; unresolved conditions remain blocking where specified.
+- Do not merge generic ecosystem and EARTH domain schemas into a monolithic schema. Reference stable domain contracts through generic profile records.
+- Keep RAPIDS/scientific and EARTH/geospatial domains independent; shared foundation and evidence infrastructure must not create semantic coupling.
+- Adoption does not authorize source relocation, public exports, production dependencies, provider implementation or new compatibility claims.
+- Keep contract maturity, runtime implementation and upstream conformance independent and evidence-backed.
+- The active ARCH-MIG-002 work scope currently includes docs/ARCHITECTURE-MIGRATION-PLAN.md; its direct edit is deferred until that lease is released or coordinated. FARCH-RECON-005 is the explicit handoff for that post-approval plan update.
