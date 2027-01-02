@@ -491,3 +491,15 @@ The shared-branch documentation owner subsequently corrected the new TS contract
 - Full CI run **53242009858** remains pending without jobs started.
 
 The env source/generator/test changes have reached the API workflow's generated-documentation verification stage without a generated-doc mismatch; the remaining `test-api` failure is the Earth type-contract issue above. ARCH-MIG-005 remains open pending resolution of that shared-branch P1 failure and successful full CI. No further source move is made in this tranche.
+
+
+### Follow-up after shared-branch blocker resolution — API gate green
+
+The shared-branch owners corrected the documentation inventory ownership and the Earth generic-CRS fixture. On head `ba52c79ec99718219809de3808a2d804c2bc4790`:
+
+- Architecture layer audit run **53242184934** passed.
+- Documentation architecture integrity run **53242184848** passed.
+- API accuracy run **53242184863** passed, including `test-api` and Chromium, Firefox and WebKit parity. This confirms the prior Earth type-contract failure is resolved on this head.
+- Full CI run **53242184825** was still pending with no jobs started at the time of this update.
+
+The two provider extractions remain the only ARCH-MIG-005 physical moves: Node `async_hooks` and Node `os`. Their native CJS/ESM identity and browser-condition tests are present in `test/node/exports.test.mjs`; the full CI run is still required to execute the Node test suite, generated-source checks, package lifecycle/tarball validation and the complete matrix on the migration head. No further env module is moved before that full CI result.
