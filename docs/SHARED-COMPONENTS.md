@@ -42,3 +42,23 @@ The shared root is not a dumping ground for code that is merely used in multiple
 `src/shared/bytes.cjs` owns byte-view normalization, concatenation and Base64 conversion. `src/shared/object.cjs` owns generic object path, selection, mapping, cloning and matching helpers. Both are import-free and use ECMAScript built-ins only.
 
 The existing `src/util/bytes.*` and `src/util/object.*` entrypoints remain compatibility facades. Public package exports and the utility aggregate are unchanged; no public `shared` namespace is introduced. CJS/ESM parity, facade function identity, view offsets, Base64 round trips, own-property behavior and immutable updates are covered by `test/shared/bytes-object.test.mjs`.
+
+## Follow-up candidate audit (2027-01-02)
+
+These are candidates for separately scoped work after the current shared-root migration slice. The existing ownership inventory's `targetLayer` labels remain provisional; this table is a source review, not authorization to move files.
+
+| Current module | Evidence | Proposed disposition / caveat |
+|---|---|---|
+| `src/util/string.cjs` | No imports; only ECMAScript string, Unicode-regex and normalization built-ins. | Strong next shared candidate. Preserve locale-sensitive `capitalize` behavior and Unicode tokenization; add CJS/ESM and legacy-facade identity tests. |
+| `src/util/number.cjs` | No imports; scalar numeric helpers and `Math.random`. | Candidate after reviewing whether aggregate functions (`sum`, `average`, `median`) belong with domain/statistics rather than shared scalar primitives. |
+| `src/util/date.cjs` | No imports; Date/UTC/local-calendar built-ins only. | Candidate with explicit local-time-zone, DST, month-end and invalid-date semantics; do not assume timezone-independent behavior. |
+| `src/util/traits.cjs` | No imports; uses reflection, property descriptors and prototypes. | Candidate, but review whether structural runtime contracts belong in foundation rather than the layerless shared root. |
+| `src/util/errors.cjs` | No imports; defines the CrossJS error hierarchy. | Do not move to shared by default: the core architecture assigns domain-neutral error contracts to foundation. |
+| `src/util/cache.cjs` → `src/util/function.cjs` | Cache imports errors; function imports cache. | Dependency-ordered bundle only after the canonical error owner and cache semantics are decided. |
+| `src/util/timing.cjs` → `src/util/when.cjs` | Timing imports errors; when imports timing. | Requires a host/timer capability decision; not a shared candidate until scheduler/clock assumptions are explicit. |
+| `src/util/async.cjs` | No imports but uses ambient timers and AbortSignal. | Already under ARCH-MIG-016; do not duplicate that audit. |
+| `src/util/array.cjs` | Mixes generic array/iterable helpers with ECMAScript polyfill implementations and compatibility installers; imports collections. | Split by responsibility before any relocation; never move the whole file into shared. |
+| `src/util/random.cjs`, `crypto.cjs` | Random imports both CrossJS crypto and `node:crypto`; crypto resolves host Web Crypto providers. | Environment/provider ownership, not shared. |
+| `src/util/destructible.cjs` | Imports the BigEasy lifecycle coordinator. | Keep dependency/provenance and internalization concerns explicit; not an independent shared move. |
+
+**Selection result:** no additional source move is started under this audit. The strongest follow-up is a separate string-utility extraction after ARCH-MIG-007 closes; other candidates require the stated semantic/ownership decisions first.
