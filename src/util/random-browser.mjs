@@ -1,9 +1,10 @@
 // Browser/edge implementation; secure byte generation stays provider-owned.
 import { secureRandomBytes } from './crypto.mjs';
-import { DEFAULT_ALPHABET, customRandom } from '../shared/random.mjs';
+import sharedRandom from '../shared/random.mjs';
 
 const module = { exports: {} };
 (function (module, exports) {
+const { DEFAULT_ALPHABET, customRandom } = sharedRandom;
 function secureBytes(n) {
   return secureRandomBytes(n);
 }
@@ -17,5 +18,4 @@ module.exports = { DEFAULT_ALPHABET, secureBytes, customRandom, customAlphabet, 
 })(module, module.exports);
 
 export default module.exports;
-export { DEFAULT_ALPHABET, customRandom };
-export const { secureBytes, customAlphabet, nanoid } = module.exports;
+export const { DEFAULT_ALPHABET, secureBytes, customRandom, customAlphabet, nanoid } = module.exports;
