@@ -243,12 +243,14 @@
       "upwardDependencies": 0,
       "sharedDependencyViolations": 0,
       "invalidOverrides": 0,
-      "layerlessTargetEdges": 0,
+      "lastVerifiedLayerlessTargetEdges": 5,
+      "expectedLayerlessTargetEdgesAfterRootReclass": 0,
+      "expectedCompositionRootEdgesAfterRuntimeIndexReclass": 215,
       "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
-      "auditHead": "9b82a63a5643ba201d2b59e18952932eb012d2f9",
-      "workflowRun": 53236083244,
-      "artifactId": 18439614015,
-      "status": "verified-report-only; runtime index roots pending exact-head rerun"
+      "lastVerifiedAuditHead": "9b82a63a5643ba201d2b59e18952932eb012d2f9",
+      "lastVerifiedWorkflowRun": 53236083244,
+      "lastVerifiedArtifactId": 18439614015,
+      "status": "pending-exact-head-workflow-approval-after-runtime-index-root-reclassification"
     }
   },
   "dependencyEdgeOverrides": [
