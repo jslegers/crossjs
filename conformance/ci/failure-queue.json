@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T03:31:28.182Z",
+  "updated_at": "2027-01-02T05:00:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 212,
+    "pull_request": 215,
     "base": "main"
   },
   "policy": {
@@ -22,5 +22,30 @@
     "wontfix",
     "duplicate"
   ],
-  "entries": []
+  "entries": [
+    {
+      "id": "CI-FAIL-53251053926",
+      "status": "claimed",
+      "workflow": "CI",
+      "run_id": 53251053926,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53251053926",
+      "head_sha": "d049069a54a21599b7bc0a1d03e0ad0a2f46488e",
+      "failed_jobs": [
+        "documentation",
+        "Publish test-run ledger"
+      ],
+      "summary": "Documentation job fails at release:status:check because package.json has stale derived roadmap counts after ARCH-MIG-007 was claimed. The ledger job fails downstream because documentation is red.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908278732",
+        "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908572292"
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-ci-fail-53251053926",
+        "claimed_at": "2027-01-02T05:00:00Z",
+        "expires_at": "2027-01-02T06:30:00Z"
+      },
+      "notes": "Failure is upstream of the collections source changes; release:status:check reports only package.json stale. Regenerated derived package metadata from the current release policy and roadmap registry; resolve only after a new run passes both failed jobs."
+    }
+  ]
 }
