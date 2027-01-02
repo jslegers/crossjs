@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import random from '../../src/util/random.mjs';
+import randomBrowser from '../../src/util/random-browser.mjs';
+import sharedRandom from '../../src/shared/random.mjs';
 
 const require = createRequire(import.meta.url);
 const randomCjs = require('../../src/util/random.cjs');
@@ -58,4 +60,14 @@ test('CommonJS and ESM random utility surfaces agree for deterministic generatio
     random.customRandom(bytes, 'abc', 5)(),
     randomCjs.customRandom(bytes, 'abc', 5)()
   );
+});
+
+test('shared and browser random facades use the same host-neutral identifier algorithm', () => {
+  const bytes = () => Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]);
+  const expected = sharedRandom.customRandom(bytes, 'abc', 5)();
+  assert.equal(random.customRandom(bytes, 'abc', 5)(), expected);
+  assert.equal(randomBrowser.customRandom(bytes, 'abc', 5)(), expected);
+  assert.equal(random.DEFAULT_ALPHABET, sharedRandom.DEFAULT_ALPHABET);
+  assert.equal(randomBrowser.DEFAULT_ALPHABET, sharedRandom.DEFAULT_ALPHABET);
+  assert.equal(typeof randomBrowser.secureBytes, 'function');
 });
