@@ -15,6 +15,14 @@ test('implicit URI templates expand quadtree and octree addresses explicitly', (
     { subdivisionScheme: 'octree', level: 4, x: 3, y: 2, z: 1 }), 'content/4/3/2/1.glb');
 });
 
+test('implicit URI templates require the OGC coordinate placeholders and reject unknown tokens', () => {
+  const address = { subdivisionScheme: 'quadtree', level: 1, x: 0, y: 0 };
+  assert.throws(() => expandOgcImplicitUriTemplate('content/{x}/{y}.glb', address),
+    error => error.code === 'EARTH_3DTILES_INVALID_URI_TEMPLATE');
+  assert.throws(() => expandOgcImplicitUriTemplate('content/{level}/{x}/{y}/{time}.glb', address),
+    error => error.code === 'EARTH_3DTILES_INVALID_URI_TEMPLATE');
+});
+
 test('implicit URI templates reject mismatched scheme placeholders', () => {
   assert.throws(() => expandOgcImplicitUriTemplate('content/{level}/{x}/{y}/{z}.glb',
     { subdivisionScheme: 'quadtree', level: 1, x: 0, y: 0 }),
