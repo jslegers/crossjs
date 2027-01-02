@@ -200,14 +200,14 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "63d841ba971e90cc1317933d6cb2ccd0c7f12047",
-    "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
+    "sourceHead": "b5204f2b0c5aa424436e1dfbea46afe0112c361a",
+    "sourceTreeSha": "4fbc858df380a5df947fd852048ba548bea101ad",
     "counts": {
-      "trackedSrcFiles": 1227,
+      "trackedSrcFiles": 1229,
       "runtimeModules": 992,
       "jsTsModules": 945,
       "nativeModules": 47,
-      "supportingArtifacts": 235
+      "supportingArtifacts": 237
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
@@ -233,6 +233,7 @@
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 992 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain within those fields: GPU.js full MIT text/immutable upstream revision, TensorFlow.js/Transformers.js immutable upstream revisions, optional gl/Wasmtime provider declarations, IndexedDB upstream commit pinning, and exact-head dependency graph/CI/packaging verification. Field population is not final layer ownership, legal closure or behavioral conformance."
-    }
+    },
+    "supportingArtifacts": 237
   }
 }
