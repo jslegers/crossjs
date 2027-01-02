@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T11:07:46.228Z",
+  "updated_at": "2027-01-02T11:08:51.468Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -9809,6 +9809,24 @@
       "recorded_at": "2027-01-02T11:07:46.228Z",
       "lease": null,
       "notes": "Manually recorded with exact run/job evidence because the default-branch workflow_run queue did not yet publish this run. Documentation job 165027055299: registry generator passed (49 entries, errors=[]), but release:status:check failed because package.json is behind the roadmap's 77-item registry (44 done, 33 incomplete, 22 available, 3 claimed, 8 blocked). Vendor job 165027055330: package-boundary snapshot expected 60,389,466 bytes / 1,510 files / SHA f2e0a1f690a456be8b74e5ddd12c77e084495cbb0d96da54653ddefd735b8d5a; actual npm pack was 60,381,730 bytes / 1,501 files / SHA 707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79 (top-level vendor excluded). Node 18/20/22/24 jobs each fail `test/util/random.test.mjs:17` because the test expects batch request [8] but the current Math.ceil(1.6*mask*size/alphabet.length) produces [9] under IEEE-754; and `test/vendor/dependency-provenance.test.cjs:299` because the provenance snapshot has the old pack size/hash/file count. `test/scripts/agent-autonomy-policy.test.cjs` passes in Node 18 (subtests 734 and 735). Browser Chromium/Firefox/WebKit/Edge, runtime/provider jobs and dependency planning passed. The test-run ledger gate failed because required documentation, node and vendor-provenance jobs failed. Owners: ARCH-MIG-006 (release metadata), ARCH-MIG-008 (package boundary/provenance), ARCH-MIG-020 (random test expectation). Do not resolve until a subsequent exact-head full CI run and ledger pass."
+    },
+    {
+      "id": "CI-FAIL-53288777207",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "cancelled",
+      "run_id": 53288777207,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53288777207",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "5702e522b8403711795d700d0634b19423fa3f10",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T11:08:51.468Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
   ]
 }
