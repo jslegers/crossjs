@@ -55,6 +55,7 @@ The interfaces intentionally avoid translating vendor-specific camera, map, laye
 - Scene and terrain declarations: `conformance/earth/scene-terrain-contracts.d.ts`
 - Transform extension and fixture: `conformance/earth/scene-tile-transform-contracts.d.ts`, `conformance/earth/scene-tile-transform-contracts.mts`
 - Implicit-tiling extension and fixture: `conformance/earth/implicit-tiling-contracts.d.ts`, `conformance/earth/implicit-tiling-contracts.mts`
+- 3D Tiles metadata and feature-identity extension and fixture: `conformance/earth/ogc-3d-tiles-metadata-contracts.d.ts`, `conformance/earth/ogc-3d-tiles-metadata-contracts.mts`
 - Scene and terrain compile-time fixture: `conformance/earth/scene-terrain-contracts.mts`
 - Machine-readable decisions: `conformance/earth/scene-terrain-decisions.json`
 
