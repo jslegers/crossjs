@@ -164,12 +164,13 @@ class Series {
         }
       }
       const dtype = options.dtype || (isNumericDType(this.dtype) && isNumericDType(other.dtype)
-        ? promoteNumericDTypes(this.dtype, other.dtype) : undefined);
+        ? promoteNumericDTypes(this.dtype, other.dtype)
+        : this.dtype === 'bigint' && other.dtype === 'bigint' ? 'bigint' : undefined);
       return new Series(values, { index: new TableIndex(labels, { name: this.index.name }), name: this.name === other.name ? this.name : null, dtype });
     }
     if (typeof other !== 'number' && typeof other !== 'bigint') throw new TypeError('Series arithmetic requires a numeric scalar or Series');
     const values = this.toArray().map(value => value == null ? value : operation(value, other));
-    return new Series(values, { index: this.index, name: this.name, dtype: options.dtype || (isNumericDType(this.dtype) ? this.dtype : undefined) });
+    return new Series(values, { index: this.index, name: this.name, dtype: options.dtype || (isNumericDType(this.dtype) || this.dtype === 'bigint' ? this.dtype : undefined) });
   }
 
   add(other, options) { return this._binary(other, (a, b) => a + b, options); }
@@ -177,7 +178,8 @@ class Series {
   multiply(other, options) { return this._binary(other, (a, b) => a * b, options); }
   divide(other, options = {}) {
     const integerDivision = this.dtype !== 'float32' && this.dtype !== 'float64';
-    return this._binary(other, (a, b) => a / b, { ...options, dtype: options.dtype || (integerDivision ? 'float64' : undefined) });
+    const resultDType = this.dtype === 'bigint' ? 'bigint' : integerDivision ? 'float64' : undefined;
+    return this._binary(other, (a, b) => a / b, { ...options, dtype: options.dtype || resultDType });
   }
 
   toJSON() {
