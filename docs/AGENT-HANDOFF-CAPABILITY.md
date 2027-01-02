@@ -107,4 +107,6 @@ The first draft stores a self-contained bundle of base/head reachable history. T
 node --test test/scripts/agent-handoff.test.cjs
 ```
 
-The tests use disposable local Git repositories and exercise creation, hash validation, clean-repository recovery without checkout, invalid identifiers and ancestry rejection. Exact-head test execution and CI are required before calling this capability validated.
+The tests use disposable local Git repositories and exercise creation, hash validation, clean-repository recovery without checkout, invalid identifiers, ancestry rejection, CLI option parsing and symlink rejection.
+
+**Focused CI evidence:** workflow run [53257260264](https://github.com/jslegers/crossjs/actions/runs/53257260264), commit `38c32d9892efea3354cc11cf03840e579b745486`, Node.js 22.24.0 and Git 2.56.1. JavaScript syntax checks, schema JSON loading and all six tests passed. This validates the first-draft CLI path only; it does not prove multi-contributor publication, immutable remote retention, production security or acceptable repository-growth costs.
