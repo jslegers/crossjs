@@ -204,19 +204,19 @@
     "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
     "counts": {
       "trackedSrcFiles": 1229,
-      "runtimeModules": 992,
-      "jsTsModules": 945,
+      "runtimeModules": 991,
+      "jsTsModules": 944,
       "nativeModules": 47,
-      "supportingArtifacts": 237
+      "supportingArtifacts": 238
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 992,
-      "ownerAssigned": 992,
+      "runtimeModules": 991,
+      "ownerAssigned": 991,
       "unresolved": 0,
-      "supportingArtifacts": 237,
+      "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
@@ -229,10 +229,10 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 992,
+      "fullyReconciled": 991,
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
-      "note": "All 992 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
+      "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
     }
   }
 }
