@@ -15,6 +15,7 @@ export interface ECMAScriptCompatibilityProfile {
   readonly featureRegistry: 'compatibility.json';
   readonly test262Commit: string;
   readonly testedNodeMajorVersions: readonly number[];
+  readonly testedNodeVersions: readonly string[];
   readonly legacyFacade: LegacyCompatibilityFacade;
   readonly policy: string;
 }
@@ -30,6 +31,7 @@ export interface NodeCompatibilityProfile {
   readonly platform: 'Node.js';
   readonly minimumVersion: string;
   readonly testedMajorVersions: readonly number[];
+  readonly testedVersions: readonly string[];
   readonly featureRegistry: 'compatibility.json';
   readonly nativeSubpathMinimums: readonly NodeNativeSubpathMinimum[];
   readonly legacyFacade: LegacyCompatibilityFacade;
