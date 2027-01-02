@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 274
-- Owned by a registry entry: 259
+- Documentation-like artifacts inspected: 275
+- Owned by a registry entry: 260
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
@@ -47,7 +47,7 @@
 | DOC-REFERENCE-001 | 69 |
 | DOC-REL-STATUS-001 | 3 |
 | DOC-REPOSITORY-GOV-001 | 19 |
-| DOC-RESEARCH-AUDIT-001 | 4 |
+| DOC-RESEARCH-AUDIT-001 | 5 |
 | DOC-RESEARCH-INDEX-001 | 2 |
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
