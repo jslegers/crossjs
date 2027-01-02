@@ -223,3 +223,10 @@ The repository already has two complementary Canvas test layers:
 The root package defines `build:canvas` and `test:canvas-native`, but neither `.github/workflows/ci.yml` nor the aggregate `npm test` sequence invokes the native build/conformance test. The dedicated `vendor-provenance` CI job already runs the focused provenance test independently on Ubuntu 24.04, making it a bounded place to qualify the source-built provider without claiming cross-platform support.
 
 **Migration-specific action:** extend that job to install the documented Ubuntu build prerequisites, run `npm run build:canvas`, then run `npm run test:canvas-native`. This yields an observed Linux x64 host build/conformance result only; it must not be generalized into a Windows/macOS/other-architecture support claim. Keep the software fallback test in the normal web suite. Increase the job timeout only as needed for the native toolchain. This is a concrete ARCH-MIG-003 evidence requirement; reusable workflow extraction, general caching and unrelated CI refactoring remain parked.
+
+
+### 2.10 Native Canvas CI qualification wired — 2027-01-02
+
+Updated the independent `vendor-provenance` job in `.github/workflows/ci.yml` to install the documented Ubuntu 24.04 native build prerequisites, run `npm run build:canvas`, then run `npm run test:canvas-native` before the dependency-provenance test. Increased that job's timeout from 15 to 30 minutes to cover package installation and native compilation. This is a single Linux x64 CI qualification path, not a declaration of support for other OS/architecture combinations. The existing browser/software fallback tests remain in the regular web test suite.
+
+The workflow change is committed on the shared branch, but the latest-head workflow result has not yet been observed. Treat the native provider as unqualified until the dedicated job completes successfully; a build or conformance failure must be diagnosed rather than waived.
