@@ -12,6 +12,7 @@ const {
   validateHandoff,
   recoverHandoff,
   validateManifestShape,
+  findDuplicateHandoffs,
   parseArguments
 } = require('../../scripts/agent-handoff.cjs');
 
@@ -440,6 +441,11 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
   assert.equal(manifests.length, 11);
   assert.equal(rejectedPushes, 9);
   assert.equal(duplicateIdentities.length, 1);
+  const detectedDuplicates = findDuplicateHandoffs({ repoRoot: first.clone });
+  assert.equal(detectedDuplicates.length, 1);
+  assert.equal(detectedDuplicates[0].taskId, 'PILOT-001');
+  assert.equal(detectedDuplicates[0].headCommit, first.head);
+  assert.equal(detectedDuplicates[0].handoffs.length, 2);
 
   const recoveryTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-pilot-recovery-'));
   git(recoveryTarget, ['init']);
