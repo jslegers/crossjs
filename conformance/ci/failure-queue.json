@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:26:21.557Z",
+  "updated_at": "2027-01-02T07:26:30.772Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2652,6 +2652,34 @@
       "summary": "Development lane policy concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T07:25:56.930Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53266053208",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "cancelled",
+      "run_id": 53266053208,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53266053208",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "961bd25a7738f7c92164f7b3a9d3ec5a447775b5",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53266053208/job/164955669356"
+        }
+      ],
+      "summary": "Documentation architecture integrity concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53266053208/job/164955669356"
+      ],
+      "recorded_at": "2027-01-02T07:26:30.772Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
