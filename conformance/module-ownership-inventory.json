@@ -10,10 +10,10 @@
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1229,
-    "runtimeModules": 992,
-    "jsTsModules": 945,
+    "runtimeModules": 991,
+    "jsTsModules": 944,
     "nativeModules": 47,
-    "supportingArtifacts": 237
+    "supportingArtifacts": 238
   },
   "columns": [
     "path",
@@ -21367,52 +21367,6 @@
       "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
     {
-      "path": "src/web/api-manifest.js",
-      "blobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
-      "bytes": 2377,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "build-test-metadata",
-      "targetLayers": [],
-      "targetLayer": null,
-      "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
-      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
-      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
-      "sampleEvidence": [
-        {
-          "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 467,
-          "owner": "API/conformance metadata and declarations",
-          "summary": "Manifest explicitly lists resolveWasmEngine, createWasiContext, runWasiModule, and wasmtimeSupport, while missing-feature metadata disclaims full WASI Preview 1/2, embedded Wasmtime, and embedded Dawn/wgpu binaries. Declaration signatures must be checked against implementation signatures, not assumed accurate.",
-          "confidence": ""
-        },
-        {
-          "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 504,
-          "owner": "Public declaration and conformance metadata",
-          "summary": "WebGL symbols are enumerated in the API manifest. Their presence does not imply a WebGL software implementation or guaranteed host context.",
-          "confidence": ""
-        }
-      ],
-      "sourceEvidence": [
-        "src/web/api-manifest.js",
-        "package.json",
-        "src/web/browser-apis.js",
-        "src/web/canvas.js",
-        "src/web/canvas-2d.js",
-        "test/web/platform-coverage.test.mjs"
-      ],
-      "reviewedSourceBlobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
-      "publicExposure": "Explicit package export ./web/api-manifest: import -> ./src/web/api-manifest.js; require -> ./src/web/cjs/api-manifest.cjs.",
-      "consumers": "Public package subpath ./web/api-manifest; the web root/browser-apis aggregate also re-exports this module where listed.",
-      "hostPlatform": "Static canonical API symbol metadata for tests/docs; no runtime host behavior.",
-      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
-      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
-    },
-    {
       "path": "src/web/array.js",
       "blobSha": "8dd3ceb4df9edd439f81aea61c6ead578b7a0991",
       "bytes": 909,
@@ -34729,6 +34683,18 @@
       "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/web/api-manifest.js",
+      "blobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
+      "bytes": 2377,
+      "extension": "js",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "artifactRole": "build-test-metadata",
+      "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
+      "evidenceStatus": "build-test-metadata-role-reviewed",
+      "confidence": "High. Direct consumers are documentation and conformance tooling; package/runtime exports do not consume this file."
     },
     {
       "path": "src/web/canvas/node/package.json",
