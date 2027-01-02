@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:58:00Z",
+  "updated_at": "2027-01-02T04:10:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -838,17 +838,20 @@
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+        "conformance/middle-layer-resource-execution-reconciliation.json",
+        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
       ],
       "output_paths": [
-        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
       ],
       "generator": null,
       "validation": [
         "Review against current source and tests",
         "Contract design procedure and architecture review"
       ],
-      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change."
+      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change, and when MID-002 is reconciled or accepted."
     },
     {
       "id": "DOC-FOUNDATION-ARCH-001",
