@@ -14,14 +14,18 @@
     {
       "name": "webgpu",
       "version": "0.6.2",
-      "license": "BSD-3-Clause",
+      "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
       "usedBy": [
         "src/web/webgpu/node.mjs",
         "src/web/webgpu.js"
       ],
       "status": "wrapper-internalized; native-binaries-packaged",
-      "notes": "The Dawn JavaScript wrapper and GPUDevice buffer-unmapping patch now live in src/web/webgpu/node.mjs. The adapter resolves only CrossJS's local binaries/webgpu artifacts; native artifacts are fetched and hash-verified during packaging/CI, never installation or runtime."
+      "notes": "node-webgpu v0.6.2 release is pinned to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Its package.json declares MIT; the release tree has no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn. Binary assets are size/SHA-256 pinned in binaries/webgpu/manifest.json; Dawn source revision is not independently pinned.",
+      "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
+      "tag": "v0.6.2",
+      "packageLicense": "MIT",
+      "binaryLicense": "BSD-3-Clause (Dawn)"
     },
     {
       "name": "gpu.js",
@@ -33,7 +37,12 @@
         "src/util/gpu/vendor.js"
       ],
       "status": "internalized",
-      "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
+      "notes": "GPU.js 2.24.2 is byte-identical to gpujs/gpu.js dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce (Git blob 6955be49395a0720acc50e0b4f487ea511303346). Full upstream MIT notice is retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json. Loaded lazily from local source; no consumer-installed package required.",
+      "upstreamCommit": "f432419abe138b0900aad3631e1a59a89092adce",
+      "tag": "2.24.2",
+      "sourceFile": "dist/gpu-browser.min.js",
+      "sourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
+      "licenseFile": "src/util/licenses/gpujs-MIT.txt"
     },
     {
       "name": "indexeddb",
