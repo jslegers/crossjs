@@ -5,15 +5,15 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
-  "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+  "sourceHead": "d360f087a8476719a8901844fea53d0f3e48fd3c",
+  "sourceTreeSha": "9def66f28f321adc594e9f888abe0c77350462fa",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1225,
+    "trackedSrcFiles": 1227,
     "runtimeModules": 992,
     "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 233
+    "supportingArtifacts": 235
   },
   "columns": [
     "path",
@@ -25462,8 +25462,8 @@
     },
     {
       "path": "src/web/platform.js",
-      "blobSha": "ede755982bb393688842f7b225c1c984ce85764e",
-      "bytes": 8411,
+      "blobSha": "7eecb9d6021e8d1596aa7636db17fdb9178e5f5f",
+      "bytes": 8369,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -25504,7 +25504,7 @@
         "scripts/fetch-dawn-binaries.cjs",
         "test/web"
       ],
-      "reviewedSourceBlobSha": "ede755982bb393688842f7b225c1c984ce85764e",
+      "reviewedSourceBlobSha": "7eecb9d6021e8d1596aa7636db17fdb9178e5f5f",
       "consumers": "Public cross-platform bootstrap/orchestration facade; composes Node adapters, Fetch/WebSocket, Wasm/WASI, installers, streams, WebGPU and DOM helpers.",
       "publicExposure": "Explicit package export ./web/platform: import -> ./src/web/platform.js; CommonJS require -> ./src/web/cjs/platform.cjs.",
       "hostPlatform": "Cross-runtime orchestration over host-native providers and opt-in compatibility installers. Current source resolvers are native-only for Fetch/WebSocket; stale platformMatrix comments still mention optional external Undici and must be corrected to match the removed fallback.",
@@ -26495,8 +26495,8 @@
     },
     {
       "path": "src/web/streams.js",
-      "blobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4",
-      "bytes": 5797,
+      "blobSha": "6c01b2915017ca82fee1b12096b6c59320b4e4d4",
+      "bytes": 5932,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -26528,7 +26528,7 @@
         "src/web/polyfills/urlpattern/LICENSE",
         "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4",
+      "reviewedSourceBlobSha": "6c01b2915017ca82fee1b12096b6c59320b4e4d4",
       "consumers": "Public ./web/streams helpers and browser-apis aggregate; wraps native ReadableStream/WritableStream/TransformStream and provides portable stream utilities.",
       "publicExposure": "Explicit package export ./web/streams: import -> ./src/web/streams.js; require -> ./src/web/cjs/streams.cjs.",
       "hostPlatform": "Native host Web Streams are required for stream objects; CrossJS supplies helper utilities and the separate streams-min subset for selected missing primitives. No full external polyfill is loaded.",
@@ -34940,8 +34940,8 @@
     },
     {
       "path": "src/web/docs/STRATEGY.md",
-      "blobSha": "c19c9313e74d0e07d6623f60b8c77296dbf77542",
-      "bytes": 3409,
+      "blobSha": "ee048d792c741ac96bf6a96925731652fac32f5d",
+      "bytes": 8173,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -35108,8 +35108,8 @@
     },
     {
       "path": "src/web/indexeddb/README.md",
-      "blobSha": "1034bb088b0c401f8fe4a98ffc8814814b5ddad5",
-      "bytes": 728,
+      "blobSha": "e552ec2fbb78abdb30fd760f9dae85c9e4a8a147",
+      "bytes": 820,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -35343,6 +35343,62 @@
       "responsibility": "Upstream MIT license notice for the internalized WebQit runtime package.",
       "evidenceStatus": "upstream-source-boundary-reviewed",
       "confidence": "High for artifact role and provenance from exact upstream package record and adjacent license/patch/build context."
+    },
+    {
+      "path": "src/web/vendor/@webqit/util/str/after.js",
+      "blobSha": "f6f4762f3380d63451da4c37c8db33aeb27bea6d",
+      "bytes": 449,
+      "extension": "js",
+      "kind": "upstream-support-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (internalized RealDOM utility closure)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "String helper returning the suffix after the first or last occurrence of a delimiter; internal dependency of the source-internalized @webqit/util closure consumed by RealDOM.",
+      "confidence": "High. Exact source, upstream package manifest and retained MIT license identify the internalized package/version and helper responsibility.",
+      "evidenceStatus": "supporting-upstream-source-provenance-reconciled",
+      "sourceEvidence": [
+        "src/web/vendor/@webqit/util/str/after.js",
+        "src/web/vendor/@webqit/util/UPSTREAM.json",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/web/vendor/@webqit/realdom/src/index.js",
+        "src/web/dom-realtime.js"
+      ],
+      "consumers": "Internal dependency in the RealDOM runtime closure, reached through src/web/dom-realtime.js when the optional RealDOM adapter is installed. No public module imports these helpers directly.",
+      "publicExposure": "No public package export; internal support source for source-internalized @webqit/realdom.",
+      "hostPlatform": "Pure ECMAScript string helper; no host API, I/O or native provider.",
+      "vendorProvenanceLicense": "Internalized @webqit/util 0.8.19 source from registry tarball sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==, MIT, copyright WebQit, Inc. 2024; license retained in src/web/vendor/@webqit/util/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream JavaScript source; not generated by CrossJS.",
+      "note": "Supporting artifact rather than an independently exposed CrossJS runtime module. This source is included because it is required by the RealDOM dependency closure."
+    },
+    {
+      "path": "src/web/vendor/@webqit/util/str/before.js",
+      "blobSha": "f5453488046312788521abd8d0defda0bb5c6742",
+      "bytes": 439,
+      "extension": "js",
+      "kind": "upstream-support-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (internalized RealDOM utility closure)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "String helper returning the prefix before the first or last occurrence of a delimiter; internal dependency of the source-internalized @webqit/util closure consumed by RealDOM.",
+      "confidence": "High. Exact source, upstream package manifest and retained MIT license identify the internalized package/version and helper responsibility.",
+      "evidenceStatus": "supporting-upstream-source-provenance-reconciled",
+      "sourceEvidence": [
+        "src/web/vendor/@webqit/util/str/before.js",
+        "src/web/vendor/@webqit/util/UPSTREAM.json",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/web/vendor/@webqit/realdom/src/index.js",
+        "src/web/dom-realtime.js"
+      ],
+      "consumers": "Internal dependency in the RealDOM runtime closure, reached through src/web/dom-realtime.js when the optional RealDOM adapter is installed. No public module imports these helpers directly.",
+      "publicExposure": "No public package export; internal support source for source-internalized @webqit/realdom.",
+      "hostPlatform": "Pure ECMAScript string helper; no host API, I/O or native provider.",
+      "vendorProvenanceLicense": "Internalized @webqit/util 0.8.19 source from registry tarball sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==, MIT, copyright WebQit, Inc. 2024; license retained in src/web/vendor/@webqit/util/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream JavaScript source; not generated by CrossJS.",
+      "note": "Supporting artifact rather than an independently exposed CrossJS runtime module. This source is included because it is required by the RealDOM dependency closure."
     },
     {
       "path": "src/web/vendor/@webqit/util/UPSTREAM.json",
@@ -36410,34 +36466,27 @@
   ],
   "sourceDeltas": [],
   "sourceBaselineRefresh": {
-    "previousSourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
-    "previousSourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
-    "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
-    "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+    "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
+    "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+    "sourceHead": "d360f087a8476719a8901844fea53d0f3e48fd3c",
+    "sourceTreeSha": "9def66f28f321adc594e9f888abe0c77350462fa",
     "recursivelyReenumerated": true,
-    "trackedSrcFiles": 1225,
-    "runtimeModules": 993,
-    "jsTsModules": 946,
+    "trackedSrcFiles": 1227,
+    "runtimeModules": 992,
+    "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 232,
-    "addedRuntimeModules": [],
+    "supportingArtifacts": 235,
+    "addedSupportingArtifacts": [
+      "src/web/vendor/@webqit/util/str/after.js",
+      "src/web/vendor/@webqit/util/str/before.js"
+    ],
     "changedExistingSourceRecords": [
-      {
-        "path": "src/earth/adapters/ogc-3d-tiles.cjs",
-        "previousBlobSha": "5c6779b26d4a4a7f47f358a953bfeeb738923113",
-        "currentBlobSha": "222478edb3d47060d9b695f8752a005b7f4178c6",
-        "previousBytes": 21186,
-        "currentBytes": 21373
-      },
-      {
-        "path": "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
-        "previousBlobSha": "bc38b8df96f321a77f4fae41c1d22435bdf3ee65",
-        "currentBlobSha": "f597fac23b6a3c6ddcb62aac6389c2db659630bf",
-        "previousBytes": 13231,
-        "currentBytes": 13232
-      }
+      "src/web/platform.js",
+      "src/web/streams.js",
+      "src/web/docs/STRATEGY.md",
+      "src/web/indexeddb/README.md"
     ],
     "removedSourcePaths": 0,
-    "note": "Recursive tracked src/ tree rechecked against current PR head 12463ad88770f554a336f72fbdff72610a8ce52d. The source tree remains 1,225 files with the same tree SHA; no source paths or blobs changed during this evidence-only pass."
+    "note": "Full recursive tracked src/ tree refreshed. Two new @webqit/util 0.8.19 RealDOM closure support modules were added as supporting artifacts; platform.js, streams.js and two source documentation files were refreshed. Runtime module inventory remains 992."
   }
 }
