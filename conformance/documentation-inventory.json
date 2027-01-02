@@ -853,6 +853,7 @@
     {
       "path": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
       "owners": [
+        "DOC-AI-GUIDANCE-001",
         "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
