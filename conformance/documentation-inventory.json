@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 268,
-  "owned_count": 266,
+  "candidate_count": 269,
+  "owned_count": 267,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -1479,6 +1479,13 @@
       "path": "docs/ROADMAP-WORKFLOW.md",
       "owners": [
         "DOC-ROADMAP-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ROOT-TYPESCRIPT-CONTRACTS.md",
+      "owners": [
+        "DOC-TS-ROOT-CONTRACT-001"
       ],
       "disposition": "owned"
     },
