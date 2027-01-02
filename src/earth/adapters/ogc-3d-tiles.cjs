@@ -22,6 +22,14 @@ function fail(code, message, details) {
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
+function normalizeMetadataEntity(value, context) {
+  if (value === undefined) return undefined;
+  if (!isRecord(value) || typeof value.class !== 'string' || value.class.length === 0 ||
+      !isRecord(value.properties)) {
+    fail('EARTH_3DTILES_INVALID_METADATA_ENTITY', 'Metadata entity requires a class identifier and properties object.', context);
+  }
+  return JSON.parse(JSON.stringify(value));
+}
 
 
 
@@ -142,6 +150,7 @@ function createOgc3DTilesAdapter(options = {}) {
     return mapped;
   };
 
+  let currentMetadataContext;
   const tileContentIndex = new Map();
   const tileWorldTransformIndex = new Map();
   const identityTransform = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
@@ -151,6 +160,7 @@ function createOgc3DTilesAdapter(options = {}) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
     let transform;
     let implicitTiling;
+    let viewerRequestVolume;
     if (tile.transform !== undefined) {
       if (!Array.isArray(tile.transform) || tile.transform.length !== 16 || !tile.transform.every(Number.isFinite)) {
         fail('EARTH_3DTILES_INVALID_TRANSFORM', 'A tile transform must contain sixteen finite column-major values.', { tileId });
@@ -158,7 +168,7 @@ function createOgc3DTilesAdapter(options = {}) {
       transform = { matrix: tile.transform.slice(), layout: 'column-major', relativeTo: transformRelativeTo };
     }
     if (tile.viewerRequestVolume !== undefined) {
-      fail('EARTH_3DTILES_UNSUPPORTED_VIEWER_REQUEST_VOLUME', 'Viewer request volumes are not represented by the current Earth scene-tile contract.', { tileId });
+      viewerRequestVolume = mapVolume(tile.viewerRequestVolume, { tileId, scope: 'viewer-request' });
     }
     if (typeof tile.geometricError !== 'number' || !Number.isFinite(tile.geometricError) || tile.geometricError < 0) {
       fail('EARTH_3DTILES_INVALID_GEOMETRIC_ERROR', 'geometricError must be a finite non-negative number in metres.', { tileId });
@@ -191,6 +201,14 @@ function createOgc3DTilesAdapter(options = {}) {
         id: tileId + '#content-' + index,
         uri
       };
+      if (content.group !== undefined) {
+        if (!Number.isSafeInteger(content.group) || content.group < 0) {
+          fail('EARTH_3DTILES_INVALID_CONTENT_GROUP', 'Content group must be a non-negative integer.', { tileId, index });
+        }
+        descriptor.group = content.group;
+      }
+      const contentMetadata = normalizeMetadataEntity(content.metadata, { tileId, contentIndex: index });
+      if (contentMetadata) descriptor.metadata = contentMetadata;
       if (typeof content.mimeType === 'string') descriptor.mediaType = content.mimeType;
       else if (typeof content.mediaType === 'string') descriptor.mediaType = content.mediaType;
       if (content.boundingVolume !== undefined) {
@@ -246,6 +264,8 @@ function createOgc3DTilesAdapter(options = {}) {
       geometricErrorUnit: 'metre',
       worldTransform,
       ...(transform ? { transform } : {}),
+      ...(viewerRequestVolume ? { viewerRequestVolume } : {}),
+      ...(normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) ? { metadata: normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) } : {}),
       ...(implicitTiling ? { implicitTiling } : {}),
       ...(refinement ? { refinement } : {}),
       ...(childIds.length ? { children: childIds } : {}),
@@ -334,7 +354,28 @@ function createOgc3DTilesAdapter(options = {}) {
       if (tileset.root.refine !== 'ADD' && tileset.root.refine !== 'REPLACE') {
         fail('EARTH_3DTILES_ROOT_REFINEMENT_REQUIRED', 'The root tile must declare ADD or REPLACE refinement.');
       }
-      return normalizeTile(tileset.root, 'root', undefined, 'tileset');
+      if (tileset.schema !== undefined && tileset.schemaUri !== undefined) {
+        fail('EARTH_3DTILES_METADATA_SCHEMA_CONFLICT', 'Tileset may declare schema or schemaUri, not both.');
+      }
+      const groups = tileset.groups === undefined ? [] : tileset.groups;
+      if (!Array.isArray(groups)) fail('EARTH_3DTILES_INVALID_GROUPS', 'Tileset groups must be an array.');
+      const metadataContext = {
+        ...(tileset.schema !== undefined ? { schema: JSON.parse(JSON.stringify(tileset.schema)) } : {}),
+        ...(tileset.schemaUri !== undefined ? { schemaUri: tileset.schemaUri } : {}),
+        groups: groups.map((group, index) => normalizeMetadataEntity(group, { scope: 'group', index })),
+        ...(tileset.metadata !== undefined ? { metadata: normalizeMetadataEntity(tileset.metadata, { scope: 'tileset' }) } : {})
+      };
+      currentMetadataContext = metadataContext;
+      const root = normalizeTile(tileset.root, 'root', undefined, 'tileset');
+      for (const content of root.contents) {
+        if (content.group !== undefined && content.group >= groups.length) {
+          fail('EARTH_3DTILES_CONTENT_GROUP_OUT_OF_RANGE', 'Content group index does not reference a declared tileset group.', { contentId: content.id, group: content.group });
+        }
+      }
+      return root;
+    },
+    getMetadataContext() {
+      return currentMetadataContext;
     },
     normalizeChild(tile, parentId, childIndex, inheritedRefinement) {
       if (!Number.isInteger(childIndex) || childIndex < 0) {
