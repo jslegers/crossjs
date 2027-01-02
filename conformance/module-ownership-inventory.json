@@ -10150,8 +10150,8 @@
     },
     {
       "path": "src/shared/random.mjs",
-      "blobSha": "054234a93ea1ac096e426be532098bdad60f3cfe",
-      "bytes": 1594,
+      "blobSha": "3cd9210ab2fb3fc475d2deba64247b6e083f71d5",
+      "bytes": 1595,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "shared",
@@ -20737,8 +20737,8 @@
     },
     {
       "path": "src/util/random.mjs",
-      "blobSha": "0fd983d823dd6e94f8738045fd5fb48889fe5475",
-      "bytes": 1227,
+      "blobSha": "4c126f21a1f955fd263e63b1b689dbe62affd836",
+      "bytes": 1252,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Architecture layer audit passed on source-equivalent head a0790b0c589d3fe6c631c0f2e86733599d25f285: 1,064 runtime source files, 0 unclassified, 0 upward dependencies, 0 shared-layer violations, 0 ambiguous ownership edges and 0 stale edge overrides. Documentation architecture integrity and API accuracy passed, including Node API tests and Chromium/Firefox/WebKit browser-conditioned export probes. Full CI remains pending: the CI run was cancelled by a subsequent workflow-bot failure-queue commit, whose replacement workflow checks require action. A fresh repository-authored commit should trigger full CI."
+      "validation": "Architecture, documentation integrity and API accuracy passed on source-equivalent heads. CI run 53325798488 exposed stale generated ESM: shared/random.mjs lacked the generator-preserved blank line after the strict directive, and util/random.mjs incorrectly rewrote a spaced typeof-require guard to true. Both generated files have now been corrected to match scripts/generate-esm.cjs; exact-head generator and full CI reruns required."
     }
   ]
 }
