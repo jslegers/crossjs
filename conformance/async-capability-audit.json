@@ -97,7 +97,7 @@
   "evidence": {
     "behaviorTests": "test/util/async.test.cjs",
     "cjsEsmParity": "test/util/async.test.cjs",
-    "exactHeadCiStatus": "pending",
+    "exactHeadCiStatus": "async-suite-passed-in-node-matrix; unrelated-vendor-provenance-failure",
     "testCoverageReview": "Expanded assertions explicitly prove promiseProps own-key semantics, retry's non-preemptive active-call cancellation boundary, and mapLimit's stop-scheduling-but-do-not-cancel-in-flight behavior.",
     "testBlobSha": "7100fc11beb942dc26db9a0279f678ce1dd93153",
     "sourceBlobSha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
@@ -119,6 +119,35 @@
       "provenance": "Executed in an isolated temporary directory reconstructed from the exact Git blob contents identified above; the test and both implementation entrypoints were verified byte-for-byte with git hash-object before execution. The same exact blob reconstruction passed four consecutive runs to check timer/concurrency test stability.",
       "limitation": "This is focused local Node 22 evidence, not the repository's full npm test chain or exact-head GitHub Actions CI.",
       "repetitions": 4
+    },
+    "nodeMatrixExecution": {
+      "workflow": "CI",
+      "runId": 53286486340,
+      "validatedHead": "c08233cb312da391d62c743301811821d638f013",
+      "jobs": [
+        {
+          "node": 18,
+          "jobId": 165021844834,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 20,
+          "jobId": 165021844776,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 22,
+          "jobId": 165021844822,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 24,
+          "jobId": 165021844803,
+          "asyncSuite": "passed"
+        }
+      ],
+      "execution": "The full Node matrix unit-suite step ran test/util/async.test.cjs and all seven top-level tests, including CJS and ESM subtests, passed on each Node version.",
+      "qualificationBoundary": "The Node jobs did not all pass overall: each full unit-suite step also failed the unrelated generated vendor provenance snapshot test in test/vendor/dependency-provenance.test.cjs. The separate Vendor and native-provider provenance (Node 22) job also failed. These failures are outside ARCH-MIG-016 and are tracked by the dependency/provenance migration work; no vendor files or provenance policy were changed here."
     }
   },
   "testCoverage": {
