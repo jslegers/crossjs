@@ -263,16 +263,16 @@
         "gif",
         "librsvg-2.0"
       ],
+      "buildCommand": "npm run build:canvas",
+      "runtimeAdapter": "src/web/canvas.js",
+      "qualificationStatus": "unqualified",
       "metadataGaps": [
         "supported platform matrix is not qualified",
         "no prebuilt binary assets; provider is source-built against host libraries",
         "system-library minimum versions and runtime linkage closure are not structured",
         "exact Node-API/N-API target and native build/runtime qualification evidence remain open"
       ],
-      "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest.",
-      "buildCommand": "npm run build:canvas",
-      "runtimeAdapter": "src/web/canvas.js",
-      "qualificationStatus": "unqualified"
+      "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
     }
   ],
   "vendorPackages": [
