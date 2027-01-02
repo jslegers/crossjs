@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:59:30.730Z",
+  "updated_at": "2027-01-02T08:01:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -6227,7 +6227,7 @@
     },
     {
       "id": "CI-FAIL-53268122590",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268122590,
@@ -6241,11 +6241,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:47:28.519Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268076824",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268076824,
@@ -6290,11 +6291,12 @@
       ],
       "recorded_at": "2027-01-02T07:47:28.349Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268149100",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268149100,
@@ -6339,11 +6341,12 @@
       ],
       "recorded_at": "2027-01-02T07:47:58.157Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268167924",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268167924,
@@ -6357,11 +6360,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:48:42.648Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268265198",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268265198,
@@ -6375,11 +6379,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:49:09.639Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268265195",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268265195,
@@ -6424,11 +6429,12 @@
       ],
       "recorded_at": "2027-01-02T07:49:26.008Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268307800",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268307800,
@@ -6442,11 +6448,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:50:51.312Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268479966",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268479966,
@@ -6460,11 +6467,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:51:05.230Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268479991",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53268479991,
@@ -6488,11 +6496,12 @@
       ],
       "recorded_at": "2027-01-02T07:51:07.719Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268479973",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Agent handoff capability",
       "conclusion": "cancelled",
       "run_id": 53268479973,
@@ -6516,11 +6525,12 @@
       ],
       "recorded_at": "2027-01-02T07:51:06.628Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268561260",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53268561260,
@@ -6534,11 +6544,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:51:39.983Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268527635",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268527635,
@@ -6583,11 +6594,12 @@
       ],
       "recorded_at": "2027-01-02T07:51:51.707Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268566640",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268566640,
@@ -6601,11 +6613,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:52:15.533Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268675315",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268675315,
@@ -6619,11 +6632,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:53:03.018Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268675299",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268675299,
@@ -6637,11 +6651,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:53:04.813Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268761679",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53268761679,
@@ -6655,11 +6670,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:53:47.998Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268767517",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268767517,
@@ -6673,11 +6689,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:54:12.314Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268812923",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53268812923,
@@ -6701,11 +6718,12 @@
       ],
       "recorded_at": "2027-01-02T07:54:27.280Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268812922",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Agent handoff capability",
       "conclusion": "cancelled",
       "run_id": 53268812922,
@@ -6729,11 +6747,12 @@
       ],
       "recorded_at": "2027-01-02T07:54:27.446Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268812932",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Architecture layer audit",
       "conclusion": "cancelled",
       "run_id": 53268812932,
@@ -6747,11 +6766,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:54:29.163Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268830273",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268830273,
@@ -6765,11 +6785,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:54:53.285Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268868612",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268868612,
@@ -6783,11 +6804,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:55:25.472Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268868627",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268868627,
@@ -6801,11 +6823,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:55:27.790Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268921306",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53268921306,
@@ -6819,11 +6842,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:55:56.304Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53268973488",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53268973488,
@@ -6837,11 +6861,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:56:25.633Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269072469",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53269072469,
@@ -6855,11 +6880,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:57:15.098Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269092518",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53269092518,
@@ -6873,11 +6899,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:57:53.267Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269092465",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53269092465,
@@ -6922,11 +6949,12 @@
       ],
       "recorded_at": "2027-01-02T07:58:08.237Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269196340",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53269196340,
@@ -6940,11 +6968,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:58:25.017Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269196356",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53269196356,
@@ -6958,11 +6987,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:58:27.644Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269196337",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53269196337,
@@ -6993,11 +7023,12 @@
       ],
       "recorded_at": "2027-01-02T07:58:26.699Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269252763",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53269252763,
@@ -7011,11 +7042,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:59:08.098Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269252758",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53269252758,
@@ -7029,11 +7061,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:59:09.066Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269268321",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Agent handoff capability",
       "conclusion": "cancelled",
       "run_id": 53269268321,
@@ -7057,11 +7090,12 @@
       ],
       "recorded_at": "2027-01-02T07:59:30.018Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     },
     {
       "id": "CI-FAIL-53269268280",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53269268280,
@@ -7085,7 +7119,8 @@
       ],
       "recorded_at": "2027-01-02T07:59:30.730Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not an actionable code failure. The CI concurrency policy now uses cancel-in-progress:false so an active exact-head run can finish; pending/obsolete runs are not passing validation and do not block unrelated work.",
+      "resolved_at": "2027-01-02T08:01:00.000Z"
     }
   ]
 }
