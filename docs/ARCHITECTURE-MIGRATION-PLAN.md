@@ -214,3 +214,8 @@ There are 41 rows with `targetLayer: null`; these are not 41 unowned modules. Th
 ### Source-baseline refresh — 2027-01-02
 
 The ownership inventory is pinned to source commit `d106b42edf569dcc7730456e7225cc456a924eb9` / root tree `0f994ab2ba74c556d13cfef860a52b7711f0a886`. The current recursive `src/` tree contains 1,229 tracked files: 991 runtime modules (944 JS/TS and 47 native source/header files) plus 238 supporting artifacts. The API manifest was reclassified as build/test metadata after confirming its documentation/conformance consumers; 14 runtime files are now explicit layerless composition roots and 40 retain multi-layer ownership. The 991 runtime ownership decisions remain provisional until ARCH-MIG-004.
+
+
+## Historical source-tree audit baseline
+
+The exhaustive 2027-01-02 source-tree placement audit and immutable 991-module inventory snapshot are preserved in [ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md](ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md), [architecture-migration-dashboard.json](../conformance/architecture-migration-dashboard.json) and [the archived full inventory](../conformance/history/architecture-migration-inventory-2027-01-02.json). Future audits must add dated successor snapshots and must not overwrite this baseline.

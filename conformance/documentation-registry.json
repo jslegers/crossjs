@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:10:00Z",
+  "updated_at": "2027-01-02T01:49:35.640Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -155,7 +155,8 @@
       "source_paths": [
         "conformance/architecture-migration-plan.json",
         "conformance/module-architecture.json",
-        "conformance/module-ownership-inventory.json"
+        "conformance/module-ownership-inventory.json",
+        "conformance/architecture-migration-dashboard.json"
       ],
       "output_paths": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
@@ -163,7 +164,8 @@
         "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
         "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
         "docs/internalization/**",
-        "docs/ARCHITECTURE-MODULE-MAP.md"
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md"
       ],
       "generator": null,
       "validation": [

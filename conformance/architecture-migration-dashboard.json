@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "title": "CrossJS architecture migration dashboard baseline",
+  "status": "historical-baseline; report-only; not a conformance verdict",
+  "generatedAt": "2027-01-02T01:49:18.553Z",
+  "repository": "jslegers/crossjs",
+  "branch": "dev/architecture-audit-quality",
+  "branchHead": "3c3f2c3fdcc5cc51b3bfac037ddb1421c77d26b7",
+  "sourceInventory": {
+    "path": "conformance/module-ownership-inventory.json",
+    "blobSha": "11fec114b0b025747f4d51c579d9ac80ae56bd1e",
+    "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+    "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
+    "counts": {
+      "trackedSrcFiles": 1229,
+      "runtimeModules": 991,
+      "jsTsModules": 944,
+      "nativeModules": 47,
+      "supportingArtifacts": 238
+    },
+    "sourceBaselineRefresh": {
+      "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
+      "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+      "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+      "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
+      "recursivelyReenumerated": true,
+      "trackedSrcFiles": 1229,
+      "runtimeModules": 992,
+      "jsTsModules": 945,
+      "nativeModules": 47,
+      "supportingArtifacts": 237,
+      "addedSupportingArtifacts": [
+        "src/web/vendor/@webqit/util/str/after.js",
+        "src/web/vendor/@webqit/util/str/before.js"
+      ],
+      "changedExistingSourceRecords": [
+        "src/util/licenses/UPSTREAM.md",
+        "src/web/docs/STRATEGY.md"
+      ],
+      "removedSourcePaths": 0,
+      "note": "Exact recursive tracked src/ baseline rechecked at branch head d106b42edf569dcc7730456e7225cc456a924eb9 / root tree 0f994ab2ba74c556d13cfef860a52b7711f0a886. It contains 1,229 files: 992 runtime modules and 237 supporting artifacts. GPU.js 2.24.2 full MIT license and upstream pin are now included; RealDOM utility closure and Web strategy documentation are synchronized."
+    }
+  },
+  "interpretation": {
+    "uniqueRuntimeModules": 991,
+    "layerMemberships": 1020,
+    "layerMembershipsIncludeShared": true,
+    "sharedIsLayerless": true,
+    "multiOwnerModules": 40,
+    "layerlessCompositionRoots": 14,
+    "canonicalTargetRootsPresent": 0,
+    "physicalMovesVerified": 0,
+    "sourceBaselineCurrentAtBranchHead": true,
+    "sourceBaselineCurrentEvidence": "Compare from d106b42edf569dcc7730456e7225cc456a924eb9 to branch head 3c3f2c3fdcc5cc51b3bfac037ddb1421c77d26b7 contains no src/ file changes; recursive Git tree contains 1,229 src/ blobs."
+  },
+  "counts": {
+    "byCurrentRoot": {
+      "earth": 7,
+      "es": 37,
+      "index.cjs": 1,
+      "node": 243,
+      "util": 374,
+      "web": 329
+    },
+    "byTargetMembership": {
+      "interoperability": 248,
+      "domain+env": 2,
+      "compat": 207,
+      "layerless": 14,
+      "env": 192,
+      "compat+env": 28,
+      "shared": 238,
+      "domain": 34,
+      "foundation": 18,
+      "shared+interoperability": 1,
+      "foundation+domain+env": 1,
+      "shared+env": 2,
+      "foundation+env": 1,
+      "shared+compat": 2,
+      "shared+compat+env": 1,
+      "compat+interoperability+env": 1,
+      "interoperability+env": 1
+    },
+    "byLayer": {
+      "env": 229,
+      "compat": 239,
+      "foundation": 20,
+      "domain": 37,
+      "interoperability": 251,
+      "ecosystems": 0,
+      "shared": 244
+    },
+    "byOwnershipStatus": {
+      "reviewed-provisional-sample": 988,
+      "reviewed-provisional-split-or-composition-root": 3
+    },
+    "bySupportArtifactRole": {
+      "license-notice": 25,
+      "documentation": 48,
+      "example": 33,
+      "native-build-configuration": 7,
+      "package-or-provenance-metadata": 55,
+      "test-or-build-tooling": 5,
+      "cli-tooling": 2,
+      "supporting-data": 2,
+      "reference-or-source-fragment": 7,
+      "(unspecified)": 5,
+      "public-or-internal-declaration-metadata": 6,
+      "upstream-declaration-metadata": 23,
+      "generated-schema-descriptor": 8,
+      "protocol-schema": 8,
+      "build-test-metadata": 1,
+      "upstream-patch-record": 1,
+      "upstream-build-entrypoint": 2
+    },
+    "missingFields": {
+      "responsibility": 0,
+      "consumers": 0,
+      "publicExposure": 0,
+      "hostPlatform": 0,
+      "vendorProvenanceLicense": 0,
+      "generatedSourceOutputRelationship": 0,
+      "confidence": 0,
+      "evidenceStatus": 0,
+      "targetOwnerDecision": 0
+    }
+  },
+  "currentRootToLayerMemberships": {
+    "earth": {
+      "env": 2,
+      "compat": 0,
+      "foundation": 0,
+      "domain": 2,
+      "interoperability": 5,
+      "ecosystems": 0,
+      "shared": 0
+    },
+    "es": {
+      "env": 0,
+      "compat": 37,
+      "foundation": 0,
+      "domain": 0,
+      "interoperability": 0,
+      "ecosystems": 0,
+      "shared": 0
+    },
+    "index.cjs": {
+      "env": 0,
+      "compat": 0,
+      "foundation": 0,
+      "domain": 0,
+      "interoperability": 0,
+      "ecosystems": 0,
+      "shared": 0
+    },
+    "node": {
+      "env": 120,
+      "compat": 131,
+      "foundation": 0,
+      "domain": 0,
+      "interoperability": 0,
+      "ecosystems": 0,
+      "shared": 0
+    },
+    "util": {
+      "env": 23,
+      "compat": 0,
+      "foundation": 19,
+      "domain": 26,
+      "interoperability": 176,
+      "ecosystems": 0,
+      "shared": 127
+    },
+    "web": {
+      "env": 84,
+      "compat": 71,
+      "foundation": 1,
+      "domain": 9,
+      "interoperability": 70,
+      "ecosystems": 0,
+      "shared": 117
+    }
+  },
+  "physicalPlacement": {
+    "canonicalRoots": {
+      "src/env/": false,
+      "src/compat/": false,
+      "src/foundation/": false,
+      "src/domain/": false,
+      "src/interoperability/": false,
+      "src/ecosystems/": false
+    },
+    "note": "shared is a layerless root; none of the six ordered layer roots exists physically."
+  },
+  "multiOwnerModules": [
+    {
+      "path": "src/earth/index.cjs",
+      "layers": [
+        "domain",
+        "env"
+      ],
+      "decision": "Split: domain-facing EARTH facade; environment-owned capability detection and provider selection",
+      "responsibility": "Defines the EARTH-000 geospatial package scaffold and public capability-probe/backend-preference facade. The current functions expose JS/WASM/WebGPU availability flags and select a preference with JS fallback; they do not execute geospatial operations or implement WASM/WebGPU providers.",
+      "evidence": "source-consumer-export-host-and-provenance-reconciled;semantic-ownership-provisional"
+    },
+    {
+      "path": "src/earth/index.mjs",
+      "layers": [
+        "domain",
+        "env"
+      ],
+      "decision": "Split: domain-facing EARTH facade; Node module-system compatibility bridge",
+      "responsibility": "Provides an ESM facade for the EARTH-000 scaffold by using Node createRequire to load src/earth/index.cjs and re-exporting its current members.",
+      "evidence": "source-consumer-export-host-and-provenance-reconciled;semantic-ownership-provisional"
+    },
+    {
+      "path": "src/node/cluster.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat over env process/cluster provider",
+      "responsibility": "Native Node passthrough; browser module exports unavailable methods and inert process-state placeholders.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/console.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat facade over env host console",
+      "responsibility": "Node passthrough; browser module binds available global console methods and supplies no-op or unavailable fallbacks for missing methods/constructors.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/constants.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat facade over env Node constants",
+      "responsibility": "Direct node:constants re-export.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/dgram.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat public Node API surfaces over env native providers",
+      "responsibility": "Inspected CJS entries directly require the matching node: builtin (including subpaths such as node:stream/web and node:sqlite).",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/http.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat surface delegated to env native Node provider",
+      "responsibility": "Directly re-exports node:http.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/net.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat surface delegated to env native Node provider",
+      "responsibility": "Directly re-exports node:net.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/stream.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat surface delegated to env native Node provider",
+      "responsibility": "Directly re-exports node:stream; browser-conditioned fallback is separate.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate"
+    },
+    {
+      "path": "src/node/wasi.cjs",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat Node API passthrough to env Node WASI provider",
+      "responsibility": "Directly re-export node:wasi; this is native host API compatibility, not the CrossJS JavaScript WASI subset.",
+      "evidence": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate"
+    },
+    {
+      "path": "src/util/io/portable.cjs",
+      "layers": [
+        "shared",
+        "interoperability"
+      ],
+      "decision": "Split: interoperability format codecs, shared byte/text primitives",
+      "responsibility": "Provides UTF-8 encoding/decoding, portable serialization/CSV and byte-oriented I/O helpers.",
+      "evidence": "io-public-consumer-host-and-provenance-boundary-reviewed"
+    },
+    {
+      "path": "src/util/ml/compute.cjs",
+      "layers": [
+        "foundation",
+        "domain",
+        "env"
+      ],
+      "decision": "Split: foundation contracts, env providers, domain operation meaning",
+      "responsibility": "ComputeRegistry validates provider kinds/capabilities and deterministically selects compatible operation handlers.",
+      "evidence": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open"
+    },
+    {
+      "path": "src/util/random.cjs",
+      "layers": [
+        "shared",
+        "env"
+      ],
+      "decision": "Split: shared deterministic helpers, env secure entropy",
+      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional"
+    },
+    {
+      "path": "src/util/random.mjs",
+      "layers": [
+        "shared",
+        "env"
+      ],
+      "decision": "Split: shared deterministic helpers, env secure entropy",
+      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional"
+    },
+    {
+      "path": "src/util/runtime/feature-loader.cjs",
+      "layers": [
+        "foundation",
+        "env"
+      ],
+      "decision": "Split: foundation capability/feature contract, env loading mechanism",
+      "responsibility": "Runtime feature loader resolves optional capabilities and load paths for runtime-specific facilities.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional"
+    },
+    {
+      "path": "src/web/abort.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat, with timer/realm facilities in env",
+      "responsibility": "Exposes AbortController/AbortSignal capability checks, a pure-JS signal/controller subset and timeout helpers, preferring native installation.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/array.js",
+      "layers": [
+        "shared",
+        "compat"
+      ],
+      "decision": "compat facade over generic shared algorithms",
+      "responsibility": "Re-exports non-mutating Array algorithms from src/util/array.mjs as a browser-facing API.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/base64.js",
+      "layers": [
+        "shared",
+        "compat"
+      ],
+      "decision": "compat over shared byte primitives",
+      "responsibility": "Implements atob/btoa-compatible conversion and installation using src/util/bytes.mjs.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/broadcast-channel.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat subset; any cross-process transport belongs in env",
+      "responsibility": "Uses an in-memory Map/Set bus and queued delivery among channels in the same realm.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/cache.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat adapter over an env CacheStorage provider",
+      "responsibility": "Wraps a supplied Cache object and CacheStorage.open; throws when the provider is absent rather than emulating HTTP cache semantics.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/eventsource.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat EventSource behavior over env Fetch, abort and timer providers",
+      "responsibility": "Implements SSE parsing, event dispatch, Last-Event-ID and reconnection using Fetch/AbortController and timers.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/fetch-http.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat Fetch-facing facade, env runtime/provider resolution",
+      "responsibility": "Resolves host-native Fetch only, installs compatible Headers and exposes host Request/Response/FormData/WebSocket values; it reports explicit unavailability when the host has no Fetch and has no external Undici fallback.",
+      "evidence": "current-source-export-host-and-provenance-reconciled"
+    },
+    {
+      "path": "src/web/fetch.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat facade over env Fetch provider",
+      "responsibility": "Provides pure Fetch compatibility helpers over a supplied host-global Fetch and Headers compatibility helpers; it does not implement a network stack or load an external transport package.",
+      "evidence": "current-source-export-host-and-provenance-reconciled"
+    },
+    {
+      "path": "src/web/indexeddb.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat API behavior over env persistence providers",
+      "responsibility": "Implements request/transaction promise helpers and opens a supplied IndexedDB provider.",
+      "evidence": "public-export-native-first-and-local-backend-boundary-reconciled"
+    },
+    {
+      "path": "src/web/locks.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat subset; cross-context coordination requires env provider",
+      "responsibility": "Implements an in-memory exclusive lock queue and a minimal navigator.locks facade.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/message-channel.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat subset over same-realm scheduling; native cross-context transport in env",
+      "responsibility": "Creates paired in-memory ports and dispatches messages through queueMicrotask.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/performance-api.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat subset over env clock",
+      "responsibility": "Provides a small performance.now/mark/measure facade based on Date.now.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/permissions-stub.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat explicit stubs; actual permissions/UI in env",
+      "responsibility": "Returns prompt-state permission placeholders and a Notification constructor whose requestPermission resolves denied; explicitly notes WebRTC is not polyfilled.",
+      "evidence": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/platform.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "env bootstrap/orchestration candidate with compat facade dependencies",
+      "responsibility": "Coordinates runtime detection, HTTP, WebSocket, WASI, streams, WebGPU, DOM helpers and global installation.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/queue-microtask.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat facade over env scheduler primitives",
+      "responsibility": "Uses native queueMicrotask, otherwise Promise jobs with timer-based error rethrow, then setTimeout fallback.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/storage-persist.js",
+      "layers": [
+        "shared",
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat Storage surface, env Node filesystem provider, shared write-queue primitive",
+      "responsibility": "Implements memory and Node file-backed Storage; dynamically imports node:fs/promises and serializes snapshots with an internal write queue.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/storage.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat Storage adapter, env storage provider",
+      "responsibility": "Adapts supplied synchronous Storage to promise methods and provides an in-memory Storage-shaped implementation.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/structured-clone.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat facade over env native structured-clone provider",
+      "responsibility": "Prefers native structuredClone and provides a synchronous subset fallback; transfer lists and host objects require native support.",
+      "evidence": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited"
+    },
+    {
+      "path": "src/web/wasm.js",
+      "layers": [
+        "compat",
+        "interoperability",
+        "env"
+      ],
+      "decision": "Split: compat WebAssembly API facade, interop WASI subset, env host engine and host capabilities",
+      "responsibility": "Wraps the host WebAssembly engine, exposes a bounded WebAssembly API facade, and supplies a CrossJS-owned WASI Preview 1-like import-object subset using injected host I/O, clock and entropy capabilities.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/wasmtime-bridge.js",
+      "layers": [
+        "interoperability",
+        "env"
+      ],
+      "decision": "interop adapter over env host WebAssembly and optional native Wasmtime runtime",
+      "responsibility": "Adapts CrossJS WASI imports and host WebAssembly execution to command-style module invocation; it does not embed Wasmtime and any external native runtime probe remains an optional environment integration boundary.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/webcrypto.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat API facade, env crypto providers",
+      "responsibility": "Exposes Web Crypto capability and provider adapters, explicitly without pure-JS cryptographic primitives.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/webgl.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat WebGL context-resolution facade, env browser and optional Node headless-GL providers",
+      "responsibility": "Exposes WebGL capability/context resolution over browser canvas providers and an optional separately installed Node headless-gl native provider.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/webgpu.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat WebGPU facade, env browser-native and packaged Node Dawn providers",
+      "responsibility": "Exposes the public WebGPU capability and installation facade while selecting browser navigator.gpu or the locally packaged Node Dawn provider.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/worker-node.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "Split: compat Worker-style adapter, env Node worker_threads provider",
+      "responsibility": "Creates a Node worker via dynamic import of node:worker_threads and adapts message/error/terminate methods.",
+      "evidence": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded"
+    },
+    {
+      "path": "src/web/xhr.js",
+      "layers": [
+        "compat",
+        "env"
+      ],
+      "decision": "compat XMLHttpRequest subset over env Fetch provider",
+      "responsibility": "Implements a limited XMLHttpRequest facade over an injected Fetch, host-global Fetch or resolveHttpFetch; models a narrow request/response lifecycle and does not claim complete browser XHR parity.",
+      "evidence": "current-source-export-host-and-provenance-reconciled"
+    }
+  ],
+  "layerlessCompositionRoots": [
+    {
+      "path": "src/index.cjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally unresolved",
+      "responsibility": "Root CommonJS CrossJS package composition root. Exposes feature detection, explicit installation, capability reporting and feature-group orchestration by composing the feature registry/runtime and domain-specific compatibility modules; it is not the semantic owner of those feature contracts."
+    },
+    {
+      "path": "src/util/index-browser.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Generated browser-conditioned ESM public utility namespace; composes browser-safe implementations across layers and has no single semantic owner."
+    },
+    {
+      "path": "src/util/index.cjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Public CommonJS utility namespace and export-map dispatcher. It composes utilities from multiple semantic layers and is a layerless composition root, not the owner of the exported contracts."
+    },
+    {
+      "path": "src/util/index.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Generated ESM public utility namespace; inherits the layerless composition-root role of src/util/index.cjs and is not an independent implementation."
+    },
+    {
+      "path": "src/util/io/index.cjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Public util.io aggregation entry that composes serialization, ZIP, Bzip2 and glTF interoperability helpers; it owns no format semantics."
+    },
+    {
+      "path": "src/util/io/index.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Generated ESM companion of src/util/io/index.cjs; inherits its layerless composition-root role."
+    },
+    {
+      "path": "src/util/lazy.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Lazy utility module dispatcher that composes modules across semantic layers; loading mechanics do not confer ownership of the loaded contracts."
+    },
+    {
+      "path": "src/util/ml/index.cjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Public util.ml aggregation entry composing domain numerical helpers, interoperability tensor compatibility, metrics, CrossJS Tensor and compute registry; no single semantic owner."
+    },
+    {
+      "path": "src/util/ml/index.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "ESM public util.ml aggregation entry; composes domain and interoperability contracts and has no single semantic owner."
+    },
+    {
+      "path": "src/util/runtime/feature-loaders.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Composition-only lazy loader table for feature groups. Capability contracts remain in foundation, host providers in env, and each loaded feature retains its own semantic owner."
+    },
+    {
+      "path": "src/web/browser-apis.js",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Browser-facing aggregation facade that re-exports Web compatibility, foundation and interoperability modules; layerless composition root."
+    },
+    {
+      "path": "src/web/edge/worker.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Edge Worker smoke entry that composes Web compatibility installers and host capability reporting; not a provider implementation or semantic owner."
+    },
+    {
+      "path": "src/web/index.cjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "CommonJS bridge to the ESM Web API aggregate; a public composition entrypoint, not an interoperability semantic owner."
+    },
+    {
+      "path": "src/web/index.mjs",
+      "decision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "responsibility": "Canonical ESM Web API aggregate over browser-apis.js; a public composition entrypoint, not a single-layer implementation."
+    }
+  ],
+  "topDownBottomUpConflicts": [
+    {
+      "id": "node-prefix-vs-host-modules",
+      "topDownRule": "compat-node",
+      "scope": "src/node/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env",
+        "shared"
+      ],
+      "resolution": "Module-level source evidence overrides the provisional prefix rule: Node built-in passthroughs and native providers are env; portable Node API facades are compat; selected utility modules are shared. Keep compat-node as a fallback only for unreviewed future files.",
+      "status": "reconciled"
+    },
+    {
+      "id": "web-prefix-vs-provider-and-interop-modules",
+      "topDownRule": "compat-web",
+      "scope": "src/web/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env",
+        "interop",
+        "domain",
+        "foundation"
+      ],
+      "resolution": "Module-level evidence splits Web compatibility semantics, Node/edge providers, CJS/ESM interop bridges, RealDOM domain implementation and Web foundation aggregators. The prefix rule is not an authoritative owner for reviewed modules.",
+      "status": "reconciled"
+    },
+    {
+      "id": "legacy-util-mixed-root",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "shared",
+        "foundation",
+        "domain",
+        "interop",
+        "env"
+      ],
+      "resolution": "Bottom-up module records now assign utility primitives, runtime foundation, ML/spatial semantics, I/O/protobuf interop and host providers individually. No single src/util owner is inferred.",
+      "status": "reconciled"
+    },
+    {
+      "id": "realdom-source-vs-web-facade",
+      "topDownRule": "compat-web",
+      "scope": "src/web/vendor/@webqit/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "domain",
+        "shared"
+      ],
+      "resolution": "RealDOM DOM semantics are domain; observer and util dependencies are shared. src/web/dom-realtime.js remains a separate interop adapter.",
+      "status": "reconciled"
+    },
+    {
+      "id": "webrtc-provider-vs-web-facade",
+      "topDownRule": "compat-web",
+      "scope": "src/web/webrtc/upstream/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "env"
+      ],
+      "resolution": "Pinned Node/libdatachannel implementation is an env provider; src/web/webrtc.js is the separate browser-native-first interop facade.",
+      "status": "reconciled"
+    },
+    {
+      "id": "canvas-software-vs-native-provider",
+      "topDownRule": "compat-web",
+      "scope": "src/web/canvas/",
+      "topDownOwner": "compat",
+      "bottomUpOwners": [
+        "compat",
+        "env"
+      ],
+      "resolution": "First-party software Canvas subset and color/PNG helpers are compat; node-canvas bindings and native addon loader are env; src/web/canvas.js selects providers.",
+      "status": "reconciled"
+    },
+    {
+      "id": "ml-domain-vs-tensor-upstream",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/ml/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "domain",
+        "interop"
+      ],
+      "resolution": "CrossJS Tensor/compute/metrics facades are domain; selected TensorFlow.js tensor operations and their generated bundles are interop.",
+      "status": "reconciled"
+    },
+    {
+      "id": "protobufjs-and-gltf-interop",
+      "topDownRule": "legacy-util-mixed",
+      "scope": "src/util/protobufjs/ and src/util/io/gltf/",
+      "topDownOwner": null,
+      "bottomUpOwners": [
+        "interop"
+      ],
+      "resolution": "Protocol Buffers and glTF format readers/types are interop contracts; their upstream source and licenses remain explicitly recorded.",
+      "status": "reconciled"
+    }
+  ],
+  "openFindings": [
+    {
+      "id": "ARCH-MIG-002-GRAPH-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Regenerate dependency graph against current source tree and reconcile all unresolved/computed loader sites, direct dependency edges, cycles and consumer mappings."
+    },
+    {
+      "id": "ARCH-MIG-003-PACK-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Exact-head lifecycle-aware npm pack/tarball and consumer-install smoke evidence is still required; snapshot explicitly reports tarballInclusionVerified=false."
+    },
+    {
+      "id": "ARCH-MIG-003-PROVIDER-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Native provider matrix, absent-path behavior and platform builds need exact-head CI evidence. WebGL gl and Wasmtime import candidates need policy/metadata disposition."
+    },
+    {
+      "id": "PROV-GPU-001",
+      "severity": "resolved",
+      "status": "closed",
+      "summary": "GPU.js 2.24.2 exact upstream tag/commit/blob and full MIT license are retained."
+    },
+    {
+      "id": "PROV-TFJS-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "Selected TensorFlow.js and Transformers.js source revisions are not immutably pinned in build metadata; Apache-2.0 notices are retained."
+    },
+    {
+      "id": "PROV-INDEXEDDB-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "BigEasy IndexedDB 0.0.1 immutable upstream commit is not recorded; MIT notice retained."
+    },
+    {
+      "id": "PROV-WEBGPU-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "node-webgpu 0.6.2 package metadata declares MIT but no standalone MIT LICENSE exists in tagged source; Dawn BSD-3-Clause notice retained, Dawn source revision not pinned."
+    },
+    {
+      "id": "PROV-EVENTTARGET-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "event-target-shim 6.0.2 version and MIT license are recorded, but immutable upstream commit is not pinned."
+    },
+    {
+      "id": "PROV-URLPATTERN-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
+    }
+  ]
+}
