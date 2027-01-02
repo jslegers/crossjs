@@ -103,3 +103,54 @@ Before starting or repeating a substantial investigation, contributors should co
 Capture should be timely and proportionate: record material knowledge when it is discovered, not only when a milestone closes. A concise dated entry or linked review record is sufficient for a small adjustment; a substantial investigation requires a reproducible record appropriate to its scope. Where a review or discussion occurs in an ephemeral channel, transfer its material conclusions and rationale into the repository before treating the work as settled. The channel itself is only a pointer, never the durable record.
 
 The objective is cumulative institutional knowledge: each contribution should leave the codebase, its documentation or its governed records better informed, so that future human and machine contributors can build on prior work rather than reconstruct it from disappearing conversations.
+
+## 10. Multi-agent concurrency and migration requirements
+
+### 10.1 Concurrency is a first-class architectural requirement
+
+CrossJS MUST support at least ten concurrent human or autonomous AI contributors working on independent research, audits, reviews, documentation, experiments and implementation tasks without one contributor unnecessarily blocking another or silently interfering with another contributor's unintegrated work.
+
+This is a first-class architectural requirement of repository migration and the resulting development environment. A migration that produces a portable repository but leaves contributors dependent on a shared mutable workspace, global serialization or fragile manual coordination is incomplete.
+
+### 10.2 Migration priority must not suspend independent work
+
+Repository migration and portability are the highest-priority architectural workstream. However, that priority MUST NOT impose a repository-wide freeze or make migration completion a prerequisite for independent audits, research, reviews, documentation or experiments.
+
+Contributors should continue independent work in isolated workspaces and record the exact base ref/commit, assumptions and migration-sensitive dependencies of their findings. If migration changes an assumption or interface, affected work should be flagged for targeted reassessment rather than discarded or globally halted.
+
+Only a concrete dependency, shared-resource constraint or demonstrated conflict justifies delaying a particular task. Priority is not a blanket lock.
+
+### 10.3 Isolation, coordination and integration
+
+The concurrency architecture MUST provide, or establish a tested path toward, the following capabilities:
+
+- **Isolated workspaces:** each implementation or experiment has an independent working tree, branch or equivalent isolation boundary. Contributors must not rely on a shared mutable checkout.
+- **Narrow ownership and claims:** concurrent work is discoverable through durable task claims describing scope, owner, affected files/interfaces where known, dependencies, status and resulting artifacts. Claims coordinate work; they must not become broad or indefinite file locks.
+- **Independent knowledge capture:** contributors can create separate, append-oriented research and review records without needing simultaneous write access to one shared document. Consolidation should happen as a separately reviewable integration activity.
+- **Controlled integration:** changes are integrated through reviewable commits and the development integration lane. No contributor may overwrite another contributor's unintegrated work or bypass development-first governance.
+- **Conflict detection and recovery:** overlapping changes, stale assumptions and incompatible interfaces are surfaced explicitly. Abandoned or interrupted work remains recoverable from durable branches, commits and records.
+- **Discoverable coordination:** contributors can find active claims, existing findings, relevant decisions and integration dependencies from repository-backed records, without relying on chat history.
+- **No unnecessary global locks:** locks, reservations and serialization must be limited to the specific shared resource or operation that genuinely requires them, with an owner, reason and release condition.
+
+### 10.4 Ten-contributor acceptance test
+
+The migration and concurrency design MUST be validated in a disposable repository/workspace scenario with at least ten concurrent contributors. The test should include independent research/audit artifact creation, documentation changes, isolated implementation changes and at least one deliberately overlapping change.
+
+Acceptance requires evidence that:
+
+1. All ten contributors can make progress concurrently without sharing a mutable working directory.
+2. Independent work can be committed and retained without one contributor overwriting another's work.
+3. Genuine overlaps are detected and reported for targeted resolution.
+4. Independent artifacts can be integrated without losing evidence, rationale or provenance.
+5. Interrupted or abandoned work can be discovered and recovered.
+6. Task ownership and dependencies are discoverable from durable repository records.
+7. The scenario can be repeated after reconstructing the repository in a fresh-history destination, without depending on the original Git history.
+8. Development-first promotion controls remain intact; no AI contributor can write directly to `main`.
+
+The test report MUST record the setup, contributor/workspace model, commands or automation, overlap scenarios, observed results, failures, limitations and the exact repository ref tested. Until this evidence exists, ten-contributor concurrency MUST be reported as an unverified requirement, not a delivered capability.
+
+### 10.5 Workstream separation
+
+Migration, concurrency architecture, independent audits/research and implementation may be coordinated as distinct workstreams. The migration workstream may define shared interfaces and integration constraints, but must not claim exclusive ownership of unrelated research or block independent contributors from producing durable findings.
+
+Where a shared foundational file or interface is genuinely contested, contributors should work in isolation and coordinate at the integration boundary. The preferred response is decomposition, separate artifacts or a small interface agreement—not a global pause of the contributor swarm.
