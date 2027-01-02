@@ -426,7 +426,8 @@ test("platformMatrix documents playwright external for node DOM", async () => {
   assert.ok(m.node.htmlCssDom.includes("Playwright"));
   assert.ok(m.browser.webGpu.includes("native"));
   assert.ok(m.node.fetch.toLowerCase().includes("native"));
-  assert.ok(m.node.fetch.toLowerCase().includes("undici"));
+  assert.ok(!m.node.fetch.toLowerCase().includes("undici"));
+  assert.ok(!m.node.webSocket.toLowerCase().includes("undici"));
 });
 
 test("Dawn/wgpu not internalized", async () => {
