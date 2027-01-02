@@ -5,8 +5,8 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "d360f087a8476719a8901844fea53d0f3e48fd3c",
-  "sourceTreeSha": "9def66f28f321adc594e9f888abe0c77350462fa",
+  "sourceHead": "63d841ba971e90cc1317933d6cb2ccd0c7f12047",
+  "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1227,
@@ -35402,8 +35402,8 @@
     },
     {
       "path": "src/web/vendor/@webqit/util/UPSTREAM.json",
-      "blobSha": "8f3358996acf058e4b362e6e11f214e40edc3f01",
-      "bytes": 477,
+      "blobSha": "9fa9dfc0df8b03582352205d1925ff1e0265581f",
+      "bytes": 482,
       "extension": "json",
       "kind": "other",
       "currentRoot": "web",
@@ -36468,8 +36468,8 @@
   "sourceBaselineRefresh": {
     "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
     "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
-    "sourceHead": "d360f087a8476719a8901844fea53d0f3e48fd3c",
-    "sourceTreeSha": "9def66f28f321adc594e9f888abe0c77350462fa",
+    "sourceHead": "63d841ba971e90cc1317933d6cb2ccd0c7f12047",
+    "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
     "recursivelyReenumerated": true,
     "trackedSrcFiles": 1227,
     "runtimeModules": 992,
@@ -36484,9 +36484,10 @@
       "src/web/platform.js",
       "src/web/streams.js",
       "src/web/docs/STRATEGY.md",
-      "src/web/indexeddb/README.md"
+      "src/web/indexeddb/README.md",
+      "src/web/vendor/@webqit/util/UPSTREAM.json"
     ],
     "removedSourcePaths": 0,
-    "note": "Full recursive tracked src/ tree refreshed. Two new @webqit/util 0.8.19 RealDOM closure support modules were added as supporting artifacts; platform.js, streams.js and two source documentation files were refreshed. Runtime module inventory remains 992."
+    "note": "Exact recursive tracked src/ baseline rechecked at branch head 63d841ba971e90cc1317933d6cb2ccd0c7f12047 / root tree c274d584437a354c2c64f1902bf7d7f1af5463c7. The tree contains 1,227 files: 992 runtime modules and 235 supporting artifacts. Two new @webqit/util 0.8.19 RealDOM closure support modules are included; the util upstream manifest blob was refreshed after adding the str directory."
   }
 }
