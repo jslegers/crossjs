@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:47:13.243Z",
+  "updated_at": "2027-01-02T07:49:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1228,7 +1228,7 @@
       "id": "TS-024",
       "title": "Resolve CommonJS and ESM root declaration differences",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "TS-022"
       ],
@@ -1251,8 +1251,60 @@
         "Positive and negative TypeScript fixtures cover import and require consumers.",
         "Runtime tests prove any intentional CJS/ESM differences."
       ],
-      "lease": null,
-      "completion": null
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "ts-024-root-declaration-qualification-20270102",
+        "claimed_at": "2027-01-02T07:49:00.000Z",
+        "heartbeat_at": "2027-01-02T07:49:00.000Z",
+        "expires_at": "2027-01-02T09:19:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234,
+        "takeover": false
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Claimed for root TypeScript declaration qualification. Begin with a complete CJS/ESM export/signature audit and conditional declaration comparison; preserve all runtime behavior and public compatibility.",
+        "changed_paths": [],
+        "verification": "No TS-024 implementation changes or validation claims yet.",
+        "executionOrderAudit": {
+          "timestamp": "2027-01-02T07:49:00.000Z",
+          "branch": "dev/architecture-audit-quality",
+          "pullRequest": 234,
+          "activeLeases": [
+            {
+              "id": "TS-024",
+              "session_id": "ts-024-root-declaration-qualification-20270102",
+              "expires_at": "2027-01-02T09:19:00.000Z"
+            },
+            {
+              "id": "ARCH-MIG-005",
+              "session_id": "arch-mig-005-resume-after-gates-20270102",
+              "expires_at": "2027-01-02T09:17:13.244Z"
+            },
+            {
+              "id": "ARCH-MIG-016",
+              "session_id": "arch-mig-016-util-async-audit-20270102-0805",
+              "expires_at": "2027-01-02T08:36:35.925Z"
+            }
+          ],
+          "skippedCandidates": [
+            {
+              "id": "ARCH-MIG-015",
+              "reason": "Its broad types/** scope overlaps the active ARCH-MIG-005 lease on types/env*.d.ts; do not claim the entire item."
+            },
+            {
+              "id": "ARCH-ADOPTION-001",
+              "reason": "Overlaps ARCH-MIG-016's shared roadmap registry path and requires maintainer disposition of normative layer ownership."
+            },
+            {
+              "id": "ENG-CI-001",
+              "reason": "Available and dependency-ready, but lower in the migration execution order; retain as next candidate after TS-024."
+            }
+          ],
+          "conclusion": "TS-024 is the highest-priority dependency-ready item with no active file-scope overlap. Continue the root declaration audit, then re-scan."
+        }
+      }
     },
     {
       "id": "TS-025",
