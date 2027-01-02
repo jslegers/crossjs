@@ -23,7 +23,7 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 | `compat` (L1) | 239 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
-| `interoperability` (L4) | 251 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
+| `interoperability` (L4) | 252 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
 | `ecosystems` (L5) | 0 | Versioned compatibility profiles over CrossJS contracts | Reserved target root; no current runtime module is assigned to this layer |
 
 These figures are ownership memberships, not a declaration that all dependencies have been proven legal. The report-only architecture audit remains the source of static dependency-edge evidence. No upward/shared violation is silently waived by this map. The BigEasy `memento` module is classified as `env` because its source imports Node filesystem/path facilities and composes filesystem-backed `amalgamate` and `journalist` components. Public compression aliases and cross-layer feature/Web namespace dispatchers are layerless composition roots, not shared or foundation implementations.
