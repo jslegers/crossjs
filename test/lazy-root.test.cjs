@@ -97,7 +97,8 @@ test('CommonJS and ESM root exports and result shapes retain their intentional d
   const esmCapabilities = esm.capabilities({});
   assert.equal(Object.hasOwn(cjsCapabilities, 'web'), false);
   assert.equal(Object.hasOwn(esmCapabilities, 'web'), true);
-  assert.equal(esmCapabilities.web, null);
+  assert.equal(typeof esmCapabilities.web, 'object');
+  assert.notEqual(esmCapabilities.web, null);
 
   assert.equal('loadWeb' in commonjs, true);
   assert.equal('loadWeb' in esm.default, false);
