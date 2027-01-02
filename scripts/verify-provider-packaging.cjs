@@ -77,6 +77,9 @@ for (const file of [
   'src/web/webrtc/upstream/package.json',
   'src/web/webgpu/node.mjs',
   'src/web/webgpu.js',
+  'src/web/webgpu/LICENSE.dawn',
+  'src/util/gpu/UPSTREAM.json',
+  'src/util/licenses/gpujs-MIT.txt',
   'binaries/webgpu/manifest.json',
   'binaries/webrtc/manifest.json'
 ]) requirePacked(file);
