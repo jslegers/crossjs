@@ -10,12 +10,9 @@ export interface EarthImplicitTilingDescriptor {
   readonly subtreeUriTemplate: string;
   readonly contentUriTemplates: readonly string[];
 }
-export interface EarthImplicitTileAddress {
-  readonly level: number;
-  readonly x: number;
-  readonly y: number;
-  readonly z?: number;
-}
+export type EarthImplicitTileAddress =
+  | { readonly subdivisionScheme: 'quadtree'; readonly level: number; readonly x: number; readonly y: number }
+  | { readonly subdivisionScheme: 'octree'; readonly level: number; readonly x: number; readonly y: number; readonly z: number };
 export type EarthSubtreeAvailability =
   | { readonly kind: 'constant'; readonly available: boolean }
   | { readonly kind: 'bitstream'; readonly bytes: Uint8Array; readonly bitOffset: number; readonly bitLength: number };
