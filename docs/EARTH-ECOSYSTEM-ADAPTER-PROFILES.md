@@ -45,7 +45,7 @@ The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`,
 Initial mappings:
 
 - Tile hierarchy and lazy child loading → `EarthSceneTileDescriptor` and `EarthSceneTileSource.getChildren`.
-- Implicit quadtree/octree roots → `EarthImplicitTilingDescriptor`; subtree availability is represented separately by `EarthSubtreeDescriptor`.
+- Implicit quadtree/octree roots → `EarthImplicitTilingDescriptor` and `EarthImplicitTileSource`; `EarthSubtreeDescriptor` preserves tile/content/child-subtree availability and metadata references. `getChildren` only returns available descendants, including across subtree boundaries.
 - Non-negative geometric error in metres → `geometricError` plus explicit `geometricErrorUnit: 'metre'`. Screen-space error remains a view-dependent selection concern.
 - `ADD` / `REPLACE` refinement → neutral `add` / `replace`, preserving inherited refinement when omitted.
 - Region / oriented box / sphere → CRS-bound `EarthSpatialVolume` variants. Region coordinates require explicit WGS 84, radian and vertical-unit conversion; never treat them as degree-valued coordinates.
