@@ -176,3 +176,26 @@ The current findings to carry forward include:
 - **Validation independence:** ensure focused vendor/provenance tests run independently of unrelated documentation jobs; regenerate snapshots and retain exact-head evidence.
 
 No source relocation, vendor deletion or behavior change is authorized by this milestone's creation. Each remediation requires an ARCH-MIG-004 ownership decision, a scoped change, regression evidence, and a facade/rollback plan where public behavior is affected. The milestone is a prerequisite for architecture enforcement and production closeout where its findings affect those gates.
+
+
+## Owner-directed priority: finish the existing-codebase migration first
+
+**Priority decision (2027-01-02):** The immediate engineering objective is to complete the migration of the existing CrossJS codebase into the approved six-layer architecture, not to expand new ecosystem/platform capabilities or pursue unrelated quality work. The integration lane remains the single shared branch `dev/architecture-audit-quality` and its sole open PR (#205).
+
+### Work sequence
+
+1. **ARCH-MIG-002 — finish evidence-backed ownership reconciliation.** Revalidate the per-file inventory against the current source tree; resolve every split, layerless composition root, generated sibling, native source/header and remaining low-confidence ownership record; ensure consumers, public exposure, host/platform, generation and provenance/license evidence are current. Explicit unresolved decisions are acceptable only when reasoned, owned and linked to follow-up work.
+2. **ARCH-MIG-003 — finish the production dependency/provider boundary audit.** Reconcile JavaScript internalization and vendor staging, native-provider provenance and optionality, computed loaders, package imports and actual package publication/consumer evidence. Keep findings source-backed and distinguish verified behavior from static-scan limitations.
+3. **ARCH-MIG-004 — reconcile the target module map and migration order.** Resolve one semantic owner per contract, legal dependency direction, facade/rollback strategy and move order. No physical source moves before this reconciliation is accepted.
+4. **ARCH-MIG-005–012 — migrate incrementally through env, compat, shared, foundation, domain, interoperability and ecosystems**, updating facades, package exports and declarations continuously. Move small coherent slices with tests and reversible compatibility surfaces; do not perform wholesale directory moves.
+5. **ARCH-MIG-013–014 — ratchet verified architecture rules and complete production qualification.** Enforcement and closeout follow actual migration evidence, not provisional path classification.
+
+### Scope control while migration is the priority
+
+- Pause new ecosystem research, speculative API expansion, broad performance work and unrelated architecture redesign unless a concrete migration dependency requires it.
+- Keep ENG-CI-001 changes limited to correctness/reliability needed to obtain trustworthy migration validation. Do not spend the migration window on reusable-workflow extraction, generalized caching or unrelated CI features.
+- Park MID-001 follow-on contract redesign once its current source/test reconciliation is preserved; reopen only where ARCH-MIG-004 demonstrates a concrete ownership conflict.
+- Preserve the existing package API and behavior. No public breaking change, wholesale move, merge or release is implied by this priority decision.
+- The current ownership inventory is not yet a completion certificate: its recorded source head is older than the current shared branch, its per-file owner assignments remain provisional, and multi-layer/null target-layer rows require explicit reconciliation. Refresh its source baseline before relying on its counts as current.
+
+This priority decision supersedes the general sequencing in the engineering backlog until ARCH-MIG-014 is accepted or the owner changes direction.
