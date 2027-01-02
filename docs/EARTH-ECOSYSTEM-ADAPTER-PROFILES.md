@@ -67,6 +67,12 @@ The OGC specification defines geometric error in metres, additive and replacemen
 
 The machine-readable profile assigns these cases `3DTILES-TEST-001` through `3DTILES-TEST-010`; each remains `planned` until evidence is collected. Run the same applicable cases against all four ecosystems and keep unsupported behaviours explicit.
 
+### First executable adapter slice
+
+A small pure-JavaScript node normalizer now lives at `src/earth/adapters/ogc-3d-tiles.cjs`. It maps root/child identity, non-negative metre-valued geometric error, ADD/REPLACE refinement inheritance and multiple URI-addressed contents into the neutral scene-tile descriptors. Bounding-volume conversion is an explicit injected function; the adapter does not guess CRS, axis order or units.
+
+The first focused tests cover root normalization, inherited refinement, multiple contents, volume-mapper invocation and explicit failures for unsupported tile transforms, viewer request volumes and implicit tiling. This is a deliberately partial adapter slice: it does not fetch content, implement subtree availability, map metadata/feature identity, or make view-dependent refinement decisions. The tests are wired into `npm run test:types`, but no execution result is claimed until the latest CI run completes.
+
 **Known contract gaps before a conformant adapter can be claimed:**
 
 1. Tile-local and parent-to-child 4×4 transforms.
