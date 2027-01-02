@@ -148,12 +148,23 @@
   "exports": {
     ".": {
       "browser": {
-        "import": "./index.browser.mjs",
-        "require": "./index.cjs"
+        "import": {
+          "types": "./types/index.d.mts",
+          "default": "./index.browser.mjs"
+        },
+        "require": {
+          "types": "./types/index.d.cts",
+          "default": "./index.cjs"
+        }
       },
-      "types": "./types/index.d.ts",
-      "require": "./index.cjs",
-      "import": "./index.mjs"
+      "import": {
+        "types": "./types/index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./index.cjs"
+      }
     },
     "./browser": "./browser.mjs",
     "./node/path": {
