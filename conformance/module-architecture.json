@@ -200,8 +200,8 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
-    "sourceTreeSha": "77ebea81641e1c1a0876743e27a3ea7e1959e09f",
+    "sourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+    "sourceTreeSha": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
     "counts": {
       "trackedSrcFiles": 1256,
       "runtimeModules": 1017,
@@ -258,9 +258,9 @@
       "verifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
       "workflowRun": 53237716932,
       "artifactId": 18441346766,
-      "status": "Prior exact-head report predates the foundation capability registry move and its legacy facades; rerun the architecture layer audit before treating dependency-edge counts as current.",
+      "status": "Pending exact-head architecture audit after the foundation capability registry and legacy facade move.",
       "previousVerifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "pendingSourceHead": "77ebea81641e1c1a0876743e27a3ea7e1959e09f"
+      "pendingSourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6"
     }
   },
   "dependencyEdgeOverrides": [
