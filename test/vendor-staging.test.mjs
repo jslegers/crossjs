@@ -56,6 +56,9 @@ test('vendor manifest records exact provenance for every direct staging dependen
         assert.equal(entry.resolvedVersion, locked.version);
         assert.equal(entry.resolvedTarball, locked.resolved);
         assert.equal(entry.integrity, locked.integrity);
+        assert.ok(entry.license, `missing license for ${entry.packageName}`);
+        assert.ok(entry.licenseSource, `missing license evidence for ${entry.packageName}`);
+        assert.ok(entry.licenseStatus, `missing license review status for ${entry.packageName}`);
     }
 });
 
@@ -72,6 +75,8 @@ test('tracked vendor installation is excluded and js-pytorch provenance is immut
     assert.equal(pytorch.readme.upstreamReadmeIncluded, false);
     assert.match(note, /curated CrossJS staging note/);
     assert.equal(vendorJSON.dependencies['@eduardoleao052/gpu'], undefined);
+    const ycssmin = manifest.stagingDependencyInventory.find((entry) => entry.packageName === 'ycssmin');
+    assert.match(ycssmin.licenseStatus, /review-required/);
 });
 
 

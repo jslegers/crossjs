@@ -61,3 +61,8 @@ The follow-up work item `VENDOR-STAGING-RECONCILE-001` is active on the shared d
 - No third-party dependency was added to root `package.json`; `@eduardoleao052/gpu` remains absent. No upstream source was integrated.
 
 The clean-install test is the remaining proof for all 47 direct dependencies. License review for the 36 separately unregistered direct dependencies also remains open; this reconciliation does not claim that their license metadata has been audited.
+
+
+### License metadata follow-up
+
+The direct staging inventory now includes a license identifier and evidence URL for each of the 36 previously unregistered dependencies. Version-specific package metadata identifies the D3 packages as ISC except `d3-ease@3.0.2` (BSD-3-Clause); the legacy utility packages are MIT, ISC or BSD-2-Clause as recorded in the inventory. `ycssmin@1.0.1` is deliberately left `review-required`: npm's package page omits its license field while independent package-license detection reports BSD-2-Clause. No redistribution claim is made for that entry pending direct source-license confirmation.
