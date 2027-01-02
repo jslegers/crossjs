@@ -58,10 +58,8 @@ test('OGC multiple content resources remain separate with their own media types 
   assert.equal(calls[0].context.scope, 'content');
 });
 
-test('OGC unsupported tile transforms, viewer volumes and implicit tiling fail explicitly', () => {
+test('OGC viewer request volumes and implicit tiling fail explicitly', () => {
   const adapter = makeAdapter();
-  assert.throws(() => adapter.normalizeRoot({ root: tile({ transform: [1, 0, 0, 0] }) }),
-    error => error instanceof Earth3DTilesAdapterError && error.code === 'EARTH_3DTILES_UNSUPPORTED_TRANSFORM');
   assert.throws(() => adapter.normalizeRoot({ root: tile({ viewerRequestVolume: { sphere: [0, 0, 0, 2] } }) }),
     error => error.code === 'EARTH_3DTILES_UNSUPPORTED_VIEWER_REQUEST_VOLUME');
   assert.throws(() => adapter.normalizeRoot({ root: tile({ implicitTiling: { subdivisionScheme: 'QUADTREE' } }) }),
@@ -226,4 +224,21 @@ test('OGC invalid region fixtures fail rather than normalizing malformed coordin
     error => error.code === 'EARTH_3DTILES_INVALID_REGION');
   assert.throws(() => createOgc3DTilesVolumeMapper({ regionCRS: { ...regionCrsLonLatHeight, axes: [] } }),
     error => error.code === 'EARTH_3DTILES_INVALID_REGION_CRS');
+});
+
+test('OGC tile transforms are preserved with explicit root and child reference frames', () => {
+  const adapter = makeAdapter();
+  const matrix = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 12, 13, 14, 1];
+  const root = adapter.normalizeRoot({ root: tile({ transform: matrix }) });
+  assert.deepEqual(root.transform, { matrix, layout: 'column-major', relativeTo: 'tileset' });
+  const child = adapter.normalizeChild(tile({ transform: matrix }), root.id, 0, root.refinement);
+  assert.deepEqual(child.transform, { matrix, layout: 'column-major', relativeTo: 'parent' });
+});
+
+test('OGC malformed tile transforms fail without truncation or coercion', () => {
+  const adapter = makeAdapter();
+  assert.throws(() => adapter.normalizeRoot({ root: tile({ transform: [1, 0, 0, 0] }) }),
+    error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
+  assert.throws(() => adapter.normalizeRoot({ root: tile({ transform: Array(16).fill(0).map((v, i) => i === 3 ? NaN : 0) }) }),
+    error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
 });
