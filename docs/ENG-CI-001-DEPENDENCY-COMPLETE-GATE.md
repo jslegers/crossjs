@@ -170,3 +170,10 @@ The updated checker tests are wired into CI. The branch's latest PR head and exa
 ### Integration finding — generated release metadata
 
 The first exact-head run's documentation job exposed an unrelated but real registry integration consequence: changing MID-001 and ENG-CI-001 from `blocked` to `claimed` changed the roadmap status counts, making the generated `package.json` release metadata stale. The documentation verifier correctly failed `release:status:check`; this was not a gate-checker failure. Recomputed the canonical release metadata from the registry and release policy and refreshed `package.json` using the same derivation as `scripts/update-release-status.cjs`. Version and maturity remain `0.1.0-0.dev.0` / `experimental`; only the derived blocker/status counts changed. The next exact-head documentation job must confirm the generated state is current.
+
+
+### Integration finding — PR-run supersession and ledger cancellations
+
+Several full-matrix PR CI runs were superseded by subsequent commits to the shared branch before their required jobs completed. With the previous `cancel-in-progress: true` policy, GitHub cancelled in-flight matrix jobs; the always-run test ledger then correctly rejected the cancelled required results under the fail-closed gate. These were superseded-run cancellations, not evidence that the newly added gate unit tests failed.
+
+Changed the CI workflow concurrency policy to `cancel-in-progress: false`. For a given PR concurrency group, the active validation is now allowed to finish; GitHub retains only the newest pending run when additional commits arrive. This reduces wasted work and creates a usable exact-head qualification window without running an unbounded queue of full matrices. The ledger continues to reject genuinely cancelled required jobs. The exact-head run after this change must still complete and pass before ENG-CI-001 is qualified.
