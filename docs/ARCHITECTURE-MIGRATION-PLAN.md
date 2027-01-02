@@ -223,11 +223,17 @@ The exhaustive 2027-01-02 source-tree placement audit and immutable 991-module i
 
 ## Top-level vendor runtime-use audit — 2027-01-02
 
-A source and manifest audit found no direct production-library imports from the repository's top-level `vendor/` directory. Remaining top-level vendor packages are staging/research or test/provenance material; root package scripts retain explicit vendor-staging tests, while the top-level `vendor/` directory is not part of the package publication allowlist.
+The source and manifest audit found no direct production-library imports from the repository's top-level `vendor/` directory. The manifest does contain `usedBy` edges for several upstream packages, but those edges point to source-owned, internalized paths under `src/`, not to top-level vendor files. Examples include WebGPU, GPU.js and GPU mocks, IndexedDB, Bigeasy/Destructible/B-tree, RealDOM and its helper packages, WebRTC, and node-canvas.
 
-The runtime-facing code reviewed uses internalized source paths under `src/`: the RealDOM integration resolves from `src/web/vendor/`, Bigeasy package closures resolve from `src/util/bigeasy/packages/`, and provider-facing Canvas/WebGPU/WebRTC/IndexedDB modules use their source-owned implementations or host providers. The manifest's remaining staged npm integrations have no production `usedBy` entries. The internalized source trees remain subject to their own provenance/license and behavior audits.
+The remaining cases are distinct:
 
-**Disposition:** no new vendor-internalization migration addendum is required because no top-level vendor dependency is currently used by a library component. Existing ARCH-MIG-013/015 gates remain mandatory: production imports must not resolve through staging, and package/consumer evidence must prove staging is excluded. Reopen this audit if a runtime import or `usedBy` edge to top-level `vendor/` is introduced.
+- `node-addon-api` is build-time-only through the Canvas `binding.gyp`; it is not a runtime library dependency.
+- `undici` is marked not used; the external runtime fallback was removed.
+- `reflex-js`, `linked-dom`, and the staged numerical/geospatial packages have no library-component runtime `usedBy` edges.
+- `js-pytorch` is source-staged but not integrated; its only recorded path is within its own top-level staging tree.
+- The top-level `vendor/` directory is excluded from the package publication allowlist. The internalized source trees under `src/` remain subject to their own provenance, license and behavior audits.
+
+**Disposition:** no new vendor-internalization migration addendum is required. Dependencies used by library components have already been internalized into source-owned paths; the remaining top-level staging packages are not runtime imports. Existing ARCH-MIG-013/015 gates remain mandatory: production imports must not resolve through staging, and package/consumer evidence must prove staging is excluded. Reopen this audit if a runtime import or `usedBy` edge to a top-level vendor file is introduced.
 
 ## Build-time documentation extraction boundary — ENG-DOC-001
 

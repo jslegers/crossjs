@@ -648,17 +648,52 @@
   "vendorRuntimeUseAudit": {
     "date": "2027-01-02",
     "status": "no-top-level-vendor-runtime-imports-found",
+    "internalized_runtime_dependencies": [
+      "webgpu",
+      "gpu.js",
+      "gpu-mock.js",
+      "indexeddb",
+      "destructible",
+      "b-tree",
+      "bigeasy",
+      "delta-api",
+      "realdom",
+      "util",
+      "@webrtc-node/webrtc",
+      "node-canvas"
+    ],
+    "build_time_only": [
+      "node-addon-api"
+    ],
+    "not_used": [
+      "undici"
+    ],
+    "staged_not_integrated": [
+      "reflex-js",
+      "linked-dom",
+      "d3-array",
+      "ml-matrix",
+      "robust-predicates",
+      "d3-geo",
+      "rbush",
+      "flatbush",
+      "martinez-polygon-clipping",
+      "geographiclib-geodesic",
+      "js-pytorch"
+    ],
     "evidence": [
       "vendor/manifest.json",
       "package.json",
       "src/web/dom-realtime.js",
       "src/util/bigeasy/index.cjs",
-      "src/util/bigeasy/packages/"
+      "src/util/bigeasy/packages/",
+      "src/node/canvas/binding.gyp"
     ],
     "findings": [
-      "Remaining top-level vendor packages are staging/research/test/provenance material and have no production usedBy entries.",
-      "Runtime-facing code resolves from source-owned internalized trees under src/ or host providers.",
-      "Top-level vendor is excluded from package publication; vendor staging remains covered by tests and provenance checks."
+      "Manifest usedBy edges for internalized packages resolve to source-owned src/ paths, not top-level vendor files.",
+      "node-addon-api is build-time-only; undici is marked not used.",
+      "The remaining staged npm integrations have no library-component runtime use; js-pytorch is not integrated and remains in its staging tree.",
+      "Top-level vendor is excluded from package publication."
     ],
     "disposition": "No additional vendor-internalization addendum required; retain ARCH-MIG-013/015 no-staging-import and package-consumer gates."
   }
