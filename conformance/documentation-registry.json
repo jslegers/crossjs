@@ -76,8 +76,7 @@
       "authority": "human_readable_normative_source",
       "source_paths": [
         "docs/CORE-ARCHITECTURE.md",
-        "conformance/core-architecture.json",
-        "docs/ARCH-MIG-003-005-EXECUTION-LOG.md"
+        "conformance/core-architecture.json"
       ],
       "output_paths": [
         "docs/CORE-ARCHITECTURE.md"
@@ -158,7 +157,8 @@
         "conformance/module-architecture.json",
         "conformance/module-ownership-inventory.json",
         "conformance/architecture-migration-dashboard.json",
-        "conformance/architecture-dependency-audit-2027-01-02.json"
+        "conformance/architecture-dependency-audit-2027-01-02.json",
+        "docs/ARCH-MIG-003-005-EXECUTION-LOG.md"
       ],
       "output_paths": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",

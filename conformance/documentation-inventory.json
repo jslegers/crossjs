@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 256,
-  "owned_count": 241,
+  "candidate_count": 257,
+  "owned_count": 242,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
