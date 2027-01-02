@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "id": "TS-023-public-any-usage-audit",
+  "audited_at": "2027-01-02T06:49:42.076Z",
+  "source_head_sha": "804cd2a9b59f52238235eae2fd11e326783aca51",
+  "confirmed_unchanged_through_head": "69f65ec75f881580d851439b5ee2aa2fc592de08",
+  "scope": "All declaration files under types/**/*.d.ts; lexical scan for the TypeScript any type keyword, followed by manual exclusion of identifier/comment false positives.",
+  "summary": {
+    "declaration_files_scanned": 150,
+    "files_with_any_type_keyword": 48,
+    "declaration_lines_with_any_type_keyword": 232,
+    "non_type_identifier_or_comment_lines": 5
+  },
+  "false_positives": [
+    {
+      "path": "types/util.d.ts",
+      "lines": [
+        92,
+        104
+      ],
+      "reason": "The token is the exported function/value name any (Promise.any), not the any type."
+    },
+    {
+      "path": "types/util-browser.d.ts",
+      "lines": [
+        129
+      ],
+      "reason": "The token is a re-exported symbol named any, not the any type."
+    },
+    {
+      "path": "types/util-root.d.ts",
+      "lines": [
+        49
+      ],
+      "reason": "The token is a re-exported symbol named any, not the any type."
+    },
+    {
+      "path": "types/web.d.ts",
+      "lines": [
+        64
+      ],
+      "reason": "The token occurs in a prose comment, not a declaration."
+    }
+  ],
+  "files": [
+    {
+      "path": "types/es-array-classic.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es-function-bind.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es-iterator-helpers.d.ts",
+      "line_numbers": [
+        37,
+        38
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es-number-math.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es-object-classic.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es-string-classic.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/array-at.d.ts",
+      "line_numbers": [
+        2,
+        3
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/array-to-reversed.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/array-to-sorted.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/array-to-spliced.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/array-with.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/core-js.d.ts",
+      "line_numbers": [
+        2,
+        3
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/map-group-by.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/object-group-by.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/object-has-own.d.ts",
+      "line_numbers": [
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/promise-try.d.ts",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/promise-with-resolvers.d.ts",
+      "line_numbers": [
+        3
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/es/string-replace-all.d.ts",
+      "line_numbers": [
+        2,
+        3
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/index.d.ts",
+      "line_numbers": [
+        13,
+        14,
+        16,
+        19,
+        24,
+        31,
+        33,
+        49,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        82,
+        83
+      ],
+      "category": "root-web-compatibility",
+      "disposition": "partially_replaced_in_TS_023_initial_patch",
+      "replaced_line_numbers": [
+        13,
+        14,
+        16,
+        19,
+        24,
+        31,
+        33,
+        49,
+        82,
+        83
+      ],
+      "rationale": "The root facade combines dynamic registries and a local Web compatibility subset. Dictionary and module values should be unknown; realm targets should be object; Web Streams/Request/Response shapes need a separate structural conformance pass."
+    },
+    {
+      "path": "types/lazy.d.ts",
+      "line_numbers": [
+        3,
+        4,
+        5
+      ],
+      "category": "dynamic-module-loader",
+      "disposition": "partially_replaced_in_TS_023_initial_patch",
+      "replaced_line_numbers": [
+        3,
+        4,
+        5
+      ],
+      "rationale": "A lazy-loaded module is an opaque record until a consumer narrows a named export. Public results are changed to Record<string, unknown> / unknown."
+    },
+    {
+      "path": "types/node-assert.d.ts",
+      "line_numbers": [
+        9,
+        10
+      ],
+      "category": "generic-callable-inference",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The any occurrences are confined to generic callable constraints and functional composition declarations that preserve Parameters<T>/ReturnType<T> or arbitrary callback tuples. Do not let these constraints leak into public values."
+    },
+    {
+      "path": "types/node-events.d.ts",
+      "line_numbers": [
+        2,
+        19,
+        34
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node-fs.d.ts",
+      "line_numbers": [
+        8,
+        9,
+        17,
+        18,
+        25,
+        27,
+        28,
+        30,
+        44,
+        45,
+        58,
+        59
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node-readline.d.ts",
+      "line_numbers": [
+        2,
+        3,
+        11,
+        12,
+        18,
+        19,
+        23,
+        35
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node-stream-browser.d.ts",
+      "line_numbers": [
+        4,
+        5,
+        6,
+        9,
+        12,
+        13,
+        16,
+        17,
+        22,
+        23,
+        27,
+        28,
+        31,
+        34,
+        35,
+        36
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node-timers.d.ts",
+      "line_numbers": [
+        12,
+        14,
+        16
+      ],
+      "category": "generic-callable-inference",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The any occurrences are confined to generic callable constraints and functional composition declarations that preserve Parameters<T>/ReturnType<T> or arbitrary callback tuples. Do not let these constraints leak into public values."
+    },
+    {
+      "path": "types/node-util.d.ts",
+      "line_numbers": [
+        18,
+        29,
+        33,
+        39,
+        40
+      ],
+      "category": "generic-callable-inference",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The any occurrences are confined to generic callable constraints and functional composition declarations that preserve Parameters<T>/ReturnType<T> or arbitrary callback tuples. Do not let these constraints leak into public values."
+    },
+    {
+      "path": "types/node-worker_threads-browser.d.ts",
+      "line_numbers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        13
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node/diagnostics-channel.d.ts",
+      "line_numbers": [
+        12,
+        15,
+        25,
+        26,
+        27
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/node/process.d.ts",
+      "line_numbers": [
+        2,
+        26,
+        47
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/runtime.d.ts",
+      "line_numbers": [
+        13,
+        23,
+        25,
+        27,
+        28,
+        31,
+        34,
+        35,
+        36,
+        37,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "category": "runtime-interop",
+      "disposition": "partially_replaced_in_TS_023_initial_patch",
+      "replaced_line_numbers": [
+        27,
+        31,
+        36,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "rationale": "VirtualFS, workers, package installation and feature loading cross dynamic runtime boundaries. Opaque results are changed to unknown where no stable shape is promised; filesystem stats, package manifests and lifecycle option records still need source-backed structural contracts."
+    },
+    {
+      "path": "types/util-bigeasy.d.ts",
+      "line_numbers": [
+        27
+      ],
+      "category": "legacy-bigeasy",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "LegacyBigeasyModule is an explicit backwards-compatibility escape hatch for dynamically typed legacy modules. It is not a pattern for new declarations."
+    },
+    {
+      "path": "types/util-destructible.d.ts",
+      "line_numbers": [
+        7,
+        21,
+        22,
+        23,
+        30,
+        31
+      ],
+      "category": "node-variadic-callback",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Node-style event and callback surfaces accept arbitrary argument tuples. any[] is retained only where no stable event-to-tuple map exists; prefer generic tuple parameters or event maps when the runtime contract is known."
+    },
+    {
+      "path": "types/util-foundation.d.ts",
+      "line_numbers": [
+        6,
+        10,
+        19
+      ],
+      "category": "generic-callable-inference",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The any occurrences are confined to generic callable constraints and functional composition declarations that preserve Parameters<T>/ReturnType<T> or arbitrary callback tuples. Do not let these constraints leak into public values."
+    },
+    {
+      "path": "types/util-gpu.d.ts",
+      "line_numbers": [
+        3,
+        33,
+        35,
+        44,
+        46,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "category": "optional-provider-interop",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "GPU.js, WebGPU, WebGL, RealDOM and related optional provider values depend on host/third-party interfaces not fully represented in current declarations. Prefer unknown at opaque boundaries and narrow structural interfaces for supported operations."
+    },
+    {
+      "path": "types/util-lazy.d.ts",
+      "line_numbers": [
+        2,
+        3
+      ],
+      "category": "dynamic-module-loader",
+      "disposition": "partially_replaced_in_TS_023_initial_patch",
+      "replaced_line_numbers": [
+        2,
+        3
+      ],
+      "rationale": "A lazy-loaded module is an opaque record until a consumer narrows a named export. Public results are changed to Record<string, unknown> / unknown."
+    },
+    {
+      "path": "types/util-webgpu.d.ts",
+      "line_numbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "category": "optional-provider-interop",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "GPU.js, WebGPU, WebGL, RealDOM and related optional provider values depend on host/third-party interfaces not fully represented in current declarations. Prefer unknown at opaque boundaries and narrow structural interfaces for supported operations."
+    },
+    {
+      "path": "types/util.d.ts",
+      "line_numbers": [
+        66,
+        67,
+        110,
+        111
+      ],
+      "category": "generic-callable-inference",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The any occurrences are confined to generic callable constraints and functional composition declarations that preserve Parameters<T>/ReturnType<T> or arbitrary callback tuples. Do not let these constraints leak into public values."
+    },
+    {
+      "path": "types/web-events.d.ts",
+      "line_numbers": [
+        80
+      ],
+      "category": "web-event-target",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "The installer accepts a caller-supplied event-target/global object. Use an object/structural target type and avoid propagating any-valued properties."
+    },
+    {
+      "path": "types/web-polyfills/abort-controller.d.ts",
+      "line_numbers": [
+        3,
+        4
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/blob.d.ts",
+      "line_numbers": [
+        5
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/fetch.d.ts",
+      "line_numbers": [
+        3,
+        6
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/form-data.d.ts",
+      "line_numbers": [
+        5
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/streams.d.ts",
+      "line_numbers": [
+        6
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/text-encoding.d.ts",
+      "line_numbers": [
+        3,
+        4
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web-polyfills/url.d.ts",
+      "line_numbers": [
+        4
+      ],
+      "category": "realm-target-polyfill",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "Injected realm/global targets and per-feature installer return values are dynamic. Prefer object/typeof globalThis for targets and unknown or precise per-feature method types for results; retain remaining any only until each installer is source-audited."
+    },
+    {
+      "path": "types/web.d.ts",
+      "line_numbers": [
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        60,
+        61,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        87,
+        89,
+        90,
+        91,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122,
+        126
+      ],
+      "category": "optional-provider-interop",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "GPU.js, WebGPU, WebGL, RealDOM and related optional provider values depend on host/third-party interfaces not fully represented in current declarations. Prefer unknown at opaque boundaries and narrow structural interfaces for supported operations."
+    },
+    {
+      "path": "types/webgl.d.ts",
+      "line_numbers": [
+        7,
+        8,
+        10,
+        14,
+        15,
+        19,
+        28,
+        30,
+        31
+      ],
+      "category": "optional-provider-interop",
+      "disposition": "retained_with_category_rationale",
+      "replaced_line_numbers": [],
+      "rationale": "GPU.js, WebGPU, WebGL, RealDOM and related optional provider values depend on host/third-party interfaces not fully represented in current declarations. Prefer unknown at opaque boundaries and narrow structural interfaces for supported operations."
+    }
+  ],
+  "replacements": [
+    {
+      "path": "types/index.d.ts",
+      "source_lines": [
+        13,
+        14,
+        16,
+        19,
+        24,
+        31,
+        33,
+        49,
+        82,
+        83
+      ],
+      "changes": [
+        "realm target any -> object",
+        "opaque installer result any -> unknown",
+        "dynamic registries Record<string, any> -> Record<string, unknown>",
+        "URLSearchParams thisArg any -> unknown"
+      ]
+    },
+    {
+      "path": "types/lazy.d.ts",
+      "source_lines": [
+        3,
+        4,
+        5
+      ],
+      "changes": [
+        "dynamic feature module results any -> unknown",
+        "dynamic global target any -> object"
+      ]
+    },
+    {
+      "path": "types/util-lazy.d.ts",
+      "source_lines": [
+        2,
+        3
+      ],
+      "changes": [
+        "Record<string, any> -> Record<string, unknown>"
+      ]
+    },
+    {
+      "path": "types/runtime.d.ts",
+      "source_lines": [
+        27,
+        31,
+        36,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "changes": [
+        "snapshot metadata, worker/sandbox results and dynamic feature values changed to unknown"
+      ]
+    }
+  ],
+  "next_actions": [
+    "Add structural filesystem/stream contracts where behavior is stable.",
+    "Model optional GPU/WebGPU/WebGL/RealDOM surfaces with narrow structural interfaces.",
+    "Replace remaining polyfill installer return any with per-feature types after source verification.",
+    "Replace generic event callback any[] with event maps or generic argument tuples where public semantics are known."
+  ]
+}

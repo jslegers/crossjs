@@ -8,6 +8,7 @@ import { NumericStorage, Column, TableColumn, canCastNumericDType } from '../../
 import { createProjection, createTransformPipeline, TransformPipelineStepInput, geodeticToGeocentric } from '../../types/util-geodesy';
 import { Quadtree, RTree, PackedRTree } from '../../types/util-spatial';
 import { PersistentVirtualFS, normalizePath } from '../../types/runtime';
+import { loadUtilModule, loadUtils } from '../../types/util-lazy';
 
 const array: NDArray = NDArray.from([1, 2, 3, 4], [2, 2], { dtype: 'float32' });
 const reversedArray: NDArray = array.reverse(1);
@@ -194,3 +195,13 @@ const sortedIterableXY = sortIterableXY({ x: new Set([2, 1]), y: new Set(['b', '
 const sortedIterableX: number[] = sortedIterableXY.x;
 const sortedIterableY: string[] = sortedIterableXY.y;
 void [sortedIterableX, sortedIterableY];
+
+async function verifyUnknownDynamicModuleExports() {
+  const loaded = await loadUtilModule('array');
+  const exportedValue: unknown = loaded.default;
+  // @ts-expect-error Dynamic module exports are unknown until narrowed.
+  loaded.default();
+  const allLoaded: Record<string, unknown> = await loadUtils();
+  return [exportedValue, allLoaded];
+}
+void verifyUnknownDynamicModuleExports;

@@ -24,17 +24,17 @@ export class VirtualFS {
   readlink(path:string, callback?:Function):Promise<string>|void; link(existingPath:string,newPath:string,callback?:Function):Promise<void>|void; symlink(target:string,path:string,type?:string,callback?:Function):Promise<void>|void;
   statfs(path:string):Promise<any>; opendir(path:string):Promise<Awaited<ReturnType<VirtualFS['opendirSync']>>>; utimes(path:string,atime:number|string|Date,mtime:number|string|Date):Promise<void>;
   readonly promises: this;
-  snapshot(): {version: 3; cwd: string; dirs: string[]; files: Record<string, number[]>; links?:Record<string,string>; modes?:Record<string,number>; hardLinks?:string[][]; times?:Record<string,any>; owners?:Record<string,{uid:number;gid:number}>};
+  snapshot(): {version: 3; cwd: string; dirs: string[]; files: Record<string, number[]>; links?:Record<string,string>; modes?:Record<string,number>; hardLinks?:string[][]; times?:Record<string,unknown>; owners?:Record<string,{uid:number;gid:number}>};
   static fromSnapshot(snapshot: any, options?: any): VirtualFS;
 }
 export function normalizePath(path: string, cwd?: string): string;
-export function createWorkerClient(worker: Worker): {request(type: string, payload?: any, transfer?: Transferable[]): Promise<any>; terminate(): void; readonly pending: number};
+export function createWorkerClient(worker: Worker): {request(type: string, payload?: unknown, transfer?: Transferable[]): Promise<unknown>; terminate(): void; readonly pending: number};
 export function transfer<T>(value: T, transferables?: Transferable[]): T;
 export function createCrypto(provider?: Crypto): {subtle: SubtleCrypto; getRandomValues<T extends ArrayBufferView>(array: T): T; randomUUID(): string};
 export function compress(input: BufferSource, format: CompressionFormat, options?: any): Promise<Uint8Array>;
 export function decompress(input: BufferSource, format: CompressionFormat, options?: any): Promise<Uint8Array>;
-export function createSandbox(options: {url: string; baseURL?: string; timeout?: number}): {iframe: HTMLIFrameElement; ready: Promise<void>; execute(code: string, context?: Record<string, unknown>): Promise<any>; close(): void};
-export class PackageInstaller { constructor(vfs: VirtualFS, options?: {fetch?: typeof fetch; registry?: string; maxTarballBytes?: number; maxUnpackedBytes?: number; maxTotalUnpackedBytes?: number; maxPackages?: number; allowLifecycleScripts?: boolean; lifecycleRunner?: (context: {packageName: string; version: string; hook: string; script: string; vfs: VirtualFS; options: any}) => Promise<void> | void}); install(name: string, version?: string, options?: any): Promise<{name: string; version: string; path: string; files: number; integrity: string; integrityMetadata: string; resolved: string; dependencies: Record<string,string>; optionalDependencies: Record<string,string>; resolvedDependencies: Record<string,any>; bin: any}>; resolveBin(name: string, manifest?: any): string | null; runBin(name: string, runner: Function, args?: string[], options?: any): Promise<any>; runBinInSandbox(name: string, sandbox: ReturnType<typeof createSandbox>, args?: string[], options?: any): Promise<any>; }
+export function createSandbox(options: {url: string; baseURL?: string; timeout?: number}): {iframe: HTMLIFrameElement; ready: Promise<void>; execute(code: string, context?: Record<string, unknown>): Promise<unknown>; close(): void};
+export class PackageInstaller { constructor(vfs: VirtualFS, options?: {fetch?: typeof fetch; registry?: string; maxTarballBytes?: number; maxUnpackedBytes?: number; maxTotalUnpackedBytes?: number; maxPackages?: number; allowLifecycleScripts?: boolean; lifecycleRunner?: (context: {packageName: string; version: string; hook: string; script: string; vfs: VirtualFS; options: any}) => Promise<void> | void}); install(name: string, version?: string, options?: any): Promise<{name: string; version: string; path: string; files: number; integrity: string; integrityMetadata: string; resolved: string; dependencies: Record<string,string>; optionalDependencies: Record<string,string>; resolvedDependencies: Record<string,unknown>; bin: any}>; resolveBin(name: string, manifest?: any): string | null; runBin(name: string, runner: Function, args?: string[], options?: any): Promise<any>; runBinInSandbox(name: string, sandbox: ReturnType<typeof createSandbox>, args?: string[], options?: any): Promise<any>; }
 
 export declare class PersistentVirtualFS {
   static open(options?: { name?: string; indexedDB?: IDBFactory; store?: { get(key: string): Promise<unknown>; set(key: string, value: unknown): Promise<unknown>; delete(key: string): Promise<unknown> }; cwd?: string; maxFileSize?: number }): Promise<PersistentVirtualFS>;
@@ -55,12 +55,12 @@ export class FeatureResolutionError extends Error { feature: string; domain: str
 export class NotImplementedError extends FeatureResolutionError {}
 export class OutOfScopeError extends FeatureResolutionError {}
 export const registry: Readonly<Record<string, CrossJSFeatureDescriptor>>;
-export function createFeatureRuntime(options?: { global?: Record<string, any> }): {
-  readonly registry: typeof registry; readonly global: Record<string, any>;
-  loadFeature(feature: string): any | Promise<any>;
-  installFeature?(feature: string, options?: { global?: Record<string, any> }): any;
-  installLazyGlobals(features?: string[]): { global: Record<string, any>; installed: string[] } | Promise<any[]>;
-  ensureFeature(feature: string): any | Promise<any>;
-  ensureFeatures(features: string[]): any[] | Promise<any[]>;
+export function createFeatureRuntime(options?: { global?: Record<string, unknown> }): {
+  readonly registry: typeof registry; readonly global: Record<string, unknown>;
+  loadFeature(feature: string): unknown | Promise<unknown>;
+  installFeature?(feature: string, options?: { global?: Record<string, unknown> }): unknown;
+  installLazyGlobals(features?: string[]): { global: Record<string, unknown>; installed: string[] } | Promise<unknown[]>;
+  ensureFeature(feature: string): unknown | Promise<unknown>;
+  ensureFeatures(features: string[]): unknown[] | Promise<unknown[]>;
   featureStatus?(feature: string): { feature: string; status: CrossJSFeatureStatus; domain?: string };
 };

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:56:00Z",
+  "updated_at": "2027-01-02T06:59:11.741Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -973,6 +973,25 @@
         "Review each audit's evidence, scope, date, limitations and follow-up references when updated"
       ],
       "update_trigger": "Update when any registered research/audit evidence, operating policy, concurrency or isolation decisions, portability findings, vendor/staging provenance or follow-up status changes."
+    },
+    {
+      "id": "DOC-TS-POLICY-001",
+      "title": "TypeScript type-safety and escape-hatch policy",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "types/**",
+        "conformance/typescript-contracts/**"
+      ],
+      "output_paths": [
+        "docs/TYPE-SAFETY-POLICY.md"
+      ],
+      "generator": null,
+      "validation": [
+        "npm run test:types",
+        "node scripts/docs/documentation-inventory.cjs --check"
+      ],
+      "update_trigger": "Review this record whenever public declaration policy, escape-hatch exceptions, conformance fixtures or ownership changes."
     }
   ],
   "known_gaps": [
