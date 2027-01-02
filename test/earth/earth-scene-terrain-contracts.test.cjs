@@ -18,3 +18,17 @@ test('Earth scene and terrain contracts have a dedicated strict compiler entry p
   assert.match(script, /scene-terrain-contracts\.d\.ts/);
   assert.match(script, /scene-terrain-contracts\.mts/);
 });
+
+test('Earth scene tiles preserve hierarchy, content identity, units and explicit spatial volumes', () => {
+  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/scene-terrain-contracts.d.ts'), 'utf8');
+  for (const name of ['EarthSceneTileDescriptor', 'EarthSceneTileContentDescriptor', 'EarthSceneTilePayload', 'EarthSceneTileSource', 'EarthSpatialVolume']) {
+    assert.match(declaration, new RegExp('(?:interface|type) ' + name + '\\b'));
+  }
+  assert.match(declaration, /geometricErrorUnit: 'metre'/);
+  assert.match(declaration, /readonly refinement\?: 'add' \| 'replace'/);
+  assert.match(declaration, /readonly contents: readonly EarthSceneTileContentDescriptor\[\]/);
+  assert.match(declaration, /getChildren\(tileId: EarthSceneTileId/);
+  assert.match(declaration, /getContent\(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId/);
+  assert.match(declaration, /kind: 'sphere'/);
+  assert.match(declaration, /kind: 'oriented-box'/);
+});
