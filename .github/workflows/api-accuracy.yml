@@ -3,7 +3,11 @@ name: API accuracy
 on:
   # Feature branches are validated by the PR workflow; push CI is reserved for main.
   push:
-    branches: [main]
+    branches: [main, dev/architecture-audit-quality]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
+      - docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md
+      - docs/ROOT-TYPESCRIPT-CONTRACTS.md
   pull_request:
     paths-ignore:
       - conformance/ci/failure-queue.json
