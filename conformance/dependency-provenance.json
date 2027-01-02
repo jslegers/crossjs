@@ -313,7 +313,7 @@
         "src/util/gpu.cjs",
         "src/util/gpu/vendor.js"
       ],
-      "notes": "GPU.js 2.24.2 is byte-identical to gpujs/gpu.js dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce (Git blob 6955be49395a0720acc50e0b4f487ea511303346). Full upstream MIT notice is retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json. Loaded lazily from local source; no consumer-installed package is required."
+      "notes": "GPU.js 2.24.2 is byte-identical to gpujs/gpu.js dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce (Git blob 6955be49395a0720acc50e0b4f487ea511303346). Full upstream MIT notice is retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json. Loaded lazily from local source; no consumer-installed package required."
     },
     {
       "name": "indexeddb",
@@ -576,6 +576,20 @@
       "status": "vendored-npm-staged",
       "usedBy": [],
       "notes": "Pinned in vendor/package.json for source/API investigation. Ellipsoidal geodesic direct/inverse calculations and accurate distance/azimuth. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "node-canvas",
+      "packageName": null,
+      "version": "3.2.5",
+      "license": "MIT",
+      "upstream": "https://github.com/Automattic/node-canvas",
+      "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
+      "status": "source-internalized; optional-system-linked-native-provider",
+      "usedBy": [
+        "src/node/canvas/**",
+        "src/web/canvas.js"
+      ],
+      "notes": "Native node-canvas source is retained under src/node/canvas. The host addon is optional; the shared Canvas adapter falls back to SoftwareCanvas when native loading fails. This is a source-built system-linked provider, not a downloaded prebuilt binary."
     }
   ],
   "structuralErrors": []
