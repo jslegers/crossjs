@@ -225,13 +225,13 @@ function createOgc3DTilesAdapter(options = {}) {
   }
 
   async function getContent(tileId, contentId, requestOptions = {}) {
-    if (typeof options.fetch !== 'function') {
-      fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Content retrieval requires an injected fetch implementation.');
-    }
     const descriptor = tileContentIndex.get(contentKey(tileId, contentId));
     if (!descriptor) return undefined;
     if (/\\{(?:level|x|y|z)\\}/.test(descriptor.uri)) {
       fail('EARTH_3DTILES_IMPLICIT_CONTENT_ADDRESS_REQUIRED', 'Implicit content URI templates require an explicit implicit-tile address.', { tileId, contentId });
+    }
+    if (typeof options.fetch !== 'function') {
+      fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Content retrieval requires an injected fetch implementation.');
     }
     if (requestOptions.signal && requestOptions.signal.aborted) {
       fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
