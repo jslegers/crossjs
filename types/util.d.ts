@@ -433,6 +433,16 @@ export * from './util-spatial';
 
 /** Labelled one-dimensional data with explicit positional and label-based access. */
 export type SeriesDType = TableDType;
+type SeriesArithmeticScalar<T, AllowBigInt extends boolean = true> =
+  [T] extends [number] ? number :
+  [T] extends [bigint] ? bigint :
+  [T] extends [string] ? (AllowBigInt extends true ? number | bigint : number) :
+  number | bigint;
+type SeriesArithmeticSeries<T, U, AllowBigInt extends boolean = true> =
+  [T] extends [number] ? ([U] extends [bigint] ? never : Series<U>) :
+  [T] extends [bigint] ? ([U] extends [number] ? never : AllowBigInt extends true ? Series<U> : [U] extends [bigint] ? Series<U> : never) :
+  [T] extends [string] ? ([U] extends [bigint] ? AllowBigInt extends true ? Series<U> : never : Series<U>) :
+  Series<U>;
 export interface SeriesColumn<T = unknown> {
   readonly length: number; readonly dtype: string; readonly nullCount: number; readonly missingCount: number;
   get(position: number): T | null | undefined; toArray(): Array<T | null | undefined>;
@@ -453,12 +463,20 @@ export declare class Series<T = unknown> {
   rename(name: string | null): Series<T>;
   add(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
   add(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  add<U>(this: Series<T>, other: SeriesArithmeticSeries<T, U, true>, options?: { dtype?: SeriesDType }): Series<unknown>;
+  add(this: Series<T>, other: SeriesArithmeticScalar<T, true>, options?: { dtype?: SeriesDType }): Series<unknown>;
   subtract(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
   subtract(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  subtract<U>(this: Series<T>, other: SeriesArithmeticSeries<T, U, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
+  subtract(this: Series<T>, other: SeriesArithmeticScalar<T, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
   multiply(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
   multiply(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  multiply<U>(this: Series<T>, other: SeriesArithmeticSeries<T, U, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
+  multiply(this: Series<T>, other: SeriesArithmeticScalar<T, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
   divide(this: Series<number>, other: Series<number> | number, options?: { dtype?: SeriesDType }): Series<number>;
   divide(this: Series<bigint>, other: Series<bigint> | bigint, options?: { dtype?: 'bigint' }): Series<bigint>;
+  divide<U>(this: Series<T>, other: SeriesArithmeticSeries<T, U, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
+  divide(this: Series<T>, other: SeriesArithmeticScalar<T, false>, options?: { dtype?: SeriesDType }): Series<unknown>;
   toJSON(): { type: 'crossjs.series'; version: 1; name: string | null; dtype: string; index: TableIndexJSON; values: unknown[] };
 }
 
