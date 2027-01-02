@@ -106,13 +106,19 @@
       "command": "node --test test/util/async.test.cjs",
       "runtime": "Node.js v22.16.0",
       "result": {
-        "tests": 19,
-        "passed": 19,
-        "failed": 0,
-        "skipped": 0
+        "testsPerRun": 19,
+        "passedPerRun": 19,
+        "failedPerRun": 0,
+        "skippedPerRun": 0,
+        "aggregateRuns": 4,
+        "aggregateTests": 76,
+        "aggregatePassed": 76,
+        "aggregateFailed": 0,
+        "aggregateSkipped": 0
       },
-      "provenance": "Executed in an isolated temporary directory reconstructed from the exact Git blob contents identified above; the test and both implementation entrypoints were verified byte-for-byte with git hash-object before execution.",
-      "limitation": "This is focused local Node 22 evidence, not the repository's full npm test chain or exact-head GitHub Actions CI."
+      "provenance": "Executed in an isolated temporary directory reconstructed from the exact Git blob contents identified above; the test and both implementation entrypoints were verified byte-for-byte with git hash-object before execution. The same exact blob reconstruction passed four consecutive runs to check timer/concurrency test stability.",
+      "limitation": "This is focused local Node 22 evidence, not the repository's full npm test chain or exact-head GitHub Actions CI.",
+      "repetitions": 4
     }
   },
   "testCoverage": {
