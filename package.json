@@ -1334,6 +1334,7 @@
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
         "ENG-CI-001",
+        "GOV-001",
         "GPU-MEM-001",
         "MID-001",
         "MID-002",
@@ -1346,18 +1347,20 @@
         "TS-025"
       ],
       "counts": {
-        "total": 67,
+        "total": 68,
         "done": 34,
-        "incomplete": 33,
+        "incomplete": 34,
         "byStatus": {
-          "available": 28,
-          "claimed": 3,
-          "blocked": 2,
+          "available": 27,
+          "claimed": 4,
+          "blocked": 3,
           "done": 34
         }
       },
       "incompleteByPriority": {
-        "P0": [],
+        "P0": [
+          "GOV-001"
+        ],
         "P1": [
           "ARCH-MIG-005",
           "ARCH-MIG-006",
