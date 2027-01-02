@@ -4,7 +4,7 @@
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 207,
+    "pull_request": 211,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -498,7 +498,7 @@
         "heartbeat_at": "2027-01-02T01:39:00Z",
         "expires_at": "2027-01-02T03:09:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 207
+        "pr": 211
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -1635,7 +1635,7 @@
         "Facade and rollback plan for every move."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 99 split-owner edges now have per-edge owner overrides; six alias/dispatcher sources are now layerless composition roots, eliminating all nine previously observed layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger.\n\nContract matrix now reconciles dtype, storage, array layout, validity, tabular alignment, Tensor/ComputeRegistry, geometry/CRS, serialization/interchange, host lifecycle and package entrypoints. Per-move rollback and async_hooks CJS/ESM/browser identity assertions are recorded. Final exact-head workflow approval is still required after classifying the runtime namespace index pair as layerless roots."
+        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 99 split-owner edges now have per-edge owner overrides; six alias/dispatcher sources are now layerless composition roots, eliminating all nine previously observed layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger.\n\nContract matrix now reconciles dtype, storage, array layout, validity, tabular alignment, Tensor/ComputeRegistry, geometry/CRS, serialization/interchange, host lifecycle and package entrypoints. Per-move rollback and async_hooks CJS/ESM/browser identity assertions are recorded. Final exact-head workflow approval is still required after classifying the runtime namespace index pair as layerless roots.\n\nLease routing reconciled to the sole canonical development branch and current PR #211 after the obsolete migration branch and duplicate PRs were removed; owner, session and expiry are preserved."
       },
       "owner": "ChatGPT",
       "lease": {
@@ -1644,8 +1644,8 @@
         "claimed_at": "2027-01-02T02:21:00Z",
         "heartbeat_at": "2027-01-02T02:21:00Z",
         "expires_at": "2027-01-02T05:21:00Z",
-        "branch": "migration/arch-mig-004-005",
-        "pr": 209,
+        "branch": "dev/architecture-audit-quality",
+        "pr": 211,
         "takeover": false
       },
       "updated_at": "2027-01-02T02:37:00Z"
@@ -2257,7 +2257,7 @@
       "id": "ENG-DOC-001",
       "title": "Multi-language documentation extraction and evidence-linked publication",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-003",
@@ -2280,16 +2280,20 @@
         "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
-      "lease": null,
-      "owner": "Unassigned",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "eng-doc-001-chatgpt-20270102-0237",
+        "claimed_at": "2027-01-02T02:37:00Z",
+        "heartbeat_at": "2027-01-02T02:37:00Z",
+        "expires_at": "2027-01-02T04:07:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 211
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
-        "changed_paths": [
-          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
-          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "conformance/architecture-migration-plan.json"
-        ],
-        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+        "summary": "Claimed under the repository owner's explicit instruction after completing draft-directory reconciliation and the vendor runtime-use audit. First implementation slice will extend the existing machine-first documentation architecture with evidence-linked multi-language extraction and reproducible publication, without adding production dependencies.",
+        "changed_paths": [],
+        "verification": "Pending. No implementation or test pass is claimed yet."
       }
     },
     {
@@ -3286,8 +3290,7 @@
       "scope": "After existing-codebase migration and MID-001 qualification, reconcile NumericStorage, NDArray, Tensor/interchange descriptors and ComputeRegistry against explicit resource identity/lifetime, storage-location, logical-layout and execution-target contracts. Define provider capability matching, transfer/synchronization/cancellation/release behavior and cross-provider composition without changing current CPU behavior by assumption.",
       "file_scope": [
         "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
-        "conformance/middle-layer-resource-execution-reconciliation.json",
-        "drafts/ecosystem-contract-refinement/contracts.d.ts"
+        "conformance/middle-layer-resource-execution-reconciliation.json"
       ],
       "acceptance": [
         "Source/declaration/test trace maps every existing NumericStorage, NDArray, Tensor descriptor and ComputeRegistry field to current guarantees and limitations.",
@@ -3337,12 +3340,19 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 207,
+    "sole_open_pr": 211,
     "guardrails": [
       "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
       "No wholesale directory moves; preserve exports, declarations and observable behavior.",
       "CI changes only when required for trustworthy migration validation.",
       "One shared branch and one PR; no parallel feature branches or PRs."
-    ]
+    ],
+    "authorized_exception": {
+      "work_items": [
+        "ENG-DOC-001"
+      ],
+      "authorized_at": "2027-01-02T02:37:00Z",
+      "rationale": "The repository owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and the vendor-use audit. This is a narrow exception; the migration-first priority remains in force for unrelated work."
+    }
   }
 }
