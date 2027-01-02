@@ -17,6 +17,8 @@ test('npm pack excludes top-level vendor staging and installs as a CommonJS/ESM 
 }, () => {
   const evidence = verifyPackageBoundary(root);
   const recordedEvidence = require('../../conformance/package-boundary-evidence.json');
+  process.stdout.write('Fresh npm package boundary evidence before comparison:\\n' +
+    JSON.stringify(evidence, null, 2) + '\\n');
   assert.equal(evidence.verified, true);
   assert.equal(evidence.packageVersion, recordedEvidence.packageVersion);
   assert.equal(evidence.tarball, recordedEvidence.tarball);
@@ -32,8 +34,6 @@ test('npm pack excludes top-level vendor staging and installs as a CommonJS/ESM 
   assert.equal(evidence.consumerInstall.cjsUtilSubpath, true);
   assert.equal(evidence.consumerInstall.esmRoot, true);
   assert.equal(evidence.consumerInstall.esmUtilSubpath, true);
-  process.stdout.write('CrossJS npm package boundary evidence:\\n' +
-    JSON.stringify(evidence, null, 2) + '\\n');
 });
 
 test('dependency provenance audit confirms top-level vendor staging is excluded from publication', () => {
