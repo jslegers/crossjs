@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:26:41.683Z",
+  "updated_at": "2027-01-02T00:26:54.274Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -469,7 +469,7 @@
       "id": "MID-001",
       "title": "Jointly reconcile data, operation and provider middle-layer contracts",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "DATA-001",
         "DATA-002",
@@ -482,7 +482,7 @@
       "file_scope": [
         "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
       ],
-      "blocker": null,
+      "blocker": "Human review of the first contract design draft is required before accepting the structural contracts or authorizing follow-on API/runtime changes. The draft and source/test mapping are recorded in docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md. No implementation change is pending.",
       "acceptance": [
         "A convergence matrix maps each consumer requirement to a source-backed lower-layer guarantee and limitation.",
         "Canonical semantic ownership is assigned for dtype, value validity, storage, layout, domain abstractions, operations and provider execution.",
@@ -492,16 +492,7 @@
         "Operation/provider boundaries define capability checks, async completion, synchronization, fallback and failure behavior.",
         "Composition tests prove that higher abstractions preserve lower-layer guarantees."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-mid001-20270102-autonomous",
-        "claimed_at": "2027-01-02T00:24:13.238Z",
-        "heartbeat_at": "2027-01-02T00:26:41.683Z",
-        "expires_at": "2027-01-02T01:56:41.684Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203,
-        "takeover": false
-      },
+      "lease": null,
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
@@ -2099,7 +2090,7 @@
       "id": "ENG-CI-001",
       "title": "RAPIDS-informed reusable CI, dependency-complete gate and artifact provenance",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-001",
         "GRAPH-001"
@@ -2122,20 +2113,34 @@
         "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
-      "lease": null,
-      "owner": "Unassigned",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-engci-20270102-autonomous",
+        "claimed_at": "2027-01-02T00:26:54.274Z",
+        "heartbeat_at": "2027-01-02T00:26:54.274Z",
+        "expires_at": "2027-01-02T01:56:54.274Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 203,
+        "takeover": false
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "The broader reusable CI/dependency-complete gate milestone remains available and unclaimed. Its ledger-ordering subtask is implemented: checkout runs before ledger generation, then the gate validates the generated reports/test-run-ledger.json and the same file is uploaded.",
-        "changed_paths": [
-          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
-          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "conformance/architecture-migration-plan.json",
-          ".github/workflows/ci.yml",
-          "docs/DECISION-LOG.md",
-          "docs/DECISION-LOG.json",
-          "docs/ROADMAP-WORK-REGISTRY.json"
+        "summary": "Claimed for an evidence-based review of reusable CI, dependency-complete gating and exact-SHA artifact provenance. Initial inspection confirms the ledger-ordering subtask is already verified on PR #202; broader reusable workflow composition, final required-job gate, dependency closure and cache/retry/security controls remain to be audited. Investigating why the current shared PR head has only Development lane policy workflow runs and no CI workflow run before proposing changes.",
+        "evidence": [
+          {
+            "kind": "prior-verification",
+            "run_id": 53205207144,
+            "commit": "8182d783998d48727401353c38c6e0cd95a1d7fe",
+            "artifact_id": 18428126215
+          }
         ],
-        "verification": "The ledger-ordering subtask passed on exact PR #202 head 8182d783998d48727401353c38c6e0cd95a1d7fe in CI run 53205207144, ledger job 164762568403. Checkout completed first; ledger generation succeeded; the dependency-complete gate succeeded; artifact upload succeeded. Artifact 18428126215 contains test-run-ledger.json with run ID 53205207144 and the recorded job outcomes. This does not claim the entire ENG-CI-001 milestone is complete."
+        "next_steps": [
+          "Inspect workflow composition, triggers, job outputs and dependency gate implementation",
+          "Trace test ledger provenance and exact-SHA artifact reuse paths",
+          "Review permissions, immutable action pins, caching and retry policy",
+          "Investigate missing current PR CI runs and document evidence",
+          "Make only minimal scoped fixes, add regression tests and update CI milestone evidence"
+        ]
       }
     },
     {
