@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T12:01:32.622Z",
+  "updated_at": "2027-01-02T14:05:11.684Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12085,6 +12085,55 @@
         "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
       ],
       "recorded_at": "2027-01-02T12:01:32.622Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53269703092",
+      "status": "open",
+      "workflow": "Native canvas",
+      "conclusion": "cancelled",
+      "run_id": 53269703092,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53269703092",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "6410f546f33f8fbe1a1b8ee55879da24a53e2c1e",
+      "failed_jobs": [
+        "build (macos-15-intel, 20)",
+        "build (macos-15-intel, 24)",
+        "build (macos-15-intel, 18)",
+        "build (macos-15-intel, 22)"
+      ],
+      "job_results": [
+        {
+          "name": "build (macos-15-intel, 20)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190309"
+        },
+        {
+          "name": "build (macos-15-intel, 24)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190333"
+        },
+        {
+          "name": "build (macos-15-intel, 18)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190509"
+        },
+        {
+          "name": "build (macos-15-intel, 22)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190790"
+        }
+      ],
+      "summary": "Native canvas concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190309",
+        "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190333",
+        "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190509",
+        "https://github.com/jslegers/crossjs/actions/runs/53269703092/job/164967190790"
+      ],
+      "recorded_at": "2027-01-02T14:05:11.684Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
