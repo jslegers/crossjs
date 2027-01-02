@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:06:31.161Z",
+  "updated_at": "2027-01-02T08:06:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7263,7 +7263,7 @@
       ],
       "recorded_at": "2027-01-02T08:02:00.162Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass."
     },
     {
       "id": "CI-FAIL-53269694100",
@@ -7431,11 +7431,11 @@
       ],
       "recorded_at": "2027-01-02T08:04:40.439Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Follow-up in progress on descendant shared head: root export map now keeps runtime import/require targets as strings and docs/API.md root row is synchronized. API accuracy's browser-tests/api-export-parity.mjs nested-condition parser is within active ARCH-MIG-005 ownership; do not edit that file from ENG-CI-001. Resolve only after exact-head API accuracy and full CI pass."
     },
     {
       "id": "CI-FAIL-53269888008",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53269888008,
@@ -7449,11 +7449,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:05:06.865Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not a code failure. CI concurrency now preserves active runs; queue-only commits are excluded from broad validation workflows.",
+      "resolved_at": "2027-01-02T08:06:00.000Z"
     },
     {
       "id": "CI-FAIL-53269771324",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53269771324,
@@ -7467,11 +7468,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:05:08.347Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not a code failure. CI concurrency now preserves active runs; queue-only commits are excluded from broad validation workflows.",
+      "resolved_at": "2027-01-02T08:06:00.000Z"
     },
     {
       "id": "CI-FAIL-53269893759",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53269893759,
@@ -7485,11 +7487,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:06:30.555Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not a code failure. CI concurrency now preserves active runs; queue-only commits are excluded from broad validation workflows.",
+      "resolved_at": "2027-01-02T08:06:00.000Z"
     },
     {
       "id": "CI-FAIL-53269893832",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53269893832,
@@ -7503,11 +7506,12 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:06:31.070Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not a code failure. CI concurrency now preserves active runs; queue-only commits are excluded from broad validation workflows.",
+      "resolved_at": "2027-01-02T08:06:00.000Z"
     },
     {
       "id": "CI-FAIL-53269893755",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53269893755,
@@ -7521,7 +7525,8 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T08:06:31.161Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded cancellation, not a code failure. CI concurrency now preserves active runs; queue-only commits are excluded from broad validation workflows.",
+      "resolved_at": "2027-01-02T08:06:00.000Z"
     }
   ]
 }
