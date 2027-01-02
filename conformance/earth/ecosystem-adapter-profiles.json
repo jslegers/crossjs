@@ -722,7 +722,7 @@
         {
           "id": "3DTILES-GAP-001",
           "topic": "Tile transforms",
-          "reason": "Local transforms are retained as column-major matrices with explicit root/child reference frames, but parent-world × local composition is not yet implemented."
+          "reason": "Column-major local matrices are retained and a parent-world × local composition primitive is implemented; automatic ancestor-chain propagation through adapter traversal remains incomplete."
         },
         {
           "id": "3DTILES-GAP-002",
