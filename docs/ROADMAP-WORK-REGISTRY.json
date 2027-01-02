@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:01:40Z",
+  "updated_at": "2027-01-02T11:02:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4473,6 +4473,75 @@
           "Execute the audited extraction and exact-head validation without changing public API or semantics."
         ],
         "verification": "Design audit complete; implementation not started."
+      }
+    },
+    {
+      "id": "ARCH-MIG-020",
+      "title": "Establish test-first contracts for secure random helpers before shared/environment split",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Add deterministic, source-backed regression coverage for the existing random identifier API so its host-neutral algorithm and secure host entropy boundary can be separated safely in a later migration slice. Do not change runtime implementation or public exports.",
+      "file_scope": [
+        "test/util/random.test.mjs",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Add a utility test file automatically discovered by scripts/run-util-tests.cjs without changing the runner.",
+        "Test customRandom deterministically with injected byte providers, including rejection sampling and validation failures.",
+        "Test secureBytes output shape/length and customAlphabet/nanoid alphabet/length behavior without asserting entropy quality from nondeterministic samples.",
+        "Test CommonJS/ESM parity for DEFAULT_ALPHABET and deterministic customRandom output.",
+        "Record that customRandom is host-neutral while secureBytes and convenience generators bind to environment crypto; no Math.random fallback is permitted.",
+        "No runtime source, public declarations, package exports or external dependencies change; exact Node matrix test evidence is recorded."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-020-random-test-first-20270102-1102Z",
+        "claimed_at": "2027-01-02T11:02:00.000Z",
+        "heartbeat_at": "2027-01-02T11:02:00.000Z",
+        "expires_at": "2027-01-02T12:32:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Newly registered from the 2027-01-02 migration audit. src/util/random.cjs is a small mixed-responsibility module: customRandom(randomBytes, alphabet, size) is host-neutral and fully injectable, while secureBytes selects Web Crypto or Node crypto and customAlphabet/nanoid bind to that host entropy provider. The module has no dedicated random/nanoid tests; existing crypto tests cover secureRandomBytes but not this public utility surface. The source inventory records shared/env split ownership. Test-first coverage is independent of active ARCH-MIG-006/008 source and inventory scopes.",
+        "evidence": [
+          {
+            "kind": "source",
+            "path": "src/util/random.cjs",
+            "sha": "0b2e07c592e6c0149a473d698c9b17291a7dde66"
+          },
+          {
+            "kind": "generated",
+            "path": "src/util/random.mjs",
+            "sha": "343edeec0204f46235779672b7bdf9d5cd1eb075"
+          },
+          {
+            "kind": "provider",
+            "path": "src/util/crypto.cjs",
+            "sha": "2a002d7c6601451b22380ff9e7b139d7eda39d20"
+          },
+          {
+            "kind": "generator",
+            "path": "scripts/generate-esm.cjs",
+            "sha": "939f379dbcc1d7169e0e7ee076c91b4ec11b385c"
+          },
+          {
+            "kind": "existing_tests",
+            "path": "test/util/crypto.test.mjs",
+            "sha": "b13535901abb08ceb15da6ad1bc3aa8a33bd5b14"
+          }
+        ],
+        "changed_paths": [],
+        "next_steps": [
+          "Add deterministic tests for injected customRandom behavior, invalid inputs, secureBytes, customAlphabet and nanoid.",
+          "Run the new file through the normal utility runner and exact Node 18/20/22/24 CI.",
+          "Record a separate follow-on source split after ARCH-MIG-008 inventory ownership is released."
+        ],
+        "verification": "Source audit complete; no runtime or test files changed yet."
       }
     }
   ],
