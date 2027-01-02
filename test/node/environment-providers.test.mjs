@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 
 import nativeAsyncHooks from 'node:async_hooks';
 import * as asyncHooks from '../../src/node/async_hooks.mjs';
@@ -108,6 +109,19 @@ test('browser path fallback promises POSIX semantics only', () => {
   assert.equal('win32' in browserPath.default, false);
   assert.equal(browserPath.join('/a', 'b', '..', 'c'), '/a/c');
   assert.throws(() => browserPath.join('a', null), TypeError);
+});
+
+test('browser provider entrypoints never statically import Node builtins', () => {
+  for (const file of [
+    'async_hooks-browser.cjs', 'async_hooks-browser.mjs',
+    'os-browser.cjs', 'os-browser.mjs',
+    'path-browser.cjs', 'path-browser.mjs',
+    'test-browser.cjs', 'test-browser.mjs',
+    'util-types-browser.cjs', 'util-types-browser.mjs'
+  ]) {
+    const source = readFileSync(new URL('../../src/node/' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /(?:require\\s*\\(\\s*|from\\s*)['"]node:/, file + ' must not load a Node builtin');
+  }
 });
 
 test('browser CommonJS fallbacks expose the same explicit capability boundary', () => {
