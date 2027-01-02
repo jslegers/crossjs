@@ -26268,8 +26268,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Uses native queueMicrotask, otherwise Promise jobs with timer-based error rethrow, then setTimeout fallback.",
-      "confidence": "Medium. Scheduling order and exception reporting differ across fallbacks; make scheduler injection explicit and test observable differences.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26280,9 +26280,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/queue-microtask.js"
+        "src/web/queue-microtask.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "3998727dce28c3512dc45034b43b9f2996dac474"
+      "reviewedSourceBlobSha": "3998727dce28c3512dc45034b43b9f2996dac474",
+      "consumers": "Public ./web/queue-microtask API and install.js; returns/installs host queueMicrotask, otherwise Promise microtask with setTimeout error rethrow fallback.",
+      "publicExposure": "Explicit package export ./web/queue-microtask: import -> ./src/web/queue-microtask.js; require -> ./src/web/cjs/queue-microtask.cjs.",
+      "hostPlatform": "Host-native queueMicrotask preferred; Promise.resolve microtask fallback and setTimeout last resort. Fallback timing/error semantics are not guaranteed identical to native microtask queue.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility helper under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/request-animation-frame.js",
@@ -26298,15 +26310,25 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements requestAnimationFrame/cancelAnimationFrame fallback using a cancellable approximately 16ms timer.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/request-animation-frame.js",
         "src/web/install.js",
-        "test/web"
+        "test/web",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS compatibility fallback.",
-      "note": "Native requestAnimationFrame wins; timer fallback is approximate and not a rendering scheduler."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper; CommonJS package bridge is separate.",
+      "note": "Native requestAnimationFrame wins; timer fallback is approximate and not a rendering scheduler.",
+      "consumers": "Public ./web/request-animation-frame API and RealDOM scheduler helper; installs requestAnimationFrame/cancelAnimationFrame only when absent.",
+      "publicExposure": "Explicit package export ./web/request-animation-frame: import -> ./src/web/request-animation-frame.js; require -> ./src/web/cjs/request-animation-frame.cjs.",
+      "hostPlatform": "Native requestAnimationFrame preferred; fallback uses setTimeout(~16ms) and Date.now. It is not synchronized to display refresh and does not model browser rendering phases.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility helper under repository MIT license."
     },
     {
       "path": "src/web/resolver-cache.js",
@@ -26322,8 +26344,8 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Caches per-target resolver results in a WeakMap and uses generic LRUCache for bounded keys and in-flight promise sharing.",
-      "confidence": "High. Confirm the cache utility remains layerless and avoid leaking runtime-specific provider objects into shared policy.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26334,9 +26356,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/resolver-cache.js"
+        "src/web/resolver-cache.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "1f169ea8463e27c92ba577231ab668f389e5616e"
+      "reviewedSourceBlobSha": "1f169ea8463e27c92ba577231ab668f389e5616e",
+      "consumers": "Public ./web/resolver-cache API; used by Fetch, WebSocket, WebGPU and other expensive provider resolvers to cache sync/async resolution by target.",
+      "publicExposure": "Explicit package export ./web/resolver-cache: import -> ./src/web/resolver-cache.js; require -> ./src/web/cjs/resolver-cache.cjs.",
+      "hostPlatform": "Host-neutral WeakMap + bounded LRU cache over util.cache; shares in-flight promises and evicts rejected factories for retry. No provider or host I/O.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license; LRU implementation is CrossJS util.cache.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM cache helper; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/storage-persist.js",
@@ -26354,8 +26388,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements memory and Node file-backed Storage; dynamically imports node:fs/promises and serializes snapshots with an internal write queue.",
-      "confidence": "High. File persistence is Node-specific and must be capability-gated; the write queue is a layerless candidate only if it stays generic and host-independent.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26366,9 +26400,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/storage-persist.js"
+        "src/web/storage-persist.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "e1897326451b353b85a47fda0aa8bdf952a9edd1"
+      "reviewedSourceBlobSha": "e1897326451b353b85a47fda0aa8bdf952a9edd1",
+      "consumers": "Public ./web/storage-persist API; provides memory storage and Node file-backed localStorage-compatible adapter, using internal storage-write-queue for serialized writes.",
+      "publicExposure": "Explicit package export ./web/storage-persist: import -> ./src/web/storage-persist.js; require -> ./src/web/cjs/storage-persist.cjs.",
+      "hostPlatform": "Memory fallback is host-neutral. File-backed persistence is Node-only via node:fs/promises; writes are serialized and flush awaits a captured write barrier. Browser persistent storage should use native Storage/IndexedDB APIs instead.",
+      "vendorProvenanceLicense": "CrossJS-authored storage adapter under repository MIT license; node:fs/promises is a Node built-in and no external package is required.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM persistence adapter; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/storage.js",
@@ -26385,8 +26431,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Adapts supplied synchronous Storage to promise methods and provides an in-memory Storage-shaped implementation.",
-      "confidence": "High. Keep browser storage semantics, memory fallback policy, quota/security failures and persistence distinct; memory storage is not durable localStorage.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26397,9 +26443,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/storage.js"
+        "src/web/storage.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "0acf3ea2b92235000b1317714aac3924b1317c78"
+      "reviewedSourceBlobSha": "0acf3ea2b92235000b1317714aac3924b1317c78",
+      "consumers": "Public ./web/storage API and browser-apis aggregate; adapts a supplied native Storage object and provides in-memory fallback.",
+      "publicExposure": "Explicit package export ./web/storage: import -> ./src/web/storage.js; require -> ./src/web/cjs/storage.cjs.",
+      "hostPlatform": "Host adapter over supplied localStorage/sessionStorage-compatible object; memory fallback is in-process only. Quota/security errors from native storage propagate.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM adapter; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/streams-min.js",
@@ -26415,15 +26473,25 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a minimal WHATWG-inspired ReadableStream/WritableStream/TransformStream subset and queuing strategies.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/streams-min.js",
         "src/web/install.js",
-        "test/web/streams"
+        "test/web/streams",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS minimal stream implementation.",
-      "note": "Prefer platform streams; this is a documented zero-dependency subset, not full Streams Standard parity."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM minimal Streams engine; CommonJS package bridge is separate.",
+      "note": "Prefer platform streams; this is a documented zero-dependency subset, not full Streams Standard parity.",
+      "consumers": "Public ./web/streams-min installer; supplies selected pure-JS ReadableStream/WritableStream/TransformStream/queuing subset when native streams are missing.",
+      "publicExposure": "Explicit package export ./web/streams-min: import -> ./src/web/streams-min.js; require -> ./src/web/cjs/streams-min.cjs.",
+      "hostPlatform": "Pure-JavaScript WHATWG-inspired Streams subset with selected queuing/read/write/transform behavior. It is a bounded fallback, not full WHATWG Streams parity or an external polyfill.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no web-streams-polyfill dependency is loaded."
     },
     {
       "path": "src/web/streams.js",
@@ -26439,8 +26507,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides helpers over native WHATWG streams and explicitly declines to embed a full streams engine.",
-      "confidence": "High. Keep Node streams as a separate compatibility surface.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26451,9 +26519,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/streams.js"
+        "src/web/streams.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4"
+      "reviewedSourceBlobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4",
+      "consumers": "Public ./web/streams helpers and browser-apis aggregate; wraps native ReadableStream/WritableStream/TransformStream and provides portable stream utilities.",
+      "publicExposure": "Explicit package export ./web/streams: import -> ./src/web/streams.js; require -> ./src/web/cjs/streams.cjs.",
+      "hostPlatform": "Native host Web Streams are required for stream objects; CrossJS supplies helper utilities and the separate streams-min subset for selected missing primitives. No full external polyfill is loaded.",
+      "vendorProvenanceLicense": "CrossJS-authored helper implementation under repository MIT license; Deno/@std patterns are design inspiration only and no upstream stream engine source is copied.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper module; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/structured-clone.js",
@@ -26470,8 +26550,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Prefers native structuredClone and provides a synchronous subset fallback; transfer lists and host objects require native support.",
-      "confidence": "High. Do not silently emulate transfer semantics or host objects.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26482,9 +26562,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/structured-clone.js"
+        "src/web/structured-clone.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "d385f43304722462d9e4d520218df5b314b410b0"
+      "reviewedSourceBlobSha": "d385f43304722462d9e4d520218df5b314b410b0",
+      "consumers": "Public ./web/structured-clone API and browser-apis aggregate; provides native-first structuredClone plus synchronous in-package clone for common data types.",
+      "publicExposure": "Explicit package export ./web/structured-clone: import -> ./src/web/structured-clone.js; require -> ./src/web/cjs/structured-clone.cjs.",
+      "hostPlatform": "Native host structuredClone is preferred. Fallback supports cycles, common built-ins, typed arrays, Blob/File and plain data; transfer lists and platform-specific host objects require native support.",
+      "vendorProvenanceLicense": "CrossJS-authored clone implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM implementation; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/undici-vendor.js",
@@ -26542,8 +26634,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Uses target-native URL/URLSearchParams and falls back to the local URLPattern implementation.",
-      "confidence": "High. URL/URLSearchParams are not polyfilled by this module; constructor absence is explicit. Audit URLPattern spec coverage and package variants separately.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26554,9 +26646,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/url.js"
+        "src/web/url.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "3b1ec80e3a595636e189ba4de00d19480723641d"
+      "reviewedSourceBlobSha": "3b1ec80e3a595636e189ba4de00d19480723641d",
+      "consumers": "Public ./web/url API and browser-apis aggregate; uses native URL/URLSearchParams and internal full URLPattern polyfill fallback without mutating target globals.",
+      "publicExposure": "Explicit package export ./web/url: import -> ./src/web/url.js; require -> ./src/web/cjs/url.cjs.",
+      "hostPlatform": "Host URL and URLSearchParams constructors are required; URLPattern falls back to the internal generated CrossJS polyfill. Constructor errors propagate; no weaker regex fallback is substituted.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license; URLPattern source/license is separately recorded in src/web/polyfills/urlpattern.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM facade; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/urlpattern-full.js",
@@ -35422,8 +35526,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 983,
-      "remainingRuntimeModules": 9,
+      "fullyReconciledRuntimeModules": 992,
+      "remainingRuntimeModules": 0,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     },
@@ -35809,8 +35913,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 983,
-      "remainingRuntimeModules": 9,
+      "fullyReconciledRuntimeModules": 992,
+      "remainingRuntimeModules": 0,
       "fields": [
         "consumers",
         "publicExposure",
@@ -36194,6 +36298,11 @@
         "Modified path-to-regexp-derived lexer has no separate immutable upstream revision recorded."
       ],
       "limitations": "No full URLPattern WPT pass is claimed by this source audit."
+    },
+    "webRemainingUtilityReview": {
+      "reviewed": 9,
+      "finding": "Queue microtask, animation frame, resolver cache, storage persistence, storage, minimal/native stream helpers, structured clone and URL facade have exact package exposure and host fallback boundaries.",
+      "limitations": "Polyfills are bounded subsets; Node file-backed storage is a separate host adapter."
     }
   },
   "topDownBottomUpConflicts": [
