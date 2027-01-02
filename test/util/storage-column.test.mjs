@@ -34,6 +34,18 @@ test('foundation owns dtype and storage while util paths remain identity-preserv
   assert.strictEqual(foundationDtype.default.getDTypeInfo, foundationDtype.getDTypeInfo);
 });
 
+test('logical dtype and memory domain stay separate from physical storage and execution target', () => {
+  const data = new Float32Array([1, 2]);
+  const storage = new NumericStorage(data, { dtype: 'float32' });
+  assert.equal(storage.dtype, 'float32');
+  assert.strictEqual(storage.data, data);
+  assert.strictEqual(storage.data.constructor, Float32Array);
+  assert.equal(storage.memoryDomain, 'host');
+  assert.equal('executionTarget' in storage, false);
+  assert.equal('device' in storage, false);
+  assert.equal(Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, storage.dtype), true);
+});
+
 test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');
   const typed = new Int16Array([1]);
