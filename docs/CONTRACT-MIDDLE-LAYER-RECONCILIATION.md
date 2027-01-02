@@ -317,3 +317,25 @@ The repository owner approved proceeding with the MID-001 and ENG-CI-001 design 
 At the time this review was recorded, PR #203 was open against `main`, with branch head `6faf946c453a9a1a500b1a402082518ea2729db0`. The branch had advanced beyond the earlier `917eb659...` snapshot. The current-head CI run was queued (run `53223833229`); Development lane policy and Architecture layer audit had completed successfully (runs `53223833214` and `53223833217`), Documentation architecture integrity was in progress (run `53223833233`), and API accuracy was cancelled (run `53223833226`). These are workflow states, not a successful full-CI claim. Re-query exact-head runs before relying on any result.
 
 The existing composition matrix remains a qualification target. Existing tests are source evidence only until executed against the exact current head. MID-001 is authorized to proceed to focused qualification and implementation only within this scope; its acceptance criteria remain open until exact-head evidence is recorded.
+
+
+## Owner review and composition-matrix reconciliation — 2027-01-02
+
+The repository owner approved this structural-contract direction for implementation/qualification. The approval is interpreted within the non-goals in section 8: it does not authorize new runtime classes, public exports, semantic changes, device-residency claims, or implicit provider fallback.
+
+### Test-source review
+
+The existing source suites were rechecked against MID-C01–MID-C12. The review found current-path coverage for the following compositions, so no duplicate tests were added merely to mirror matrix labels:
+
+- Storage/array/column: shared backing storage, ownership/read-only metadata, views versus copies, null/missing/NaN validity, explicit fill conversion, and cross-realm buffers are covered in `test/util/storage-column.test.mjs` and `test/util/nd-array.test.mjs`.
+- Array layout: transpose, slice, reverse/negative strides, broadcast, empty dimensions, materialization, and reachable-storage validation are covered in `test/util/nd-array.test.mjs`.
+- Table/value-column: Date snapshots, schema/row-count preservation, index labels, null/missing/NaN distinctions and ESM/CommonJS interoperability are covered in `test/util/storage-column.test.mjs`.
+- Series: labelled selection, equal/unequal index arithmetic, null/missing propagation, duplicate-index reference fixtures, and ESM/CommonJS interoperability are covered in `test/util/series.test.mjs`.
+- Tensor/interchange: NDArray wrapping without copy, strided views, layout validation, transferable descriptors, shared-memory semantics, and dtype mapping are covered in `test/util/ml-tensor.test.mjs` and `test/util/ml-tensor-worker.test.mjs`.
+- ComputeRegistry: deterministic compatible-provider selection, dtype/memory-domain filtering, explicit handler execution, missing-operation errors and failure propagation without hidden fallback are covered in `test/util/ml-compute.test.mjs`.
+
+The review also confirms the boundary of the current implementation: ComputeRegistry does not yet expose OperationSpec, layout/resource capability matching, device synchronization or persistent device-resource lifecycle. Those remain proposed future structural descriptors, not current runtime guarantees. The current tests should not be expanded to simulate APIs or provider behavior that do not exist.
+
+### Qualification disposition
+
+The current CPU/storage/tabular/Tensor compositions have mapped source-level test coverage. The remaining milestone gate is execution of those suites and the relevant full CI checks against the final exact PR head, followed by recording actual outcomes. If exact-head tests expose a concrete composition gap, add a focused regression test before closing MID-001; otherwise retain the explicit future-provider non-goals and do not manufacture a runtime implementation to satisfy a design-only matrix row.
