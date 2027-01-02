@@ -288,6 +288,24 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     if (record.upstreamCommit !== undefined && !/^[0-9a-f]{40}$/i.test(record.upstreamCommit)) {
       structuralErrors.push('vendor/manifest.json packages[' + index + '].upstreamCommit must be a full Git commit SHA');
     }
+    if (record.name === 'node-canvas') {
+      const provider = record.nativeProvider;
+      if (!provider || typeof provider !== 'object' || Array.isArray(provider)) {
+        structuralErrors.push('vendor/manifest.json node-canvas.nativeProvider must be an object');
+      } else {
+        for (const field of ['kind', 'buildCommand', 'runtimeAdapter', 'unavailableBehavior', 'fallback', 'abi', 'qualificationStatus']) {
+          if (typeof provider[field] !== 'string' || provider[field].trim() === '') {
+            structuralErrors.push('vendor/manifest.json node-canvas.nativeProvider.' + field + ' is required');
+          }
+        }
+        if (provider.optional !== true) structuralErrors.push('node-canvas native provider must remain optional');
+        if (!Array.isArray(provider.qualifiedPlatforms)) structuralErrors.push('node-canvas qualifiedPlatforms must be an array');
+        if (!Array.isArray(provider.binaryAssets)) structuralErrors.push('node-canvas binaryAssets must be an array');
+        if (!provider.declaredBuildConditions || typeof provider.declaredBuildConditions !== 'object') {
+          structuralErrors.push('node-canvas declaredBuildConditions must be an object');
+        }
+      }
+    }
   }
 
   return {
