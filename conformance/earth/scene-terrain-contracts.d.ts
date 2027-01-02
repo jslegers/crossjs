@@ -30,7 +30,7 @@ export interface EarthSceneTileDescriptor {
   readonly geometricError: number;
   readonly geometricErrorUnit: 'metre';
   /** Omitted refinement inherits the parent value at the source-format boundary. */
-  readonly refinement?: 'add' | 'replace';
+  readonly refinement: 'add' | 'replace';
   readonly children?: readonly EarthSceneTileId[];
   readonly contents: readonly EarthSceneTileContentDescriptor[];
 }
