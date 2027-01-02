@@ -54,5 +54,4 @@ Symbols: 'alternatives', 'category', 'CrossJS strategy record envelope', 'eviden
 - Rust input is rustdoc JSON from a pinned toolchain; record the exact toolchain and source revision.
 - WebAssembly input is WAT emitted from a pinned binary/toolchain; imports/exports do not prove runtime capability.
 - WIT, JSON Schema and Protocol Buffers are contract/schema inputs, not implementation conformance evidence.
-- Every upstream record must carry explicit license-review status; review-required records are not cleared for reuse.
-- CI publishes a PR preview artifact. Immutable versioned JSON and Markdown are retained under the catalog version.
+- CI publishes a PR preview artifact. Versioned Markdown is retained under `docs/api/<catalog-version>/`.
