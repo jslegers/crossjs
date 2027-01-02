@@ -20636,12 +20636,11 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env facade composing shared random primitives",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
-        "env",
-        "shared"
+        "env"
       ],
-      "targetLayer": null,
+      "targetLayer": "env",
       "responsibility": "Browser/edge random facade using host Web Crypto for entropy and shared host-neutral identifier shaping.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
@@ -20668,13 +20667,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Layerless util compatibility facade composing shared identifier shaping and env secure entropy",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
-        "shared",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Preserves the public util random API while delegating identifier shaping to shared and secure entropy to host providers.",
+      "targetLayer": "env",
+      "responsibility": "Host-bound secure random identifier facade; delegates alphabet and injected-byte shaping to shared and secure entropy to host providers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sampleEvidence": [
@@ -20744,13 +20742,12 @@
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "Layerless generated util compatibility facade composing shared and env",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
-        "shared",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Generated Node ESM compatibility facade for host-bound secure random identifier helpers.",
+      "targetLayer": "env",
+      "responsibility": "Host-bound secure random identifier facade; delegates alphabet and injected-byte shaping to shared and secure entropy to host providers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "ownershipStatus": "reviewed-provisional-sample",
       "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
