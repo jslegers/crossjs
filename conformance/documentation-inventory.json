@@ -2182,5 +2182,11 @@
       "disposition": "owned"
     }
   ],
-  "exclusions": {}
+  "exclusions": [
+    {
+      "path_pattern": "vendor/**",
+      "reason": "Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation.",
+      "matched_count": 2
+    }
+  ]
 }
