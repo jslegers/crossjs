@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:33:57.531Z",
+  "updated_at": "2027-01-02T07:37:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3654,7 +3654,7 @@
       "id": "HANDOFF-001",
       "title": "Qualify repository-contained agent handoff publication and recovery",
       "priority": "P2",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DOC-GOV-003"
       ],
@@ -3677,10 +3677,18 @@
         "A ten-contributor pilot records success/failure, recovery time, duplicate handling, and operator findings.",
         "All claims are supported by exact-head CI and durable repository evidence; no claim of production-grade immutability or contributor authentication without corresponding controls."
       ],
-      "lease": null,
-      "owner": "Unassigned",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "handoff-001-autonomous-qualification-20270102",
+        "claimed_at": "2027-01-02T07:37:00.000Z",
+        "heartbeat_at": "2027-01-02T07:37:00.000Z",
+        "expires_at": "2027-01-02T09:07:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 233
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Executable first draft implemented and documented in the repository: versioned manifest schema, Node/Git CLI create/verify/recover commands, seven disposable-repository tests, focused CI workflow, decision record, and repository-contained protocol. Focused workflow run 53257510753 passed at exact head ac0f6615917de5944cb6ce56f480fdbba45c2feb. Clean-clone remote readback, concurrent publication/retry, retention enforcement, repository-growth measurement and ten-contributor pilot remain unproven; this item tracks that qualification and does not upgrade the capability beyond provisional first-draft status.",
+        "summary": "Executable first draft implemented and documented in the repository: versioned manifest schema, Node/Git CLI create/verify/recover commands, seven disposable-repository tests, focused CI workflow, decision record, and repository-contained protocol. Focused workflow run 53257510753 passed at exact head ac0f6615917de5944cb6ce56f480fdbba45c2feb. Clean-clone remote readback, concurrent publication/retry, retention enforcement, repository-growth measurement and ten-contributor pilot remain unproven; this item tracks that qualification and does not upgrade the capability beyond provisional first-draft status.\n\n2027-01-02T07:37:00Z: Claimed for autonomous qualification because its dependency DOC-GOV-003 is complete, its source/test/docs scope is disjoint from active ENG-CI-001 and ARCH-MIG-016 file ownership, and higher-priority migration candidates overlap those active leases. The work is a non-blocked P2 item and does not displace the migration sequence; re-evaluate the P1 queue as soon as ownership/dependencies change.",
         "changed_paths": [
           ".agent/handoffs/README.md",
           "conformance/agent-handoff.schema.json",
