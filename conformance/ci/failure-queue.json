@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:44:21.864Z",
+  "updated_at": "2027-01-02T07:44:30.853Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -5885,7 +5885,7 @@
     },
     {
       "id": "CI-FAIL-53267750505",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53267750505,
@@ -5899,11 +5899,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:43:41.919Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. The updated queue workflow in the shared development PR now excludes cancelled runs; until merged, the main-branch workflow may still emit historical cancellation events.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "da38a6efaa06c1c6c69f33a4b3d59091a7cc31d5",
+      "classified_at": "2027-01-02T07:44:30.853Z"
     },
     {
       "id": "CI-FAIL-53267750538",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Architecture layer audit",
       "conclusion": "cancelled",
       "run_id": 53267750538,
@@ -5917,11 +5920,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:43:43.509Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. The updated queue workflow in the shared development PR now excludes cancelled runs; until merged, the main-branch workflow may still emit historical cancellation events.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "da38a6efaa06c1c6c69f33a4b3d59091a7cc31d5",
+      "classified_at": "2027-01-02T07:44:30.853Z"
     },
     {
       "id": "CI-FAIL-53267794015",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Development lane policy",
       "conclusion": "cancelled",
       "run_id": 53267794015,
@@ -5935,11 +5941,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:44:06.859Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. The updated queue workflow in the shared development PR now excludes cancelled runs; until merged, the main-branch workflow may still emit historical cancellation events.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "da38a6efaa06c1c6c69f33a4b3d59091a7cc31d5",
+      "classified_at": "2027-01-02T07:44:30.853Z"
     },
     {
       "id": "CI-FAIL-53267768117",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53267768117,
@@ -5984,7 +5993,10 @@
       ],
       "recorded_at": "2027-01-02T07:44:21.864Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced. The updated queue workflow in the shared development PR now excludes cancelled runs; until merged, the main-branch workflow may still emit historical cancellation events.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "da38a6efaa06c1c6c69f33a4b3d59091a7cc31d5",
+      "classified_at": "2027-01-02T07:44:30.853Z"
     }
   ]
 }
