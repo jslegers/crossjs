@@ -190,6 +190,7 @@ jobs:
           name: crossjs-native-api-preview-${{ github.sha }}
           path: |
             conformance/native-api/catalog.json
+            conformance/native-api/versions/**/catalog.json
             docs/NATIVE-API-CATALOG.md
             docs/api/**/NATIVE-API-CATALOG.md
           if-no-files-found: error

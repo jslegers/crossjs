@@ -8,6 +8,7 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '../..');
 const MANIFEST = 'conformance/native-api/sources.json';
 const JSON_OUTPUT = 'conformance/native-api/catalog.json';
+const VERSIONED_JSON_ROOT = 'conformance/native-api/versions/';
 const MARKDOWN_OUTPUT = 'docs/NATIVE-API-CATALOG.md';
 const SUPPORTED = new Set([
   'javascript-declarations', 'typescript-declarations', 'cpp-header', 'doxygen-xml',
@@ -185,6 +186,13 @@ function validateManifest(root, manifest) {
       if (!evidence || typeof evidence.kind !== 'string' || !evidence.kind.trim()) throw new Error('Invalid evidence reference: ' + record.id);
       resolveFile(root, evidence.path);
     }
+    if (['doxygen-xml', 'rustdoc-json', 'wasm-text'].includes(record.format) && (!record.toolchain || typeof record.toolchain.name !== 'string' || typeof record.toolchain.version !== 'string' || typeof record.toolchain.source_revision !== 'string')) throw new Error('Pinned toolchain name, version and source revision are required: ' + record.id);
+    const license = record.license_review;
+    if (!license || !['repository-owned', 'upstream-verified', 'review-required'].includes(license.status) || typeof license.note !== 'string' || !license.note.trim() || !Array.isArray(license.evidence)) throw new Error('Explicit license review status is required: ' + record.id);
+    for (const evidence of license.evidence) {
+      if (!evidence || typeof evidence.kind !== 'string' || !evidence.kind.trim()) throw new Error('Invalid license evidence reference: ' + record.id);
+      resolveFile(root, evidence.path);
+    }
   }
 }
 function buildCatalog(root = ROOT) {
@@ -201,8 +209,11 @@ function buildCatalog(root = ROOT) {
       path: record.path,
       source_version: record.source_version,
       source_kind: record.source_kind,
+      ...(record.toolchain ? { toolchain: record.toolchain } : {}),
+      license_review: record.license_review,
       source_sha256: crypto.createHash('sha256').update(source).digest('hex'),
       evidence: record.evidence,
+      license_review: record.license_review,
       symbol_count: symbols.length,
       symbols
     };
@@ -216,14 +227,14 @@ function renderMarkdown(catalog) {
     '**Generated from:** ' + catalog.generated_from, '',
     '> Source-derived inventory with provenance links. This is not a compatibility claim, a complete ABI guarantee, or approval to reuse upstream source.', '',
     '## Source inventory', '',
-    '| Record | Language / format | Version | Source kind | Symbols | SHA-256 |',
-    '|---|---|---|---|---:|---|'
+    '| Record | Language / format | Version | Source kind | License review | Symbols | SHA-256 |',
+    '|---|---|---|---|---|---:|---|'
   ];
   for (const record of catalog.records) {
-    lines.push('| [' + record.id + '](' + record.path + ') | ' + record.language + ' / ' + record.format + ' | ' + record.source_version + ' | ' + record.source_kind + ' | ' + record.symbol_count + ' | ' + record.source_sha256 + ' |');
+    lines.push('| [' + record.id + '](' + record.path + ') | ' + record.language + ' / ' + record.format + ' | ' + record.source_version + ' | ' + record.source_kind + ' | ' + record.license_review.status + ' | ' + record.symbol_count + ' | ' + record.source_sha256 + ' |');
   }
   for (const record of catalog.records) {
-    lines.push('', '## ' + record.id, '', 'Source: [' + record.path + '](' + record.path + ')  ', 'Evidence: ' + record.evidence.map(e => '[' + e.kind + '](' + e.path + ')').join(', '), '', 'Symbols: ' + (record.symbols.map(x => "'" + x.name + "'").join(', ') || 'none'));
+    lines.push('', '## ' + record.id, '', 'Source: [' + record.path + '](' + record.path + ')  ', 'Evidence: ' + record.evidence.map(e => '[' + e.kind + '](' + e.path + ')').join(', '), 'License review: ' + record.license_review.status + ' — ' + record.license_review.note + (record.license_review.evidence.length ? '; evidence: ' + record.license_review.evidence.map(e => '[' + e.kind + '](' + e.path + ')').join(', ') : ''), '', 'Symbols: ' + (record.symbols.map(x => "'" + x.name + "'").join(', ') || 'none'));
   }
   lines.push('', '## Extractor boundaries', '', '- JavaScript and TypeScript are declaration inventories; runtime behavior still requires tests.', '- C/C++ headers are conservatively parsed; Doxygen XML is preferred for richer native references.', '- Rust input is rustdoc JSON from a pinned toolchain; record the exact toolchain and source revision.', '- WebAssembly input is WAT emitted from a pinned binary/toolchain; imports/exports do not prove runtime capability.', '- WIT, JSON Schema and Protocol Buffers are contract/schema inputs, not implementation conformance evidence.', '- CI publishes a PR preview artifact. Versioned Markdown is retained under docs/api/<catalog-version>/.', '');
   return lines.join('\n');
@@ -232,9 +243,12 @@ function generate(root = ROOT, check = false) {
   const catalog = buildCatalog(root);
   const json = JSON.stringify(catalog) + '\n';
   const markdown = renderMarkdown(catalog);
+  const versionedJson = VERSIONED_JSON_ROOT + catalog.catalog_version + '/catalog.json';
   const versioned = 'docs/api/' + catalog.catalog_version + '/NATIVE-API-CATALOG.md';
-  const versionedMarkdown = '# Native API catalog ' + catalog.catalog_version + '\n\nThis immutable versioned publication points to the catalog generated for this repository version.\n\n- [Readable catalog](../../NATIVE-API-CATALOG.md)\n- [Machine-readable catalog](../../../conformance/native-api/catalog.json)\n';
-  const outputs = [[JSON_OUTPUT, json], [MARKDOWN_OUTPUT, markdown], [versioned, versionedMarkdown]];
+  const versionedMarkdown = '# Native API catalog ' + catalog.catalog_version + '\n\nThis versioned publication contains an immutable machine-readable catalog snapshot.\n\n- [Readable catalog](../../NATIVE-API-CATALOG.md)\n- [Versioned machine-readable catalog](../../../' + versionedJson + ')\n';
+  const versionedJsonTarget = path.join(root, versionedJson);
+  if (!check && fs.existsSync(versionedJsonTarget) && fs.readFileSync(versionedJsonTarget, 'utf8') !== json) throw new Error('Versioned native API catalog is immutable; increment catalog_version before changing its contents.');
+  const outputs = [[JSON_OUTPUT, json], [versionedJson, json], [MARKDOWN_OUTPUT, markdown], [versioned, versionedMarkdown]];
   for (const [file, content] of outputs) {
     const target = path.join(root, file);
     if (check) {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:51:00Z",
+  "updated_at": "2027-01-02T02:57:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2274,7 +2274,15 @@
         "conformance/documentation-registry.json",
         "scripts/docs/**",
         "test/scripts/**",
-        ".github/workflows/documentation-governance.yml"
+        ".github/workflows/documentation-governance.yml",
+        "conformance/architecture-migration-plan.json",
+        "conformance/documentation-inventory.json",
+        "conformance/native-api/**",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/NATIVE-API-CATALOG.md",
+        "docs/api/**",
+        "package.json"
       ],
       "acceptance": [
         "Research evidence and constraints are documented before implementation.",
@@ -2288,14 +2296,14 @@
         "owner": "ChatGPT",
         "session_id": "eng-doc-001-chatgpt-20270102-0251",
         "claimed_at": "2027-01-02T02:51:00Z",
-        "heartbeat_at": "2027-01-02T02:51:00Z",
+        "heartbeat_at": "2027-01-02T02:57:00Z",
         "expires_at": "2027-01-02T04:21:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 211
       },
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed under the repository owner's explicit instruction after draft reconciliation and vendor-use audit. First implementation slice adds dependency-free JS/TS, C/C++, Rust, WebAssembly, WIT and schema extraction adapters, source hashes/evidence, versioned Markdown and PR preview publication. Rust/WASM remain fixture-tested until real repository inputs and pinned toolchains are available.",
+        "summary": "Dependency-free multi-language extractor and evidence-linked native API catalog are implemented. The current and immutable versioned machine catalogs, Markdown publications, explicit license-review status and pinned-toolchain requirements are integrated into documentation governance. Rust/WASM remain fixture-tested pending real repository inputs.",
         "changed_paths": [
           "scripts/docs/native-api-extract.cjs",
           "test/scripts/native-api-extract.test.cjs",
@@ -2310,9 +2318,11 @@
           ".github/workflows/documentation-governance.yml",
           "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "conformance/architecture-migration-plan.json"
+          "conformance/architecture-migration-plan.json",
+          "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
+          "package.json"
         ],
-        "verification": "Isolated extractor suite passed 10/10 tests; catalog --check passed against source snapshots. Repository exact-head CI and generated-documentation integrity are pending."
+        "verification": "Isolated extractor suite passed 11/11 tests; current and immutable versioned catalog generation/check passed. Exact-head repository CI is pending; human review remains required before production approval."
       }
     },
     {

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 261,
-  "owned_count": 246,
+  "candidate_count": 262,
+  "owned_count": 247,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -623,6 +623,14 @@
     },
     {
       "path": "conformance/native-api/sources.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-NATIVE-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-NATIVE-API-001"

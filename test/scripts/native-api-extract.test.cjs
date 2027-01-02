@@ -64,10 +64,30 @@ test('rejects duplicate IDs, missing source files and missing evidence', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-native-api-'));
   try {
     fs.writeFileSync(path.join(temp, 'source.d.ts'), 'export type X = string;');
-    const record = { id: 'x', language: 'typescript', format: 'typescript-declarations', path: 'source.d.ts', source_version: '1', source_kind: 'public', evidence: [{ kind: 'source', path: 'source.d.ts' }] };
+    const record = { id: 'x', language: 'typescript', format: 'typescript-declarations', path: 'source.d.ts', source_version: '1', source_kind: 'public', evidence: [{ kind: 'source', path: 'source.d.ts' }], license_review: { status: 'repository-owned', note: 'test fixture', evidence: [{ kind: 'license', path: 'source.d.ts' }] } };
     assert.throws(() => validateManifest(temp, { schema_version: 1, catalog_version: '1', records: [record, record] }), /duplicate/);
     assert.throws(() => validateManifest(temp, { schema_version: 1, catalog_version: '1', records: [{ ...record, path: '../outside' }] }), /escapes/);
     assert.throws(() => validateManifest(temp, { schema_version: 1, catalog_version: '1', records: [{ ...record, evidence: [] }] }), /Evidence/);
+    assert.throws(() => validateManifest(temp, { schema_version: 1, catalog_version: '1', records: [{ ...record, license_review: undefined }] }), /license review status/);
+    assert.throws(() => validateManifest(temp, { schema_version: 1, catalog_version: '1', records: [{ ...record, format: 'rustdoc-json' }] }), /Pinned toolchain/);
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
+test('versioned catalogs are immutable and require a version bump for changed sources', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-native-api-version-'));
+  try {
+    fs.mkdirSync(path.join(temp, 'conformance/native-api'), { recursive: true });
+    fs.mkdirSync(path.join(temp, 'types'), { recursive: true });
+    fs.writeFileSync(path.join(temp, 'types/api.d.ts'), 'export type First = string;');
+    fs.writeFileSync(path.join(temp, 'conformance/native-api/sources.json'), JSON.stringify({ schema_version: 1, catalog_version: '1.0.0', records: [{ id: 'types', language: 'typescript', format: 'typescript-declarations', path: 'types/api.d.ts', source_version: '1.0.0', source_kind: 'public', evidence: [{ kind: 'source', path: 'types/api.d.ts' }], license_review: { status: 'repository-owned', note: 'fixture', evidence: [{ kind: 'license', path: 'types/api.d.ts' }] } }] }));
+    generate(temp, false);
+    fs.writeFileSync(path.join(temp, 'types/api.d.ts'), 'export type Second = number;');
+    assert.throws(() => generate(temp, false), /increment catalog_version/);
+    const manifestPath = path.join(temp, 'conformance/native-api/sources.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    manifest.catalog_version = '1.0.1';
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    generate(temp, false);
+    assert.ok(fs.existsSync(path.join(temp, 'conformance/native-api/versions/1.0.1/catalog.json')));
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
 test('catalog generation is deterministic and the checked-in publication is current', () => {

@@ -4,8 +4,8 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 261
-- Owned by a registry entry: 246
+- Documentation-like artifacts inspected: 262
+- Owned by a registry entry: 247
 - Explicitly excluded by policy: 15
 - Unowned artifacts: 0
 
@@ -37,7 +37,7 @@
 | DOC-HYPARAM-001 | 3 |
 | DOC-MID-001 | 3 |
 | DOC-MIGRATION-STATUS-001 | 5 |
-| DOC-NATIVE-API-001 | 5 |
+| DOC-NATIVE-API-001 | 6 |
 | DOC-PHYS-001 | 4 |
 | DOC-PROJECT-GUIDES-001 | 56 |
 | DOC-PV-001 | 3 |
@@ -50,7 +50,7 @@
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
 | DOC-SCI-001 | 2 |
-| DOC-STANDARDS-001 | 105 |
+| DOC-STANDARDS-001 | 106 |
 | DOC-TESTEVIDENCE-001 | 10 |
 | DOC-WEBXR-001 | 3 |
 

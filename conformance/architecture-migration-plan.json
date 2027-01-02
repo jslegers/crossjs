@@ -621,15 +621,29 @@
       "machine": "conformance/native-api/catalog.json",
       "human": "docs/NATIVE-API-CATALOG.md",
       "versioned": "docs/api/<catalog-version>/NATIVE-API-CATALOG.md",
-      "preview": "GitHub Actions pull-request artifact"
+      "preview": "GitHub Actions pull-request artifact",
+      "versionedMachine": "conformance/native-api/versions/<catalog-version>/catalog.json"
     },
     "constraints": [
       "No new production JavaScript dependencies.",
       "No runtime architecture layer or provider behavior changes.",
       "Extracted declarations are inventories, not compatibility, ABI or implementation-conformance claims.",
       "Rust and WebAssembly adapters remain fixture-tested until repository inputs and pinned toolchain evidence exist.",
-      "Pure JavaScript remains the semantic baseline; native and accelerated providers remain optional."
-    ]
+      "Pure JavaScript remains the semantic baseline; native and accelerated providers remain optional.",
+      "Every source record must carry explicit license-review status; review-required is not license clearance."
+    ],
+    "toolchain_requirements": {
+      "formats": [
+        "doxygen-xml",
+        "rustdoc-json",
+        "wasm-text"
+      ],
+      "required_fields": [
+        "toolchain.name",
+        "toolchain.version",
+        "toolchain.source_revision"
+      ]
+    }
   },
   "vendorRuntimeUseAudit": {
     "date": "2027-01-02",

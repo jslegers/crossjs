@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:51:00Z",
+  "updated_at": "2027-01-02T02:57:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -887,6 +887,7 @@
         "test/scripts/native-api-extract.test.cjs"
       ],
       "output_paths": [
+        "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
         "conformance/native-api/catalog.json",
         "docs/NATIVE-API-CATALOG.md",
         "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md"
