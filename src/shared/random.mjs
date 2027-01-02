@@ -4,7 +4,6 @@ const module = { exports: {} };
 /**
  * Host-neutral random identifier primitives.
  * Secure entropy acquisition belongs to environment/provider adapters.
- * @publicApi
  * @module shared.random
  */
 const DEFAULT_ALPHABET = '_-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
