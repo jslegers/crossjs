@@ -16,6 +16,7 @@ function tile(overrides = {}) {
   return {
     boundingVolume: { region: [0, 0, 1, 1, 0, 100] },
     geometricError: 24,
+    refine: 'REPLACE',
     ...overrides
   };
 }
@@ -35,7 +36,7 @@ test('OGC ADD and REPLACE refinement normalize and omitted child refinement inhe
   const adapter = makeAdapter();
   const root = adapter.normalizeRoot({ root: tile({ refine: 'ADD', children: [tile()] }) });
   assert.equal(root.refinement, 'add');
-  const child = adapter.normalizeChild(tile(), root.id, 0, root.refinement);
+  const child = adapter.normalizeChild(tile({ refine: undefined }), root.id, 0, root.refinement);
   assert.equal(child.refinement, 'add');
   const replacement = adapter.normalizeChild(tile({ refine: 'REPLACE' }), root.id, 1, root.refinement);
   assert.equal(replacement.refinement, 'replace');
@@ -80,4 +81,14 @@ test('OGC malformed geometric error, refinement, contents and volumes are reject
 test('OGC adapter requires an explicit CRS-aware bounding-volume mapper', () => {
   assert.throws(() => createOgc3DTilesAdapter(),
     error => error instanceof Earth3DTilesAdapterError && error.code === 'EARTH_3DTILES_MISSING_VOLUME_MAPPER');
+});
+
+test('OGC root refinement is required and content/contents are mutually exclusive', () => {
+  const adapter = makeAdapter();
+  assert.throws(() => adapter.normalizeRoot({ root: tile({ refine: undefined }) }),
+    error => error.code === 'EARTH_3DTILES_ROOT_REFINEMENT_REQUIRED');
+  assert.throws(() => adapter.normalizeRoot({ root: tile({
+    content: { uri: 'one.glb' },
+    contents: [{ uri: 'two.glb' }]
+  }) }), error => error.code === 'EARTH_3DTILES_CONTENT_FIELDS_CONFLICT');
 });
