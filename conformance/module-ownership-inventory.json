@@ -26057,18 +26057,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Parses URLPattern shorthand strings into protocol, hostname, pathname, search and hash components.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/parseShorthand.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
@@ -26084,18 +26092,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides the modified path-to-regexp lexer/parser and token-to-regexp compiler used by URLPattern.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-list.ts",
@@ -26111,18 +26127,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements URLPatternList parsing and matching over multiple URLPattern definitions.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern-list.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-parser.ts",
@@ -26138,18 +26162,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Parses URLPattern shorthand and component syntax into URLPatternInit values.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern-parser.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern.ts",
@@ -26165,18 +26197,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the URLPattern constructor, component matching, exec/test results and pattern compilation.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-utils.ts",
@@ -26192,18 +26232,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Canonicalizes URL components and applies WHATWG component-specific encoding rules for URLPattern.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-utils.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/queue-microtask.js",
@@ -26524,8 +26572,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Exposes a standards-oriented URLPattern implementation from src/web/polyfills/urlpattern/dist/urlpattern.js and installs it only when native support is absent.",
-      "confidence": "Medium. Trace generator/upstream provenance, license and generated status for the entire polyfill subtree; do not assume the dist directory is authored source.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package exposure and generator/source/license relationship. Full WPT URLPattern conformance remains a separate test gate.",
+      "evidenceStatus": "public-export-generated-bundle-and-upstream-license-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26536,9 +26584,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/urlpattern-full.js"
+        "src/web/urlpattern-full.js",
+        "package.json",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/url-pattern.ts",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "a56c60c3fbe4c5707c1476ce5f07265bd48d947f"
+      "reviewedSourceBlobSha": "a56c60c3fbe4c5707c1476ce5f07265bd48d947f",
+      "consumers": "Public ./web/urlpattern-full entrypoint; imports generated URLPattern ESM bundle from src/web/polyfills/urlpattern/dist/urlpattern.js. Also consumed by ./web/core, ./web/url and browser installer surfaces.",
+      "publicExposure": "Explicit package export ./web/urlpattern-full: import -> ./src/web/urlpattern-full.js; require -> ./src/web/cjs/urlpattern-full.cjs.",
+      "hostPlatform": "Portable ESM facade over the internally bundled URLPattern implementation. It installs the polyfill only when explicitly requested and does not mutate globals on import.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; generated URLPattern source is Chromium-derived, MIT, with Intel copyright/license retained at src/web/polyfills/urlpattern/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained facade importing dist/urlpattern.js; scripts/build-urlpattern-polyfill.mjs generates the dist ESM/CJS bundles from url-pattern.ts and its TypeScript source closure during build/prepack."
     },
     {
       "path": "src/web/vendor/@webqit/observer/src/actors.js",
@@ -35364,8 +35422,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 976,
-      "remainingRuntimeModules": 16,
+      "fullyReconciledRuntimeModules": 983,
+      "remainingRuntimeModules": 9,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     },
@@ -35751,8 +35809,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 976,
-      "remainingRuntimeModules": 16,
+      "fullyReconciledRuntimeModules": 983,
+      "remainingRuntimeModules": 9,
       "fields": [
         "consumers",
         "publicExposure",
@@ -36124,6 +36182,18 @@
       ],
       "finding": "All seven public Web polyfill CJS/ESM pairs have exact package export, canonical source, generated ESM, local dependency and host behavior evidence.",
       "limitations": "Polyfills are bounded compatibility subsets and do not claim complete WHATWG/Encoding/Streams/Fetch parity."
+    },
+    "urlPatternSourceReview": {
+      "reviewed": 7,
+      "sourceModules": 6,
+      "facade": 1,
+      "upstreamChromiumCommit": "f66c35e3c41629675130001dbce0dcfba870160b",
+      "license": "MIT",
+      "finding": "URLPattern TypeScript source closure and public facade are traced to the exact Chromium parser commit, retained Intel MIT license and esbuild prepack outputs.",
+      "openFindings": [
+        "Modified path-to-regexp-derived lexer has no separate immutable upstream revision recorded."
+      ],
+      "limitations": "No full URLPattern WPT pass is claimed by this source audit."
     }
   },
   "topDownBottomUpConflicts": [
