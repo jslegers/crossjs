@@ -24,6 +24,15 @@ These contracts cover capabilities shared by geospatial clients and visualizatio
 - Scene changes are submitted as operations and applied atomically. A successful batch increments the snapshot version once; invalid operations must not expose partial state. Layer IDs must match their descriptors, layer order is stable, and the default state uses the descriptor visibility with full opacity.
 - A scene model owns no renderer or GPU resources. Renderers consume snapshots through a separate backend-neutral boundary.
 
+## Hierarchical scene tiles
+
+- Tile descriptors carry a stable neutral identity, an explicit CRS-bound spatial volume, non-negative geometric error in metres, optional inherited refinement, child identities and zero or more content descriptors.
+- Tile-wide bounds and per-content bounds remain separate. Each content descriptor has its own media type; payload retrieval is addressed by tile and content identity, so multiple resources are not collapsed into one assumed payload.
+- Bounds, spheres and oriented boxes are represented as distinct volume variants. The oriented-box half-axis tuple is row-major 3×3 and its unit is explicit; the sphere radius also declares its unit.
+- Child discovery and content retrieval are asynchronous and accept cancellation. The source contract does not impose a renderer, GPU resource, cache policy or view-dependent selection algorithm.
+- Source geometric error is kept distinct from screen-space error. Screen-space refinement needs camera and viewport inputs and remains a separate policy.
+- Tile transforms, viewer request volumes, implicit subdivision/subtree availability and metadata/feature identity remain explicit gaps; no adapter may silently discard them while claiming complete compatibility.
+
 ## Terrain
 
 - A terrain source declares its CRS, tile matrix set, vertical unit and optional vertical reference.
