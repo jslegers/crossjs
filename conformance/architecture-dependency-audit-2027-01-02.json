@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical dependency-graph audit",
+  "auditHead": "39f97f83f12ad544348745b2ddd5a12c761ae972",
+  "sourceInventoryHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+  "workflowRun": 53231790108,
+  "artifactId": 18438706184,
+  "rawArtifactSha256": "f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5",
+  "rawArtifactBytes": 1394313,
+  "summary": {
+    "runtimeSourceFiles": 1036,
+    "inventoryRuntimeModules": 991,
+    "inventorySupportingArtifacts": 238,
+    "classifiedFiles": 977,
+    "unclassifiedFiles": 0,
+    "supportingFiles": 45,
+    "multiOwnerFiles": 40,
+    "layerlessRuntimeFiles": 14,
+    "vendorFiles": 367,
+    "upwardDependencies": 0,
+    "sharedDependencyViolations": 3,
+    "ambiguousOwnershipEdges": 81,
+    "compositionRootEdges": 187,
+    "layerlessTargetEdges": 4,
+    "potentialUpwardEdgesAcrossSplits": 16,
+    "potentialSharedViolationsAcrossSplits": 3,
+    "unclassifiedDependencyEdges": 0,
+    "vendorEdges": 1396,
+    "cycles": 9,
+    "unresolvedLoaderSites": 98,
+    "productionPackageCandidates": 0,
+    "externalPackageImports": 120,
+    "publishedSourcePackageImports": 29,
+    "publishedVendorPackageImports": 0,
+    "developmentPackageImports": 91,
+    "sharedExternalPackageImports": 13,
+    "productionVendorBoundaryEdges": 0
+  },
+  "uniqueOwnerCounts": {
+    "env": 192,
+    "compat": 207,
+    "shared": 238,
+    "foundation": 18,
+    "domain": 34,
+    "interoperability": 248,
+    "ecosystems": 0,
+    "multiOwner": 40,
+    "layerless": 14
+  },
+  "unresolvedLoaderSitesByRoot": {
+    "src": 23,
+    "test": 32,
+    "scripts": 22,
+    "vendor": 12,
+    "browser-tests": 4,
+    "conformance": 3,
+    "binaries": 1,
+    "sandbox": 1
+  },
+  "sourceUnresolvedLoaderSites": [
+    {
+      "from": "src/util/audio.js",
+      "expression": "./audio_context.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/audio.js",
+      "expression": "./core.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/audio.js",
+      "expression": "./hub.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/audio.js",
+      "expression": "./io.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/audio.js",
+      "expression": "./logger.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/audio.js",
+      "expression": "./tensor.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/bigeasy/packages/ascension/readme.t.js",
+      "expression": "..",
+      "kind": "require-call"
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/bin/stratify.bin.js",
+      "expression": "../t/proof",
+      "kind": "require-call"
+    },
+    {
+      "from": "src/util/io/portable.cjs",
+      "expression": "zlibSpecifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/util/io/portable.mjs",
+      "expression": "zlibSpecifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/util/random.js",
+      "expression": "../env.js",
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/util/runtime/feature-loader.cjs",
+      "expression": "filename",
+      "kind": "computed-require"
+    },
+    {
+      "from": "src/util/webgpu.cjs",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/util/webgpu.mjs",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/canvas.js",
+      "expression": "nodeCanvasPath",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/canvas/node/lib/bindings.js",
+      "expression": "fs",
+      "kind": "computed-require"
+    },
+    {
+      "from": "src/web/dom-realtime.js",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/indexeddb.js",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/polyfills/fetch.mjs",
+      "expression": "u",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/polyfills/fetch.mjs",
+      "expression": "tls",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/wasmtime-bridge.js",
+      "expression": "name",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/webgl.js",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    },
+    {
+      "from": "src/web/webrtc.js",
+      "expression": "specifier",
+      "kind": "computed-dynamic-import"
+    }
+  ],
+  "sharedDependencyViolations": [
+    {
+      "from": "src/util/bigeasy/packages/memento/memento.js",
+      "to": "src/util/bigeasy/packages/amalgamate/amalgamate.js",
+      "kind": "require-call",
+      "fromLayer": "shared",
+      "toLayer": "env"
+    },
+    {
+      "from": "src/util/bigeasy/packages/memento/memento.js",
+      "to": "src/util/bigeasy/packages/amalgamate/rotator.js",
+      "kind": "require-call",
+      "fromLayer": "shared",
+      "toLayer": "env"
+    },
+    {
+      "from": "src/util/bigeasy/packages/memento/memento.js",
+      "to": "src/util/bigeasy/packages/journalist/journalist.js",
+      "kind": "require-call",
+      "fromLayer": "shared",
+      "toLayer": "env"
+    }
+  ],
+  "potentialUpwardEdgesAcrossSplits": [
+    {
+      "from": "src/util/runtime/feature-loader.cjs",
+      "to": "src/util/runtime/feature-registry.cjs",
+      "fromLayers": [
+        "foundation",
+        "env"
+      ],
+      "toLayers": [
+        "foundation"
+      ],
+      "kind": "require-call"
+    },
+    {
+      "from": "src/web/eventsource.js",
+      "to": "src/web/fetch-http.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "env"
+      ],
+      "kind": "dynamic-import"
+    },
+    {
+      "from": "src/web/fetch-http.js",
+      "to": "src/web/fetch.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/fetch-http.js",
+      "to": "src/web/headers.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/fetch.js",
+      "to": "src/web/headers.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/wasm.js",
+      "fromLayers": [
+        "compat"
+      ],
+      "toLayers": [
+        "compat",
+        "interoperability",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/wasmtime-bridge.js",
+      "fromLayers": [
+        "compat"
+      ],
+      "toLayers": [
+        "interoperability",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/dom-min.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/fetch-http.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/install.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/streams-min.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/streams.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/wasmtime-bridge.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "interoperability",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/platform.js",
+      "to": "src/web/webgpu.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/wasmtime-bridge.js",
+      "to": "src/web/wasm.js",
+      "fromLayers": [
+        "interoperability",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "interoperability",
+        "env"
+      ],
+      "kind": "import-statement"
+    },
+    {
+      "from": "src/web/xhr.js",
+      "to": "src/web/fetch-http.js",
+      "fromLayers": [
+        "compat",
+        "env"
+      ],
+      "toLayers": [
+        "compat",
+        "env"
+      ],
+      "kind": "dynamic-import"
+    }
+  ],
+  "layerlessTargetEdges": [
+    {
+      "from": "src/util/runtime/compression.cjs",
+      "to": "src/util/io/index.cjs",
+      "fromLayer": "shared",
+      "kind": "require-call",
+      "reason": "target is a layerless composition root"
+    },
+    {
+      "from": "src/util/runtime/compression.mjs",
+      "to": "src/util/io/index.mjs",
+      "fromLayer": "shared",
+      "kind": "import-statement",
+      "reason": "target is a layerless composition root"
+    },
+    {
+      "from": "src/util/runtime/feature-loader.mjs",
+      "to": "src/util/runtime/feature-loaders.mjs",
+      "fromLayer": "foundation",
+      "kind": "import-statement",
+      "reason": "target is a layerless composition root"
+    },
+    {
+      "from": "src/web/cjs/browser-apis.cjs",
+      "to": "src/web/index.mjs",
+      "fromLayer": "interoperability",
+      "kind": "dynamic-import",
+      "reason": "target is a layerless composition root"
+    }
+  ],
+  "cycles": [
+    {
+      "scope": "src",
+      "vendorOnly": true,
+      "members": [
+        "src/util/protobufjs/upstream/src/converter.js",
+        "src/util/protobufjs/upstream/src/decoder.js",
+        "src/util/protobufjs/upstream/src/encoder.js",
+        "src/util/protobufjs/upstream/src/enum.js",
+        "src/util/protobufjs/upstream/src/field.js",
+        "src/util/protobufjs/upstream/src/mapfield.js",
+        "src/util/protobufjs/upstream/src/method.js",
+        "src/util/protobufjs/upstream/src/namespace.js",
+        "src/util/protobufjs/upstream/src/object.js",
+        "src/util/protobufjs/upstream/src/oneof.js",
+        "src/util/protobufjs/upstream/src/root.js",
+        "src/util/protobufjs/upstream/src/service.js",
+        "src/util/protobufjs/upstream/src/type.js",
+        "src/util/protobufjs/upstream/src/types.js",
+        "src/util/protobufjs/upstream/src/util.js",
+        "src/util/protobufjs/upstream/src/verifier.js"
+      ]
+    },
+    {
+      "scope": "src",
+      "vendorOnly": true,
+      "members": [
+        "src/web/vendor/@webqit/observer/src/actors.js",
+        "src/web/vendor/@webqit/observer/src/main.js"
+      ]
+    },
+    {
+      "scope": "src",
+      "vendorOnly": true,
+      "members": [
+        "src/web/vendor/@webqit/realdom/src/index.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/AttrRealtime.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/DOMLiveResult.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/DOMRealtime.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/DOMSpec.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/Realtime.js",
+        "src/web/vendor/@webqit/realdom/src/realtime/Util.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/fetch-plus/src/FormDataPlus.js",
+        "vendor/node_modules/@webqit/fetch-plus/src/messageParserMixin.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/observer/src/actors.js",
+        "vendor/node_modules/@webqit/observer/src/main.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/oohtml/src/context-api/DOMContext.js",
+        "vendor/node_modules/@webqit/oohtml/src/context-api/DOMContexts.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/oohtml/src/html-imports/HTMLImportsContext.js",
+        "vendor/node_modules/@webqit/oohtml/src/html-imports/HTMLModule.js",
+        "vendor/node_modules/@webqit/oohtml/src/html-imports/_HTMLImportElement.js",
+        "vendor/node_modules/@webqit/oohtml/src/html-imports/index.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/port-plus/src/MessageEventPlus.js",
+        "vendor/node_modules/@webqit/port-plus/src/MessagePortPlus.js",
+        "vendor/node_modules/@webqit/port-plus/src/WebSocketPort.js"
+      ]
+    },
+    {
+      "scope": "vendor-staging",
+      "vendorOnly": true,
+      "members": [
+        "vendor/node_modules/@webqit/realdom/src/index.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/AttrRealtime.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/DOMLiveResult.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/DOMRealtime.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/DOMSpec.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/Realtime.js",
+        "vendor/node_modules/@webqit/realdom/src/realtime/Util.js"
+      ]
+    }
+  ],
+  "sourcePackageImportEdges": [
+    {
+      "from": "src/util/bigeasy/packages/ascension/readme.t.js",
+      "package": "proof",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/bin/stratify.bin.js",
+      "package": "arguable",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/bin/stratify.bin.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/appender.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/appender.js",
+      "package": "staccato",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/commit.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/commit.js",
+      "package": "mkdirp",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/commit.js",
+      "package": "rimraf",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/cursor.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+      "package": "mkdirp",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+      "package": "restrictor",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+      "package": "signal",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/journalist.js",
+      "package": "staccato",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/strata.js",
+      "package": "cadence",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/b-tree/efcb/strata.js",
+      "package": "mkdirp",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/errno/build.js",
+      "package": "request",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/errno/test.js",
+      "package": "error-stack-parser",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/errno/test.js",
+      "package": "inherits",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/errno/test.js",
+      "package": "tape",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-benchmark",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-eslint",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-header",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-mocha",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-rename",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-sourcemaps",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    },
+    {
+      "from": "src/util/bigeasy/packages/sprintf-js/gulpfile.js",
+      "package": "gulp-uglify",
+      "status": "undeclared-or-unclassified-package",
+      "publishedInPackage": true
+    }
+  ],
+  "interpretations": [
+    "The zero upwardDependencies count applies only to unambiguous single-owner edges. It does not clear the 16 potential upward edges across split-owner modules.",
+    "All three sharedDependencyViolations are memento.js (classified shared) importing env-owned filesystem/journal modules. Split portable memento semantics from the persistence implementation or reclassify with evidence.",
+    "All nine reported cycles are vendor-internal SCCs: three under source-internalized protobufjs/RealDOM/observer closures and six under top-level vendor staging. They are not cross-layer cycles, but require provenance/exception records; staging-only cycles must remain outside the package.",
+    "The 29 source package imports are all in src/util/bigeasy/packages. Thirteen are in b-tree/efcb runtime candidates and are also the 13 shared external package imports; the remaining 16 are test/build/CLI/README files. All 29 are undeclared or unclassified and appear in the src package allowlist, so determine whether to exclude non-runtime files and internalize/reclassify the b-tree dependencies.",
+    "The 23 unresolved source loader sites include six missing relative imports from src/util/audio.js, an unresolved readme.t.js and b-tree test fixture, a missing src/env.js import from src/util/random.js, computed zlib/feature-loader/WebGPU/Canvas/RealDOM/IndexedDB/Fetch/WebRTC/WebGL/Wasmtime loaders and a computed Node fs require. Each needs a static edge, explicit bounded dynamic-loader manifest, or dead-code exclusion."
+  ]
+}

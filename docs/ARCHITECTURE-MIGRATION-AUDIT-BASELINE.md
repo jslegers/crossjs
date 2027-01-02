@@ -251,3 +251,83 @@ Historical snapshots are immutable. A successor audit belongs under `conformance
 - [Machine-readable dashboard](../conformance/architecture-migration-dashboard.json)
 - [Dependency provenance snapshot](../conformance/dependency-provenance.json)
 - [Middle-layer resource/execution proposal](MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md)
+
+
+## 12. Exact dependency-graph audit (supplemental evidence)
+
+The report-only architecture audit artifact from workflow run [53231790108](https://github.com/jslegers/crossjs/actions/runs/53231790108), at head `39f97f83f12ad544348745b2ddd5a12c761ae972`, is preserved in summarized machine-readable form at [architecture-dependency-audit-2027-01-02.json](../conformance/architecture-dependency-audit-2027-01-02.json). The original artifact JSON was 1,394,313 bytes with SHA-256 `f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5`. Source files did not change between the source inventory head and this audit head.
+
+### Graph results
+
+| Measure | Result |
+|---|---:|
+| Classified files | 977 / 991 runtime inventory rows |
+| Multi-owner files | 40 |
+| Layerless composition roots | 14 |
+| Upward edges between unambiguous single-owner modules | 0 |
+| Shared-to-layer dependency violations | 3 |
+| Ambiguous ownership edges | 81 |
+| Potential upward edges across split-owner modules | 16 |
+| Dependencies into layerless composition roots | 4 |
+| Composition-root edges | 187 |
+| Vendor-internal cycles | 9 |
+| Unresolved loader sites | 98 (23 in `src/`) |
+| External package import edges | 120 (29 from `src/`, 91 development, 0 published vendor) |
+| Shared external package imports | 13 |
+| Production vendor-boundary edges | 0 |
+
+The zero unambiguous upward-edge count is not an ARCH-MIG-004 pass: the 16 potential upward edges and 3 shared violations remain open. The 81 ambiguous edges must be resolved by splitting multi-owner modules or by recording narrowly scoped, reviewed facade exceptions.
+
+### Three concrete shared-layer violations
+
+- `src/util/bigeasy/packages/memento/memento.js` → `src/util/bigeasy/packages/amalgamate/amalgamate.js` (env-owned filesystem implementation).
+- `src/util/bigeasy/packages/memento/memento.js` → `src/util/bigeasy/packages/amalgamate/rotator.js` (env-owned filesystem implementation).
+- `src/util/bigeasy/packages/memento/memento.js` → `src/util/bigeasy/packages/journalist/journalist.js` (env-owned journal/filesystem implementation).
+
+These are actual shared-to-env violations. Separate host-neutral memento/state-machine logic from filesystem persistence, or revise ownership only after source semantics and consumers are reviewed.
+
+### Sixteen potential upward edges across split-owner modules
+
+- `src/util/runtime/feature-loader.cjs` → `src/util/runtime/feature-registry.cjs` (`require-call`; foundation+env → foundation).
+- `src/web/eventsource.js` → `src/web/fetch-http.js` (`dynamic-import`; compat+env → compat+env).
+- `src/web/fetch-http.js` → `src/web/fetch.js` (`import-statement`; compat+env → compat+env).
+- `src/web/fetch-http.js` → `src/web/headers.js` (`import-statement`; compat+env → compat).
+- `src/web/fetch.js` → `src/web/headers.js` (`import-statement`; compat+env → compat).
+- `src/web/install.js` → `src/web/wasm.js` (`import-statement`; compat → compat+interoperability+env).
+- `src/web/install.js` → `src/web/wasmtime-bridge.js` (`import-statement`; compat → interoperability+env).
+- `src/web/platform.js` → `src/web/dom-min.js` (`import-statement`; compat+env → compat).
+- `src/web/platform.js` → `src/web/fetch-http.js` (`import-statement`; compat+env → compat+env).
+- `src/web/platform.js` → `src/web/install.js` (`import-statement`; compat+env → compat).
+- `src/web/platform.js` → `src/web/streams-min.js` (`import-statement`; compat+env → compat).
+- `src/web/platform.js` → `src/web/streams.js` (`import-statement`; compat+env → compat).
+- `src/web/platform.js` → `src/web/wasmtime-bridge.js` (`import-statement`; compat+env → interoperability+env).
+- `src/web/platform.js` → `src/web/webgpu.js` (`import-statement`; compat+env → compat+env).
+- `src/web/wasmtime-bridge.js` → `src/web/wasm.js` (`import-statement`; interoperability+env → compat+interoperability+env).
+- `src/web/xhr.js` → `src/web/fetch-http.js` (`dynamic-import`; compat+env → compat+env).
+
+These are ambiguous, not proven illegal imports: the importer and/or target has multiple provisional owners. ARCH-MIG-004 must decompose the host/facade/interop roles before treating the edge as legal.
+
+### Four edges into layerless composition roots
+
+- `src/util/runtime/compression.cjs` → `src/util/io/index.cjs` (`shared`; require-call).
+- `src/util/runtime/compression.mjs` → `src/util/io/index.mjs` (`shared`; import-statement).
+- `src/util/runtime/feature-loader.mjs` → `src/util/runtime/feature-loaders.mjs` (`foundation`; import-statement).
+- `src/web/cjs/browser-apis.cjs` → `src/web/index.mjs` (`interoperability`; dynamic-import).
+
+Do not make a semantic layer depend on a composition root that fans into multiple layers. Replace with direct lower-layer implementation dependencies or explicitly justify a facade exception.
+
+### Nine vendor-internal cycles
+
+Three are in source-internalized production closures: protobufjs upstream (16 files), RealDOM (7 files) and observer (2 files). Six are in top-level vendor staging: fetch-plus (2), observer (2), oohtml context-api (2), oohtml html-imports (4), port-plus (3) and RealDOM (7). These are not cross-layer cycles. Preserve them as upstream closure exceptions with provenance and tests; staging-only cycles must remain excluded from published package contents.
+
+### Unresolved loader sites
+
+There are 98 total: `src/` 23, `test/` 32, `scripts/` 22, `vendor/` 12, `browser-tests/` 4, `conformance/` 3, `binaries/` 1 and `sandbox/` 1. The 23 source sites are enumerated in the machine-readable supplement. High-priority examples include six unresolved relative imports in `src/util/audio.js`, `src/util/random.js` importing missing `../env.js`, computed zlib and feature-loader paths, computed WebGPU/Canvas/RealDOM/IndexedDB/Fetch/WebRTC/WebGL/Wasmtime providers and a computed Node `fs` require. Every source site needs a resolved edge, an explicit bounded dynamic-loader manifest or an evidence-backed exclusion.
+
+### Published-source external package imports
+
+The graph finds 29 undeclared/unclassified external package imports in `src/util/bigeasy/packages`. Thirteen are from b-tree `efcb` files (`cadence`, `staccato`, `mkdirp`, `rimraf`, `restrictor`, `signal`) and are also the 13 shared external package imports. The other 16 are in CLI, README test, build and test files (`proof`, `arguable`, `request`, `error-stack-parser`, `inherits`, `tape`, and Gulp plugins). Since `src/` is in the package allowlist, classify these precisely: exclude non-runtime artifacts from the tarball or move them to development-only locations; for any reachable b-tree runtime, internalize its dependency closure or move the filesystem-specific implementation to env. Do not add these as unreviewed external JavaScript runtime dependencies.
+
+### ARCH-MIG-004 disposition
+
+The graph report establishes a useful baseline but does not close ARCH-MIG-004. The move gate remains blocked until all 81 ambiguous edges have an owner/exception disposition, the three shared violations are removed or approved, the four composition-root edges are resolved, the 98 loaders are triaged by runtime reachability, the 29 source package imports are reconciled with package contents, and all nine vendor cycles have bounded provenance/exception records.

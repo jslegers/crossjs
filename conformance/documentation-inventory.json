@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 255,
-  "owned_count": 240,
+  "candidate_count": 256,
+  "owned_count": 241,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -149,6 +149,13 @@
       "path": "conformance/api-test-map.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/architecture-dependency-audit-2027-01-02.json",
+      "owners": [
+        "DOC-ARCHMIG-001"
       ],
       "disposition": "owned"
     },

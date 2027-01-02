@@ -827,5 +827,69 @@
       "status": "open",
       "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
     }
-  ]
+  ],
+  "dependencyGraph": {
+    "path": "conformance/architecture-dependency-audit-2027-01-02.json",
+    "auditHead": "39f97f83f12ad544348745b2ddd5a12c761ae972",
+    "workflowRun": 53231790108,
+    "summary": {
+      "runtimeSourceFiles": 1036,
+      "inventoryRuntimeModules": 991,
+      "inventorySupportingArtifacts": 238,
+      "classifiedFiles": 977,
+      "unclassifiedFiles": 0,
+      "supportingFiles": 45,
+      "multiOwnerFiles": 40,
+      "layerlessRuntimeFiles": 14,
+      "vendorFiles": 367,
+      "upwardDependencies": 0,
+      "sharedDependencyViolations": 3,
+      "ambiguousOwnershipEdges": 81,
+      "compositionRootEdges": 187,
+      "layerlessTargetEdges": 4,
+      "potentialUpwardEdgesAcrossSplits": 16,
+      "potentialSharedViolationsAcrossSplits": 3,
+      "unclassifiedDependencyEdges": 0,
+      "vendorEdges": 1396,
+      "cycles": 9,
+      "unresolvedLoaderSites": 98,
+      "productionPackageCandidates": 0,
+      "externalPackageImports": 120,
+      "publishedSourcePackageImports": 29,
+      "publishedVendorPackageImports": 0,
+      "developmentPackageImports": 91,
+      "sharedExternalPackageImports": 13,
+      "productionVendorBoundaryEdges": 0
+    },
+    "uniqueOwnerCounts": {
+      "env": 192,
+      "compat": 207,
+      "shared": 238,
+      "foundation": 18,
+      "domain": 34,
+      "interoperability": 248,
+      "ecosystems": 0,
+      "multiOwner": 40,
+      "layerless": 14
+    },
+    "unresolvedLoaderSitesByRoot": {
+      "src": 23,
+      "test": 32,
+      "scripts": 22,
+      "vendor": 12,
+      "browser-tests": 4,
+      "conformance": 3,
+      "binaries": 1,
+      "sandbox": 1
+    },
+    "criticalFindings": [
+      "3 shared-to-env violations",
+      "16 potential upward edges across split owners",
+      "4 dependencies into layerless composition roots",
+      "9 vendor-internal cycles",
+      "98 unresolved loader sites (23 under src/)",
+      "29 undeclared/unclassified imports from published src/ files",
+      "13 shared external imports concentrated in b-tree/efcb"
+    ]
+  }
 }
