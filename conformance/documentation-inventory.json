@@ -185,7 +185,8 @@
     {
       "path": "conformance/architecture-dependency-audit-2027-01-02.json",
       "owners": [
-        "DOC-ARCHMIG-001"
+        "DOC-ARCHMIG-001",
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
