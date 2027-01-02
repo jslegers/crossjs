@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:07:00.000Z",
+  "updated_at": "2027-01-02T11:10:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4714,6 +4714,73 @@
           "Claim only after dependency and file-scope overlap checks pass.",
           "Implement staged extraction and exact-head validation without public API changes."
         ]
+      }
+    },
+    {
+      "id": "ENG-CI-002",
+      "title": "Run focused utility tests additively for mixed-impact changes",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [],
+      "scope": "Improve impact-aware CI so changed flat test/util files always receive independent focused Node 18/20/22/24 execution, even when mixed changes still require the full matrix. Focused execution must never narrow or replace the full matrix for mixed, unknown or unsupported changes.",
+      "file_scope": [
+        "scripts/impact/plan-ci.cjs",
+        "test/scripts/impact/plan-ci.test.cjs",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "When a change set includes one or more supported flat test/util test files and other source/docs/test paths, add focused-node to executionJobs while retaining every full-matrix job required by the other paths.",
+        "Only isolated test/util-only changes may replace the full node matrix with focused-node.",
+        "Unknown, unsupported and mixed changes remain full-matrix and fail closed; focused-node is an additive validation only.",
+        "The existing Focused utility tests workflow job runs without depending on the documentation job, allowing targeted tests to execute even when unrelated documentation/release checks fail.",
+        "Add tests for mixed util+source, util+web, and util+unknown paths; existing docs-only and isolated-util behavior remains unchanged.",
+        "No workflow, public API, package or external dependency changes; exact planner test and focused utility job evidence recorded."
+      ],
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "eng-ci-002-additive-focused-tests-20270102-1110Z",
+        "claimed_at": "2027-01-02T11:10:00.000Z",
+        "heartbeat_at": "2027-01-02T11:10:00.000Z",
+        "expires_at": "2027-01-02T12:40:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
+      "completion": null,
+      "owner": "ChatGPT",
+      "progress": {
+        "summary": "Discovered from the current CI run for ARCH-MIG-020. The impact planner correctly retains the full matrix for mixed changes, but it also skips the independent Focused utility tests job when a test/util file is mixed with documentation/source changes. The workflow already has an additive-capable focused job that depends only on impact-plan; planner executionJobs currently only includes focused-node for isolated utility-test-only changes. This leaves targeted utility tests unexecuted when earlier full-suite gates fail (e.g. stale release metadata or dependency provenance).",
+        "evidence": [
+          {
+            "kind": "workflow",
+            "path": ".github/workflows/ci.yml",
+            "sha": "b631474f51bdd138f1c97d6f4329509ea1e31c95",
+            "job": "Focused utility tests"
+          },
+          {
+            "kind": "planner",
+            "path": "scripts/impact/plan-ci.cjs",
+            "sha": "f6980c56a270a5ac74af022a9f082144f6adf582"
+          },
+          {
+            "kind": "tests",
+            "path": "test/scripts/impact/plan-ci.test.cjs",
+            "sha": "064468ce90bf24e8d7e9d213eb25015a64643fe4"
+          },
+          {
+            "kind": "run",
+            "id": 53288221359,
+            "job": 165027056723,
+            "result": "Focused utility tests skipped because mixed changes forced full matrix; utility test file was present in the changed set."
+          }
+        ],
+        "changed_paths": [],
+        "next_steps": [
+          "Modify plan-ci.cjs so focusedNodeTests are additive to executionJobs whenever present, except docs-only paths that cannot contain utility tests.",
+          "Preserve safeToRunFocusedNodeTests replacement behavior for isolated utility test-only changes.",
+          "Update planner tests to assert mixed changes retain node/full matrix and also include focused-node.",
+          "Run planner tests and verify focused utility workflow job executes on the new random test file."
+        ],
+        "verification": "Failure diagnosis only; no planner changes yet."
       }
     }
   ],
