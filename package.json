@@ -1339,7 +1339,6 @@
         "EARTH-DISC-001",
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
-        "ENG-CI-001",
         "GOV-001",
         "GPU-MEM-001",
         "MID-001",
@@ -1352,13 +1351,13 @@
       ],
       "counts": {
         "total": 74,
-        "done": 40,
-        "incomplete": 34,
+        "done": 41,
+        "incomplete": 33,
         "byStatus": {
           "available": 25,
-          "claimed": 4,
+          "claimed": 3,
           "blocked": 5,
-          "done": 40
+          "done": 41
         }
       },
       "incompleteByPriority": {
@@ -1382,7 +1381,6 @@
           "EARTH-DISC-001",
           "EARTH-ECO-001",
           "EARTH-SCENE-001",
-          "ENG-CI-001",
           "GPU-MEM-001",
           "MID-001",
           "MID-002",
