@@ -6,12 +6,12 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `4fdac101dca1d69666e4745b0883d5811bc8fdfe` (root tree `f6e66ea5d0e5c8daf7dab4c78baf98211db72cd3`).
+The canonical inventory is pinned to source commit `8004c0c4a989917792042dc1d0aca909305174d4` (root tree `66b8abf0921f3d6a302d6a24e0754755ef6c25d0`).
 
-- 1,241 tracked files under `src/`.
-- 1,003 runtime modules: 956 JS/TS and 47 native source/header files.
+- 1,245 tracked files under `src/`.
+- 1,007 runtime modules: 960 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 940 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
+- 946 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
