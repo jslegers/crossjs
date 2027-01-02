@@ -5,8 +5,8 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "63d841ba971e90cc1317933d6cb2ccd0c7f12047",
-  "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
+  "sourceHead": "b5204f2b0c5aa424436e1dfbea46afe0112c361a",
+  "sourceTreeSha": "4fbc858df380a5df947fd852048ba548bea101ad",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1229,
