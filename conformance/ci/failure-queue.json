@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:21:12.275Z",
+  "updated_at": "2027-01-02T08:22:32.085Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -8046,6 +8046,24 @@
       "summary": "Native canvas concluded cancelled; repair and validate before dependent work proceeds.",
       "log_refs": [],
       "recorded_at": "2027-01-02T08:21:12.275Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53271531592",
+      "status": "open",
+      "workflow": "CI",
+      "conclusion": "cancelled",
+      "run_id": 53271531592,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53271531592",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "750d03de48b82c8fac9ca9da63869bd3daaaa2af",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "CI concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T08:22:32.085Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
