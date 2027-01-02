@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 270,
-  "owned_count": 268,
+  "candidate_count": 271,
+  "owned_count": 269,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -330,7 +330,8 @@
     {
       "path": "conformance/dependency-provenance.json",
       "owners": [
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-PACKAGE-BOUNDARY-001"
       ],
       "disposition": "owned"
     },
@@ -687,6 +688,14 @@
       "path": "conformance/numeric-casting/reference-fixtures.json",
       "owners": [
         "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/package-boundary-evidence.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-PACKAGE-BOUNDARY-001"
       ],
       "disposition": "owned"
     },
