@@ -6,6 +6,18 @@ const require = createRequire(import.meta.url);
 const pkg = require('../../package.json');
 const url = p => new URL('../../' + p.slice(2), import.meta.url);
 const versionGatedBuiltins = new Set(['./node/inspector/promises', './node/sqlite', './node/sea']);
+function resolveTarget(value) {
+  if (typeof value === 'string') return value;
+  if (!value || typeof value !== 'object') return null;
+  for (const condition of ['default', 'node', 'import', 'require', 'browser']) {
+    if (Object.hasOwn(value, condition)) {
+      const target = resolveTarget(value[condition]);
+      if (target) return target;
+    }
+  }
+  return null;
+}
+
 function nativeBuiltinUnavailable(exportName) {
   if (!versionGatedBuiltins.has(exportName)) return false;
   try {
@@ -22,8 +34,10 @@ for (const [name, entry] of Object.entries(pkg.exports)) {
   // Export patterns are templates, not importable specifiers; test concrete subpaths separately.
   if (name.includes('*') || typeof entry === 'string') continue;
   const skip = nativeBuiltinUnavailable(name) ? 'Native builtin is not available in this Node version' : false;
-  if (entry.import) test(`import ${name}`, { skip }, async () => { assert.ok(await import(url(entry.import))); });
-  if (entry.require) test(`require ${name}`, { skip }, () => { assert.ok(require('../../' + entry.require.slice(2))); });
+  const importTarget = resolveTarget(entry.import);
+  const requireTarget = resolveTarget(entry.require);
+  if (importTarget) test(`import ${name}`, { skip }, async () => { assert.ok(await import(url(importTarget))); });
+  if (requireTarget) test(`require ${name}`, { skip }, () => { assert.ok(require('../../' + requireTarget.slice(2))); });
 }
 
 test('CommonJS root reports the same package version as ESM', () => {
