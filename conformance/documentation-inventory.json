@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 274,
-  "owned_count": 259,
+  "candidate_count": 275,
+  "owned_count": 260,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -1537,6 +1537,13 @@
     },
     {
       "path": "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
       "owners": [
         "DOC-RESEARCH-AUDIT-001"
       ],

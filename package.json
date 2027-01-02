@@ -1343,18 +1343,17 @@
         "PV-CRYPTO-001",
         "PV-PKI-001",
         "TS-023",
-        "TS-024",
-        "TS-025"
+        "TS-024"
       ],
       "counts": {
-        "total": 68,
-        "done": 34,
+        "total": 70,
+        "done": 36,
         "incomplete": 34,
         "byStatus": {
-          "available": 27,
-          "claimed": 4,
+          "available": 28,
+          "claimed": 3,
           "blocked": 3,
-          "done": 34
+          "done": 36
         }
       },
       "incompleteByPriority": {
@@ -1385,8 +1384,7 @@
           "PV-CRYPTO-001",
           "PV-PKI-001",
           "TS-023",
-          "TS-024",
-          "TS-025"
+          "TS-024"
         ],
         "P2": [
           "ARCH-MIG-011",
@@ -1394,7 +1392,8 @@
           "HANDOFF-001",
           "PV-FONT-001",
           "PV-HARDWARE-001",
-          "PV-PDF-001"
+          "PV-PDF-001",
+          "VENDOR-STAGING-RECONCILE-001"
         ],
         "P3": [
           "HYPARAM-RESEARCH-001",
