@@ -85,3 +85,21 @@ Failure to preserve material research is a process defect. It must be corrected 
 - `docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md` — development-first change lifecycle.
 - `docs/DECISION-LOG.md` and `docs/DECISION-LOG.json` — consequential decisions.
 - `docs/RESEARCH-INDEX.md` — research discoverability.
+
+## 9. Continuous institutional knowledge capture by humans and agents
+
+This policy applies equally to human contributors and AI agents. It is not limited to formal audits, planned research tasks or end-of-task reports. At any point in the development lifecycle, material observations, corrections, adjustments, reviews, rationale, discoveries and lessons learned that could help current or future contributors MUST be recorded in the appropriate repository artifact.
+
+Examples include (but are not limited to):
+
+- Human or agent review findings, requested changes, accepted/rejected review suggestions and the rationale for resolution.
+- Corrections to prior assumptions, documentation, tests, architecture descriptions or operational procedures.
+- Implementation discoveries, unexpected behavior, compatibility findings, regressions and their verified causes.
+- Small experiments, failed approaches, dead ends and useful negative results, even when they do not produce a deliverable.
+- New constraints, risks, trade-offs, dependencies and implications discovered while doing otherwise unrelated work.
+
+Before starting or repeating a substantial investigation, contributors should consult the existing research index, relevant audits, decisions, issue/PR-linked records and domain documentation. Extend or correct an existing canonical record where appropriate instead of creating a competing account. Create a new record when the question, evidence or scope is materially distinct, and cross-link related records. This is intended to reduce duplicated investigation and prevent humans and agents from spending time and tokens rediscovering already established knowledge.
+
+Capture should be timely and proportionate: record material knowledge when it is discovered, not only when a milestone closes. A concise dated entry or linked review record is sufficient for a small adjustment; a substantial investigation requires a reproducible record appropriate to its scope. Where a review or discussion occurs in an ephemeral channel, transfer its material conclusions and rationale into the repository before treating the work as settled. The channel itself is only a pointer, never the durable record.
+
+The objective is cumulative institutional knowledge: each contribution should leave the codebase, its documentation or its governed records better informed, so that future human and machine contributors can build on prior work rather than reconstruct it from disappearing conversations.
