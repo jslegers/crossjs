@@ -134,7 +134,7 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(dawn.license, 'MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)');
   assert.equal(dawn.packageLicense, 'MIT');
   assert.equal(dawn.binaryLicense, 'BSD-3-Clause');
-  assert.match(dawn.licenseNote, /no standalone upstream LICENSE file/);
+  assert.match(dawn.licenseNote, /no standalone (?:MIT )?LICENSE file/);
   assert.equal(dawn.upstreamCommit, '9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513');
   assert.equal(dawn.assets.length, 5);
   assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));

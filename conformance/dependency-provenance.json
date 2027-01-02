@@ -185,7 +185,7 @@
       "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
       "packageLicense": "MIT",
       "binaryLicense": "BSD-3-Clause",
-      "licenseNote": "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately.",
+      "licenseNote": "The upstream node-webgpu v0.6.2 package.json declares MIT but the tagged source tree contains no standalone MIT LICENSE file; the bundled Dawn component's BSD-3-Clause notice is retained separately. Dawn source revision is not independently pinned.",
       "abi": null,
       "targets": [
         "darwin-universal",
