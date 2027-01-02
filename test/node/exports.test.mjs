@@ -73,3 +73,23 @@ test('Node OS facade preserves native CommonJS and ESM identity', async () => {
   assert.equal(browserFacade.default.platform(), 'browser');
   assert.equal(browserFacade.default.arch(), 'unknown');
 });
+
+
+test('Node path facade preserves native CommonJS and ESM identity', async () => {
+  const nativeCjs = require('node:path');
+  const facadeCjs = require('../../src/node/path.cjs');
+  assert.equal(facadeCjs, nativeCjs);
+  assert.equal(facadeCjs.posix, nativeCjs.posix);
+  assert.equal(facadeCjs.win32, nativeCjs.win32);
+  const nativeEsm = await import('node:path');
+  const facadeEsm = await import('../../src/node/path.mjs');
+  assert.equal(facadeEsm.default, nativeEsm.default);
+  for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `path export ${name}`);
+  assert.equal(pkg.exports['./node/path'].browser.import, './src/node/path-browser.mjs');
+  assert.equal(pkg.exports['./node/path'].browser.require, './src/node/path-browser.cjs');
+  const browserFacade = await import('../../src/node/path-browser.mjs');
+  assert.equal(browserFacade.default.sep, '/');
+  assert.equal(browserFacade.default.delimiter, ':');
+  assert.equal(browserFacade.default.posix, browserFacade.default);
+  assert.equal(browserFacade.default.normalize('/a/../b'), '/b');
+});
