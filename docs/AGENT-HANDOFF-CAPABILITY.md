@@ -42,9 +42,14 @@ The schema is versioned independently from the CLI. The manifest records task/co
 
 ## Commands
 
-Use the script directly; it has no runtime package dependencies:
+Use the repository-owned npm aliases (or invoke the script directly); the capability has no runtime package dependencies:
 
 ```sh
+npm run handoff:create -- --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
+npm run handoff:verify -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
+npm run handoff:recover -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
+
+# Direct CLI equivalents:
 node scripts/agent-handoff.cjs create --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
 node scripts/agent-handoff.cjs verify .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
 node scripts/agent-handoff.cjs recover .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
@@ -99,11 +104,12 @@ The first draft stores a self-contained bundle of base/head reachable history. T
 6. Tests cover success, tampering, invalid identifiers, invalid ancestry, recovery into a clean repository and absence of temporary/branch refs.
 7. No external runtime dependency is introduced; all changes remain on the existing development branch.
 
-**Risks and deferred coordination:** bundles include base/head reachable history and may duplicate substantial history inside capsule files. Concurrent capsule commits on the one shared branch still need optimistic retry and must be tested with multiple publishers. The active ARCH-MIG-007 ownership scope currently includes package.json and the documentation registry/inventory; do not modify those files concurrently. A package-script alias and roadmap/work-registry entry must be coordinated with their current owner after that scope is released.
+**Risks and deferred qualification:** bundles include base/head reachable history and may duplicate substantial history inside capsule files. Concurrent capsule commits on the one shared branch still need optimistic retry and must be tested with multiple publishers. The CLI is registered in the documentation authority registry and exposed through the `handoff:create`, `handoff:verify`, and `handoff:recover` npm aliases. A separate roadmap item tracks clean-clone readback, concurrent publication, retention, repository-growth measurement and the multi-contributor pilot.
 
 ## Validation
 
 ```sh
+npm run handoff:verify -- .agent/handoffs/records/<task-id>/<handoff-id>
 node --test test/scripts/agent-handoff.test.cjs
 ```
 
