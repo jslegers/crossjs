@@ -70,7 +70,8 @@ function createOgcImplicitTileSource(options = {}) {
   if (!tiling || !['quadtree', 'octree'].includes(tiling.subdivisionScheme) ||
       !Number.isSafeInteger(tiling.subtreeLevels) || tiling.subtreeLevels < 1 || tiling.subtreeLevels > 52 ||
       !Number.isSafeInteger(tiling.availableLevels) || tiling.availableLevels < 1 ||
-      typeof tiling.subtreeUriTemplate !== 'string' || !Array.isArray(tiling.contentUriTemplates)) {
+      typeof tiling.subtreeUriTemplate !== 'string' || tiling.subtreeUriTemplate.length === 0 ||
+      !Array.isArray(tiling.contentUriTemplates) || tiling.contentUriTemplates.some(uri => typeof uri !== 'string' || uri.length === 0)) {
     fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'A valid implicit tiling descriptor is required.');
   }
   if (typeof options.fetch !== 'function') fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Implicit tile traversal requires an injected fetch implementation.');
