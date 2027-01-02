@@ -56,6 +56,14 @@ function isInside(parent, candidate) {
     !path.isAbsolute(relative);
 }
 
+function rejectSymlinkComponents(base, relativePath) {
+  let cursor = base;
+  for (const part of relativePath.split(/[\\/]/)) {
+    cursor = path.join(cursor, part);
+    if (fs.lstatSync(cursor).isSymbolicLink()) fail('Symlink path components are not supported: ' + relativePath);
+  }
+}
+
 function resolveArtifactSource(root, relativePath) {
   if (typeof relativePath !== 'string' || !relativePath || path.isAbsolute(relativePath)) {
     fail('Artifact path must be a non-empty repository-relative path');
@@ -126,8 +134,9 @@ function validateManifestShape(manifest) {
   if (!Array.isArray(manifest.changedPaths) ||
       manifest.changedPaths.some(value =>
         typeof value !== 'string' || !value || path.isAbsolute(value) ||
-        value.split(/[\\/]/).includes('..'))) {
-    errors.push('changedPaths must contain safe repository-relative paths');
+        value.split(/[\\/]/).includes('..')) ||
+      new Set(manifest.changedPaths || []).size !== (manifest.changedPaths || []).length) {
+    errors.push('changedPaths must contain unique safe repository-relative paths');
   }
   if (typeof manifest.createdAt !== 'string' || Number.isNaN(Date.parse(manifest.createdAt))) {
     errors.push('createdAt must be an ISO date-time');
@@ -297,6 +306,7 @@ function validateHandoff(options) {
   const records = path.resolve(root, RECORDS_ROOT);
   if (!isInside(records, capsule)) fail('Capsule must be inside ' + RECORDS_ROOT);
 
+  rejectSymlinkComponents(records, path.relative(records, capsule));
   const realRecords = fs.realpathSync(records);
   const realCapsule = fs.realpathSync(capsule);
   if (!isInside(root, realRecords) ||
@@ -337,11 +347,11 @@ function validateHandoff(options) {
     const artifactPath = path.resolve(capsule, artifact.path);
     if (!isInside(capsule, artifactPath) ||
         !fs.existsSync(artifactPath) ||
-        fs.lstatSync(artifactPath).isSymbolicLink() ||
         !fs.statSync(artifactPath).isFile() ||
         !isInside(capsule, fs.realpathSync(artifactPath))) {
       fail('Missing or unsafe artifact: ' + artifact.path);
     }
+    rejectSymlinkComponents(capsule, artifact.path);
     if (sha256(artifactPath) !== artifact.sha256 ||
         fs.statSync(artifactPath).size !== artifact.sizeBytes) {
       fail('Artifact hash or size mismatch: ' + artifact.path);
@@ -416,6 +426,11 @@ function parseArguments(argumentsList) {
     }
 
     const key = token.slice(2);
+    if (key === 'id') {
+      if (!argumentsList[index + 1] || argumentsList[index + 1].startsWith('--')) fail('--id requires a value');
+      values.handoffId = argumentsList[++index];
+      continue;
+    }
     if (key === 'artifact') {
       values.artifacts = values.artifacts || [];
       if (!argumentsList[index + 1] || argumentsList[index + 1].startsWith('--')) {
@@ -490,5 +505,6 @@ module.exports = {
   createHandoff,
   validateHandoff,
   recoverHandoff,
-  validateManifestShape
+  validateManifestShape,
+  parseArguments
 };
