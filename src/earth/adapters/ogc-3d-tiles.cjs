@@ -278,7 +278,7 @@ function createOgc3DTilesAdapter(options = {}) {
       bounds: mapVolume(tile.boundingVolume, { tileId, scope: 'tile' }),
       geometricError: tile.geometricError,
       geometricErrorUnit: 'metre',
-      worldTransform,
+      worldTransform: worldTransform.slice(),
       ...(transform ? { transform } : {}),
       ...(viewerRequestVolume ? { viewerRequestVolume } : {}),
       ...(tile.metadata !== undefined ? { metadata: normalizeMetadataEntity(tile.metadata, { tileId, scope: 'tile' }) } : {}),
@@ -290,7 +290,7 @@ function createOgc3DTilesAdapter(options = {}) {
     for (const content of normalizedContents) {
       tileContentIndex.set(contentKey(tileId, content.id), content);
     }
-    tileWorldTransformIndex.set(tileId, worldTransform);
+    tileWorldTransformIndex.set(tileId, worldTransform.slice());
     return descriptor;
   }
 
