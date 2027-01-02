@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:03:53Z",
+  "updated_at": "2027-01-02T11:07:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4571,6 +4571,149 @@
           "Record a separate follow-on source split after ARCH-MIG-008 inventory ownership is released."
         ],
         "verification": "Source audit complete; no runtime or test files changed yet."
+      }
+    },
+    {
+      "id": "ARCH-MIG-022",
+      "title": "Audit portable I/O responsibility boundaries",
+      "priority": "P1",
+      "status": "done",
+      "depends_on": [],
+      "scope": "Read-only source/consumer/test audit of the mixed portable I/O implementation and recommendation of a staged shared/interoperability/environment decomposition. No runtime source changes.",
+      "file_scope": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Inventory portable I/O responsibilities and distinguish format semantics, host/provider capabilities and shared byte primitives.",
+        "Trace public I/O aggregation, ZIP compression consumers, generator mappings and existing test families.",
+        "Recommend staged target ownership and implementation gates without authorizing runtime changes.",
+        "Record exact source/test evidence and follow-on dependencies."
+      ],
+      "lease": null,
+      "completion": {
+        "commit_sha": "8f58884330f709527e9db5ee8926163645c015a7",
+        "result": "Read-only audit complete and recorded in docs/ARCHITECTURE-MIGRATION-PLAN.md under ARCH-MIG-022. No runtime, generated, package export or declaration files changed."
+      },
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Read-only audit of src/util/io/portable.cjs (685 lines) completed. The module combines UTF-8/JSON/CSV codecs, byte-source/fetch/stream adapters, compression format implementations and provider selection, plus an injected filesystem adapter. Existing inventory already marks it as a shared/interoperability split with medium confidence. The migration plan records exact responsibility boundaries, consumer/test evidence and staged decomposition. The public util I/O facade must remain stable.",
+        "evidence": [
+          {
+            "kind": "source",
+            "path": "src/util/io/portable.cjs",
+            "sha": "641fcf995bab39fd05af5f0bedaf3ab310f5765c"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/io/index.cjs",
+            "sha": "01dc451c9678d583d90799354b543465de36cc79"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/io/zip.cjs",
+            "sha": "d7311f2a6af3c3ed676dc45e1be537ecef93bc0d"
+          },
+          {
+            "kind": "tests",
+            "paths": [
+              "test/util/io.test.mjs",
+              "test/util/io-adapter.test.mjs",
+              "test/util/io-csv.test.mjs",
+              "test/util/io-streams.test.mjs"
+            ]
+          },
+          {
+            "kind": "generator",
+            "path": "scripts/generate-esm.cjs",
+            "sha": "939f379dbcc1d7169e0e7ee076c91b4ec11b385c"
+          },
+          {
+            "kind": "ownership",
+            "path": "conformance/module-ownership-inventory.json",
+            "record": "src/util/io/portable.cjs",
+            "decision": "Split: interoperability format codecs, shared byte/text primitives"
+          }
+        ],
+        "changed_paths": [
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+        ],
+        "verification": "Design audit only; no runtime or generated source changes.",
+        "next_steps": [
+          "ARCH-MIG-023 is the implementation follow-on and is gated by ARCH-MIG-008 and ARCH-MIG-010.",
+          "Do not implement while ownership inventory/generator and interoperability adapter work are active.",
+          "Preserve public util I/O exports, injected provider behavior, and existing JSON/CSV/ZIP/compression semantics."
+        ]
+      }
+    },
+    {
+      "id": "ARCH-MIG-023",
+      "title": "Separate portable I/O codecs, byte transport and environment providers",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-008",
+        "ARCH-MIG-010",
+        "ARCH-MIG-022"
+      ],
+      "scope": "Implement the audited staged separation of shared byte primitives, interoperability format codecs and environment/provider-backed byte transport while retaining the existing public util I/O aggregation.",
+      "file_scope": [
+        "src/interoperability/io/**",
+        "src/env/io/**",
+        "src/util/io/portable.cjs",
+        "src/util/io/portable.mjs",
+        "src/util/io/zip.cjs",
+        "src/util/io/zip.mjs",
+        "src/util/io/index.cjs",
+        "src/util/io/index.mjs",
+        "scripts/generate-esm.cjs",
+        "test/util/io.test.mjs",
+        "test/util/io-adapter.test.mjs",
+        "test/util/io-csv.test.mjs",
+        "test/util/io-streams.test.mjs",
+        "test/io/zip.test.mjs",
+        "test/io/bzip2.test.mjs",
+        "conformance/module-ownership-inventory.json",
+        "conformance/module-architecture.json",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/INTEROPERABILITY-ADAPTERS.md",
+        "docs/ENVIRONMENT-PROVIDERS.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "acceptance": [
+        "Format semantics, host/provider transport and shared byte primitives have explicit canonical owners with no upward dependencies.",
+        "JSON/CSV/ZIP/BZip2/glTF and compression semantics remain behaviorally compatible; lossy conversion, output limits and parse errors remain explicit.",
+        "Fetch/Response/Blob/ReadableStream/CompressionStream/DecompressionStream and Node zlib selection remain environment/provider capabilities; injected realms do not silently fall back to host Node providers.",
+        "src/util/io/index.cjs/.mjs and existing public package exports/declarations remain stable.",
+        "ZIP no longer depends on the broad public portable util facade for canonical compression behavior.",
+        "Generated ESM is deterministic and --check passes.",
+        "Existing and new tests cover byte-source forms, aborts, limits, codecs, provider isolation, CJS/ESM parity and public aggregate identity.",
+        "Exact-head dependency graph, API accuracy and full CI pass."
+      ],
+      "lease": null,
+      "completion": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Implementation follow-on to ARCH-MIG-022. The audit and staged decomposition are recorded in docs/ARCHITECTURE-MIGRATION-PLAN.md. Work is gated by ARCH-MIG-008 ownership/generator reconciliation and ARCH-MIG-010 interoperability adapter architecture. No implementation has started.",
+        "evidence": [
+          {
+            "kind": "design",
+            "path": "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+            "section": "ARCH-MIG-022"
+          },
+          {
+            "kind": "source",
+            "path": "src/util/io/portable.cjs",
+            "sha": "641fcf995bab39fd05af5f0bedaf3ab310f5765c"
+          }
+        ],
+        "changed_paths": [],
+        "verification": "Design audit complete; implementation not started.",
+        "next_steps": [
+          "Wait for ARCH-MIG-008 and ARCH-MIG-010 to complete and release scopes.",
+          "Claim only after dependency and file-scope overlap checks pass.",
+          "Implement staged extraction and exact-head validation without public API changes."
+        ]
       }
     }
   ],
