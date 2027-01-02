@@ -557,3 +557,16 @@ The Node util/types tranche passed the full required CI matrix on head `e1aaf067
 - The Node 18/20/22/24 job logs each show successful `async_hooks`, `os`, `path` and `util/types` facade CJS/ESM identity subtests. Node 22 additionally verified native provider/package contents, completed `npm run test:bundle`, packed the package with lifecycle hooks, and loaded `crossjs` from a clean consumer install.
 
 This validates four small ARCH-MIG-005 provider extractions as an incremental series. Package exports and public declarations remain unchanged; old entrypoints and browser conditional targets remain intact. ARCH-MIG-005 remains in progress pending the remaining env ownership candidates; no fifth move has been made yet.
+
+
+### ARCH-MIG-005 fifth extraction — Node test runner provider
+
+The fifth env extraction moves the native Node `node:test` passthrough into `src/env/node/test.cjs` and `.mjs`. Existing `src/node/test.cjs` and `.mjs` remain public compatibility facades. The browser/worker `src/node/test-browser.*` explicit-unavailable facade remains unchanged. Package export conditions and public declaration files are unchanged. The ESM entrypoint is hand-maintained rather than generator-backed, so no generator special case was needed.
+
+Focused tests in `test/node/exports.test.mjs` assert native CJS object identity, ESM default and named export identity, unchanged browser conditional targets, and explicit `ERR_FEATURE_UNAVAILABLE_ON_PLATFORM` behavior when the browser test facade is invoked. These tests are committed; exact-head validation for this fifth tranche is pending.
+
+Ownership inventory source head: `424b9838b9426a23d0559864247a2b781e0adcbe`; root tree: `d0f1b6ab6f40ab452954fbbd6cc277911eac3cfa`. The two old public test-runner records are now owned by `compat`; the two new provider records are owned by `env`. Counts are 1,239 tracked `src/` files, 1,001 runtime modules (954 JS/TS and 47 native), and 238 supporting artifacts. Layer memberships now report env 238 and compat 249; single-layer modules 940, multi-layer 41, and layerless composition roots 20.
+
+Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/test.cjs` native passthrough and original ESM native re-export, and remove the test-runner identity/unavailable test. Package exports and declarations need no rollback because they were not changed.
+
+**Gate:** do not move another provider until the exact current head passes architecture audit, documentation integrity, API accuracy, generated-source checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.
