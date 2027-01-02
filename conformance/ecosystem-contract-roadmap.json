@@ -322,5 +322,103 @@
       "Do not promote draft-only EARTH contracts or documentation-only ecosystem evidence into compatibility claims.",
       "No source relocation, public export, production dependency or broad compatibility claim is implied."
     ]
+  },
+  "foundationalArchitectureAdoption": {
+    "status": "review-preparation-documented; maintainer-adoption-pending",
+    "proposal": "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+    "protocol": "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+    "humanRoadmap": "docs/ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md",
+    "normativeBaselineUntilApproval": "docs/CORE-ARCHITECTURE.md",
+    "reviewOutcomes": [
+      "approved",
+      "approved-with-conditions",
+      "deferred",
+      "rejected"
+    ],
+    "approvalRequirements": [
+      "Pin the exact proposal commit and content hash.",
+      "Record an explicit authorized maintainer outcome and rationale.",
+      "Record conditions and whether conditional approval is effective immediately or gated on closure evidence.",
+      "Synchronize a stable decision record in docs/DECISION-LOG.md and docs/DECISION-LOG.json.",
+      "Keep existing normative architecture authoritative until effective approval."
+    ],
+    "reviewCriteria": [
+      "Six-layer coherence and legal dependency direction.",
+      "Peer independence of scientific computing and EARTH/geospatial domains.",
+      "Domain-neutral foundation scope and domain semantic ownership.",
+      "Provider neutrality, storage/execution separation, transfer, synchronization and fallback semantics.",
+      "Interoperability versus ecosystem facade boundaries.",
+      "Stable contract identity, evidence scope and independent maturity/implementation/conformance status.",
+      "Bottom-up migration feasibility, security, licensing and enforceable conformance."
+    ],
+    "gatedReconciliation": [
+      {
+        "id": "FARCH-RECON-001",
+        "title": "Canonical contract catalogue reconciliation",
+        "depends_on": [
+          "effective-approval"
+        ],
+        "status": "blocked-until-effective-approval"
+      },
+      {
+        "id": "FARCH-RECON-002",
+        "title": "Agent instruction reconciliation",
+        "depends_on": [
+          "effective-approval",
+          "FARCH-RECON-001"
+        ],
+        "status": "blocked-until-effective-approval"
+      },
+      {
+        "id": "FARCH-RECON-003",
+        "title": "Machine-readable architecture reconciliation",
+        "depends_on": [
+          "effective-approval",
+          "FARCH-RECON-001"
+        ],
+        "status": "blocked-until-effective-approval"
+      },
+      {
+        "id": "FARCH-RECON-004",
+        "title": "Decision-record reconciliation",
+        "depends_on": [
+          "effective-approval",
+          "FARCH-REVIEW-001"
+        ],
+        "status": "blocked-until-effective-approval"
+      },
+      {
+        "id": "FARCH-RECON-005",
+        "title": "Migration and domain/ecosystem roadmap reconciliation",
+        "depends_on": [
+          "effective-approval",
+          "FARCH-RECON-001",
+          "FARCH-RECON-002",
+          "FARCH-RECON-003",
+          "FARCH-RECON-004"
+        ],
+        "status": "blocked-until-effective-approval"
+      },
+      {
+        "id": "FARCH-RECON-006",
+        "title": "Cross-artifact architecture consistency audit",
+        "depends_on": [
+          "FARCH-RECON-001",
+          "FARCH-RECON-002",
+          "FARCH-RECON-003",
+          "FARCH-RECON-004",
+          "FARCH-RECON-005"
+        ],
+        "status": "blocked-until-reconciliation"
+      }
+    ],
+    "coordination": {
+      "workRegistry": "docs/ROADMAP-WORK-REGISTRY.json",
+      "migrationPlanEdit": "Deferred because docs/ARCHITECTURE-MIGRATION-PLAN.md is within the active ARCH-MIG-002 file scope; FARCH-RECON-005 is the explicit post-approval handoff.",
+      "noImplementationAuthorization": true,
+      "noSourceRelocationAuthorization": true,
+      "noPublicApiChangeAuthorization": true,
+      "noProductionDependencyChangeAuthorization": true
+    }
   }
 }
