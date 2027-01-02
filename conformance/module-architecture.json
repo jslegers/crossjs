@@ -203,9 +203,9 @@
     "sourceHead": "9d16520e93397e1e3a20f8a325772ab54106275c",
     "sourceTreeSha": "23428af2b6ea75834566fda94181177ac765cb26",
     "counts": {
-      "trackedSrcFiles": 1229,
-      "runtimeModules": 991,
-      "jsTsModules": 944,
+      "trackedSrcFiles": 1231,
+      "runtimeModules": 993,
+      "jsTsModules": 946,
       "nativeModules": 47,
       "supportingArtifacts": 238
     },
@@ -235,7 +235,7 @@
       "fullyReconciled": 993,
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
-      "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
+      "note": "All 993 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
     },
     "dependencyEdgeReconciliation": {
       "adjudicatedSplitOwnerEdges": 99,
@@ -255,10 +255,10 @@
       "externalPackageImports": 120,
       "runtimeExternalPackageImports": 0,
       "sourceTreeSha": "fe8739e9ed7c6d05dc8ee6b5c2cac71091fce06b",
-      "verifiedAuditHead": "8f3e6ab99489ba5b2a78ee92f850767c9e181485",
-      "workflowRun": 53237175027,
-      "artifactId": 18441016324,
-      "status": "pending-exact-head-audit-after-async-hooks-extraction"
+      "verifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
+      "workflowRun": 53237716932,
+      "artifactId": 18441346766,
+      "status": "verified-report-only-after-async_hooks-env-extraction"
     }
   },
   "dependencyEdgeOverrides": [
