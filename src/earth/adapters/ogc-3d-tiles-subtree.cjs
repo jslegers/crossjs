@@ -68,7 +68,8 @@ async function loadBuffers(json, binaryChunk, options) {
   const result = [];
   for (let i = 0; i < json.buffers.length; i++) {
     const buffer = json.buffers[i];
-    if (!buffer || typeof buffer !== 'object' || !Number.isSafeInteger(buffer.byteLength) || buffer.byteLength < 0) {
+    const maxBufferByteLength = options.maxBufferByteLength === undefined ? 536870912 : options.maxBufferByteLength;
+    if (!Number.isSafeInteger(maxBufferByteLength) || maxBufferByteLength < 0 || !buffer || typeof buffer !== 'object' || !Number.isSafeInteger(buffer.byteLength) || buffer.byteLength < 0 || buffer.byteLength > maxBufferByteLength) {
       fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER', 'Each buffer requires a non-negative safe byteLength.', { bufferIndex: i });
     }
     let bytes;
@@ -93,6 +94,7 @@ async function loadBuffers(json, binaryChunk, options) {
       } catch (error) {
         fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER_URI', 'External subtree buffer URI resolution failed.', { bufferIndex: i, cause: error.message });
       }
+      if (typeof url !== 'string' || url.length === 0) fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER_URI', 'Resolved external buffer URI must be a non-empty string.', { bufferIndex: i });
       let response;
       try { response = await options.fetch(url, { signal: options.signal }); }
       catch (error) {
@@ -155,6 +157,7 @@ async function parseOgcSubtree(input, options = {}) {
   if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1 || subtreeLevels > 52) fail('EARTH_3DTILES_INVALID_SUBTREE_LEVELS', 'subtreeLevels must be a positive safe integer.');
   const contentCount = options.contentCount === undefined ? 0 : options.contentCount;
   if (!Number.isSafeInteger(contentCount) || contentCount < 0) fail('EARTH_3DTILES_INVALID_CONTENT_COUNT', 'contentCount must be a non-negative safe integer.');
+  if (options.signal && options.signal.aborted) fail('EARTH_CANCELLED', 'Subtree parsing was cancelled.');
   const address = options.address;
   if (!address || address.subdivisionScheme !== scheme || !Number.isSafeInteger(address.level) || address.level < 0 ||
       !Number.isSafeInteger(address.x) || address.x < 0 || !Number.isSafeInteger(address.y) || address.y < 0 ||
@@ -170,6 +173,7 @@ async function parseOgcSubtree(input, options = {}) {
   if (!json || typeof json !== 'object' || Array.isArray(json)) fail('EARTH_3DTILES_INVALID_SUBTREE_JSON', 'Subtree JSON root must be an object.');
   if (!Array.isArray(json.bufferViews) && json.bufferViews !== undefined) fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER_VIEWS', 'bufferViews must be an array.');
   const buffers = await loadBuffers(json, binaryChunk, options);
+  if (options.signal && options.signal.aborted) fail('EARTH_CANCELLED', 'Subtree parsing was cancelled.');
   const bufferViews = json.bufferViews || [];
   for (let i = 0; i < bufferViews.length; i++) {
     const view = bufferViews[i];
