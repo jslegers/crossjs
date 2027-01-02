@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:46:34.865Z",
+  "updated_at": "2027-01-02T16:47:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12431,7 +12431,7 @@
     },
     {
       "id": "CI-FAIL-53326176836",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53326176836,
@@ -12445,7 +12445,7 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T16:41:46.528Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded on 2027-01-02: cancelled workflow runs are not actionable failures under the repository failure-queue policy; no failed jobs or repair work are associated with this entry."
     },
     {
       "id": "CI-FAIL-53325798488",
@@ -12515,11 +12515,11 @@
       ],
       "recorded_at": "2027-01-02T16:41:48.310Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Disjoint diagnosis 2027-01-02: focused utility tests passed on Node 18/20/22/24. The run's dependency-complete ledger gate failed because policy replacement_job_groups treats node/focused-node as mutually exclusive, while ENG-CI-002 explicitly makes focused-node additive for mixed changes. ENG-CI-003 owns the policy/test correction. Generated ESM drift in src/shared/random.mjs and src/util/random.mjs has been corrected under ARCH-MIG-021; vendor-provenance and documentation failures remain in ARCH-MIG-015's active scope. Keep this incident open until those separate repairs and exact-head full CI pass."
     },
     {
       "id": "CI-FAIL-53326035843",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53326035843,
@@ -12533,11 +12533,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T16:43:34.208Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded on 2027-01-02: cancelled workflow runs are not actionable failures under the repository failure-queue policy; no failed jobs or repair work are associated with this entry."
     },
     {
       "id": "CI-FAIL-53326558806",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53326558806,
@@ -12551,7 +12551,7 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T16:44:07.835Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded on 2027-01-02: cancelled workflow runs are not actionable failures under the repository failure-queue policy; no failed jobs or repair work are associated with this entry."
     },
     {
       "id": "CI-FAIL-53326353742",
