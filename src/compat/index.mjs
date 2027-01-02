@@ -67,7 +67,7 @@ export function getCompatibilityProfile(id) {
 }
 
 export function listCompatibilityProfiles() {
-  return profileList.slice();
+  return Object.freeze(profileList.slice());
 }
 
 function parseVersion(value) {
