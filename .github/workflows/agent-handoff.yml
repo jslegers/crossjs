@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - ".agent/handoffs/**"
+      - ".github/workflows/agent-handoff.yml"
       - "conformance/agent-handoff.schema.json"
       - "scripts/agent-handoff.cjs"
       - "test/scripts/agent-handoff.test.cjs"
@@ -13,6 +14,7 @@ on:
       - dev/architecture-audit-quality
     paths:
       - ".agent/handoffs/**"
+      - ".github/workflows/agent-handoff.yml"
       - "conformance/agent-handoff.schema.json"
       - "scripts/agent-handoff.cjs"
       - "test/scripts/agent-handoff.test.cjs"
