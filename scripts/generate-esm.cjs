@@ -36,7 +36,7 @@ const shared = {
   'util/errors': [['CrossJSError', 'InvalidArgumentError', 'OutOfBoundsError', 'NotFoundError', 'NotImplementedError', 'ParseError', 'TimeoutError', 'CancelError', 'RequestError', 'isCrossJSError', 'ensure']],
   'util/cache': [['LRUCache']], 'util/optional-import': [['createOptionalLoader']],
   'util/timing': [['deferred', 'debounce', 'throttle', 'withTimeout']],
-  'shared/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
+  'shared/bytes': [['toUint8Array', 'concatUint8Arrays', 'encodeBase64', 'decodeBase64']], 'shared/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'shared/object': [['get', 'has', 'set', 'pick', 'omit', 'mapValues', 'mapKeys', 'mapEntries', 'invert', 'isPlainObject', 'shallowClone', 'prop', 'matches']], 'util/collections': [['ArrayList', 'HashMap', 'HashSet', 'Stack', 'TreeMap', 'TreeSet']], 'util/traits': [['defineTrait', 'implementTrait', 'isTrait', 'assertTrait']],
   'util/dtype': [['NUMERIC_DTYPES', 'DTYPE_INFO', 'getDTypeInfo', 'isNumericDType', 'dtypeForTypedArray', 'inferNumericDType', 'promoteNumericDTypes', 'canCastNumericDType', 'castNumericArray']],
   'util/storage': [['NumericStorage', 'NUMERIC_STORAGE_DTYPES', 'NUMERIC_DTYPES', 'DTYPE_INFO', 'getDTypeInfo', 'isNumericDType', 'dtypeForTypedArray', 'inferNumericDType', 'promoteNumericDTypes', 'canCastNumericDType', 'castNumericArray']],
   'util/column': [['Column']],
