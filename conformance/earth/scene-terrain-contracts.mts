@@ -1,6 +1,7 @@
 import type {
   EarthCameraPose, EarthMapToScreenResult, EarthSceneModel, EarthSceneOperation,
-  EarthScreenPoint, EarthTerrainSource, EarthViewState, EarthViewTransform
+  EarthScreenPoint, EarthTerrainSource, EarthViewState, EarthViewTransform,
+  EarthSceneTileDescriptor, EarthSceneTileSource, EarthSceneTilePayload, EarthSpatialVolume
 } from './scene-terrain-contracts.js';
 import type { EarthLayerDescriptor } from './ecosystem-interoperability-contracts.js';
 
@@ -11,6 +12,10 @@ declare const terrain: EarthTerrainSource;
 declare const camera: EarthCameraPose;
 declare const operations: readonly EarthSceneOperation[];
 declare const screen: EarthScreenPoint;
+declare const tileDescriptor: EarthSceneTileDescriptor;
+declare const tileSource: EarthSceneTileSource;
+declare const tilePayload: EarthSceneTilePayload;
+declare const volume: EarthSpatialVolume;
 
 const projected: EarthMapToScreenResult = transform.mapToScreen(camera.position, 'css-pixel');
 const inverse = transform.screenToMap(screen, view.crs);
@@ -21,7 +26,16 @@ async function readTerrain(): Promise<void> {
   const tile = descriptor.tileMatrixSet.matrices[0];
   if (tile) await terrain.getTile({ matrixSetId: descriptor.tileMatrixSet.id, matrixId: tile.id, column: 0, row: 0 });
 }
-void [projected, inverse, snapshot, current, readTerrain];
+async function readSceneTiles(): Promise<void> {
+  const root = await tileSource.getRoot();
+  const children = await tileSource.getChildren(root.id);
+  for (const child of children) {
+    for (const content of child.contents) {
+      await tileSource.getContent(child.id, content.id);
+    }
+  }
+}
+void [projected, inverse, snapshot, current, readTerrain, readSceneTiles, tileDescriptor, tilePayload, volume];
 
 declare const layerDescriptor: EarthLayerDescriptor;
 // @ts-expect-error view mode is a closed portable contract
