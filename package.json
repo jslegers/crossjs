@@ -1316,7 +1316,6 @@
       "roadmap": "docs/ROADMAP-WORK-REGISTRY.json",
       "policy": "conformance/release-policy.json",
       "blockingWorkItems": [
-        "ARCH-MIG-004",
         "ARCH-MIG-005",
         "ARCH-MIG-006",
         "ARCH-MIG-007",
@@ -1348,19 +1347,18 @@
       ],
       "counts": {
         "total": 66,
-        "done": 30,
-        "incomplete": 36,
+        "done": 31,
+        "incomplete": 35,
         "byStatus": {
-          "available": 30,
+          "available": 29,
           "claimed": 6,
           "blocked": 0,
-          "done": 30
+          "done": 31
         }
       },
       "incompleteByPriority": {
         "P0": [],
         "P1": [
-          "ARCH-MIG-004",
           "ARCH-MIG-005",
           "ARCH-MIG-006",
           "ARCH-MIG-007",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:40:00Z",
+  "updated_at": "2027-01-02T02:43:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1605,7 +1605,7 @@
       "id": "ARCH-MIG-004",
       "title": "Reconcile target module ownership and migration order",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "ARCH-MIG-002",
         "ARCH-MIG-003",
@@ -1635,26 +1635,18 @@
         "Facade and rollback plan for every move."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 99 split-owner edges now have per-edge owner overrides; six alias/dispatcher sources are now layerless composition roots, eliminating all nine previously observed layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger.\n\nContract matrix now reconciles dtype, storage, array layout, validity, tabular alignment, Tensor/ComputeRegistry, geometry/CRS, serialization/interchange, host lifecycle and package entrypoints. Per-move rollback and async_hooks CJS/ESM/browser identity assertions are recorded. Final exact-head workflow approval is still required after classifying the runtime namespace index pair as layerless roots.\n\nLease routing reconciled to the sole canonical development branch and current PR #211 after the obsolete migration branch and duplicate PRs were removed; owner, session and expiry are preserved.\n\nFinal report-only architecture audit run 53236694885 on 1aa9ab5 passed with 99 adjudicated split-owner edges, zero ambiguous/upward/shared/unclassified/invalid/stale overrides, zero layerless-target edges, and 215 composition-root edges. All nine dependency cycles are vendor-only. 120 external import edges remain classified, with zero runtime external-package imports. The 98 loader findings are fully scoped; all 23 src sites are listed with exact paths/lines/expressions and dispositions in the execution log. Full CI/API checks remain in progress before marking ARCH-MIG-004 done."
+        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 99 split-owner edges now have per-edge owner overrides; six alias/dispatcher sources are now layerless composition roots, eliminating all nine previously observed layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger.\n\nContract matrix now reconciles dtype, storage, array layout, validity, tabular alignment, Tensor/ComputeRegistry, geometry/CRS, serialization/interchange, host lifecycle and package entrypoints. Per-move rollback and async_hooks CJS/ESM/browser identity assertions are recorded. Final exact-head workflow approval is still required after classifying the runtime namespace index pair as layerless roots.\n\nLease routing reconciled to the sole canonical development branch and current PR #211 after the obsolete migration branch and duplicate PRs were removed; owner, session and expiry are preserved.\n\nFinal report-only architecture audit run 53236694885 on 1aa9ab5 passed with 99 adjudicated split-owner edges, zero ambiguous/upward/shared/unclassified/invalid/stale overrides, zero layerless-target edges, and 215 composition-root edges. All nine dependency cycles are vendor-only. 120 external import edges remain classified, with zero runtime external-package imports. The 98 loader findings are fully scoped; all 23 src sites are listed with exact paths/lines/expressions and dispositions in the execution log. Full CI/API checks remain in progress before marking ARCH-MIG-004 done.\n\nClosed 2027-01-02: exact-head audit 53237175027 passed with 99 adjudicated split-owner edges and zero ambiguous/upward/shared/unclassified/invalid/stale/layerless-target findings; 215 composition-root edges; 20 layerless roots; nine vendor-only cycles; 98 scoped loader findings; 0 runtime external-package imports. Documentation integrity 53237175109 and API accuracy 53237175053 passed. The full CI workflow 53237175055 remains pending with no jobs started, but no runtime source or public package behavior was changed in this milestone; architecture-specific tests ran and passed."
       },
       "owner": "ChatGPT",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-004-main-baseline-20270102",
-        "claimed_at": "2027-01-02T02:21:00Z",
-        "heartbeat_at": "2027-01-02T02:21:00Z",
-        "expires_at": "2027-01-02T05:21:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 211,
-        "takeover": false
-      },
-      "updated_at": "2027-01-02T02:40:00Z"
+      "lease": null,
+      "updated_at": "2027-01-02T02:43:00Z",
+      "verification": "Exact-head architecture audit 53237175027 on 8f3e6ab99489ba5b2a78ee92f850767c9e181485 passed: 99 adjudicated split-owner edges; 0 ambiguous, upward, shared, unclassified, invalid, stale or layerless-target edges; 215 composition-root edges; 20 layerless roots; 9 vendor-only cycles; 98 scoped loader findings; 120 external package import edges and 0 runtime external-package imports. Documentation architecture integrity 53237175109 passed, including registry/generated publication/release metadata and repository-wide documentation inventory. API accuracy 53237175053 passed all jobs. Full CI run 53237175055 is pending without jobs; ARCH-MIG-004 changed only ownership/audit/docs/tests, and its architecture-specific test workflow passed."
     },
     {
       "id": "ARCH-MIG-005",
       "title": "Establish L0 env provider boundaries",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004"
       ],
@@ -1672,8 +1664,20 @@
         "Platform/binary matrix and provenance are testable."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule."
-      }
+        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule.\n\nClaimed after ARCH-MIG-004 closeout. First and only move in this tranche: relocate the Node native async_hooks passthrough implementation pair into src/env/node/; retain src/node/async_hooks.{cjs,mjs} as identity-preserving facades. Browser-specific unavailable facades and type declarations remain unchanged; package exports remain unchanged. Add strict CJS/ESM native identity and browser-condition tests. Treat the pair as one atomic commit with a one-commit revert."
+      },
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-005-async-hooks-20270102",
+        "claimed_at": "2027-01-02T02:43:00Z",
+        "heartbeat_at": "2027-01-02T02:43:00Z",
+        "expires_at": "2027-01-02T05:43:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 211,
+        "takeover": false
+      },
+      "updated_at": "2027-01-02T02:43:00Z"
     },
     {
       "id": "ARCH-MIG-006",
