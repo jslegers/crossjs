@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T10:56:15.469Z",
+  "updated_at": "2027-01-02T10:56:53.069Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -9274,7 +9274,7 @@
     },
     {
       "id": "CI-FAIL-53286920117",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53286920117,
@@ -9288,11 +9288,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:50:29.867Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
     },
     {
       "id": "CI-FAIL-53286919470",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53286919470,
@@ -9306,7 +9309,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:50:30.208Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
     },
     {
       "id": "CI-FAIL-53286486340",
@@ -9373,7 +9379,7 @@
     },
     {
       "id": "CI-FAIL-53287040015",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Architecture layer audit",
       "conclusion": "cancelled",
       "run_id": 53287040015,
@@ -9387,7 +9393,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:51:24.034Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
     },
     {
       "id": "CI-FAIL-53285228747",
@@ -9461,7 +9470,7 @@
     },
     {
       "id": "CI-FAIL-53287116653",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53287116653,
@@ -9475,11 +9484,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:53:10.223Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
     },
     {
       "id": "CI-FAIL-53287415472",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53287415472,
@@ -9493,11 +9505,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:56:13.387Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
     },
     {
       "id": "CI-FAIL-53287427309",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Architecture layer audit",
       "conclusion": "cancelled",
       "run_id": 53287427309,
@@ -9511,7 +9526,38 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:56:15.469Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after a newer shared-development head superseded the run; not treated as pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "c419d04a5d0a8474b9ef0fcf976311aa1ef0b871",
+      "classified_at": "2027-01-02T10:56:53.069Z"
+    },
+    {
+      "id": "CI-FAIL-53287435932",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53287435932,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53287435932",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "a9b3c8ee96e67324f769761c0bb0036c06adba2c",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53287435932/job/165024055721"
+        }
+      ],
+      "summary": "Documentation architecture generation passed with 49 valid registry entries, but release:status:check failed because package.json is stale relative to roadmap status counts.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53287435932/job/165024055721"
+      ],
+      "recorded_at": "2027-01-02T10:56:53.069Z",
+      "lease": null,
+      "notes": "Manually recorded because the default-branch queue workflow did not publish this completed failure. Exact diagnosis: `scripts/docs/generate-documentation-architecture.cjs --check` passed (49 entries, errors=[]); `npm run release:status:check` failed only for package.json. Roadmap current counts are total 74, done 43, incomplete 31, available 21, claimed 3, blocked 7; package.json still records done 42, incomplete 32, available 22, claimed 4, blocked 6. The release version/status remains 0.1.0-0.dev.0 / experimental. This is within the active ARCH-MIG-006 release metadata scope; do not overwrite that owner's package.json work. Keep open until the canonical generator output passes on an exact resulting shared head."
     }
   ]
 }
