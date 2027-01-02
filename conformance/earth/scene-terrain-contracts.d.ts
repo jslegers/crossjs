@@ -4,6 +4,7 @@
  */
 import type { EarthCRSDefinition, EarthCoordinateValue } from './core-geodesy-contracts.js';
 import type { EarthSceneTileTransform } from './scene-tile-transform-contracts.js';
+import type { EarthImplicitTilingDescriptor } from './implicit-tiling-contracts.js';
 import type { EarthGeometryBounds } from './geometry-contracts.js';
 import type { EarthDataAvailability, EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthResourceMetadata, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
 
@@ -32,6 +33,8 @@ export interface EarthSceneTileDescriptor {
   readonly geometricErrorUnit: 'metre';
   /** Optional source-local transform; composition follows parent-world × local. */
   readonly transform?: EarthSceneTileTransform;
+  /** Present only on the explicit implicit-tiling root descriptor. */
+  readonly implicitTiling?: EarthImplicitTilingDescriptor;
   /** Omitted refinement inherits the parent value at the source-format boundary. */
   readonly refinement: 'add' | 'replace';
   readonly children?: readonly EarthSceneTileId[];
