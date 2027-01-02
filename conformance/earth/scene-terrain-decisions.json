@@ -46,7 +46,7 @@
     {
       "id": "EARTH-SCENE-007",
       "decision": "Keep tile transforms, viewer request volumes, implicit subdivision/availability and metadata/feature identity as explicit unresolved gaps until their neutral semantics are specified.",
-      "rationale": "These behaviours cannot be represented losslessly by the initial tile contract. Explicit gaps are safer than silently discarding semantics or claiming complete compatibility."
+      "rationale": "This initial gap decision has been superseded for tile transforms and implicit tiling by EARTH-SCENE-008 and EARTH-SCENE-009. Viewer request volumes and metadata/feature identity remain unresolved."
     },
     {
       "id": "EARTH-ECO-014",
@@ -56,12 +56,32 @@
     {
       "id": "EARTH-ECO-015",
       "decision": "Reject currently unsupported 3D Tiles transforms, viewer request volumes and implicit tiling rather than silently dropping them.",
-      "rationale": "Lossy acceptance could produce incorrect spatial results or false compatibility claims. Explicit typed failures make the current contract boundary observable."
+      "rationale": "The initial fail-closed policy remains for viewer request volumes. Tile transforms and implicit-tiling root metadata are now preserved by the adapter; composition, address expansion and availability decoding remain incomplete."
     },
     {
       "id": "EARTH-ECO-016",
       "decision": "Preserve multiple content resources as separately identified URI-bearing descriptors and resolve media type from declared metadata or the fetched payload.",
       "rationale": "A tile may contain multiple independently addressable resources and the tileset JSON may omit response media types. The contract must preserve resource identity without inventing a MIME type."
+    },
+    {
+      "id": "EARTH-SCENE-008",
+      "decision": "Preserve OGC tile-local transforms as column-major 4x4 matrices and label root transforms as tileset-relative and child transforms as parent-relative.",
+      "rationale": "Retaining the original matrix and reference frame avoids lossy flattening. World composition is a distinct parent-world multiplied by local operation and should be tested independently."
+    },
+    {
+      "id": "EARTH-SCENE-009",
+      "decision": "Model implicit quadtree/octree addressing and subtree availability separately from explicit child arrays.",
+      "rationale": "Implicit subdivision and availability bitstreams have different address and storage semantics from explicit child descriptors; a dedicated contract avoids forcing them into the explicit hierarchy shape."
+    },
+    {
+      "id": "EARTH-ECO-017",
+      "decision": "Implement content retrieval behind an injected fetch and URI-resolution boundary, with cancellation and transport metadata preserved.",
+      "rationale": "The Earth adapter must not own a global network stack. Injected transport keeps the implementation usable across browser, Node and custom hosts and allows deterministic fixture testing."
+    },
+    {
+      "id": "EARTH-ECO-018",
+      "decision": "Convert OGC region bounds only when a three-axis geographic CRS is supplied; delegate sphere and box conversion to an explicit Cartesian mapper.",
+      "rationale": "Region coordinates are WGS 84 longitude/latitude radians and heights in metres, while sphere/box values are Cartesian and may depend on tile transforms. Explicit CRS and mapper boundaries prevent silent coordinate assumptions."
     }
   ],
   "artifacts": {
