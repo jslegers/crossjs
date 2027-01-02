@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:06:35.925Z",
+  "updated_at": "2027-01-02T07:17:39.702Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1815,12 +1815,13 @@
       "owner": "ChatGPT",
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "arch-mig-007-resume-20270102-0649",
-        "claimed_at": "2027-01-02T06:49:30Z",
-        "heartbeat_at": "2027-01-02T07:16:50.128Z",
-        "expires_at": "2027-01-02T08:46:50.128Z",
+        "session_id": "arch-mig-007-ci-recovery-20270102",
+        "claimed_at": "2027-01-02T07:17:39.702Z",
+        "heartbeat_at": "2027-01-02T07:17:39.702Z",
+        "expires_at": "2027-01-02T08:47:39.706Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 231
+        "pr": null,
+        "takeover": true
       },
       "updated_at": "2027-01-02T07:16:50.128Z",
       "progress": {
@@ -1948,6 +1949,24 @@
           "new_session_id": "arch-mig-007-resume-20270102-0703",
           "branch": "dev/architecture-audit-quality",
           "pr": 218
+        },
+        {
+          "takeover_actor": "ChatGPT",
+          "takeover_at": "2027-01-02T07:17:39.702Z",
+          "reason": "Repository owner explicitly directed continuation of the in-progress migration as the absolute priority, together with repair of outstanding CI failures. Taking over the active shared-root migration slice to reconcile the generated API documentation failure and complete its exact-head validation; preserve all prior work and scope.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "arch-mig-007-resume-20270102-0649",
+            "claimed_at": "2027-01-02T06:49:30Z",
+            "heartbeat_at": "2027-01-02T07:16:50.128Z",
+            "expires_at": "2027-01-02T08:46:50.128Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 231
+          },
+          "new_owner": "ChatGPT",
+          "new_session_id": "arch-mig-007-ci-recovery-20270102",
+          "branch": "dev/architecture-audit-quality",
+          "pr": null
         }
       ]
     },
@@ -2445,12 +2464,13 @@
       ],
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "eng-ci-001-idle-failure-repair-20270102",
-        "claimed_at": "2027-01-02T06:33:50Z",
-        "heartbeat_at": "2027-01-02T06:36:47.431Z",
-        "expires_at": "2027-01-02T08:06:47.431Z",
+        "session_id": "eng-ci-001-migration-ci-recovery-20270102",
+        "claimed_at": "2027-01-02T07:17:39.702Z",
+        "heartbeat_at": "2027-01-02T07:17:39.702Z",
+        "expires_at": "2027-01-02T08:47:39.706Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 226
+        "pr": null,
+        "takeover": true
       },
       "owner": "ChatGPT",
       "progress": {
@@ -2502,6 +2522,26 @@
         "Wait for exact-head PR #224 CI and workflow validation",
         "Fix any failure-queue workflow or policy validation defects with evidence",
         "After qualification, record completion and release the lease; then resume ARCH-MIG-007"
+      ],
+      "takeover_history": [
+        {
+          "takeover_actor": "ChatGPT",
+          "takeover_at": "2027-01-02T07:17:39.702Z",
+          "reason": "Repository owner explicitly directed investigation and repair of outstanding CI failures and Node matrix validation as migration-critical work. Taking over the active CI-repair slice to synchronize generated release metadata and record evidence-backed failure resolutions; unrelated CI enhancements remain deferred.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "eng-ci-001-idle-failure-repair-20270102",
+            "claimed_at": "2027-01-02T06:33:50Z",
+            "heartbeat_at": "2027-01-02T06:36:47.431Z",
+            "expires_at": "2027-01-02T08:06:47.431Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 226
+          },
+          "new_owner": "ChatGPT",
+          "new_session_id": "eng-ci-001-migration-ci-recovery-20270102",
+          "branch": "dev/architecture-audit-quality",
+          "pr": null
+        }
       ]
     },
     {
