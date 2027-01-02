@@ -192,7 +192,8 @@ jobs:
                 return;
               }
               if (status === 422) {
-                // Race: another run opened the PR between list and create.
+                // Race: another run opened the PR or merged the shared branch
+                // between the initial checks and the create request.
                 const { data: again } = await github.rest.pulls.list({
                   owner,
                   repo,
@@ -203,6 +204,15 @@ jobs:
                 });
                 if (again.length >= 1) {
                   core.info(`Development PR already present after create race: #${again[0].number}`);
+                  return;
+                }
+                const afterRace = await github.rest.repos.compareCommitsWithBasehead({
+                  owner,
+                  repo,
+                  basehead: `${base}...${head}`
+                });
+                if (afterRace.data.ahead_by === 0 || afterRace.data.status === 'identical' || afterRace.data.status === 'behind') {
+                  core.info(`The shared branch was integrated into ${base} during PR creation; no PR is required.`);
                   return;
                 }
               }
