@@ -216,6 +216,9 @@ jobs:
         env:
           CROSSJS_NODE_VERSION: ${{ matrix.node }}
         run: node scripts/report-node-coverage.cjs reports/coverage/node-${{ matrix.node }}/coverage-summary.json
+      - name: Test262 runner exit-code regression
+        if: ${{ !cancelled() }}
+        run: node --test test/test262/runner-status.test.cjs
       - name: Fetch pinned Test262 suite
         if: ${{ !cancelled() }}
         run: npm run suites:fetch -- test262
