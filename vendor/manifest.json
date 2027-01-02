@@ -344,5 +344,491 @@
         }
       }
     }
-  ]
+  ],
+  "stagingDependencyInventory": [
+    {
+      "packageName": "@webqit/fetch-plus",
+      "requestedRange": "0.1.39",
+      "resolvedVersion": "0.1.39",
+      "resolvedTarball": "https://registry.npmjs.org/@webqit/fetch-plus/-/fetch-plus-0.1.39.tgz",
+      "integrity": "sha512-AzJjGq+lcN69NYP2Dts6btTc8K/b1pt9FYgHR1okMHfoc/uNOjHdsD3BYJ9CsT62iJODTYL6JnUY1+Irw9v05w==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "@webqit/observer",
+      "requestedRange": "3.8.22",
+      "resolvedVersion": "3.8.22",
+      "resolvedTarball": "https://registry.npmjs.org/@webqit/observer/-/observer-3.8.22.tgz",
+      "integrity": "sha512-zBifzm0S/4395qEE5RDAOTHrIiQxVvxqec1O1w8D3Zz1E++oHEKtTDs1gVkJLFstQZGyKekxKKY3DCSf4e4IKQ==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "delta-api",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "@webqit/oohtml",
+      "requestedRange": "5.0.17",
+      "resolvedVersion": "5.0.17",
+      "resolvedTarball": "https://registry.npmjs.org/@webqit/oohtml/-/oohtml-5.0.17.tgz",
+      "integrity": "sha512-IRGs/f3qMeKHwf/lJinYc/re7OZf6QOvSXUeqkcUEB1LJtgIHUHCUPN4wlpDsXiOH2LHsOWCH2TBCBRs2lXghQ==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "linked-dom",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "@webqit/port-plus",
+      "requestedRange": "0.1.24",
+      "resolvedVersion": "0.1.24",
+      "resolvedTarball": "https://registry.npmjs.org/@webqit/port-plus/-/port-plus-0.1.24.tgz",
+      "integrity": "sha512-SPhQmu04JcR9I3QATAJORcADEPfux3kCz5rvliB/1JsPx7Prw8Gb9J7J8lr+ObGRWu7GpOzjcGX5JoCgs9UHAg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "@webqit/use-live",
+      "requestedRange": "0.5.50",
+      "resolvedVersion": "0.5.50",
+      "resolvedTarball": "https://registry.npmjs.org/@webqit/use-live/-/use-live-0.5.50.tgz",
+      "integrity": "sha512-V5gXjDBAs6QgyIMZdOXaPvEGIRNlgIdn/nUXy+NAMFdzNSHXcF7sJ6D8mv5tsU5A7hRFBJGbAAX/B4oxooK44g==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "reflex-js",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-array",
+      "requestedRange": "3.2.4",
+      "resolvedVersion": "3.2.4",
+      "resolvedTarball": "https://registry.npmjs.org/d3-array/-/d3-array-3.2.4.tgz",
+      "integrity": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "d3-array",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-axis",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-axis/-/d3-axis-3.0.1.tgz",
+      "integrity": "sha512-E5QCXfaf/uJZEHHiqoWRq+bQEm2PzoVFv2rDC7CZ3wwI0MjfMW3w83J3ubobG4IJj3lShAI5eiPJhOu/8wHofA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-brush",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-brush/-/d3-brush-3.0.1.tgz",
+      "integrity": "sha512-L5Glqa/Gb7LU3ndIOMtA5mDzlJ0aXKp5ELP2X09ctWF23jO7+faIUVDbmaIi+D6k3EemXFWn1F3lkfguExoVhA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-chord",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-chord/-/d3-chord-3.0.2.tgz",
+      "integrity": "sha512-cGmADo5M2PTi3ewJZ2lcE32eURd4JmHtQ5JwRIUcas5L1SXqufG9yPyjWp8fW0gRi7aZi9bgbZPFZO1eyZ+1CQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-color",
+      "requestedRange": "^3.1.1",
+      "resolvedVersion": "3.1.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-color/-/d3-color-3.1.1.tgz",
+      "integrity": "sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-contour",
+      "requestedRange": "^4.0.3",
+      "resolvedVersion": "4.0.3",
+      "resolvedTarball": "https://registry.npmjs.org/d3-contour/-/d3-contour-4.0.3.tgz",
+      "integrity": "sha512-5DYURc8KwXPOhSUBblU0P9rVcArsSPxPOxsfO0Eud0s28oU0sB2e80aRHRL9AZW3usT8ikFKyIHpHHLNWLdRVA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-delaunay",
+      "requestedRange": "^6.0.6",
+      "resolvedVersion": "6.0.6",
+      "resolvedTarball": "https://registry.npmjs.org/d3-delaunay/-/d3-delaunay-6.0.6.tgz",
+      "integrity": "sha512-DMQIEvSJhZCB6pwedcXaAlQ+MeKU5LlM2XakKtc73b/VM+RBiI1SRXycOEOKg2jsKj4zZ9F0KGYG6nCGwwWu/g==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-dispatch",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-dispatch/-/d3-dispatch-3.0.2.tgz",
+      "integrity": "sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-drag",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-drag/-/d3-drag-3.0.1.tgz",
+      "integrity": "sha512-OWeoayCq8J69hUIjvL+Mb6Q6Oaj/fyHV5XaXByEUAG+JUjIfTGDnk3qGpcXrD3VmQ3BSV96fcbM6fqq7C0tbPA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-dsv",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-dsv/-/d3-dsv-3.0.2.tgz",
+      "integrity": "sha512-FUnXhX7I4/AXyRCZzwfZTDGSq8PGZ4oR0tiCBqNGOZMsDrQ+6sIWNQnBzcCGhzJKZ6uCvCezTwflUqI209RRiQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-ease",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.2.tgz",
+      "integrity": "sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-fetch",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-fetch/-/d3-fetch-3.0.2.tgz",
+      "integrity": "sha512-1wGF62bgjMRbF6mqbD+6rRWBL2hwWVYQjFO2UP3Wm1nIAvJZKaQxXM5caVY7athoCa8wIq9lCf7g44lPWFk50g==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-force",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-force/-/d3-force-3.0.1.tgz",
+      "integrity": "sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-format",
+      "requestedRange": "^3.1.3",
+      "resolvedVersion": "3.1.3",
+      "resolvedTarball": "https://registry.npmjs.org/d3-format/-/d3-format-3.1.3.tgz",
+      "integrity": "sha512-+F+/49swqmGuQJmSKnVMIDH/QkEFV5li9QRj0xm/KhyAUBv099O5PrvpQFxBp24PYph17Mnvt9mjKQV0ii0nMA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-geo",
+      "requestedRange": "3.1.2",
+      "resolvedVersion": "3.1.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-geo/-/d3-geo-3.1.2.tgz",
+      "integrity": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "d3-geo",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-hierarchy",
+      "requestedRange": "^3.1.3",
+      "resolvedVersion": "3.1.3",
+      "resolvedTarball": "https://registry.npmjs.org/d3-hierarchy/-/d3-hierarchy-3.1.3.tgz",
+      "integrity": "sha512-GRajN5ZcnEwYFWqqdzhG1qJ3+fDg6WWzk47TJg7ePY7yvYAgRfD2r1mUx+wviBOWuCwamCUzjwMSdato43jbGA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-interpolate",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.2.tgz",
+      "integrity": "sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-path",
+      "requestedRange": "^3.1.1",
+      "resolvedVersion": "3.1.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-path/-/d3-path-3.1.1.tgz",
+      "integrity": "sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-polygon",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-polygon/-/d3-polygon-3.0.2.tgz",
+      "integrity": "sha512-WAUvPudGU1Dn4mDPfb6+JnnbeVEV53hG/BoT+bxts6AkZsOpTEiV1jHYX+2vtwCICNFG9Wxv8QS+eW1zE/Dwfg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-quadtree",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-quadtree/-/d3-quadtree-3.0.2.tgz",
+      "integrity": "sha512-9Lu9mqJKRbIk0d6mKDjpvPURaPdwHVK5CYbcdd0/4vBgz4ldz/7TIOse3kNERsByGNfld58KEco507AztJWyTQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-random",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-random/-/d3-random-3.0.2.tgz",
+      "integrity": "sha512-PxJi9LNV+7mulaYO77nd+oGurXGL1fhedXjHnB3pWLUcqDnQtF4VASoqnQGHgoXLByVdv5QJ/2kfwkGn5HTS8g==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-scale",
+      "requestedRange": "^4.0.3",
+      "resolvedVersion": "4.0.3",
+      "resolvedTarball": "https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.3.tgz",
+      "integrity": "sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-scale-chromatic",
+      "requestedRange": "^3.1.1",
+      "resolvedVersion": "3.1.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-scale-chromatic/-/d3-scale-chromatic-3.1.1.tgz",
+      "integrity": "sha512-lA5gfN2yMvmChubmptnDiBfeGpHD7Yb1EbvCz0TZE0WHXhyR6W2allPuhKtzV5ILQRqeOdefF0qYtERReLUBDg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-selection",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-selection/-/d3-selection-3.0.1.tgz",
+      "integrity": "sha512-ODSf35vqCrlCfp7hrm0eZjvOosSXSYLjqvIlhMBV9q9VOx7EBJG6pc+uXBswEZNJgCGJ+qnKYcWutbZDIxe/Xg==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-shape",
+      "requestedRange": "^3.2.1",
+      "resolvedVersion": "3.2.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.1.tgz",
+      "integrity": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-time",
+      "requestedRange": "^3.1.1",
+      "resolvedVersion": "3.1.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-time/-/d3-time-3.1.1.tgz",
+      "integrity": "sha512-Ze7rjrhMzdeulh0/hjcfFj7XLAHOfowtEMfsoG6DU866HPynQNW7Wfen6hzXcqKTv8XzxvF6Hzr5XD6bMHr2ug==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-time-format",
+      "requestedRange": "^4.1.1",
+      "resolvedVersion": "4.1.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.1.tgz",
+      "integrity": "sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-timer",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.2.tgz",
+      "integrity": "sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-transition",
+      "requestedRange": "^3.0.2",
+      "resolvedVersion": "3.0.2",
+      "resolvedTarball": "https://registry.npmjs.org/d3-transition/-/d3-transition-3.0.2.tgz",
+      "integrity": "sha512-RcjCsdFgyFoDB+QXLC5m60ZkTN0k9zH+ovoLlTdJnDS1AbfbcuowiM4pCKSTOclNibS4f4J4cbv2m7O7y8NTOQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "d3-zoom",
+      "requestedRange": "^3.0.1",
+      "resolvedVersion": "3.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/d3-zoom/-/d3-zoom-3.0.1.tgz",
+      "integrity": "sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "flatbush",
+      "requestedRange": "4.10.0",
+      "resolvedVersion": "4.10.0",
+      "resolvedTarball": "https://registry.npmjs.org/flatbush/-/flatbush-4.10.0.tgz",
+      "integrity": "sha512-YO9i4RB4mkB+zVtuywtfFtfN192bgllytr0ioHk0b9CrFvBzCF8lA6+VeqtSHnNwNRqq+7Fzi4sCheLVHKeMsQ==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "flatbush",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "geographiclib-geodesic",
+      "requestedRange": "2.2.0",
+      "resolvedVersion": "2.2.0",
+      "resolvedTarball": "https://registry.npmjs.org/geographiclib-geodesic/-/geographiclib-geodesic-2.2.0.tgz",
+      "integrity": "sha512-cIedo9VTYb0DFufodgibDmVfsWe9EASqb/kUByl09xc6PZYvLvlc89BHCThtGTPf2OII/zWJGxsR3Uz6O7QOVw==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "geographiclib-geodesic",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "martinez-polygon-clipping",
+      "requestedRange": "0.9.1",
+      "resolvedVersion": "0.9.1",
+      "resolvedTarball": "https://registry.npmjs.org/martinez-polygon-clipping/-/martinez-polygon-clipping-0.9.1.tgz",
+      "integrity": "sha512-xEL+kIExkUzrLLXf64Pn2l9L4CMEmFRJHpfEVJvElZetwDxANpqzxp9gL/7+5k9cNT323kDTREMTojW7YM2GrQ==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "martinez-polygon-clipping",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "mkdirp",
+      "requestedRange": "^0.5.1",
+      "resolvedVersion": "0.5.1",
+      "resolvedTarball": "https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.1.tgz",
+      "integrity": "sha512-SknJC52obPfGQPnjIkXbmA6+5H15E+fR+E4iR2oQ3zzCLbd7/ONua69R/Gw7AgkTLsRG+r5fzksYwWe1AgTyWA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "ml-matrix",
+      "requestedRange": "6.15.1",
+      "resolvedVersion": "6.15.1",
+      "resolvedTarball": "https://registry.npmjs.org/ml-matrix/-/ml-matrix-6.15.1.tgz",
+      "integrity": "sha512-DUVxsB+hsXhha9FTp6kQiy6UopxW9F7IXsbWhYVTHRfKdb0UimLYUDYqLQ1WwGPERnp8T5Usbwb47xxkAzSfOg==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "ml-matrix",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "ncp",
+      "requestedRange": "^2.0.0",
+      "resolvedVersion": "2.0.0",
+      "resolvedTarball": "https://registry.npmjs.org/ncp/-/ncp-2.0.0.tgz",
+      "integrity": "sha512-zIdGUrPRFTUELUvr3Gmc7KZ2Sw/h1PiVM0Af/oHB6zgnV1ikqSfRk+TOufi79aHYCW3NiOXmr1BP5nWbzojLaA==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "rbush",
+      "requestedRange": "4.0.1",
+      "resolvedVersion": "4.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/rbush/-/rbush-4.0.1.tgz",
+      "integrity": "sha512-IP0UpfeWQujYC8Jg162rMNc01Rf0gWMMAb2Uxus/Q0qOFw4lCcq6ZnQEZwUoJqWyUGJ9th7JjwI4yIWo+uvoAQ==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "rbush",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "requirejs",
+      "requestedRange": "^2.3.3",
+      "resolvedVersion": "2.3.3",
+      "resolvedTarball": "https://registry.npmjs.org/requirejs/-/requirejs-2.3.3.tgz",
+      "integrity": "sha512-kuQhb8OsGwN2fCEBBON7CPoM7ywqx0mABRkKDzOZ64BA4WUigWo7BRvv+rgPWdaLuzIwhYzf+XL/BJFxnm4P9Q==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "rimraf",
+      "requestedRange": "^2.6.1",
+      "resolvedVersion": "2.6.1",
+      "resolvedTarball": "https://registry.npmjs.org/rimraf/-/rimraf-2.6.1.tgz",
+      "integrity": "sha512-5QIcndZ8am2WyseL6lln/utl51SwRBQs/at+zi1UnhsnPyZcAID+g0PZrKdb+kJn2fo/CwgyJweR8sP36Jer5g==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "robust-predicates",
+      "requestedRange": "3.0.3",
+      "resolvedVersion": "3.0.3",
+      "resolvedTarball": "https://registry.npmjs.org/robust-predicates/-/robust-predicates-3.0.3.tgz",
+      "integrity": "sha512-NS3levdsRIUOmiJ8FZWCP7LG3QpJyrs/TE0Zpf1yvZu8cAJJ6QMW92H1c7kWpdIHo8RvmLxN/o2JXTKHp74lUA==",
+      "classification": "covered-by-vendor-manifest-package-record",
+      "manifestRecord": "robust-predicates",
+      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "uglify-js",
+      "requestedRange": "^3.19.3",
+      "resolvedVersion": "3.19.3",
+      "resolvedTarball": "https://registry.npmjs.org/uglify-js/-/uglify-js-3.19.3.tgz",
+      "integrity": "sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    },
+    {
+      "packageName": "ycssmin",
+      "requestedRange": "^1.0.1",
+      "resolvedVersion": "1.0.1",
+      "resolvedTarball": "https://registry.npmjs.org/ycssmin/-/ycssmin-1.0.1.tgz",
+      "integrity": "sha512-nSBxAfGA/RlALXyqijYUnIjMXNXWxYHrQJSYwNqypeULl44J8Z/eN5larw7ZEdYLeUHBgPyilve6hqQtWVVs9g==",
+      "classification": "direct-staging-dependency-without-separate-upstream-source-record",
+      "manifestRecord": null,
+      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+    }
+  ],
+  "stagingMaterialization": {
+    "path": "vendor/node_modules",
+    "status": "excluded-from-repository",
+    "authoritativeSource": "vendor/package-lock.json",
+    "policy": "vendor/node_modules is a local disposable installation/cache, never a checked-in or authoritative dependency snapshot. Recreate it only with npm ci --prefix vendor in a disposable checkout; do not infer completeness from an existing local directory.",
+    "previousAudit": {
+      "trackedFiles": 323,
+      "packageRoots": 11,
+      "hiddenLockEntries": 51,
+      "canonicalLockEntries": 80,
+      "directThirdPartyDependencies": 47,
+      "directDependenciesRepresentedInHiddenLock": 5
+    }
+  }
 }
