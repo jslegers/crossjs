@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T05:00:00Z",
+  "updated_at": "2027-01-02T05:05:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -34,7 +34,7 @@
         "documentation",
         "Publish test-run ledger"
       ],
-      "summary": "Documentation job fails at release:status:check because package.json has stale derived roadmap counts after ARCH-MIG-007 was claimed. The ledger job fails downstream because documentation is red.",
+      "summary": "Documentation governance failure was caused by stale release metadata after roadmap claim plus missing ownership for docs/SHARED-COMPONENTS.md; API accuracy also detected stale generated collections source paths. Release metadata was refreshed at 59922bd and documentation registry/inventory/API docs at f22ee67. Await exact-head rerun.",
       "log_refs": [
         "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908278732",
         "https://github.com/jslegers/crossjs/actions/runs/53251053926/job/164908572292"
@@ -45,7 +45,21 @@
         "claimed_at": "2027-01-02T05:00:00Z",
         "expires_at": "2027-01-02T06:30:00Z"
       },
-      "notes": "Failure is upstream of the collections source changes; release:status:check reports only package.json stale. Regenerated derived package metadata from the current release policy and roadmap registry; resolve only after a new run passes both failed jobs."
+      "notes": "Do not resolve until a new CI run on the latest shared branch passes documentation and test-ledger jobs, documentation architecture integrity and API accuracy.",
+      "related_runs": [
+        {
+          "run_id": 53251299298,
+          "head_sha": "59922bdca9a730e51732959f6ac6e9da5abea50d",
+          "failed_job": "verify",
+          "reason": "unowned docs/SHARED-COMPONENTS.md; registry/inventory ownership committed at f22ee67"
+        },
+        {
+          "run_id": 53251299332,
+          "head_sha": "59922bdca9a730e51732959f6ac6e9da5abea50d",
+          "failed_job": "test-api",
+          "reason": "generated docs source path stale; aggregate and util component API docs refreshed at f22ee67"
+        }
+      ]
     }
   ]
 }

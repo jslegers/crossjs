@@ -5,8 +5,8 @@
   "generatedAt": "2027-01-02T04:07:34.000Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "07c87151e87f03824a7daddd70023152b7522a00",
-  "sourceTreeSha": "e48d57d6ca3ec8bf5f7eb7687927bc9707b9ae3e",
+  "sourceHead": "f22ee67ac7d1f1e3c62ca479f573c25314fee6f0",
+  "sourceTreeSha": "8fddf89b8d38ead905c5c7b22590c6fef41c6784",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1241,
@@ -21159,8 +21159,8 @@
     },
     {
       "path": "src/util/series.cjs",
-      "blobSha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490",
-      "bytes": 8843,
+      "blobSha": "f973395d9e7f068c352c311b68474131e36fefcb",
+      "bytes": 9015,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -21193,7 +21193,7 @@
         "src/util/table.cjs",
         "src/util/series.mjs"
       ],
-      "reviewedSourceBlobSha": "35f7c832d0bbca5f3d038e9b16c811021c3f6490",
+      "reviewedSourceBlobSha": "f973395d9e7f068c352c311b68474131e36fefcb",
       "consumers": "Public package subpath ./util/series resolves to this exact CommonJS require implementation. Downstream consumers compose the declared foundation/domain contracts; direct package export is the public entrypoint.",
       "publicExposure": "Explicit package export ./util/series: require -> ./src/util/series.cjs.",
       "hostPlatform": "Domain tabular abstraction implementing labeled one-dimensional Series and index-aligned operations over Table/dtype semantics.",
@@ -21202,8 +21202,8 @@
     },
     {
       "path": "src/util/series.mjs",
-      "blobSha": "2c74cbe9d74b7a95959f7161c5ac3cf8b4c3d7d2",
-      "bytes": 9121,
+      "blobSha": "254afef0cfdb5c8032265d87b8396768f48a4601",
+      "bytes": 9293,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -36891,6 +36891,15 @@
       ],
       "milestone": "ARCH-MIG-007",
       "note": "First layerless shared-root extraction; existing util package paths retained as compatibility facades."
+    },
+    {
+      "sourceHead": "f22ee67ac7d1f1e3c62ca479f573c25314fee6f0",
+      "sourceTreeSha": "8fddf89b8d38ead905c5c7b22590c6fef41c6784",
+      "updatedRuntimePaths": [
+        "src/util/series.cjs",
+        "src/util/series.mjs"
+      ],
+      "note": "Shared-branch source refresh after Series implementation/ESM updates; runtime file counts unchanged."
     }
   ],
   "sourceBaselineRefresh": {

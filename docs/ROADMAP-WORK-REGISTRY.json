@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:00:00Z",
+  "updated_at": "2027-01-02T05:05:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1730,21 +1730,29 @@
       ],
       "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
       "file_scope": [
+        "conformance/ci/failure-queue.json",
+        "conformance/documentation-inventory.json",
+        "conformance/documentation-registry.json",
+        "conformance/module-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "docs/API.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "docs/SHARED-COMPONENTS.md",
+        "docs/SOURCE-LAYOUT.md",
+        "package.json",
+        "scripts/generate-esm.cjs",
         "src/shared/**",
         "src/util/collections.cjs",
         "src/util/collections.mjs",
-        "scripts/generate-esm.cjs",
+        "src/util/docs/API.md",
         "test/shared/**",
         "test/util/collections.test.mjs",
-        "types/shared*.d.ts",
-        "docs/SHARED-COMPONENTS.md",
-        "docs/SOURCE-LAYOUT.md",
-        "docs/ARCHITECTURE-MODULE-MAP.md",
-        "docs/IMPLEMENTATION-INVENTORY.md",
-        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-        "conformance/module-ownership-inventory.json",
-        "conformance/module-architecture.json",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "types/shared*.d.ts"
       ],
       "acceptance": [
         "Shared modules import no layer.",
@@ -1763,9 +1771,9 @@
         "pr": null,
         "takeover": false
       },
-      "updated_at": "2027-01-02T05:00:00Z",
+      "updated_at": "2027-01-02T05:05:00Z",
       "progress": {
-        "summary": "First generic-collections slice committed at 07c87151e87f03824a7daddd70023152b7522a00. Canonical CJS/ESM implementation is under src/shared; legacy util CJS/ESM paths are facades; generator mapping and direct shared/facade identity tests added; package exports and declarations unchanged. CI-FAIL-53251053926 has been claimed for release-status synchronization repair; milestone remains in progress pending clean exact-head validation."
+        "summary": "Generic collections migrated to src/shared with legacy util facades and direct identity tests. Architecture layer audit passed on the current shared branch. Release metadata was regenerated; docs/SHARED-COMPONENTS.md is now owned in the documentation registry and generated API references reflect the shared implementation path. CI failure CI-FAIL-53251053926 remains claimed pending successful reruns of documentation, API accuracy and full CI."
       }
     },
     {
