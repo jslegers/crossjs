@@ -137,7 +137,10 @@
     "audit:dependency-graph": "node scripts/ci/generate-dependency-graph.cjs",
     "test:dependency-graph": "node --test test/scripts/dependency-graph.test.cjs",
     "release:status": "node scripts/update-release-status.cjs",
-    "release:status:check": "node scripts/update-release-status.cjs --check"
+    "release:status:check": "node scripts/update-release-status.cjs --check",
+    "handoff:create": "node scripts/agent-handoff.cjs create",
+    "handoff:verify": "node scripts/agent-handoff.cjs verify",
+    "handoff:recover": "node scripts/agent-handoff.cjs recover"
   },
   "engines": {
     "node": ">=18"
