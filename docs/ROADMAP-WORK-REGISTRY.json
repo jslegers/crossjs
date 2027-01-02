@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:25:41.754Z",
+  "updated_at": "2027-01-02T08:24:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3333,28 +3333,20 @@
       "id": "ARCH-MIG-015",
       "title": "Post-reconciliation technical remediation and provider qualification",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004"
       ],
-      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects. Addendum: ensure all vendor-origin runtime dependencies are fully internalized under source-owned src/ paths, staging is excluded from runtime and publication, and provenance/license/platform/consumer qualification is complete.",
+      "scope": "First independent P1 slice: prove the npm publication boundary and consumer installation for the source-internalized vendor runtime closure. Audit the package tarball produced by the real npm pack lifecycle, prove top-level vendor staging is excluded while required src/web/vendor source is included, install the tarball into a clean consumer, and persist machine-readable evidence. Remaining Node/web/provider metadata and implementation remediation stays for a later disjoint slice after active ARCH-MIG-005 ownership releases.",
       "file_scope": [
-        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-        "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
-        "conformance/architecture-migration-plan.json",
-        "conformance/dependency-provenance.json",
-        "vendor/manifest.json",
         "package.json",
-        "src/web/http-adapters.js",
-        "src/web/dom-realtime.js",
-        "src/web/**",
-        "src/node/**",
-        "types/**",
-        "scripts/dependencies/**",
-        "test/vendor/**",
-        "test/web/**",
-        "test/node/**",
-        ".github/workflows/**"
+        "scripts/dependencies/audit-provenance.cjs",
+        "scripts/dependencies/verify-package-boundary.cjs",
+        "test/vendor/dependency-provenance.test.cjs",
+        "conformance/dependency-provenance.json",
+        "conformance/package-boundary-evidence.json",
+        "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
         "Every ARCH-MIG-002/003 unresolved finding is mapped to a reconciled owner, disposition, severity, dependency and evidence link.",
@@ -3371,16 +3363,40 @@
         "Build-time-only dependencies are excluded from the runtime graph; unintegrated staging packages have no library-component runtime imports and remain excluded from publication.",
         "Static import-graph checks and npm pack/clean consumer-install tests prove no top-level vendor runtime path is reachable."
       ],
-      "lease": null,
-      "owner": "Unassigned",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-package-boundary-20270102",
+        "claimed_at": "2027-01-02T08:24:00.000Z",
+        "heartbeat_at": "2027-01-02T08:24:00.000Z",
+        "expires_at": "2027-01-02T09:54:00.000Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234,
+        "takeover": false
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.",
+        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.\n\n2027-01-02T08:24:00Z: Re-scoped ARCH-MIG-015 into a disjoint first P1 slice and claimed it. Read-only evidence: conformance/dependency-provenance.json reports zero top-level vendor runtime references and zero unregistered references; src/web/dom-realtime.js resolves RealDOM from source-internalized src/web/vendor/@webqit/realdom, while top-level vendor/ remains staging material excluded by the package allowlist. However publication.tarballInclusionVerified is false and tarballEvidence is null; there is no actual npm pack tarball file inventory or clean consumer install proof. Existing test/vendor/dependency-provenance.test.cjs already proves a clean disposable npm ci for 47 vendor staging dependencies and records RealDOM source closure/provenance, but it does not inspect the root package tarball or install it as a consumer. This slice will add actual npm pack + clean consumer smoke evidence through the existing Node 22 vendor-provenance job, without editing .github/workflows/ci.yml (currently owned by ARCH-MIG-005).",
         "changed_paths": [
           "conformance/architecture-migration-plan.json",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "package.json",
+          "scripts/dependencies/audit-provenance.cjs",
+          "scripts/dependencies/verify-package-boundary.cjs",
+          "test/vendor/dependency-provenance.test.cjs",
+          "conformance/dependency-provenance.json",
+          "conformance/package-boundary-evidence.json",
+          "docs/DEPENDENCY-INTERNALIZATION-PLAN.md"
         ],
-        "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed."
+        "verification": "Roadmap registration only. No runtime source, dependency or package behavior changed.\nRead-only source/provenance audit: vendorRuntimeReferences=0; unregisteredVendorRuntimeReferences=0; RealDOM runtime loader resolves to source-internalized src/web/vendor/@webqit/realdom; package allowlist excludes top-level vendor. Missing acceptance evidence: actual npm pack file inventory and clean consumer install; tarballInclusionVerified=false, tarballEvidence=null.",
+        "next_steps": [
+          "Implement a deterministic npm pack verifier that records tarball file inventory and SHA-256 without mutating tracked source.",
+          "Assert top-level vendor/ and vendor/node_modules/ are absent while src/web/vendor/@webqit/realdom runtime source is included.",
+          "Install the packed tarball into a disposable consumer and smoke-test both CommonJS and ESM root entry points plus ./util/string.",
+          "Run the package boundary verifier only in the existing Node 22 vendor-provenance job using GITHUB_JOB gating; do not modify the active ARCH-MIG-005-owned workflow.",
+          "Persist package boundary evidence and make scripts/dependencies/audit-provenance.cjs consume it; update docs/DEPENDENCY-INTERNALIZATION-PLAN.md.",
+          "After exact-head vendor-provenance CI passes, re-scan the remaining ARCH-MIG-015 scope and register a disjoint follow-up for provider metadata/implementation remediation."
+        ]
       }
     },
     {
@@ -3973,7 +3989,8 @@
       "priority": "P2",
       "status": "blocked",
       "depends_on": [
-        "VENDOR-STAGING-AUDIT-001"
+        "VENDOR-STAGING-AUDIT-001",
+        "ARCH-MIG-015"
       ],
       "owner": "Unassigned",
       "lease": null,
@@ -3986,7 +4003,6 @@
         "vendor/js-pytorch/manifest.json",
         "vendor/js-pytorch/README.md",
         "test/vendor-staging.test.mjs",
-        "test/vendor/dependency-provenance.test.cjs",
         "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
         ".gitignore",
         "scripts/build.cjs",
@@ -4001,7 +4017,7 @@
         "No third-party runtime dependency is added to root package.json; package content, licenses, and provenance tests pass."
       ],
       "progress": {
-        "summary": "Vendor reconciliation changes are committed: removed the 323-file partial tracked cache and ignored vendor/node_modules; recorded all 47 direct dependencies with exact lock version, tarball integrity and license evidence (ycssmin remains review-required); pinned js-pytorch v0.7.2 to immutable upstream commit and documented the curated README. Updated build scripts to use already-internalized RealDOM source rather than vendor/node_modules; CI build prerequisites passed after that correction. Added disposable npm ci verification to the dedicated vendor provenance test. Paused with the final test fixture correction committed; awaiting executable exact-head CI.",
+        "summary": "Vendor reconciliation changes are committed: removed the 323-file partial tracked cache and ignored vendor/node_modules; recorded all 47 direct dependencies with exact lock version, tarball integrity and license evidence (ycssmin remains review-required); pinned js-pytorch v0.7.2 to immutable upstream commit and documented the curated README. Updated build scripts to use already-internalized RealDOM source rather than vendor/node_modules; CI build prerequisites passed after that correction. Added disposable npm ci verification to the dedicated vendor provenance test. Paused with the final test fixture correction committed; awaiting executable exact-head CI.\n\n2027-01-02T08:24:00Z: Ownership refinement: test/vendor/dependency-provenance.test.cjs is transferred to the active ARCH-MIG-015 package-boundary slice because it is the existing CI entry point for dependency provenance and will now also prove npm pack/consumer installation. VENDOR-STAGING-RECONCILE-001 retains its vendor manifest/lockfile/cache/build-script scope and now depends on ARCH-MIG-015 for the package publication evidence; no vendor staging files were modified.",
         "changed_paths": [
           ".gitignore",
           "vendor/manifest.json",
@@ -4015,7 +4031,7 @@
         ],
         "verification": "Run 53262197069 on 229b3295d36c7f13fcb2cf648db2994a7f0082c5: vendor setup, root npm ci, optional Canvas build, native output comparison and generated build prerequisites all passed; dependency provenance tests 9/10 passed. The sole failure was fixture-only: local file dependency ran root setup:hooks because the test copied full package.json without scripts/setup-hooks.cjs. Fixed in e923006cadbf43717fede142f76cacd8f7e96529 by using a minimal name/version package manifest. Latest PR checks at 3c03b0d3f0769a08f01d8d2e878bb5888fccdccb concluded action_required without jobs; exact-head revalidation remains blocked."
       },
-      "blocked_reason": "Awaiting executable exact-head CI after the clean-install test fixture correction. Run 53262197069 (head 229b3295d36c7f13fcb2cf648db2994a7f0082c5) passed build prerequisites but failed the vendor provenance test because the disposable local file dependency executed the root setup:hooks lifecycle script. Fixed in e923006cadbf43717fede142f76cacd8f7e96529 with a minimal root package manifest. Latest PR checks are action_required with no jobs started; no successful exact-head result yet."
+      "blocked_reason": "This P2 staging reconciliation now depends on the P1 ARCH-MIG-015 package-boundary evidence slice. The shared dependency-provenance test file has been transferred to ARCH-MIG-015 so package publication and staging provenance are validated under one owner. Remaining vendor manifest/lock/cache reconciliation scope is unchanged."
     },
     {
       "id": "ECMA-TEST262-001",
