@@ -255,7 +255,7 @@ test('two concurrent publishers retry a rejected shared-branch push without losi
   }).status, 'passed');
   assert.deepEqual(
     git(contributorA, ['ls-tree', '-r', '--name-only', 'HEAD', '.agent/handoffs/records/CONCURRENT-001'])
-      .split(/\\r?\\n/)
+      .split('\n')
       .filter(Boolean)
       .sort(),
     [
