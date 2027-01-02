@@ -11,7 +11,7 @@ CrossJS has one maintained implementation tree: `src/`. The legacy `es`, `node`,
 | `src/web/` | Browser and Web-platform standards | Fetch, Streams, URL, DOM, Canvas, Web Crypto |
 | `src/util/` | Legacy mixed component; modules migrate according to semantic ownership | Remaining NDArray, columns/tables, ML/tensor helpers, math, spatial indexes, I/O, runtime and backend contracts; old dtype/storage/primitives paths are foundation-owned facades |
 | `src/compat/` | Language/platform compatibility profiles and version gates | ECMAScript, Node.js and Web compatibility profile metadata |
-| `src/foundation/` | Canonical domain-neutral value, dtype and storage contracts | Unit/Option/Result/Variant, ByteSpan, BitSet, logical dtype registry, NumericStorage |
+| `src/foundation/` | Canonical domain-neutral value, dtype and storage contracts | Unit/Option/Result/Variant, ByteSpan, BitSet, logical dtype registry, NumericStorage, declarative capability registry |
 | `src/shared/` | Layerless, host-independent implementations available to every layer | Generic collections, bytes and object primitives |
 | `src/index.cjs` | Root feature registry, installers and capability APIs | `install()`, `detect()`, `capabilities()` |
 
