@@ -9684,8 +9684,8 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Canonical layerless implementation of generic ArrayList, HashMap, HashSet, Stack, TreeMap and TreeSet.",
-      "confidence": "High: source is generic and host-independent; direct shared implementation has no imports and legacy public paths remain facades.",
-      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "confidence": "High: source re-reviewed at the pinned inventory head; no imports, only ECMAScript built-ins, and private comparison/search helpers are not exported.",
+      "evidenceStatus": "shared-root-migration-recorded;source-review-current;exact-head-validation-pending",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -9701,7 +9701,7 @@
         "scripts/generate-esm.cjs",
         "test/shared/collections.test.mjs"
       ],
-      "reviewedSourceBlobSha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "reviewedSourceBlobSha": "e78d9f00a1c73f76065f2a898103979581ac779d",
       "consumers": "Reached through the historical src/util/collections.cjs compatibility facade; direct shared imports are covered by test/shared/collections.test.mjs.",
       "publicExposure": "No direct package export. Existing ./util/collections public exports remain routed through the compatibility facade.",
       "hostPlatform": "Host-independent ECMAScript; uses only language built-ins and no host/provider APIs.",

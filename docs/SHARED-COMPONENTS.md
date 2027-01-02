@@ -1,7 +1,7 @@
 # Shared components
 
 **Architecture owner:** layerless `shared` root (not L0–L5).
-**Initial migration slice:** generic collections.
+**Current migration slices:** generic collections, byte primitives and generic object utilities.
 **Public compatibility:** existing `crossjs/util/collections` package paths remain unchanged.
 
 ## Contract
@@ -15,7 +15,7 @@ The shared root contains only generic, host-independent primitives that are safe
 - Importing a shared module must not install globals or perform host-specific initialization.
 - Prefer private implementation helpers. Do not create a public aggregate or package namespace solely to mirror the physical directory.
 
-## Initial migration: generic collections
+## Migration slice: generic collections
 
 `src/shared/collections.cjs` is the canonical implementation for `ArrayList`, `HashMap`, `HashSet`, `Stack`, `TreeMap` and `TreeSet`. It has no imports and uses only language-provided collection and value semantics.
 
