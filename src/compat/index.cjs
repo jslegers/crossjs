@@ -69,7 +69,7 @@ function getCompatibilityProfile(id) {
 }
 
 function listCompatibilityProfiles() {
-  return profileList.slice();
+  return Object.freeze(profileList.slice());
 }
 
 function parseVersion(value) {
