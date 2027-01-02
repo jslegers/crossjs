@@ -40,7 +40,7 @@ Whenever a tracked workflow on the shared development PR concludes **failure** (
 - Optional workflow artifact with a compact failure summary when available; the repository-owned queue remains authoritative.
 - Workflow artifact with a compact failure summary when available.
 
-Tracked workflows: `CI`, `Documentation architecture integrity`, `API accuracy`, `Architecture layer audit`, `Development lane policy`, `Agent handoff capability`, `Project history documentation`, `Native canvas`, and `Full WPT conformance`. The queue workflow ignores superseded runs whose PR head is no longer the current shared-development head.
+Tracked workflows: `CI`, `Documentation architecture integrity`, `API accuracy`, `Architecture layer audit`, `Development lane policy`, `Agent handoff capability`, `Project history documentation`, `Native canvas`, and `Full WPT conformance`. The queue workflow ignores superseded runs whose PR head is no longer the current shared-development head and does not enqueue cancelled runs (cancellation is not a failure signal). Historical cancelled entries are classified as superseded/duplicate, never as passed or as actionable open failures.
 
 The workflow writes only the machine-readable queue file to the configured shared development branch. It accepts same-repository runs only, uses non-force Git updates with bounded retries, and ignores the validation run triggered by its own bookkeeping commit to prevent recursive queue writes. It does not post PR comments or use issue APIs.
 
