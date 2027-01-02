@@ -16181,16 +16181,25 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides the bundled Transformers-derived numerical/ML helper implementation including FFT, similarity, resampling and typed-array operations.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml.cjs",
         "src/util/math.js",
         "scripts/build-util-vendor.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt"
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "package.json",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "generatedSourceOutputRelationship": "Generated CJS bundle from selected src/util sources by scripts/build-util-vendor.cjs.",
-      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
+      "generatedSourceOutputRelationship": "Generated CJS bundle from selected src/util/math.js, random.js and audio.js exports by scripts/build-util-vendor.cjs.",
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Generated numerical/audio/random helper bundle imported by src/util/ml/index.cjs and re-exported by the public util.ml aggregator.",
+      "publicExposure": "No direct package subpath. Selected Transformers.js-derived helpers are indirectly public through ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable ECMAScript typed-array/numeric/audio helper bundle. Audio-related functions require AudioContext only when called; deterministic Random is not cryptographic entropy.",
+      "vendorProvenanceLicense": "Selected Hugging Face Transformers.js source under Apache-2.0; license retained at src/util/licenses/transformers-apache-2.0.txt. Exact upstream Transformers.js commit/version is not recorded in the current build manifest and remains a provenance revision gap."
     },
     {
       "path": "src/util/ml.mjs",
@@ -16206,16 +16215,25 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides the ESM Transformers-derived ML helper bundle, preserving the selected numerical utility surface.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml.mjs",
         "src/util/math.js",
         "scripts/build-util-vendor.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt"
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "package.json",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated ESM bundle by scripts/build-util-vendor.cjs.",
-      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries."
+      "note": "Provisional domain ownership from explicit source responsibility and package aggregation/build boundaries.",
+      "consumers": "Generated ESM sibling of the numerical/audio/random helper bundle imported by src/util/ml/index.mjs.",
+      "publicExposure": "No direct package subpath; exported through ./util/ml and ./util/tensor aggregators.",
+      "hostPlatform": "Portable ECMAScript typed-array/numeric/audio helper bundle; selected audio helpers require AudioContext only when invoked.",
+      "vendorProvenanceLicense": "Generated from selected Transformers.js-derived source under Apache-2.0; license retained at src/util/licenses/transformers-apache-2.0.txt. Exact upstream revision remains unpinned in the current repository evidence."
     },
     {
       "path": "src/util/ml/compute.cjs",
@@ -16233,8 +16251,8 @@
       ],
       "targetLayer": null,
       "responsibility": "ComputeRegistry validates provider kinds/capabilities and deterministically selects compatible operation handlers.",
-      "confidence": "Medium. Registry selection is not itself a hardware provider; split contracts from provider implementations and keep operation semantics provider-independent.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16245,9 +16263,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/ml/compute.cjs"
+        "src/util/ml/compute.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "reviewedSourceBlobSha": "2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5"
+      "reviewedSourceBlobSha": "2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5",
+      "consumers": "Imported by src/util/ml/index.cjs and exposed as ComputeRegistry through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct ./util/ml/compute package subpath; ComputeRegistry is re-exported by public ./util/ml and ./util/tensor.",
+      "hostPlatform": "CrossJS-owned provider-neutral compute registry. It validates provider kinds/capabilities and selects explicitly compatible operation handlers; it does not allocate device memory or implement CUDA/WebGPU/WASM providers.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; src/util/ml/compute.mjs is the generated ESM counterpart."
     },
     {
       "path": "src/util/ml/compute.mjs",
@@ -16263,17 +16293,25 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Implements the deterministic ComputeRegistry for explicit numerical/ML backend registration, capability matching and operation dispatch.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/compute.mjs",
         "src/util/ml/compute.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/transformers-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated ESM counterpart of compute.cjs; the CommonJS implementation is canonical.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Imported by src/util/ml/index.mjs and exposed as ComputeRegistry through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct subpath; ComputeRegistry is re-exported through public ./util/ml and ./util/tensor.",
+      "hostPlatform": "ESM counterpart of the provider-neutral CrossJS ComputeRegistry; no provider implementation or device allocation is owned.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored compute.cjs under repository MIT license."
     },
     {
       "path": "src/util/ml/index.cjs",
@@ -16289,17 +16327,24 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Aggregates CrossJS numerical helpers, TensorFlow.js-derived tensor operations, metrics, CrossJS Tensor and compute registry into the public util.ml API.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/index.cjs",
         "src/util/ml/metrics.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS ML utility aggregator; ESM entry aggregates the matching modules.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS ML aggregator; ESM aggregate is separately maintained in index.mjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Public package subpaths ./util/ml and ./util/tensor CommonJS condition; aggregates ML math bundle, TensorFlow.js-derived shape helpers, metrics, CrossJS Tensor and ComputeRegistry.",
+      "publicExposure": "Explicit package exports ./util/ml and ./util/tensor: require -> ./src/util/ml/index.cjs.",
+      "hostPlatform": "CommonJS domain aggregation facade. It composes CPU-oriented tensor/data semantics and optional compute registry; it does not itself execute accelerator kernels.",
+      "vendorProvenanceLicense": "CrossJS-authored aggregation facade under repository MIT license; imported Apache-2.0 bundles retain their own attribution/license."
     },
     {
       "path": "src/util/ml/index.mjs",
@@ -16315,17 +16360,23 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides the ESM public util.ml aggregator over CrossJS math, tensor operations, metrics, runtime Tensor and compute registry.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/index.mjs",
         "src/util/ml/index.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/transformers/types.ts"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained ESM aggregation of the same modules as index.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM aggregation of the same modules as index.cjs; not generated as a single CJS-to-ESM bundle.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Public package subpaths ./util/ml and ./util/tensor ESM condition; aggregates matching math, tensor, metrics, runtime Tensor and compute modules.",
+      "publicExposure": "Explicit package exports ./util/ml and ./util/tensor: import -> ./src/util/ml/index.mjs.",
+      "hostPlatform": "ESM domain aggregation facade. It composes CPU-oriented tensor/data semantics and a provider-neutral registry; no accelerator execution is implied.",
+      "vendorProvenanceLicense": "CrossJS-authored aggregation facade under repository MIT license; imported Apache-2.0 bundles retain their own provenance."
     },
     {
       "path": "src/util/ml/metrics.cjs",
@@ -16341,8 +16392,8 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Implements vector distance and regression metric semantics over numerical inputs.",
-      "confidence": "High. Distinguish metric semantics from tensor/array storage and external ML ecosystem facades.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16353,9 +16404,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/ml/metrics.cjs"
+        "src/util/ml/metrics.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "reviewedSourceBlobSha": "ab662c193d45f983a3c3547fe82bead8a1405994"
+      "reviewedSourceBlobSha": "ab662c193d45f983a3c3547fe82bead8a1405994",
+      "consumers": "Internal implementation imported by src/util/ml/index.cjs and re-exported through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct metrics subpath; distance/regression functions are re-exported by public ML aggregators.",
+      "hostPlatform": "Portable domain numerical metrics over finite numeric vectors; no host API or accelerator provider is required.",
+      "vendorProvenanceLicense": "CrossJS-authored metrics implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; ESM sibling is generated by scripts/generate-esm.cjs."
     },
     {
       "path": "src/util/ml/metrics.mjs",
@@ -16371,17 +16434,25 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Provides vector distance, similarity and regression metric functions for util.ml.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/metrics.mjs",
         "src/util/ml/metrics.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/transformers-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated ESM counterpart of metrics.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Internal ESM implementation imported by src/util/ml/index.mjs and re-exported through public ML aggregators.",
+      "publicExposure": "No direct metrics subpath; functions are exposed through ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable domain numerical metrics over finite numeric vectors; no host API or accelerator provider is required.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored metrics.cjs under repository MIT license."
     },
     {
       "path": "src/util/ml/tensor.cjs",
@@ -16397,8 +16468,8 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Tensor is explicitly an ML-oriented facade over NDArray/NumericStorage; current contract states CPU-only storage.",
-      "confidence": "High. No device-resident tensor semantics established.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -16409,9 +16480,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/ml/tensor.cjs"
+        "src/util/ml/tensor.cjs",
+        "package.json",
+        "scripts/build-util-vendor.cjs",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "reviewedSourceBlobSha": "19a4f498d7d750290f51d3d3b8a057ab3f0f9e17"
+      "reviewedSourceBlobSha": "19a4f498d7d750290f51d3d3b8a057ab3f0f9e17",
+      "consumers": "Internal CrossJS Tensor implementation imported by src/util/ml/index.cjs and re-exported through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct tensor implementation file export; Tensor is exposed through public ./util/ml and ./util/tensor.",
+      "hostPlatform": "Domain ML Tensor facade over NDArray/NumericStorage/dtype. Current contract is CPU storage only; accelerators must be selected by separate compute adapters and cannot be inferred from Tensor metadata.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; ESM sibling is generated by scripts/generate-esm.cjs."
     },
     {
       "path": "src/util/ml/tensor.mjs",
@@ -16427,17 +16510,25 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Implements the CrossJS ML Tensor facade over NDArray and NumericStorage, including tensor branding, validation, reshape and dtype operations.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/tensor.mjs",
         "src/util/ml/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/transformers-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/tfjs-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated ESM counterpart of tensor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Internal ESM CrossJS Tensor implementation imported by src/util/ml/index.mjs and re-exported through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct tensor implementation file export; Tensor is exposed through public ./util/ml and ./util/tensor.",
+      "hostPlatform": "Domain ML Tensor facade over NDArray/NumericStorage/dtype; CPU storage only in the current contract.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored tensor.cjs under repository MIT license."
     },
     {
       "path": "src/util/ml/transformers/ops/array_ops_util.ts",
@@ -16453,17 +16544,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js array/tensor shape, byte and indexing helpers required by the internalized transformer tensor operation bundle.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/ops/array_ops_util.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
-      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs into tensor.cjs/mjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived source imported by the build entry in scripts/build-util-vendor.cjs and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; selected tensor operation helpers are indirectly exposed through public ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable TypeScript tensor shape/index/layout helper source; compiled/bundled by esbuild and does not invoke a runtime backend.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream TensorFlow.js revision/version is not pinned in the current source manifest and remains open."
     },
     {
       "path": "src/util/ml/transformers/ops/axis_util.ts",
@@ -16479,17 +16578,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js reduction-axis, permutation and coordinate mapping helpers for tensor operations.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/ops/axis_util.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived axis/reduction helper imported by util_base/tensor build entry and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; helpers are indirectly exposed through public ML aggregators.",
+      "hostPlatform": "Portable TypeScript shape/axis permutation helpers; build-time source only and no host provider execution.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/ops/broadcast_util.ts",
@@ -16505,17 +16612,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js broadcast-shape and broadcast-dimension compatibility helpers.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/ops/broadcast_util.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived broadcast helper imported by the tensor build entry and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; helper functions are re-exported by public ML aggregators.",
+      "hostPlatform": "Portable TypeScript tensor shape/broadcast validation helpers; no host provider or native backend dependency.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/ops/concat_util.ts",
@@ -16531,17 +16646,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js tensor concatenation shape validation and output-layout helpers.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/ops/concat_util.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived concatenation shape helper imported by tensor build entry and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; selected helper functions are re-exported through public ML aggregators.",
+      "hostPlatform": "Portable TypeScript tensor concatenation shape/layout validation helpers; no host provider dependency.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/ops/selu_util.ts",
@@ -16557,17 +16680,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js SELU activation constants and helpers for tensor operations.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/ops/selu_util.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived SELU constants/helper source imported by tensor build entry and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; SELU constants are re-exported through public ML aggregators.",
+      "hostPlatform": "Portable TypeScript numeric constants; no host provider or native dependency.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/tensor.cjs",
@@ -16583,17 +16714,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the bundled TensorFlow.js tensor operation compatibility implementation including broadcasting, reduction, reshape, concat and dtype utilities.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/tensor.cjs",
         "src/util/ml/transformers/ops/axis_util.ts",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated CJS bundle from src/util/ml/transformers TypeScript sources by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Generated TensorFlow.js-derived tensor helper bundle imported by src/util/ml/index.cjs and re-exported through public ./util/ml and ./util/tensor.",
+      "publicExposure": "No direct package subpath; selected tensor shape/layout functions are public through ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable bundled TypeScript tensor shape/layout operations; no TensorFlow.js runtime, engine, GPU backend or npm dependency is loaded.",
+      "vendorProvenanceLicense": "Generated from Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream source revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/tensor.mjs",
@@ -16609,17 +16748,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides the ESM TensorFlow.js tensor operation compatibility bundle with the same operation surface as the CJS bundle.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/tensor.mjs",
         "src/util/ml/transformers/ops/axis_util.ts",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Generated ESM bundle by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Generated ESM TensorFlow.js-derived tensor helper bundle imported by src/util/ml/index.mjs and re-exported through public ML aggregators.",
+      "publicExposure": "No direct package subpath; selected helpers are public through ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable ESM tensor shape/layout operations; no TensorFlow.js runtime engine or GPU backend is loaded.",
+      "vendorProvenanceLicense": "Generated from Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/types.ts",
@@ -16635,17 +16782,24 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Declares TensorFlow.js tensor shapes, typed-array data types, backend values and tensor-like contracts used by the internalized operation subset.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/types.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs"
       ],
-      "generatedSourceOutputRelationship": "Upstream TypeScript type source; no independent runtime output is claimed.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source consumed by scripts/build-util-vendor.cjs; types are erased and runtime exports are bundled into tensor.cjs/mjs.",
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived type/runtime source imported by util_base.ts and tensor operation sources; bundled type/value exports are consumed by the generated tensor output. Contains interfaces/type aliases plus runtime Rank/upcastType/sumOutType/type-guard exports, so it is not declaration-only.",
+      "publicExposure": "No direct package export; selected runtime helpers are bundled into public ./util/ml and ./util/tensor. Type contracts are also consumed by the internal TypeScript build.",
+      "hostPlatform": "TypeScript source with erased type declarations and a small set of runtime enum/functions; build-time source compiled/bundled by esbuild. Runtime functions are portable ECMAScript and do not require a TensorFlow.js engine.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/ml/transformers/util_base.ts",
@@ -16661,17 +16815,25 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides TensorFlow.js core tensor utility functions for shape inference, typed-array allocation, validation and axis operations.",
-      "confidence": "Medium. CrossJS-owned tensor/compute facades are grounded in local imports and public API docs; TensorFlow.js-derived source is grounded in Apache-2.0 headers and the build-util-vendor bundle relationship.",
-      "evidenceStatus": "ml-module-source-and-upstream-build-boundary-reviewed",
+      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
+      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
       "sourceEvidence": [
         "src/util/ml/transformers/util_base.ts",
         "src/util/ml/transformers/tensor.cjs",
         "scripts/build-util-vendor.cjs",
         "src/util/licenses/tfjs-apache-2.0.txt",
-        "package.json"
+        "package.json",
+        "src/util/licenses/transformers-apache-2.0.txt",
+        "src/util/ml/index.cjs",
+        "src/util/ml/index.mjs",
+        "src/util/ml/transformers/types.ts"
       ],
       "generatedSourceOutputRelationship": "Canonical TypeScript upstream source bundled by scripts/build-util-vendor.cjs.",
-      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract."
+      "note": "Preserve Apache-2.0 TensorFlow.js attribution for upstream operation sources and generated bundles. Backend capability metadata does not imply a GPU/native backend is available; CPU is the only initial tensor storage contract.",
+      "consumers": "Canonical TensorFlow.js-derived utility source imported by the tensor build entry and bundled into src/util/ml/transformers/tensor.cjs/mjs.",
+      "publicExposure": "No direct package export; selected helpers are re-exported through public ./util/ml and ./util/tensor.",
+      "hostPlatform": "Portable TypeScript tensor shape, dtype and typed-array allocation helpers; build-time source only, with no runtime backend engine.",
+      "vendorProvenanceLicense": "Google LLC TensorFlow.js source under Apache-2.0; license retained at src/util/licenses/tfjs-apache-2.0.txt. Exact upstream revision remains unpinned."
     },
     {
       "path": "src/util/modules.cjs",
@@ -33566,9 +33728,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 812,
-      "remainingRuntimeModules": 181,
-      "newlyReconciledFamily": "16 NDArray, storage, tabular, spatial-index and foundation primitive modules",
+      "fullyReconciledRuntimeModules": 831,
+      "remainingRuntimeModules": 162,
+      "newlyReconciledFamily": "ML public aggregators, Tensor/metrics/compute, TensorFlow.js-derived tensor source and generated bundle modules",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -33949,8 +34111,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 812,
-      "remainingRuntimeModules": 181,
+      "fullyReconciledRuntimeModules": 831,
+      "remainingRuntimeModules": 162,
       "fields": [
         "consumers",
         "publicExposure",
@@ -34242,6 +34404,14 @@
       ],
       "finding": "Reconciled public NDArray/storage/table/series/column/spatial-index APIs and the foundation Option/Result/Unit/Variant primitives with explicit foundation-vs-domain responsibility descriptions.",
       "limitations": "This is ownership and source evidence, not proof of all numeric, table alignment, CRS or spatial query conformance."
+    },
+    "mlDomainAndTensorflowReview": {
+      "reviewed": 19,
+      "finding": "ML public aggregators, CrossJS Tensor/metrics/compute registry, generated numerical helper bundle and TensorFlow.js-derived tensor shape/layout source are traced through build-util-vendor.cjs. TensorFlow.js types.ts contains runtime exports in addition to types and is therefore retained as runtime source.",
+      "openFindings": [
+        "Exact immutable upstream revision/version for the selected Transformers.js source and TensorFlow.js source is not pinned in current build/provenance metadata; licenses are retained but revision-level provenance remains open."
+      ],
+      "limitations": "No full Transformers.js or TensorFlow.js API parity is claimed; only selected numerical/audio/random and tensor shape/layout helper subsets are bundled."
     }
   },
   "topDownBottomUpConflicts": [
