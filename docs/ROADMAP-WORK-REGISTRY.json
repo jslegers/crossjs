@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:31:28.182Z",
+  "updated_at": "2027-01-02T03:34:26.951Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1100,8 +1100,8 @@
         "owner": "ChatGPT",
         "session_id": "ts-022-runtime-signature-audit-20270102",
         "claimed_at": "2027-01-02T03:14:03.678Z",
-        "heartbeat_at": "2027-01-02T03:31:28.182Z",
-        "expires_at": "2027-01-02T05:01:28.182Z",
+        "heartbeat_at": "2027-01-02T03:34:26.951Z",
+        "expires_at": "2027-01-02T05:04:26.951Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 212
       },
@@ -1136,7 +1136,8 @@
           "F-ARCH-038: when() delegates to Promise.resolve().then(), but the declaration erased callback return types as Promise<unknown>. Added overloads preserving Awaited<T>, fulfillment results and rejection-handler results.",
           "F-ARCH-039: mapLimit() awaits mapper results at runtime; widened mapper thenables to PromiseLike and changed the result to Promise<Awaited<U>[]>.",
           "The new collection and async signature fixtures are in conformance/typescript-contracts/util.mts; exact-head TypeScript/API/CI verification remains pending.",
-          "F-ARCH-040: retry() awaits callback results at runtime, including PromiseLike thenables; changed its declaration to accept PromiseLike and return Promise<Awaited<T>>, with a positive custom-thenable fixture."
+          "F-ARCH-040: retry() awaits callback results at runtime, including PromiseLike thenables; changed its declaration to accept PromiseLike and return Promise<Awaited<T>>, with a positive custom-thenable fixture.",
+          "F-ARCH-041: mapValues/mapKeys/mapEntries/invert returned Record types although runtime only creates own enumerable or callback/value-derived keys. Changed outputs to Partial<Record<...>>, constrained mapValues to string/number keys and made invert return string source keys; added positive/negative optional-key fixtures."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -1161,9 +1162,10 @@
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
           "docs/DOCUMENTATION-INVENTORY.md",
-          "docs/DOCUMENTATION-ARCHITECTURE.md"
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "src/util/object.cjs"
         ],
-        "verification": "Exact-head API accuracy run 53242184863 passed on ba52c79ec99718219809de3808a2d804c2bc4790. This includes npm run test:traceability and npm run test:types: TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, and all Earth ecosystem/scene/adapter strict compiler and contract suites passed. Documentation architecture integrity run 53242184848 passed; architecture layer audit 53242184934 passed; development lane policy 53242184874 passed. Full CI run 53242184825 remains pending.",
+        "verification": "Exact-head API accuracy run 53242611093 passed on 77701534e15de3504e1bfd527fbb2a674080d2de. npm run test:traceability and npm run test:types passed: 128 scoped exports, 146 declaration targets; Earth Core/Geodesy and all Earth contract suites passed; object-mapping positive/negative fixtures passed. Full CI run 53242611118 remains in progress.",
         "remaining": [
           "Continue the source-to-declaration audit for remaining public utility/root signatures not assigned to TS-023/TS-024/TS-025.",
           "Add positive/negative fixtures for any additional confirmed gaps.",

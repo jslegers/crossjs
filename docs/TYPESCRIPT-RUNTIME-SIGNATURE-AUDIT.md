@@ -35,3 +35,14 @@ The machine-readable companion, `conformance/typescript-contracts/runtime-signat
 ## Verification boundary
 
 Positive and negative fixtures are maintained in `conformance/typescript-contracts/util.mts`. Exact-head API accuracy run 53242184863 passed, including `npm run test:types`: 128 scoped exports and 146 declaration targets passed; Core/Geodesy and all Earth strict contract suites passed. Full CI run 53242184825 remains pending. The audit remains open until the remaining public utility/root declaration surface in TS-022's scope has been reviewed; this first source-backed slice is not a claim of repository-wide declaration completeness.
+
+
+## Intentionally dynamic and conservative signatures
+
+- Function-capture wrappers use `any` only in generic callable constraints while preserving `T`, `Parameters<T>` and `ReturnType<T>` in their public result types.
+- Open-ended combinators (`curry`, `pipe`, `compose`, `converge`, `mapArgs`, `ifElse`, `flowAsync`) remain explicitly dynamic pending a separate tuple-composition design.
+- JSON decoding and external data parsing return `unknown` because runtime parsing does not validate application-specific schemas.
+- Predicate callbacks use `unknown` because runtime semantics are truthiness-based, not boolean-only.
+- `flatten` remains conservative because variable-depth nested iterable inputs do not currently expose a precise recursive result contract.
+
+These are explicit classifications, not a blanket claim that every `any` or `unknown` in the declaration tree is intentional. The machine-readable audit lists the exact surfaces and rationale.

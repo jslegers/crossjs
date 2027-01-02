@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "TS-022-runtime-signature-audit",
   "status": "in-progress",
-  "updated_at": "2027-01-02T03:31:28.182Z",
+  "updated_at": "2027-01-02T03:34:26.951Z",
   "scope": {
     "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
     "declaration_surfaces": [
@@ -205,6 +205,22 @@
         "start": 9,
         "end": 9
       }
+    },
+    {
+      "id": "F-ARCH-041",
+      "declaration": "types/util-foundation.d.ts#mapValues,mapKeys,mapEntries,invert",
+      "runtime_source": "src/util/object.cjs#mapValues,mapKeys,mapEntries,invert",
+      "behavior": "mapValues enumerates only own enumerable string keys; mapKeys and mapEntries create only callback-produced keys; invert creates keys only from Object.entries values. These outputs are sparse objects, not total records over PropertyKey.",
+      "disposition": "corrected",
+      "correction": "Changed all dynamic object-key result types to Partial<Record<...>>; mapValues now describes enumerable string/number keys only; invert accepts a generic string-keyed object and returns string source keys.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 13,
+        "end": 16
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "6428c839b63ba71d5025e4f3c49452bde844c424",
+      "reviewed_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
     }
   ],
   "deferred": [
@@ -227,10 +243,37 @@
   "verification": {
     "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
     "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
-    "exact_head_ci": "pending: run 53242184825",
-    "exact_head_api_accuracy": "passed: run 53242184863 on ba52c79ec99718219809de3808a2d804c2bc4790",
+    "exact_head_ci": "pending: run 53242611118",
+    "exact_head_api_accuracy": "passed: run 53242611093 on 77701534e15de3504e1bfd527fbb2a674080d2de",
     "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close.",
-    "type_check": "passed: npm run test:types within test:traceability; 128 scoped exports, 146 declaration targets; Earth Core/Geodesy, ecosystem, scene/terrain and adapter contract strict checks all passed.",
-    "type_check_head_sha": "ba52c79ec99718219809de3808a2d804c2bc4790"
-  }
+    "type_check": "passed: npm run test:types within test:traceability; TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, all Earth contract suites passed; new object-mapping optional-key fixtures passed.",
+    "type_check_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
+  },
+  "intentionally_dynamic": [
+    {
+      "declaration": "types/util.d.ts#debounce,throttle; types/util-foundation.d.ts#once,memoize,memoizeLRU,tryCatch",
+      "classification": "generic function-capture constraint",
+      "rationale": "The any types constrain an arbitrary callable's parameter and return tuple; the resulting declarations preserve T, Parameters<T> or ReturnType<T> rather than erasing the captured function signature."
+    },
+    {
+      "declaration": "types/util-foundation.d.ts#curry,pipe,compose,converge,mapArgs,ifElse,flowAsync",
+      "classification": "deferred variadic-composition typing",
+      "rationale": "These runtime helpers accept open-ended function chains/branch lists and dynamic arity. Current any-based result surfaces are conservative and visibly dynamic; tuple-recursive composition types need a separate ergonomics and compatibility decision rather than a blanket replacement."
+    },
+    {
+      "declaration": "types/util.d.ts#decodeJSON,decodeJSONBytes,loadJSON,parseCSV; types/util-foundation.d.ts#isPlainObject",
+      "classification": "intentional unknown boundary",
+      "rationale": "Parsed or externally supplied values are not runtime-validated into application-specific shapes; unknown correctly forces consumers to narrow before use."
+    },
+    {
+      "declaration": "types/util-array.d.ts#select,filter,every,some,filterXY",
+      "classification": "truthiness-compatible predicate result",
+      "rationale": "The runtime uses JavaScript truthiness rather than requiring a literal boolean; unknown accurately represents the accepted callback result."
+    },
+    {
+      "declaration": "types/util-foundation.d.ts#flatten",
+      "classification": "conservative unknown result",
+      "rationale": "Runtime flattening accepts nested iterable/array inputs at variable depth; unknown[] avoids claiming a statically exact recursive output shape that the current depth and input constraints do not guarantee."
+    }
+  ]
 }
