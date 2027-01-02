@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:06:20.507Z",
+  "updated_at": "2027-01-02T05:02:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1731,9 +1731,20 @@
       "scope": "Extract only genuinely generic public utilities and private helpers into a layer-independent root.",
       "file_scope": [
         "src/shared/**",
+        "src/util/collections.cjs",
+        "src/util/collections.mjs",
+        "scripts/generate-esm.cjs",
         "test/shared/**",
+        "test/util/collections.test.mjs",
         "types/shared*.d.ts",
-        "docs/SHARED-COMPONENTS.md"
+        "docs/SHARED-COMPONENTS.md",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "conformance/module-ownership-inventory.json",
+        "conformance/module-architecture.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
         "Shared modules import no layer.",
@@ -1752,9 +1763,9 @@
         "pr": null,
         "takeover": false
       },
-      "updated_at": "2027-01-02T04:54:00Z",
+      "updated_at": "2027-01-02T05:02:00Z",
       "progress": {
-        "summary": "Claimed on 2027-01-02 after verifying ARCH-MIG-004 is done, dependencies are complete, no active claim overlaps src/shared/**, and the latest shared-branch exact-head CI/API/docs/architecture checks are green. Work will establish the layerless shared root only; no source moves or public API changes without scoped evidence and reversible compatibility."
+        "summary": "First generic-collections slice committed at 07c87151e87f03824a7daddd70023152b7522a00. Canonical CJS/ESM implementation is under src/shared; legacy util CJS/ESM paths are facades; generator mapping and direct shared/facade identity tests added; package exports and declarations unchanged. Inventory and architecture summary refreshed to 1,241 src files / 1,003 runtime modules. Exact-head dependency graph, architecture audit, API accuracy and full CI remain pending; do not mark done until they pass."
       }
     },
     {
