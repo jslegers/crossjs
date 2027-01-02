@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:45:56.642Z",
+  "updated_at": "2027-01-02T06:47:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3623,8 +3623,8 @@
         "owner": "ChatGPT",
         "session_id": "vendor-staging-reconcile-20270102",
         "claimed_at": "2027-01-02T06:40:00Z",
-        "heartbeat_at": "2027-01-02T06:40:00Z",
-        "expires_at": "2027-01-02T08:10:00Z",
+        "heartbeat_at": "2027-01-02T06:47:00Z",
+        "expires_at": "2027-01-02T08:17:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 224
       },
@@ -3639,7 +3639,9 @@
         "test/vendor-staging.test.mjs",
         "test/vendor/dependency-provenance.test.cjs",
         "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
-        ".gitignore"
+        ".gitignore",
+        "scripts/build.cjs",
+        "scripts/test-bundle.cjs"
       ],
       "acceptance": [
         "A clean disposable clone can run npm ci --prefix vendor and demonstrate all 47 declared third-party staging dependencies resolve exactly from the canonical lockfile.",
@@ -3650,9 +3652,19 @@
         "No third-party runtime dependency is added to root package.json; package content, licenses, and provenance tests pass."
       ],
       "progress": {
-        "summary": "Claimed after ECMA-TEST262-001 conformance gate closed. Baseline audit found canonical package/lock metadata agrees, tracked vendor/node_modules is partial (323 files; 11 package roots; hidden lock has 51 entries versus canonical 80; only 5/47 direct dependencies represented), 36 direct dependencies absent from individual vendor records, and js-pytorch v0.7.2 resolves to commit 7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0 while its manifest is stale. File scope expanded narrowly to .gitignore to exclude the incomplete tracked materialization.",
-        "changed_paths": [],
-        "verification": "Baseline evidence: docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md. Scope remains private staging only; no root runtime dependency or @eduardoleao052/gpu installation."
+        "summary": "Removed 323 tracked files from the partial vendor/node_modules cache and ignored the directory; canonical vendor package/lock files remain unchanged. Added a 47-entry direct-dependency inventory with exact locked versions, npm tarball URLs, integrity hashes and license evidence; 36 previously unregistered direct dependencies are explicit. Pinned js-pytorch v0.7.2 to verified upstream commit and identified its README as curated CrossJS text. Added disposable npm ci verification to the dedicated vendor provenance test. Exact-head full CI exposed a build-script dependency on the now-removed staging cache (scripts/build.cjs); scope is extended to remove the redundant staging-copy step because the RealDOM runtime is already source-internalized under src/web/vendor.",
+        "changed_paths": [
+          ".gitignore",
+          "vendor/manifest.json",
+          "vendor/js-pytorch/manifest.json",
+          "vendor/js-pytorch/README.md",
+          "test/vendor-staging.test.mjs",
+          "test/vendor/dependency-provenance.test.cjs",
+          "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md",
+          "scripts/build.cjs",
+          "scripts/test-bundle.cjs"
+        ],
+        "verification": "Run 53261844377 on merge head 826f33bf5d66cfaca224c8c8d7b279f3b528dd65: documentation and vendor/native-provider provenance jobs passed; full Node matrix and browser builds failed because scripts/build.cjs still tried to copy source-internalized RealDOM from the deleted vendor/node_modules cache. Test262 ESM/CJS remained green (Node18 262/0/2; Node20/22/24 264/0/0). New disposable install test is now in test/vendor/dependency-provenance.test.cjs, which is executed by the dedicated vendor provenance CI job. The build-path repair is pending."
       }
     },
     {
