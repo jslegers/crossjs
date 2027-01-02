@@ -152,14 +152,24 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
   assert.equal(canvas.buildCommand, 'npm run build:canvas');
   assert.equal(canvas.runtimeAdapter, 'src/web/canvas.js');
-  assert.equal(canvas.qualificationStatus, 'unqualified');
-  assert.deepEqual(canvas.targets, []);
+  assert.equal(canvas.qualificationStatus, 'qualified-linux-x64-glibc-ubuntu-24.04-node-22.23.5');
+  assert.deepEqual(canvas.targets, ['linux-x64-glibc']);
   assert.deepEqual(canvas.assets, []);
-  assert.ok(canvas.metadataGaps.some(gap => gap.includes('supported platform matrix')));
+  assert.equal(canvas.qualificationEvidence.workflowRun, 53233713380);
+  assert.equal(canvas.qualificationEvidence.jobId, 164852678585);
+  assert.equal(canvas.qualificationEvidence.head, '052063fe17ba70b19a975e1c279ee8a8b785278a');
+  assert.equal(canvas.qualificationEvidence.conformancePassed, 12);
+  assert.equal(canvas.qualificationEvidence.conformanceFailed, 0);
+  assert.equal(canvas.observedSystemLibraryVersions.cairo, '1.18.0-3build1');
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('other platforms remain unqualified')));
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('system-library minimum versions')));
   assert.ok(canvas.metadataGaps.some(gap => gap.includes('exact Node-API/N-API target')));
+  assert.ok(!canvas.metadataGaps.some(gap => gap.includes('no prebuilt binary assets')));
   const canvasRecord = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'))
     .packages.find(record => record.name === 'node-canvas');
   assert.equal(canvasRecord.nativeProvider.optional, true);
+  assert.deepEqual(canvasRecord.nativeProvider.qualifiedPlatforms, ['linux-x64-glibc']);
+  assert.equal(canvasRecord.nativeProvider.qualificationEvidence.workflowRun, 53233713380);
   assert.deepEqual(canvasRecord.nativeProvider.declaredBuildConditions.nonWindowsRequiredLibraries,
     ['pixman-1', 'cairo', 'libpng', 'pangocairo', 'freetype2']);
 });

@@ -39,7 +39,7 @@
     "vendorManifestRecords": 25,
     "nativeProviderCount": 3,
     "nativeProvidersWithStructuredBinaryIntegrity": 2,
-    "nativeProviderMetadataGaps": 8,
+    "nativeProviderMetadataGaps": 7,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -251,7 +251,9 @@
       "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
       "license": "MIT",
       "abi": "node-addon-api; exact N-API target is not declared",
-      "targets": [],
+      "targets": [
+        "linux-x64-glibc"
+      ],
       "assets": [],
       "systemLibraries": [
         "pixman-1",
@@ -265,12 +267,33 @@
       ],
       "buildCommand": "npm run build:canvas",
       "runtimeAdapter": "src/web/canvas.js",
-      "qualificationStatus": "unqualified",
+      "qualificationStatus": "qualified-linux-x64-glibc-ubuntu-24.04-node-22.23.5",
+      "qualificationEvidence": {
+        "workflowRun": 53233713380,
+        "jobId": 164852678585,
+        "head": "052063fe17ba70b19a975e1c279ee8a8b785278a",
+        "runner": "ubuntu-24.04",
+        "nodeVersion": "22.23.5",
+        "nativeBuild": "passed",
+        "conformanceTest": "test/native/canvas-cairo.mjs",
+        "conformancePassed": 12,
+        "conformanceFailed": 0,
+        "scope": "Linux x64 glibc only; no other OS/architecture/ABI is qualified."
+      },
+      "observedSystemLibraryVersions": {
+        "pixman-1": "0.42.2-1build1",
+        "cairo": "1.18.0-3build1",
+        "libpng": "1.6.43-5ubuntu0.7",
+        "pangocairo": "1.52.1+ds-1ubuntu0.24.04.1",
+        "freetype2": "2.13.2+dfsg-1ubuntu0.2",
+        "libjpeg": "2.1.5-2ubuntu2",
+        "gif": "5.2.2-1ubuntu1.2",
+        "librsvg-2.0": "2.58.0+dfsg-1ubuntu0.1"
+      },
       "metadataGaps": [
-        "supported platform matrix is not qualified",
-        "no prebuilt binary assets; provider is source-built against host libraries",
+        "qualification is limited to linux-x64-glibc on the recorded CI host; other platforms remain unqualified",
         "system-library minimum versions and runtime linkage closure are not structured",
-        "exact Node-API/N-API target and native build/runtime qualification evidence remain open"
+        "exact Node-API/N-API target remains undeclared"
       ],
       "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
     }
@@ -589,7 +612,7 @@
         "src/node/canvas/**",
         "src/web/canvas.js"
       ],
-      "notes": "Native node-canvas source is retained under src/node/canvas. The host addon is optional; the shared Canvas adapter falls back to SoftwareCanvas when native loading fails. This is a source-built system-linked provider, not a downloaded prebuilt binary."
+      "notes": "Native node-canvas source is retained under src/node/canvas. The host addon is optional; the shared Canvas adapter falls back to SoftwareCanvas when native loading fails. This is a source-built system-linked provider, not a downloaded prebuilt binary. Host-specific qualification: Linux x64 glibc on the Ubuntu 24.04 GitHub Actions runner with Node.js 22.23.5 passed native build and Cairo/software conformance in workflow run 53233713380; no other platform is qualified."
     }
   ],
   "structuralErrors": []

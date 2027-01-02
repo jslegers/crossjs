@@ -259,3 +259,25 @@ The current CJS provider is a one-line pass-through to node:async_hooks. The cur
 Perform the paired CJS/ESM extraction as one atomic commit. Keep a single commit containing new env providers and old-path facades. Roll back by reverting that commit; no export-map edits or declaration moves should be mixed into it. If package-export changes become unavoidable, split them into a separately reviewable preparatory commit with before/after export snapshots and a distinct rollback. Do not start until ARCH-MIG-004 accepts the owner/edge/contract ledger and ARCH-MIG-003 has exact-head qualification.
 
 This candidate is the smallest viable env seam identified so far. It remains a plan only; no source files or exports were changed.
+
+
+## ARCH-MIG-003 qualification addendum — exact-head CI evidence
+
+Full CI run **53233713380** completed successfully on head `052063fe17ba70b19a975e1c279ee8a8b785278a`. All 4 Node jobs (18, 20, 22, 24), all 4 browser jobs (Chromium, Firefox, WebKit, Edge), Cloudflare Worker, runtime matrix, Transformers.js, Apache Arrow and PyArrow jobs passed. The report job and test-run ledger publication passed. The focused utility job was skipped by the impact-aware plan; the Node matrix ran the full test suite and complete unit suite. API accuracy run **53233713408** also passed all four jobs.
+
+The Node 22 packaging step **Verify native provider and internalized source package contents** passed. That step ran the normal `prepack` lifecycle via `npm pack --json`, verified provider/package tarball contents and hashes, installed the resulting tarball into a clean consumer directory, and loaded `require('crossjs')`. This is actual packaging/consumer evidence, not a dry-run claim.
+
+The independent native-provider job **164852678585** passed:
+- node-canvas native build against Ubuntu 24.04 host libraries;
+- Cairo-versus-SoftwareCanvas conformance: 12 tests passed, 0 failed;
+- generated prerequisite build;
+- all 9 dependency provenance tests, including snapshot freshness.
+
+The CI log records observed build environment package versions: pixman-1 0.42.2-1build1; cairo 1.18.0-3build1; libpng 1.6.43-5ubuntu0.7; pangocairo 1.52.1+ds-1ubuntu0.24.04.1; freetype2 2.13.2+dfsg-1ubuntu0.2; libjpeg-turbo 2.1.5-2ubuntu2; gif 5.2.2-1ubuntu1.2; librsvg2 2.58.0+dfsg-1ubuntu0.1. These are observed versions on that CI host, not minimum supported versions.
+
+The node-canvas manifest now records only `linux-x64-glibc` as qualified, tied to run 53233713380, job 164852678585, Node 22.23.5 and the exact head above. The phrase "no prebuilt binary assets" was removed from metadata gaps because this provider is intentionally source-built; it is a distribution model, not missing evidence. The generated snapshot now reports **7** remaining metadata gaps (WebRTC 1, Dawn 3, Canvas 3). Remaining gaps are bounded and non-claims:
+- WebRTC: per-platform runtime shared-library closure remains unknown; archive integrity does not claim platform execution.
+- Dawn: native ABI and driver/runtime requirements remain unknown; the upstream MIT package metadata versus retained BSD-3-Clause release/Dawn notice remains explicitly unresolved pending release/upstream licensing confirmation.
+- Canvas: qualification is limited to the single observed Linux x64 glibc Ubuntu 24.04 host; system-library minimum versions/runtime linkage and exact Node-API target remain unknown.
+
+These are not silently treated as supported-platform guarantees. The providers remain optional, with browser-native or explicit-unavailable behavior and software Canvas fallback. No qualification is inferred beyond the observed host.
