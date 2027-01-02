@@ -36,6 +36,8 @@ jobs:
         env:
           CROSSJS_REQUIRE_DEPENDENCY_GRAPH: '1'
         run: node --test test/scripts/impact/*.test.cjs
+      - name: Test dependency-complete gate policy and ledger evaluation
+        run: node --test test/ci/check-dependency-complete-gate.test.cjs
       - name: Generate explainable CI impact plan
         id: plan
         env:
