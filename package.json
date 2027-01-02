@@ -1346,11 +1346,11 @@
         "TS-025"
       ],
       "counts": {
-        "total": 66,
+        "total": 67,
         "done": 34,
-        "incomplete": 32,
+        "incomplete": 33,
         "byStatus": {
-          "available": 27,
+          "available": 28,
           "claimed": 3,
           "blocked": 2,
           "done": 34
@@ -1388,6 +1388,7 @@
         "P2": [
           "ARCH-MIG-011",
           "GPU-ALG-001",
+          "HANDOFF-001",
           "PV-FONT-001",
           "PV-HARDWARE-001",
           "PV-PDF-001"
