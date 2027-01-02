@@ -5,9 +5,9 @@
   "packageName": "crossjs",
   "packageVersion": "0.1.0-0.dev.0",
   "tarball": "crossjs-0.1.0-0.dev.0.tgz",
-  "tarballSize": 60381730,
-  "tarballSha256": "707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79",
-  "fileCount": 1501,
+  "tarballSize": 60389466,
+  "tarballSha256": "f2e0a1f690a456be8b74e5ddd12c77e084495cbb0d96da54653ddefd735b8d5a",
+  "fileCount": 1510,
   "topLevelVendorIncluded": false,
   "topLevelVendorFileCount": 0,
   "internalizedRealDomEntry": "src/web/vendor/@webqit/realdom/src/index.js",
@@ -26,10 +26,5 @@
   "lifecycle": {
     "prepackExecuted": true,
     "consumerInstallScriptsDisabled": true
-  },
-  "sourceHeadSha": "2f3c21861ae3b9d87a0d22c4e30bc444a8aad6b8",
-  "workflowRunId": 53272548259,
-  "workflowJobId": 164976738286,
-  "workflowUrl": "https://github.com/jslegers/crossjs/actions/runs/53272548259",
-  "verifiedAt": "2027-01-02T08:32:41Z"
+  }
 }
