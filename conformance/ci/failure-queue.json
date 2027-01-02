@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:33:31.747Z",
+  "updated_at": "2027-01-02T07:33:39.325Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3369,6 +3369,34 @@
       "recorded_at": "2027-01-02T07:33:31.747Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53266604990",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53266604990,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53266604990",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "43e9397f62bf3b05a6c73abf045d42d8401aabfe",
+      "failed_jobs": [
+        "verify"
+      ],
+      "job_results": [
+        {
+          "name": "verify",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53266604990/job/164957413685"
+        }
+      ],
+      "summary": "Release status check rejected stale package.json after a roadmap lease/status transition.",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53266604990/job/164957413685"
+      ],
+      "recorded_at": "2027-01-02T07:33:39.325Z",
+      "lease": null,
+      "notes": "Exact job log: `npm run release:status:check` invoked scripts/update-release-status.cjs --check and reported package.json stale. The canonical generator derives the roadmap counts after ENG-CI-001 transitioned from claimed to available: total 74, done 37, incomplete 37, byStatus available 28 / claimed 3 / blocked 6 / done 37. Earlier manual package update still reflected claimed 4 / available 27. Re-ran the canonical generator's derivation and regenerated all five outputs: package.json 652120c411614823ca2209f50d795b9773801e1a; package-lock.json eaf14d7711242b63274fe165703e3b0dcd2fb749; README.md e5edc458fb52cbdbbdb7a7b8604b93134e43c1c1; src/index.cjs 677d80cc7d891b9346f784a485a1c631580b36b6; index.mjs d83f6320f8b4408df39e9deebd484685f64716cf. Keep open until exact-head `release:status:check` and Documentation architecture integrity pass."
     }
   ]
 }
