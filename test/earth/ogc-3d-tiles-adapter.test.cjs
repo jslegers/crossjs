@@ -96,3 +96,73 @@ test('OGC root refinement is required and content/contents are mutually exclusiv
   assert.throws(() => adapter.normalizeRoot({ root: tile({ contents: [] }) }),
     error => error.code === 'EARTH_3DTILES_INVALID_CONTENTS');
 });
+
+test('OGC content retrieval resolves relative URIs and preserves payload metadata', async () => {
+  const calls = [];
+  const bytes = Uint8Array.from([1, 2, 3]).buffer;
+  const adapter = createOgc3DTilesAdapter({
+    mapBoundingVolume: () => mappedVolume,
+    baseUrl: 'https://tiles.example.test/data/tileset.json',
+    fetch: async (url, init) => {
+      calls.push({ url, init });
+      return {
+        ok: true,
+        arrayBuffer: async () => bytes,
+        headers: { get(name) {
+          return name === 'content-type' ? 'model/gltf-binary; charset=binary'
+            : name === 'etag' ? '"tile-v1"' : null;
+        } }
+      };
+    }
+  });
+  const root = adapter.normalizeRoot({ root: tile({ content: { uri: '../content/tile.glb' } }) });
+  const payload = await adapter.getContent(root.id, root.contents[0].id);
+  assert.equal(calls[0].url, 'https://tiles.example.test/content/tile.glb');
+  assert.equal(payload.tileId, root.id);
+  assert.equal(payload.contentId, root.contents[0].id);
+  assert.equal(payload.mediaType, 'model/gltf-binary');
+  assert.equal(payload.data, bytes);
+  assert.equal(payload.etag, '"tile-v1"');
+});
+
+test('OGC content retrieval uses response media type when descriptor omits it', async () => {
+  const adapter = createOgc3DTilesAdapter({
+    mapBoundingVolume: () => mappedVolume,
+    fetch: async () => ({
+      ok: true, arrayBuffer: async () => new ArrayBuffer(0),
+      headers: { get: name => name === 'content-type' ? 'application/json' : null }
+    })
+  });
+  const root = adapter.normalizeRoot({ root: tile({ content: { uri: 'metadata.json' } }) });
+  const payload = await adapter.getContent(root.id, root.contents[0].id);
+  assert.equal(payload.mediaType, 'application/json');
+});
+
+test('OGC content retrieval forwards AbortSignal and reports cancellation', async () => {
+  const controller = new AbortController();
+  let forwarded;
+  const adapter = createOgc3DTilesAdapter({
+    mapBoundingVolume: () => mappedVolume,
+    fetch: async (_url, init) => {
+      forwarded = init.signal;
+      controller.abort();
+      const error = new Error('aborted');
+      throw error;
+    }
+  });
+  const root = adapter.normalizeRoot({ root: tile({ content: { uri: 'tile.glb' } }) });
+  await assert.rejects(adapter.getContent(root.id, root.contents[0].id, { signal: controller.signal }),
+    error => error.code === 'EARTH_CANCELLED');
+  assert.equal(forwarded, controller.signal);
+});
+
+test('OGC content retrieval distinguishes missing descriptors and failed responses', async () => {
+  const adapter = createOgc3DTilesAdapter({
+    mapBoundingVolume: () => mappedVolume,
+    fetch: async () => ({ ok: false, status: 404 })
+  });
+  const root = adapter.normalizeRoot({ root: tile({ content: { uri: 'missing.glb' } }) });
+  assert.equal(await adapter.getContent(root.id, 'unknown-content'), undefined);
+  await assert.rejects(adapter.getContent(root.id, root.contents[0].id),
+    error => error.code === 'EARTH_3DTILES_CONTENT_HTTP_ERROR');
+});
