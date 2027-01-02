@@ -5,7 +5,7 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "83a1061f51124ea8e89c084e3308efb82563d24f",
+  "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
   "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
@@ -31999,7 +31999,7 @@
   "sourceBaselineRefresh": {
     "previousSourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
     "previousSourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
-    "sourceHead": "83a1061f51124ea8e89c084e3308efb82563d24f",
+    "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
     "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
     "recursivelyReenumerated": true,
     "trackedSrcFiles": 1225,
@@ -32025,6 +32025,6 @@
       }
     ],
     "removedSourcePaths": 0,
-    "note": "Recursive tracked src/ tree rechecked at current PR head. No source paths were added or removed; changed OGC 3D Tiles adapter blob records were refreshed. Three entrypoint modules now have all five deep evidence fields; root package facade is recorded as a layerless composition root rather than a semantic foundation owner."
+    "note": "Recursive tracked src/ tree rechecked against current PR head 12463ad88770f554a336f72fbdff72610a8ce52d. The source tree remains 1,225 files with the same tree SHA; no source paths or blobs changed during this evidence-only pass."
   }
 }
