@@ -827,6 +827,42 @@
         "node scripts/test-earth-adapter-profiles.cjs"
       ],
       "update_trigger": "Review when Earth component boundaries, TypeScript contracts, accepted decisions or implementation status change."
+    },
+    {
+      "id": "DOC-MID-001",
+      "title": "Middle-layer contract reconciliation",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "output_paths": [
+        "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against current source and tests",
+        "Contract design procedure and architecture review"
+      ],
+      "update_trigger": "Review when foundation, storage, array, table, tensor or compute contracts change."
+    },
+    {
+      "id": "DOC-FOUNDATION-ARCH-001",
+      "title": "Unified multi-domain foundational architecture proposal",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "output_paths": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md"
+      ],
+      "generator": null,
+      "validation": [
+        "Review against normative core architecture",
+        "Architecture evolution protocol and maintainer review"
+      ],
+      "update_trigger": "Review when the proposed multi-domain architecture or its relationship to the normative core architecture changes."
     }
   ],
   "known_gaps": [],
