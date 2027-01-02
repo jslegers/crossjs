@@ -232,8 +232,10 @@ test('optional WebGL and Wasmtime loaders are classified as consumer-provided pr
   assert.equal(gl.bundled, false);
   assert.equal(gl.rootDependencyDeclared, false);
   assert.match(gl.absenceBehavior, /returns null/);
+  assert.match(gl.loadFailureBehavior, /other import or native ABI\/load errors are rethrown/);
   assert.equal(gl.licenseClaim, 'BSD-2-Clause');
-  assert.equal(gl.licenseEvidenceStatus, 'source-comment-only; upstream license text and immutable source revision are not recorded');
+  assert.equal(gl.version, '8.1.6');
+  assert.equal(gl.licenseEvidenceStatus, 'version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded');
   assert.equal(gl.platformQualification, 'not-established');
   assert.deepEqual(wasmtime.packageNames, ['wasmtime', '@bytecodealliance/wasmtime']);
   assert.equal(wasmtime.source, 'src/web/wasmtime-bridge.js');
@@ -242,6 +244,7 @@ test('optional WebGL and Wasmtime loaders are classified as consumer-provided pr
   assert.equal(wasmtime.rootDependencyDeclared, false);
   assert.match(wasmtime.activation, /explicit call to tryLoadWasmtime/);
   assert.match(wasmtime.absenceBehavior, /returns module=null/);
+  assert.match(wasmtime.loadFailureBehavior, /ABI\/load failures are not distinguished/);
   assert.equal(wasmtime.licenseEvidenceStatus, 'not-established');
   assert.equal(wasmtime.platformQualification, 'not-established');
 });

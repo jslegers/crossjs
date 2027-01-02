@@ -302,9 +302,10 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       rootDependencyDeclared: ['dependencies', 'optionalDependencies', 'peerDependencies']
         .some(section => Boolean(packageJson[section]?.gl)),
       absenceBehavior: 'loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.',
+      loadFailureBehavior: 'module-not-found errors are soft; other import or native ABI/load errors are rethrown.',
       licenseClaim: 'BSD-2-Clause',
-      licenseEvidenceStatus: 'source-comment-only; upstream license text and immutable source revision are not recorded',
-      version: null,
+      licenseEvidenceStatus: 'version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded',
+      version: '8.1.6',
       upstreamCommit: null,
       platformQualification: 'not-established',
       disposition: 'consumer-provided optional native provider; not required by the default CrossJS package path'
@@ -321,6 +322,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
         .some(section => ['wasmtime', '@bytecodealliance/wasmtime']
           .some(name => Boolean(packageJson[section]?.[name]))),
       absenceBehavior: 'tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.',
+      loadFailureBehavior: 'import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished.',
       licenseClaim: null,
       licenseEvidenceStatus: 'not-established',
       version: null,

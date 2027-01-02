@@ -521,11 +521,12 @@
       "rootDependencyDeclared": false,
       "absenceBehavior": "loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.",
       "licenseClaim": "BSD-2-Clause",
-      "licenseEvidenceStatus": "source-comment-only; upstream license text and immutable source revision are not recorded",
-      "version": null,
+      "licenseEvidenceStatus": "version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded",
+      "version": "8.1.6",
       "upstreamCommit": null,
       "platformQualification": "not-established",
-      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path"
+      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path",
+      "loadFailureBehavior": "module-not-found errors are soft; other import or native ABI/load errors are rethrown."
     },
     {
       "id": "wasmtime-node-bindings",
@@ -545,7 +546,8 @@
       "version": null,
       "upstreamCommit": null,
       "platformQualification": "not-established",
-      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path"
+      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path",
+      "loadFailureBehavior": "import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished."
     }
   ],
   "vendorPackages": [
