@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T16:24:00Z",
+  "updated_at": "2027-01-02T16:46:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4873,7 +4873,7 @@
       "id": "ARCH-MIG-021",
       "title": "Separate host-neutral random generation from secure environment entropy",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "ARCH-MIG-008",
         "ARCH-MIG-020"
@@ -4902,18 +4902,158 @@
         "Ownership inventory and dependency graph record shared/env boundaries and exact edges without blanket exceptions or upward dependencies.",
         "Exact-head random tests, API accuracy and full CI pass."
       ],
+      "lease": null,
+      "completion": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "ARCH-MIG-021 source extraction is implemented. Shared random algorithm, Node and browser facades, generated outputs, tests and ownership records are updated. Architecture layer audit, documentation integrity and API accuracy passed on source-equivalent head a0790b0c589d3fe6c631c0f2e86733599d25f285. Focused utility tests passed on Node 18/20/22/24. Full CI is blocked by two independent issues: generated ESM files were stale and have now been corrected; the dependency-complete gate rejects node + focused-node even though ENG-CI-002 deliberately makes focused-node additive for mixed changes. Vendor-provenance/documentation failures remain within active ARCH-MIG-015 scope.",
+        "evidence": [
+          {
+            "kind": "source",
+            "path": "src/shared/random.cjs",
+            "sha": "",
+            "note": "Canonical host-neutral algorithm; no provider imports."
+          },
+          {
+            "kind": "generated",
+            "path": "src/shared/random.mjs",
+            "sha": "3cd9210ab2fb3fc475d2deba64247b6e083f71d5",
+            "note": "Generator formatting corrected; exact --check pending."
+          },
+          {
+            "kind": "source",
+            "path": "src/util/random.cjs",
+            "sha": "",
+            "note": "Environment-owned secure entropy facade."
+          },
+          {
+            "kind": "generated",
+            "path": "src/util/random.mjs",
+            "sha": "4c126f21a1f955fd263e63b1b689dbe62affd836",
+            "note": "Generator fallback expression corrected; exact --check pending."
+          },
+          {
+            "kind": "browser",
+            "path": "src/util/random-browser.mjs",
+            "sha": "",
+            "note": "Uses shared default export inside wrapper; no Node crypto."
+          },
+          {
+            "kind": "test",
+            "path": "test/util/random.test.mjs",
+            "sha": "2424cc1d7ce487fceb4fa264951dc0bced539d4d",
+            "note": "Seven tests including CJS/ESM/browser deterministic parity and host-boundary checks."
+          },
+          {
+            "kind": "workflow",
+            "run_id": 53326176999,
+            "commit": "a0790b0c589d3fe6c631c0f2e86733599d25f285",
+            "result": "Architecture layer audit success: 1,064 files; zero unclassified, upward, shared-layer or ambiguous ownership violations."
+          },
+          {
+            "kind": "workflow",
+            "run_id": 53326176833,
+            "commit": "a0790b0c589d3fe6c631c0f2e86733599d25f285",
+            "result": "Documentation architecture integrity success."
+          },
+          {
+            "kind": "workflow",
+            "run_id": 53326176886,
+            "commit": "a0790b0c589d3fe6c631c0f2e86733599d25f285",
+            "result": "API accuracy success including API tests and Chromium/Firefox/WebKit export probes."
+          },
+          {
+            "kind": "workflow",
+            "run_id": 53325798488,
+            "commit": "f2160186053e8bc159fa0337da4f66c8c9a6edef",
+            "result": "Focused utility tests passed on Node 18/20/22/24; full CI failed because generated ESM files were stale, docs/vendor gates failed, and the ledger gate rejected node + focused-node."
+          }
+        ],
+        "changed_paths": [
+          "src/shared/random.cjs",
+          "src/shared/random.mjs",
+          "src/util/random.cjs",
+          "src/util/random.mjs",
+          "src/util/random-browser.mjs",
+          "scripts/generate-esm.cjs",
+          "test/util/random.test.mjs",
+          "conformance/module-ownership-inventory.json",
+          "docs/ARCHITECTURE-MODULE-MAP.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+        ],
+        "verification": "Source extraction and focused tests are implemented. The exact generator mismatch found in CI run 53325798488 has been corrected: shared/random.mjs now preserves the blank line left by the generator's strict-directive removal, and util/random.mjs retains the generator's spaced typeof-require expression. Full CI remains blocked by ENG-CI-003 gate-policy follow-up and ARCH-MIG-015 provider/documentation scope; do not mark complete until generator --check and full CI pass.",
+        "next_steps": [
+          "Complete ENG-CI-003 to reconcile dependency-complete gate replacement semantics with ENG-CI-002 additive focused-node behavior.",
+          "Wait for ARCH-MIG-015 to complete its overlapping vendor-provenance/documentation repair.",
+          "Re-run exact-head npm run test:generated, focused random regression and full CI on the resulting shared head.",
+          "Mark ARCH-MIG-021 done only after generator, API, architecture and full CI gates pass."
+        ]
+      }
+    },
+    {
+      "id": "ENG-CI-003",
+      "title": "Align dependency-complete gate with additive focused-node execution",
+      "priority": "P1",
+      "status": "claimed",
+      "depends_on": [
+        "ENG-CI-001",
+        "ENG-CI-002"
+      ],
+      "scope": "Reconcile the dependency-complete gate policy with the approved impact planner behavior: focused-node replaces node only for isolated test/util-only changes, but is additive alongside the full Node matrix for mixed changes. Preserve fail-closed validation of malformed planner output, missing/unknown jobs, selected/always-required skips, failed jobs and missing provenance.",
+      "file_scope": [
+        "conformance/ci/dependency-complete-gate-policy.json",
+        "test/ci/check-dependency-complete-gate.test.cjs",
+        "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+        "conformance/ci/failure-queue.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "A mixed change plan selecting both node and focused-node is accepted as additive when the full Node matrix remains selected.",
+        "An isolated supported test/util-only plan selecting focused-node without node remains accepted as a true replacement.",
+        "The gate continues to reject unknown/malformed planner output, unknown job/result states, selected or always-required skips, failed/cancelled/timed-out required jobs and missing provenance.",
+        "Positive and negative gate tests cover additive mixed execution and isolated replacement semantics.",
+        "The CI dependency-complete gate passes on the exact resulting shared-development head; no test weakening or planner behavior change is introduced."
+      ],
+      "owner": "ChatGPT",
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "arch-mig-021-shared-random-extraction-20270102-1630Z",
-        "claimed_at": "2027-01-02T16:30:00Z",
-        "heartbeat_at": "2027-01-02T16:30:00Z",
-        "expires_at": "2027-01-02T18:00:00Z",
+        "session_id": "eng-ci-003-focused-node-gate-alignment-20270102-1646Z",
+        "claimed_at": "2027-01-02T16:46:00Z",
+        "heartbeat_at": "2027-01-02T16:46:00Z",
+        "expires_at": "2027-01-02T18:16:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 234
       },
-      "completion": null,
-      "owner": "ChatGPT",
-      "progress": "[object Object] \n\n2027-01-02T16:30Z: Claimed by ChatGPT after checking current shared branch, sole PR, dependencies and active leases. ARCH-MIG-008 and ARCH-MIG-020 are complete; file scope is disjoint from active ARCH-MIG-015. Continuing the existing shared-random extraction follow-on only; no branch or PR created."
+      "progress": {
+        "summary": "Claimed as the CI-gate defect blocking ARCH-MIG-021 full qualification. Exact CI run 53325798488 failed the dependency-complete gate with 'planner selected mutually exclusive replacement jobs: node, focused-node'. The impact planner intentionally adds focused-node for mixed changes while retaining node, and ENG-CI-002 explicitly requires that additive behavior. The gate policy incorrectly classifies the pair as mutually exclusive. Fix the policy/test contradiction without changing planner behavior.",
+        "evidence": [
+          {
+            "kind": "workflow",
+            "run_id": 53325798488,
+            "job_id": 165146483097,
+            "result": "dependency-complete gate failed due node/focused-node mutually-exclusive policy contradiction."
+          },
+          {
+            "kind": "planner",
+            "path": "scripts/impact/plan-ci.cjs",
+            "lines": "499-516",
+            "result": "safe isolated utility-only changes replace node with focused-node; mixed changes retain JOBS and append focused-node additively."
+          },
+          {
+            "kind": "policy",
+            "path": "conformance/ci/dependency-complete-gate-policy.json",
+            "result": "replacement_job_groups currently marks node and focused-node mutually exclusive, contradicting ENG-CI-002."
+          },
+          {
+            "kind": "tests",
+            "path": "test/scripts/impact/plan-ci.test.cjs",
+            "result": "mixed-impact tests intentionally assert both node and focused-node are selected."
+          }
+        ],
+        "changed_paths": [],
+        "verification": "Read-only diagnosis complete; implementation and gate regression tests pending."
+      },
+      "completion": null
     }
   ],
   "priority_decision": {
