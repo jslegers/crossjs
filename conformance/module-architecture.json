@@ -255,12 +255,12 @@
       "externalPackageImports": 120,
       "runtimeExternalPackageImports": 0,
       "sourceTreeSha": "fe8739e9ed7c6d05dc8ee6b5c2cac71091fce06b",
-      "verifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "workflowRun": 53237716932,
-      "artifactId": 18441346766,
-      "status": "Pending exact-head architecture audit after the foundation capability registry and legacy facade move.",
+      "verifiedAuditHead": "03be2d392dfa250860d1aeada88af833101e61f0",
+      "workflowRun": 53284437331,
+      "artifactId": 18460142178,
+      "status": "Report-only architecture audit passed on PR merge head 03be2d392dfa250860d1aeada88af833101e61f0 (workflow 53284437331, artifact 18460142178): 0 upward dependency edges and 0 unclassified source files. This is not a production-readiness promotion; unresolved loader sites, vendor provenance and later gated-layer work remain open.",
       "previousVerifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "pendingSourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6"
+      "pendingSourceHead": null
     }
   },
   "dependencyEdgeOverrides": [
