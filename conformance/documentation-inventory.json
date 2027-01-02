@@ -1,11 +1,18 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 266,
-  "owned_count": 251,
+  "candidate_count": 274,
+  "owned_count": 259,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
+    {
+      "path": ".agent/handoffs/README.md",
+      "owners": [
+        "DOC-AGENT-HANDOFF-001"
+      ],
+      "disposition": "owned"
+    },
     {
       "path": ".github/ai-development-policy.json",
       "owners": [
@@ -26,6 +33,15 @@
       "path": ".github/prompts/pr-review.prompt.yml",
       "owners": [
         "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/agent-handoff.yml",
+      "owners": [
+        "DOC-AGENT-HANDOFF-001",
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
       ],
       "disposition": "owned"
     },
@@ -162,6 +178,14 @@
     {
       "path": "conformance/README.md",
       "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/agent-handoff.schema.json",
+      "owners": [
+        "DOC-AGENT-HANDOFF-001",
         "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
@@ -763,6 +787,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/AGENT-HANDOFF-CAPABILITY.md",
+      "owners": [
+        "DOC-AGENT-HANDOFF-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/AGENT-OPERATING-LOOP.md",
       "owners": [
         "DOC-AI-GUIDANCE-001"
@@ -991,14 +1022,16 @@
     {
       "path": "docs/DECISION-LOG.json",
       "owners": [
-        "DOC-DECISION-001"
+        "DOC-DECISION-001",
+        "DOC-AGENT-HANDOFF-001"
       ],
       "disposition": "owned"
     },
     {
       "path": "docs/DECISION-LOG.md",
       "owners": [
-        "DOC-DECISION-001"
+        "DOC-DECISION-001",
+        "DOC-AGENT-HANDOFF-001"
       ],
       "disposition": "owned"
     },
@@ -1041,6 +1074,13 @@
       "path": "docs/DOCUMENTATION-INVENTORY.md",
       "owners": [
         "DOC-GOV-002"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
       ],
       "disposition": "owned"
     },
@@ -1478,6 +1518,27 @@
       "path": "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
       "owners": [
         "DOC-NATIVE-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/MULTI-AGENT-CONCURRENCY-OPERATING-MODEL-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/MULTI-AGENT-ISOLATION-AND-INTEGRATION-DESIGN-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/audits/REPOSITORY-PORTABILITY-AUDIT-2027-01-02.md",
+      "owners": [
+        "DOC-RESEARCH-AUDIT-001"
       ],
       "disposition": "owned"
     },
