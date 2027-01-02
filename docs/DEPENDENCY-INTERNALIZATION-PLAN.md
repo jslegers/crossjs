@@ -61,7 +61,7 @@ The WebRTC and Dawn fetch scripts perform SHA-256 and size checks before atomica
 | Undici | No runtime dependency or loader; deprecated adapter aliases remain | External JavaScript fallback removed to satisfy the no-external-JavaScript production rule. Host-native Fetch/WebSocket are required; missing capability behavior is covered by focused tests. |
 | WebGPU / Dawn wrapper | JS wrapper internalized under `src/web/webgpu`; native binaries under `binaries/` | Retain as an optional environment provider; validate binary manifest, hashes, supported OS/architecture and absence path. |
 | GPU.js 2.24.2 | Internalized under `src/util/gpu`; loaded lazily; CPU mock implementation also internalized | Preserve the internalized implementation; verify API provenance/license and benchmark/provider fallback semantics. |
-| IndexedDB 0.0.1 | Implementation internalized under `src/web/indexeddb`; helper closure under `src/util/bigeasy` | Retain internalized implementation; verify no runtime package lookup remains. Its optional root peer declaration appears potentially obsolete. |
+| IndexedDB 0.0.1 | Implementation internalized under `src/web/indexeddb`; helper closure under `src/util/bigeasy` | Retain the internalized implementation under src/web/indexeddb and its local bigeasy helper closure. The root indexeddb peer declaration and optional metadata have been removed; verify the local loader and no external package resolution on the exact candidate head. |
 | WebRTC 1.1.0 | Source internalized under `src/web/webrtc/upstream`; native binaries packaged | Treat native binaries as an optional non-JS provider; verify capability/absence behavior, Node-API version, integrity and platform coverage. |
 | node-canvas | Native C/C++ implementation under `src/node/canvas`; `node-addon-api` recorded build-time-only | Audit as an optional native provider; keep JS build tooling out of runtime dependency metadata. |
 | js-pytorch 0.7.2 | Source-only staging snapshot under `vendor/js-pytorch`; not integrated | Keep staging-only; do not install upstream GPU dependency. If selected later, adapt to CrossJS's internal GPU implementation and separate Node filesystem persistence. |
@@ -105,7 +105,7 @@ Current source-backed findings:
 - The literal source scan reports **zero** production references into `vendor/node_modules`; there are no broken vendor loader targets.
 - RealDOM 2.1.40 and its required observer/util closure load from CrossJS-owned `src/web/vendor/@webqit` source. All three MIT licenses, exact npm tarball integrity records and RealDOM patch notes are retained. The old staging copies are excluded from the root package allowlist.
 - Undici is no longer a production runtime dependency. The root package and lock no longer declare it, the Fetch/WebSocket resolver modules contain no external import, and the deprecated adapter aliases do not resolve a package. The report records Undici as a historical provenance/research item with no runtime call sites.
-- The root package still includes `vendor/` for other separately audited compatibility material. The three superseded RealDOM staging package trees are explicitly excluded; this is not yet proof that the complete vendor tree can be removed from the tarball.
+- The root package `files` allowlist now excludes the entire top-level `vendor/` staging tree. The verifier rejects any such path in the package file list; exact-head lifecycle-aware npm-pack and consumer-install evidence remains pending.
 - The root package now has zero external JavaScript peer declarations. `gpu.js` and `indexeddb` are represented as internalized source components; exact-head CI and consumer-install evidence are still pending.
 
 The source scan is intentionally report-only: it detects literal paths and known loader call sites, not every computed import or runtime-reachable edge. Reconcile it with the dependency graph and source-level provider review. A clean literal scan is not proof of no external JavaScript runtime dependency.
@@ -118,7 +118,7 @@ The executable audit and focused tests are maintained in:
 - `test/vendor/dependency-provenance.test.cjs`
 - `conformance/dependency-provenance.json`
 
-The tests verify the RealDOM internalized source closure and licenses, absence of vendor runtime loaders, no external Undici peer or fallback call sites, explicit internalized-peer candidates, provenance record structure and deterministic snapshot freshness.
+The tests verify the RealDOM internalized source closure and licenses, absence of vendor runtime loaders, no external Undici peer or fallback call sites, zero obsolete gpu.js/indexeddb peer declarations, top-level vendor allowlist exclusion, provenance record structure and deterministic snapshot freshness.
 
 ### Undici decision
 
@@ -128,14 +128,14 @@ Node global Fetch/Request/Response/Headers/FormData are available from Node 18. 
 
 ### RealDOM decision
 
-RealDOM's production source path is fully inside `src/`. The staging package copies under `vendor/node_modules/@webqit/{realdom,observer,util}` are development provenance only and are excluded from the published package. The package verification script explicitly fails if any of these paths leak into the package file list and requires the source entrypoint, upstream metadata and all MIT notices.
+RealDOM's production source path is fully inside `src/`. The staging package copies under `vendor/node_modules/@webqit/{realdom,observer,util}` are development provenance only and are excluded from the published package. The package verification script rejects every path under the top-level vendor/ staging tree and requires the source entrypoint, upstream metadata and all MIT notices.
 
 ## 7. Non-JavaScript provider packaging and CI evidence
 
 The provider packaging verifier is `scripts/verify-provider-packaging.cjs`. The CI Node matrix invokes it after `npm pack --dry-run --json --ignore-scripts` and before runtime tests. It checks:
 
 - Internalized RealDOM source entrypoint and all three MIT license/provenance files are present.
-- The RealDOM development staging package copies are absent from the package file list.
+- The entire top-level vendor/ development staging tree is absent from the package file list, including the RealDOM staging copies.
 - WebRTC and Dawn provider manifests are present.
 - The host Dawn binary exists, has the manifest-declared byte size and SHA-256, and is included in the package file list.
 - On Node 20+, the host WebRTC Node-API artifact exists, matches the manifest-declared size and SHA-256, and is included in the package file list.
