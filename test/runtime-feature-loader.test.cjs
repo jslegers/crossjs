@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {createFeatureRuntime,NotImplementedError,OutOfScopeError}=require('../src/util/runtime/feature-loader.cjs');
+const foundationRegistry=require('../src/foundation/feature-registry.cjs');
 test('CommonJS lazy globals load on first access and preserve native implementations',()=>{
  const target={TextEncoder:function NativeTextEncoder(){}},runtime=createFeatureRuntime({global:target});
  const result=runtime.installLazyGlobals(['web.text-encoding','web.url']);
@@ -25,4 +26,10 @@ test('CommonJS feature installer avoids resolving an already-satisfied native AP
  assert.equal(runtime.installFeature('web.url'), undefined);
  assert.equal(target.URL, nativeURL);
  assert.equal(target.URLSearchParams, nativeParams);
+});
+
+test('legacy CommonJS feature registry is the foundation-owned registry',()=>{
+ const runtime=createFeatureRuntime({global:{}});
+ assert.strictEqual(runtime.registry,foundationRegistry);
+ assert.strictEqual(require('../src/util/runtime/feature-registry.cjs'),foundationRegistry);
 });

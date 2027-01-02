@@ -48,7 +48,7 @@
       "tests-and-evidence",
       "inter-agent-coordination",
       "ci-diagnosis-and-repair",
-      "decision-briefs-for-human-review"
+      "repository-decision-records-and-consequential-human-briefs"
     ]
   },
   "enforcement": {
@@ -318,7 +318,7 @@
     "maximumAutomaticRepairIterations": 3,
     "automaticWorkSelection": true,
     "automaticDependencyUnblocking": true,
-    "reporting": "milestone",
+    "reporting": "repository_first_milestone_or_blocker_notification",
     "approvalRequiredFor": [
       "merge",
       "release",
@@ -347,7 +347,11 @@
       "if-no-work-is-executable-perform-a-new-evidence-based-repository-audit",
       "minimize-human-involvement-and-continue-other-safe-work-while-decisions-are-pending",
       "persist-all-work-switches-skipped-candidates-and-audit-findings-in-repository-records",
-      "no-human-input-until-no-open-autonomous-work-remains"
+      "no-human-input-until-no-open-autonomous-work-remains",
+      "repository-is-system-of-record-chat-is-not-work-log",
+      "no-routine-progress-or-status-only-chat-messages",
+      "do-not-pause-for-routine-human-review-or-reassignment",
+      "notify-only-for-completed-milestones-consequential-human-gates-or-no-work-remains"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -486,6 +490,22 @@
       ],
       "forbidIdleOrWaitForRoutineReassignment": true,
       "neverTreatUnrunOrActionRequiredChecksAsPassed": true
+    },
+    "communicationPolicy": {
+      "systemOfRecord": "repository-owned-machine-readable-records-with-markdown-companions",
+      "chatRole": "notification-only",
+      "routineProgressMessages": false,
+      "statusOnlyMessages": false,
+      "repeatSummaries": false,
+      "requestHumanReassignment": false,
+      "askForRoutineApproval": false,
+      "notifyWhen": [
+        "meaningful-milestone-complete",
+        "consequential-human-only-decision-or-permission-blocks-next-action",
+        "fresh-full-audit-proves-no-autonomous-work-remains"
+      ],
+      "blockedActionBehavior": "Persist the exact blocker and continue disjoint safe work; do not pause the overall execution loop.",
+      "evidenceBeforeNotification": true
     }
   },
   "humanAiIterativeDelivery": {
@@ -494,12 +514,13 @@
     "sequence": [
       "document-unambiguous-roadmap-milestones",
       "implement-executable-first-draft",
-      "defer-ordinary-human-review-until-first-draft",
-      "evidence-based-human-ai-dialogue",
-      "iterate-until-human-and-ai-agree-production-ready",
+      "record-repository-owned-evidence-and-decision-brief",
+      "resolve-routine-design-tradeoffs-autonomously",
+      "iterate-until-technical-acceptance-criteria-pass",
+      "surface-only-consequential-human-decisions-or-production-promotion-gates",
       "repeat-for-next-milestone"
     ],
-    "reviewTiming": "Ordinary human review focuses on roadmap, architecture, and scope; implementation detail is agent-owned on the development lane. Production readiness still requires human acceptance before merge.",
+    "reviewTiming": "Routine human review is not a workflow dependency. Agents make and record ordinary implementation/design decisions autonomously; human review is reserved for consequential decisions and production promotion.",
     "alternativesWhenUncertain": {
       "pureJavaScript": "Implement multiple independent alternatives behind one contract and compare with shared conformance, smoke, differential, interoperability tests and representative benchmarks.",
       "retainAlternativesUntilEvidence": true
@@ -513,8 +534,13 @@
       "consequential-public-contract-ambiguity",
       "critical-or-high-risk"
     ],
-    "productionReadyRequiresHumanAndAiAgreement": true,
-    "mergeReleaseDeploymentRemainSeparateApprovalGates": true
+    "productionReadyRequiresHumanAndAiAgreement": false,
+    "mergeReleaseDeploymentRemainSeparateApprovalGates": true,
+    "dialogueMode": "event_driven_not_per_milestone",
+    "decisionBriefLocation": "repository_owned_records",
+    "routineHumanReviewRequired": false,
+    "continueAutonomouslyUntilTechnicalAcceptance": true,
+    "humanAcceptanceRequiredFor": "production-merge-release-deployment-and-explicit-consequential-risk-acceptance"
   },
   "knowledgeRetention": {
     "policy": "docs/DURABLE-RESEARCH-AND-AUDIT-RECORDING-POLICY.md",

@@ -3,6 +3,7 @@
   "generatedBy": "scripts/dependencies/audit-provenance.cjs",
   "sourceInputs": [
     "package.json",
+    "conformance/package-boundary-evidence.json",
     "vendor/manifest.json",
     "vendor/package.json",
     "vendor/package-lock.json",
@@ -32,14 +33,44 @@
       ".mts",
       ".ts"
     ],
-    "tarballEvidence": null,
-    "tarballEvidenceRequired": "npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests"
+    "tarballEvidence": {
+      "schemaVersion": 1,
+      "verified": true,
+      "method": "npm pack --json with normal prepack lifecycle; npm install from the resulting tarball with consumer lifecycle scripts disabled",
+      "packageName": "crossjs",
+      "packageVersion": "0.1.0-0.dev.0",
+      "tarball": "crossjs-0.1.0-0.dev.0.tgz",
+      "tarballSize": 60388654,
+      "tarballSha256": "de181aa54d1623de4a203d1d26f929d69ae2ebb2f310eca9b2807ca8fb3e54b1",
+      "fileCount": 1512,
+      "topLevelVendorIncluded": false,
+      "topLevelVendorFileCount": 0,
+      "internalizedRealDomEntry": "src/web/vendor/@webqit/realdom/src/index.js",
+      "internalizedRealDomIncluded": true,
+      "consumerInstall": {
+        "succeeded": true,
+        "cjsRoot": true,
+        "cjsUtilSubpath": true,
+        "esmRoot": true,
+        "esmUtilSubpath": true
+      },
+      "consumerOutput": {
+        "commonjs": "{\"version\":\"0.1.0-0.dev.0\",\"cjsRoot\":true,\"cjsUtil\":true}",
+        "esm": "{\"version\":\"0.1.0-0.dev.0\",\"esmRoot\":true,\"esmUtil\":true}"
+      },
+      "lifecycle": {
+        "prepackExecuted": true,
+        "consumerInstallScriptsDisabled": true
+      }
+    },
+    "tarballEvidenceRequired": "npm pack --json with normal prepack lifecycle scripts, followed by clean consumer-install smoke tests"
   },
   "summary": {
     "vendorManifestRecords": 25,
     "nativeProviderCount": 3,
     "nativeProvidersWithStructuredBinaryIntegrity": 2,
     "nativeProviderMetadataGaps": 7,
+    "optionalExternalProviderCandidateCount": 2,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -57,10 +88,10 @@
   },
   "publication": {
     "vendorIncludedByPackageAllowlist": false,
-    "tarballInclusionVerified": false,
+    "tarballInclusionVerified": true,
     "policyCompliant": true,
     "policyStatus": "vendor-staging-excluded-by-package-allowlist",
-    "note": "The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test."
+    "note": "Verified with npm pack --json, top-level vendor exclusion, source-internalized RealDOM inclusion, and CommonJS/ESM consumer installation."
   },
   "runtime": {
     "vendorNodeModulesReferences": [],
@@ -161,8 +192,111 @@
           "sha256": "006d2713dec530763cca3d93175768731129a7540b2d552cfb8365ac009bc2f2"
         }
       ],
+      "runtimeRequirements": {
+        "node": {
+          "minimumVersion": "20.0.0",
+          "evidence": "src/web/webrtc.js:resolveWebRTC selects the bundled Node backend only on Node.js 20 or newer."
+        },
+        "nativeAbi": {
+          "kind": "Node-API",
+          "version": 8,
+          "evidence": "upstream CMakeLists.txt sets WEBRTC_NODE_NAPI_VERSION to 8 unless explicitly overridden; release asset names also encode napi-v8."
+        },
+        "platforms": [
+          {
+            "target": "darwin-arm64",
+            "os": "darwin",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "darwin-x64",
+            "os": "darwin",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64-glibc",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "glibc",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64-musl",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "musl",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64-glibc",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "glibc",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64-musl",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "musl",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-arm64",
+            "os": "win32",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-x64",
+            "os": "win32",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          }
+        ],
+        "nativeBuildDependencies": [
+          {
+            "name": "libdatachannel",
+            "upstream": "https://github.com/webrtc-node/libdatachannel.git",
+            "commit": "724d78c5a4675294880025a10e18363c0fb23957",
+            "linkage": "static-build-configured",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt sets BUILD_SHARED_LIBS=OFF and BUILD_SHARED_DEPS_LIBS=OFF."
+          },
+          {
+            "name": "OpenSSL::Crypto",
+            "linkage": "linkage-not-established",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt calls find_package(OpenSSL REQUIRED) and links OpenSSL::Crypto; WEBRTC_NODE_STATIC_OPENSSL defaults to OFF."
+          },
+          {
+            "name": "C++ runtime",
+            "linkage": "platform-toolchain-dependent",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt configures C++17 and platform-specific linker options."
+          }
+        ],
+        "sharedLibraryClosure": {
+          "status": "not-audited",
+          "method": null,
+          "auditedAt": null,
+          "evidence": [],
+          "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded. Build-time static-link settings do not prove the final runtime shared-library closure."
+        }
+      },
       "metadataGaps": [
-        "platform runtime requirements and transitive shared-library closure are not structured in the binary manifest"
+        "platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited"
       ],
       "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon."
     },
@@ -226,10 +360,80 @@
           "sha256": "75fff5db8a7541ad7a2d22c468e6f8bc3614b87c3b649c8ce712f7f5148ef338"
         }
       ],
+      "runtimeRequirements": {
+        "node": {
+          "minimumVersion": null,
+          "status": "not-established",
+          "evidence": []
+        },
+        "gpuDriver": {
+          "required": true,
+          "bundled": false,
+          "minimumVersion": null,
+          "status": "host-driver-required; per-platform minimums not established",
+          "evidence": [
+            "src/web/webgpu.js:resolveWebGpu error text identifies GPU drivers as a host requirement."
+          ]
+        },
+        "nativeAbi": {
+          "kind": null,
+          "version": null,
+          "status": "not-declared-by-upstream-release-manifest"
+        },
+        "platforms": [
+          {
+            "target": "darwin-universal",
+            "os": "darwin",
+            "architecture": "universal",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "not-established",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "not-established",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-arm64",
+            "os": "win32",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-x64",
+            "os": "win32",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          }
+        ],
+        "sharedLibraryClosure": {
+          "status": "not-audited",
+          "method": null,
+          "auditedAt": null,
+          "evidence": [],
+          "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded; GPU driver and platform runtime dependencies are not inferred from the asset filenames."
+        }
+      },
       "metadataGaps": [
         "abi",
         "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
-        "platform runtime and driver requirements are documented outside the binary manifest"
+        "platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited"
       ],
       "integrity": "Native binary size/SHA-256 verified before atomic placement."
     },
@@ -296,6 +500,49 @@
         "exact Node-API/N-API target remains undeclared"
       ],
       "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
+    }
+  ],
+  "optionalExternalProviderCandidates": [
+    {
+      "id": "headless-gl",
+      "packageNames": [
+        "gl"
+      ],
+      "source": "src/web/webgl.js",
+      "loader": "loadHeadlessGL",
+      "activation": "resolveWebGL after a host-native canvas context is unavailable and backend is not native",
+      "requiredByDefault": false,
+      "bundled": false,
+      "rootDependencyDeclared": false,
+      "absenceBehavior": "loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.",
+      "loadFailureBehavior": "module-not-found errors are soft; other import or native ABI/load errors are rethrown.",
+      "licenseClaim": "BSD-2-Clause",
+      "licenseEvidenceStatus": "version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded",
+      "version": "8.1.6",
+      "upstreamCommit": null,
+      "platformQualification": "not-established",
+      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path"
+    },
+    {
+      "id": "wasmtime-node-bindings",
+      "packageNames": [
+        "wasmtime",
+        "@bytecodealliance/wasmtime"
+      ],
+      "source": "src/web/wasmtime-bridge.js",
+      "loader": "tryLoadWasmtime",
+      "activation": "explicit call to tryLoadWasmtime; runWasiModule uses host WebAssembly and CrossJS WASI imports without this provider",
+      "requiredByDefault": false,
+      "bundled": false,
+      "rootDependencyDeclared": false,
+      "absenceBehavior": "tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.",
+      "loadFailureBehavior": "import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished.",
+      "licenseClaim": null,
+      "licenseEvidenceStatus": "not-established",
+      "version": null,
+      "upstreamCommit": null,
+      "platformQualification": "not-established",
+      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path"
     }
   ],
   "vendorPackages": [

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "verified": true,
+  "method": "npm pack --json with normal prepack lifecycle; npm install from the resulting tarball with consumer lifecycle scripts disabled",
+  "packageName": "crossjs",
+  "packageVersion": "0.1.0-0.dev.0",
+  "tarball": "crossjs-0.1.0-0.dev.0.tgz",
+  "tarballSize": 60388654,
+  "tarballSha256": "de181aa54d1623de4a203d1d26f929d69ae2ebb2f310eca9b2807ca8fb3e54b1",
+  "fileCount": 1512,
+  "topLevelVendorIncluded": false,
+  "topLevelVendorFileCount": 0,
+  "internalizedRealDomEntry": "src/web/vendor/@webqit/realdom/src/index.js",
+  "internalizedRealDomIncluded": true,
+  "consumerInstall": {
+    "succeeded": true,
+    "cjsRoot": true,
+    "cjsUtilSubpath": true,
+    "esmRoot": true,
+    "esmUtilSubpath": true
+  },
+  "consumerOutput": {
+    "commonjs": "{\"version\":\"0.1.0-0.dev.0\",\"cjsRoot\":true,\"cjsUtil\":true}",
+    "esm": "{\"version\":\"0.1.0-0.dev.0\",\"esmRoot\":true,\"esmUtil\":true}"
+  },
+  "lifecycle": {
+    "prepackExecuted": true,
+    "consumerInstallScriptsDisabled": true
+  }
+}

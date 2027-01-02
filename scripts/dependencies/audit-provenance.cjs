@@ -131,10 +131,11 @@ function buildNativeProviderInventory(root, vendorPackages) {
       abi: webrtc.abi || 'Node-API v8 (encoded in each asset filename)',
       targets: webrtc.assets.map(asset => asset.target),
       assets: webrtc.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      runtimeRequirements: webrtc.runtimeRequirements || null,
       metadataGaps: [
         ...(!webrtc.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!webrtcRecord?.license ? ['license'] : []),
-        'platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'
+        'platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited'
       ],
       integrity: 'Compressed release archive size/SHA-256 verified before extracting the native addon.'
     },
@@ -157,12 +158,13 @@ function buildNativeProviderInventory(root, vendorPackages) {
       abi: dawn.abi || null,
       targets: dawn.assets.map(asset => asset.target),
       assets: dawn.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
+      runtimeRequirements: dawn.runtimeRequirements || null,
       metadataGaps: [
         ...(!dawn.upstreamCommit && !dawnRecord?.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!dawnRecord?.license ? ['license'] : []),
         ...(!dawn.abi ? ['abi'] : []),
         ...(dawnRecord?.licenseNote ? ['node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately'] : []),
-        'platform runtime and driver requirements are documented outside the binary manifest'
+        'platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited'
       ],
       integrity: 'Native binary size/SHA-256 verified before atomic placement.'
     },
@@ -209,6 +211,22 @@ function buildNativeProviderInventory(root, vendorPackages) {
 
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const packageBoundaryEvidence = JSON.parse(fs.readFileSync(
+    path.join(root, 'conformance/package-boundary-evidence.json'), 'utf8'
+  ));
+  const packageBoundaryVerified = Boolean(
+    packageBoundaryEvidence.verified === true &&
+    packageBoundaryEvidence.packageName === packageJson.name &&
+    packageBoundaryEvidence.packageVersion === packageJson.version &&
+    packageBoundaryEvidence.topLevelVendorIncluded === false &&
+    packageBoundaryEvidence.topLevelVendorFileCount === 0 &&
+    packageBoundaryEvidence.internalizedRealDomIncluded === true &&
+    packageBoundaryEvidence.consumerInstall?.succeeded === true &&
+    packageBoundaryEvidence.consumerInstall?.cjsRoot === true &&
+    packageBoundaryEvidence.consumerInstall?.cjsUtilSubpath === true &&
+    packageBoundaryEvidence.consumerInstall?.esmRoot === true &&
+    packageBoundaryEvidence.consumerInstall?.esmUtilSubpath === true
+  );
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
   const vendorPackage = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package.json'), 'utf8'));
   const vendorLock = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package-lock.json'), 'utf8'));
@@ -272,6 +290,47 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     };
   });
   const nativeProviders = buildNativeProviderInventory(root, packages);
+  const optionalExternalProviderCandidates = [
+    {
+      id: 'headless-gl',
+      packageNames: ['gl'],
+      source: 'src/web/webgl.js',
+      loader: 'loadHeadlessGL',
+      activation: 'resolveWebGL after a host-native canvas context is unavailable and backend is not native',
+      requiredByDefault: false,
+      bundled: false,
+      rootDependencyDeclared: ['dependencies', 'optionalDependencies', 'peerDependencies']
+        .some(section => Boolean(packageJson[section]?.gl)),
+      absenceBehavior: 'loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.',
+      loadFailureBehavior: 'module-not-found errors are soft; other import or native ABI/load errors are rethrown.',
+      licenseClaim: 'BSD-2-Clause',
+      licenseEvidenceStatus: 'version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded',
+      version: '8.1.6',
+      upstreamCommit: null,
+      platformQualification: 'not-established',
+      disposition: 'consumer-provided optional native provider; not required by the default CrossJS package path'
+    },
+    {
+      id: 'wasmtime-node-bindings',
+      packageNames: ['wasmtime', '@bytecodealliance/wasmtime'],
+      source: 'src/web/wasmtime-bridge.js',
+      loader: 'tryLoadWasmtime',
+      activation: 'explicit call to tryLoadWasmtime; runWasiModule uses host WebAssembly and CrossJS WASI imports without this provider',
+      requiredByDefault: false,
+      bundled: false,
+      rootDependencyDeclared: ['dependencies', 'optionalDependencies', 'peerDependencies']
+        .some(section => ['wasmtime', '@bytecodealliance/wasmtime']
+          .some(name => Boolean(packageJson[section]?.[name]))),
+      absenceBehavior: 'tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.',
+      loadFailureBehavior: 'import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished.',
+      licenseClaim: null,
+      licenseEvidenceStatus: 'not-established',
+      version: null,
+      upstreamCommit: null,
+      platformQualification: 'not-established',
+      disposition: 'consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path'
+    }
+  ];
   const unregisteredVendorReferences = runtimeReferences.filter(reference =>
     reference.packageName && !reference.manifestRecordPresent
   );
@@ -282,6 +341,30 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     .sort((a, b) => a.name.localeCompare(b.name));
   const vendorAllowlisted = (packageJson.files || []).some(entry => entry === 'vendor' || entry === 'vendor/');
   const structuralErrors = [];
+  for (const [manifestPath, manifest, providerId] of [
+    ['binaries/webrtc/manifest.json', readJson(root, 'binaries/webrtc/manifest.json'), 'webrtc-node'],
+    ['binaries/webgpu/manifest.json', readJson(root, 'binaries/webgpu/manifest.json'), 'webgpu-dawn']
+  ]) {
+    const requirements = manifest.runtimeRequirements;
+    if (!requirements || typeof requirements !== 'object' || Array.isArray(requirements)) {
+      structuralErrors.push(manifestPath + ' runtimeRequirements must be an object');
+      continue;
+    }
+    if (!Array.isArray(requirements.platforms) ||
+        requirements.platforms.length !== manifest.assets.length ||
+        requirements.platforms.some((item, index) => item.target !== manifest.assets[index].target)) {
+      structuralErrors.push(manifestPath + ' runtimeRequirements.platforms must map one-to-one to asset targets');
+    }
+    if (!requirements.sharedLibraryClosure ||
+        !['not-audited', 'audited'].includes(requirements.sharedLibraryClosure.status) ||
+        !Array.isArray(requirements.sharedLibraryClosure.evidence)) {
+      structuralErrors.push(manifestPath + ' sharedLibraryClosure must have an explicit audit status and evidence array');
+    }
+    const provider = nativeProviders.find(item => item.id === providerId);
+    if (!provider || JSON.stringify(provider.runtimeRequirements) !== JSON.stringify(requirements)) {
+      structuralErrors.push(manifestPath + ' runtime requirements were not propagated into the provider inventory');
+    }
+  }
   for (const [index, record] of packages.entries()) {
     for (const field of ['name', 'version', 'license', 'upstream', 'status', 'notes']) {
       if (typeof record[field] !== 'string' || record[field].trim() === '') {
@@ -319,6 +402,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     generatedBy: 'scripts/dependencies/audit-provenance.cjs',
     sourceInputs: [
       'package.json',
+      'conformance/package-boundary-evidence.json',
       'vendor/manifest.json',
       'vendor/package.json',
       'vendor/package-lock.json',
@@ -341,14 +425,15 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       vendorPackageLock: 'vendor/package-lock.json',
       sourceScanRoot: 'src/',
       sourceFileExtensions: [...SOURCE_EXTENSIONS].sort(),
-      tarballEvidence: null,
-      tarballEvidenceRequired: 'npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests'
+      tarballEvidence: packageBoundaryEvidence,
+      tarballEvidenceRequired: 'npm pack --json with normal prepack lifecycle scripts, followed by clean consumer-install smoke tests'
     },
     summary: {
       vendorManifestRecords: packages.length,
       nativeProviderCount: nativeProviders.length,
       nativeProvidersWithStructuredBinaryIntegrity: nativeProviders.filter(provider => provider.assets.length > 0 && provider.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/i.test(asset.sha256 || ''))).length,
       nativeProviderMetadataGaps: nativeProviders.reduce((count, provider) => count + provider.metadataGaps.length, 0),
+      optionalExternalProviderCandidateCount: optionalExternalProviderCandidates.length,
       vendorRuntimeReferences: runtimeReferences.length,
       unregisteredVendorRuntimeReferences: unregisteredVendorReferences.length,
       unregisteredVendorDependencyClosurePackages: unregisteredVendorPackages.length,
@@ -368,10 +453,12 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     publication: {
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
-      tarballInclusionVerified: false,
+      tarballInclusionVerified: packageBoundaryVerified,
       policyCompliant: !vendorAllowlisted,
       policyStatus: vendorAllowlisted ? 'vendor-staging-included-by-package-allowlist' : 'vendor-staging-excluded-by-package-allowlist',
-      note: 'The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test.'
+      note: packageBoundaryVerified
+        ? 'Verified with npm pack --json, top-level vendor exclusion, source-internalized RealDOM inclusion, and CommonJS/ESM consumer installation.'
+        : 'The files allowlist is not tarball evidence. The package-boundary evidence is missing, stale or incomplete.'
     },
     runtime: {
       vendorNodeModulesReferences: runtimeReferences,
@@ -389,6 +476,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     undici,
     peerDependencies: peerCandidates,
     nativeProviders,
+    optionalExternalProviderCandidates,
     vendorPackages: packages.map(record => ({
       name: record.name,
       packageName: record.packageName || null,

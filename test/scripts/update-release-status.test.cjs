@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { deriveRelease, updateReadme, updateVersionSource } = require('../../scripts/update-release-status.cjs');
+const { deriveRelease, updateReadme, updateVersionSource, packageReleaseMetadata, buildReleaseStatusReport } = require('../../scripts/update-release-status.cjs');
 
 function roadmap(items) {
   return { status_values: ['available', 'claimed', 'blocked', 'done'],
@@ -115,4 +115,22 @@ test('release status keeps CommonJS and ESM package entry versions synchronized'
     "export const version = '0.1.0-0.dev.0';");
   assert.throws(() => updateVersionSource("var version = 'old'; var version = 'older';", '0.1.0', 'cjs'),
     /exactly one/);
+});
+
+test('volatile roadmap metrics stay outside stable package release metadata', () => {
+  const claimed = deriveRelease(policy(), roadmap([
+    { id: 'BLOCKER', priority: 'P1', status: 'available' },
+    { id: 'TRANSITION', priority: 'P1', status: 'claimed' }
+  ]));
+  const completed = deriveRelease(policy(), roadmap([
+    { id: 'BLOCKER', priority: 'P1', status: 'available' },
+    { id: 'TRANSITION', priority: 'P1', status: 'done' }
+  ]));
+  assert.equal(claimed.status, 'experimental');
+  assert.equal(completed.status, 'experimental');
+  assert.deepEqual(packageReleaseMetadata(claimed), packageReleaseMetadata(completed));
+  assert.deepEqual(Object.keys(packageReleaseMetadata(claimed)), ['version', 'status', 'roadmap', 'policy']);
+  assert.notDeepEqual(buildReleaseStatusReport(claimed), buildReleaseStatusReport(completed));
+  assert.deepEqual(buildReleaseStatusReport(claimed).counts, claimed.counts);
+  assert.deepEqual(buildReleaseStatusReport(claimed).blockingWorkItems, claimed.blockingWorkItems);
 });

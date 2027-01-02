@@ -8,7 +8,7 @@ on:
 # New runs on the same source branch supersede older queued/running Cairo builds.
 concurrency:
   group: native-canvas-${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read

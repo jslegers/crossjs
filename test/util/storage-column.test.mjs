@@ -4,6 +4,8 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { NumericStorage, NUMERIC_DTYPES, DTYPE_INFO, getDTypeInfo, isNumericDType, dtypeForTypedArray, inferNumericDType, promoteNumericDTypes, canCastNumericDType, castNumericArray } from '../../src/util/storage.mjs';
+import * as foundationDtype from '../../src/foundation/dtype.mjs';
+import * as foundationStorage from '../../src/foundation/storage.mjs';
 import { Column } from '../../src/util/column.mjs';
 import { NDArray } from '../../src/util/nd-array.mjs';
 import { Table, TableIndex } from '../../src/util/table.mjs';
@@ -16,8 +18,33 @@ const { TableIndex: commonjsTableIndex } = require('../../src/util/table.cjs');
 const commonjsUtilNamespace = require('../../src/util/index.cjs');
 const commonjsDType = require('../../src/util/dtype.cjs');
 const commonjsStorage = require('../../src/util/storage.cjs');
+const foundationDtypeCjs = require('../../src/foundation/dtype.cjs');
+const foundationStorageCjs = require('../../src/foundation/storage.cjs');
 const { Column: commonjsColumn } = require('../../src/util/column.cjs');
 const { NDArray: commonjsNDArray } = require('../../src/util/nd-array.cjs');
+
+test('foundation owns dtype and storage while util paths remain identity-preserving facades', () => {
+  assert.strictEqual(commonjsDType, foundationDtypeCjs);
+  assert.strictEqual(commonjsStorage, foundationStorageCjs);
+  assert.strictEqual(commonjsStorage.NumericStorage, foundationStorageCjs.NumericStorage);
+  assert.strictEqual(NumericStorage, foundationStorage.NumericStorage);
+  assert.strictEqual(foundationStorage.getDTypeInfo, foundationDtype.getDTypeInfo);
+  assert.strictEqual(foundationStorage.NUMERIC_DTYPES, foundationDtype.NUMERIC_DTYPES);
+  assert.strictEqual(foundationStorage.default.NumericStorage, foundationStorage.NumericStorage);
+  assert.strictEqual(foundationDtype.default.getDTypeInfo, foundationDtype.getDTypeInfo);
+});
+
+test('logical dtype and memory domain stay separate from physical storage and execution target', () => {
+  const data = new Float32Array([1, 2]);
+  const storage = new NumericStorage(data, { dtype: 'float32' });
+  assert.equal(storage.dtype, 'float32');
+  assert.strictEqual(storage.data, data);
+  assert.strictEqual(storage.data.constructor, Float32Array);
+  assert.equal(storage.memoryDomain, 'host');
+  assert.equal('executionTarget' in storage, false);
+  assert.equal('device' in storage, false);
+  assert.equal(Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, storage.dtype), true);
+});
 
 test('canonical dtype registry is shared by storage and NDArray', () => {
   assert.equal(NumericStorage.from(new Uint16Array([1])).dtype, 'uint16');

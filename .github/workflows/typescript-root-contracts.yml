@@ -1,0 +1,57 @@
+name: Root TypeScript declarations
+
+on:
+  push:
+    branches:
+      - dev/architecture-audit-quality
+    paths:
+      - package.json
+      - types/index.d.cts
+      - types/index.d.mts
+      - conformance/typescript-contracts/root.cts
+      - conformance/typescript-contracts/root.mts
+      - scripts/test-root-declarations.cjs
+      - scripts/test-typescript-contracts.cjs
+      - test/lazy-root.test.cjs
+      - .github/workflows/typescript-root-contracts.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - package.json
+      - types/index.d.cts
+      - types/index.d.mts
+      - conformance/typescript-contracts/root.cts
+      - conformance/typescript-contracts/root.mts
+      - scripts/test-root-declarations.cjs
+      - scripts/test-typescript-contracts.cjs
+      - test/lazy-root.test.cjs
+      - .github/workflows/typescript-root-contracts.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: root-types-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  root-types:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Report toolchain
+        run: |
+          node --version
+          npm --version
+      - name: Install lockfile-pinned build tooling
+        run: npm ci --no-audit --no-fund
+      - name: Verify CommonJS and ESM root declarations
+        run: node scripts/test-root-declarations.cjs
+      - name: Verify package TypeScript contracts and NodeNext consumer fixtures
+        run: node scripts/test-typescript-contracts.cjs
+      - name: Build generated URLPattern runtime required by the root entry
+        run: node scripts/build-urlpattern-polyfill.mjs
+      - name: Verify CommonJS and ESM root runtime parity
+        run: node --test test/lazy-root.test.cjs

@@ -7,7 +7,7 @@ var fs = require('node:fs');
 var path = require('node:path');
 var kind = process.argv[2];
 var root = path.resolve(__dirname, '..');
-var dirs = kind === 'parity' ? [] : ['node', 'browser', 'web'];
+var dirs = kind === 'parity' ? [] : ['node', 'browser', 'web', 'compat'];
 var args = ['--test', '--test-reporter=tap', '--test-concurrency=2'];
 if (kind !== 'parity') args.push('--require', './test/mocha-shim.cjs');
 var files = kind === 'parity'

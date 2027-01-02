@@ -8,6 +8,7 @@ on:
       - ".github/workflows/documentation-governance.yml"
       - "docs/**"
       - "conformance/**/*.json"
+      - "!conformance/ci/failure-queue.json"
       - "scripts/docs/**"
       - "test/scripts/**"
       - "vendor/manifest.json"
@@ -80,9 +81,9 @@ on:
       - "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
       - "conformance/ecosystem-contract-roadmap.json"
       - "conformance/ecosystem-compatibility-contract.json"
-  # Feature branches are validated by pull_request; push checks are reserved for main.
+  # Shared development and main pushes run the same documentation gate.
   push:
-    branches: [main]
+    branches: [main, dev/architecture-audit-quality]
     paths:
       - "package.json"
       - "package-lock.json"
@@ -90,6 +91,7 @@ on:
       - ".github/workflows/documentation-governance.yml"
       - "docs/**"
       - "conformance/**/*.json"
+      - "!conformance/ci/failure-queue.json"
       - "scripts/docs/**"
       - "test/scripts/**"
       - "vendor/manifest.json"
@@ -166,7 +168,7 @@ permissions:
   contents: read
 concurrency:
   group: documentation-governance-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest

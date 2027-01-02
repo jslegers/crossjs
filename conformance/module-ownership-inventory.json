@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T07:24:52.143Z",
+  "generatedAt": "2027-01-02T10:24:11.503Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "2ce58c5eb5489e0f906e836e1fcb4d6a42fcca38",
-  "sourceTreeSha": "0f89a56b028cdaa8a34f4cbb46419109451f22c4",
+  "sourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+  "sourceTreeSha": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1245,
-    "runtimeModules": 1007,
-    "jsTsModules": 960,
+    "trackedSrcFiles": 1256,
+    "runtimeModules": 1017,
+    "jsTsModules": 970,
     "nativeModules": 47,
-    "supportingArtifacts": 238
+    "supportingArtifacts": 239
   },
   "columns": [
     "path",
@@ -37,6 +37,68 @@
     "note": "This row is an explicit unresolved decision, not an ownership assignment. Complete source-level tracing and evidence before ARCH-MIG-002 can close."
   },
   "runtimeModules": [
+    {
+      "path": "src/compat/index.cjs",
+      "blobSha": "6ba500f9381315259c438f4a0ad4998ce2e9d702",
+      "bytes": 4885,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "compat",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Defines immutable ECMAScript, Node.js and Web compatibility profiles, supported-version metadata and Node subpath version gates.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/compat/index.cjs",
+        "src/compat/index.mjs",
+        "compatibility.json",
+        "test/compat/profiles.test.mjs",
+        "docs/COMPATIBILITY-LAYERS.md",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM compatibility profile implementations; not generated from one another.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by compatibility profile tests and compatibility documentation; no package subpath is currently exported.",
+      "publicExposure": "Internal compatibility profile registry; no direct package export.",
+      "hostPlatform": "Host-neutral profile metadata and semantic-version comparison; does not implement host APIs or polyfills.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/compat/index.mjs",
+      "blobSha": "574ab76bb32ed92dc000e59816b5f229da0268c5",
+      "bytes": 4941,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "compat",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "compat",
+      "targetLayers": [
+        "compat"
+      ],
+      "targetLayer": "compat",
+      "responsibility": "Provides the ESM compatibility profile registry and version assessment functions.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/compat/index.mjs",
+        "src/compat/index.cjs",
+        "compatibility.json",
+        "test/compat/profiles.test.mjs",
+        "docs/COMPATIBILITY-LAYERS.md",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM compatibility profile implementations; not generated from one another.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by compatibility profile tests and ESM compatibility tooling; no package subpath is currently exported.",
+      "publicExposure": "Internal compatibility profile registry; no direct package export.",
+      "hostPlatform": "Host-neutral profile metadata and semantic-version comparison; does not implement host APIs or polyfills.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
     {
       "path": "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
       "blobSha": "f597fac23b6a3c6ddcb62aac6389c2db659630bf",
@@ -1618,6 +1680,261 @@
       "publicExposure": "Public conditional package export ./es/string-replace-all; package.json maps require to src/es/string-replace-all.cjs and import to src/es/string-replace-all.mjs (explicit export where present, otherwise the ./es/* pattern).",
       "hostPlatform": "Portable JavaScript compatibility implementation for an ECMAScript host (Node, browser or worker where the required standard built-ins exist). No OS, browser-native or hardware provider is owned here. Any global/prototype installation is limited to the target realm and the module's explicit API; full Test262 parity is not implied.",
       "vendorProvenanceLicense": "CrossJS-owned ECMAScript compatibility implementation under the repository MIT license. No third-party runtime source is declared for this module; generated ESM output inherits the paired CJS source provenance."
+    },
+    {
+      "path": "src/foundation/dtype.cjs",
+      "blobSha": "573624443b7d51d4018971c1dd51621ca7a4c638",
+      "bytes": 6695,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Defines numeric/logical dtype metadata, typed-array recognition, promotion and explicit casting policy.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/dtype.cjs",
+        "src/foundation/dtype.mjs",
+        "src/util/dtype.cjs",
+        "src/util/storage.cjs",
+        "test/util/storage-column.test.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; src/foundation/dtype.mjs is generated by scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by foundation storage, legacy util dtype/storage facades, NDArray and Column.",
+      "publicExposure": "No direct public subpath. Dtype behavior is exposed indirectly through ./util/storage, NDArray, Column, Table, Series and Tensor APIs.",
+      "hostPlatform": "Host-neutral logical dtype metadata over ECMAScript typed arrays; no allocation provider or execution target.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/dtype.mjs",
+      "blobSha": "123205e505fc16d173095594e2677b6fb0328c2c",
+      "bytes": 7080,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides generated ESM numeric/logical dtype metadata and conversion policy.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/dtype.cjs",
+        "src/foundation/dtype.mjs",
+        "src/util/dtype.mjs",
+        "scripts/generate-esm.cjs",
+        "test/util/storage-column.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of src/foundation/dtype.cjs by scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by foundation storage and ESM utility compatibility facades.",
+      "publicExposure": "No direct public subpath; behavior is exposed indirectly through existing utility and data APIs.",
+      "hostPlatform": "Host-neutral logical dtype metadata over ECMAScript typed arrays; no allocation provider or execution target.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/feature-registry.cjs",
+      "blobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
+      "bytes": 11046,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the immutable host-neutral capability registry: feature identity/domain/status, public loader targets, native probes, globals and installer metadata; performs no loading or host probing.",
+      "confidence": "High for canonical data, consumers, generation and host boundary from source/generator/test evidence; dependency-edge gate remains separate.",
+      "evidenceStatus": "canonical-registry-source-and-legacy-facade-identity-tested",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated immutable CommonJS registry view from src/foundation/feature-registry.json by scripts/generate-feature-registry.cjs.",
+      "consumers": "Consumed by the legacy util/runtime registry facades and the separate CJS/ESM feature-loader runtime; root feature orchestration consumes the loader API.",
+      "publicExposure": "No new foundation package subpath. The existing ./util/runtime/* wildcard exposes the legacy registry facade and runtime loader API.",
+      "hostPlatform": "Host-neutral declarative capability metadata only. It describes globals and loader paths but does not probe host state, resolve paths or import modules.",
+      "vendorProvenanceLicense": "CrossJS-authored declarative metadata under repository MIT license; no third-party implementation source is embedded."
+    },
+    {
+      "path": "src/foundation/feature-registry.mjs",
+      "blobSha": "d0e16544100149c487fb34c6eadd5215104f5437",
+      "bytes": 11061,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the immutable host-neutral capability registry: feature identity/domain/status, public loader targets, native probes, globals and installer metadata; performs no loading or host probing.",
+      "confidence": "High for canonical data, consumers, generation and host boundary from source/generator/test evidence; dependency-edge gate remains separate.",
+      "evidenceStatus": "canonical-registry-source-and-legacy-facade-identity-tested",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM registry view from src/foundation/feature-registry.json by scripts/generate-feature-registry.cjs.",
+      "consumers": "Consumed by the legacy util/runtime registry facades and the separate CJS/ESM feature-loader runtime; root feature orchestration consumes the loader API.",
+      "publicExposure": "No new foundation package subpath. The existing ./util/runtime/* wildcard exposes the legacy registry facade and runtime loader API.",
+      "hostPlatform": "Host-neutral declarative capability metadata only. It describes globals and loader paths but does not probe host state, resolve paths or import modules.",
+      "vendorProvenanceLicense": "CrossJS-authored declarative metadata under repository MIT license; no third-party implementation source is embedded."
+    },
+    {
+      "path": "src/foundation/primitives/index.cjs",
+      "blobSha": "9ca2b6ea1eaf3d10559b30b4274256c61bc1a682",
+      "bytes": 12281,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides host-neutral Unit, Option, Result, Variant, byte-span, bitset, range, slice, interval, checked numeric and iterator primitives.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/primitives/index.mjs",
+        "src/util/primitives/index.cjs",
+        "test/util/primitives.test.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; src/foundation/primitives/index.mjs is generated by scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed through the legacy ./util/primitives facade and util aggregate; also used by runtime/foundation contracts.",
+      "publicExposure": "No new public export. Existing ./util/primitives CJS path remains the public compatibility entrypoint.",
+      "hostPlatform": "Host-neutral ECMAScript value and data primitives; no host API, I/O or native provider dependency.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/primitives/index.mjs",
+      "blobSha": "840d43e89864117acd723751075521f0654a68b8",
+      "bytes": 12889,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides the generated ESM Unit, Option, Result, Variant, byte-span, bitset, range, slice, interval, checked numeric and iterator primitives.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/primitives/index.mjs",
+        "src/util/primitives/index.mjs",
+        "test/util/primitives.test.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of src/foundation/primitives/index.cjs by scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed through the legacy ./util/primitives ESM facade and util aggregate.",
+      "publicExposure": "No new public export. Existing ./util/primitives ESM path remains the public compatibility entrypoint.",
+      "hostPlatform": "Host-neutral ECMAScript value and data primitives; no host API, I/O or native provider dependency.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/storage.cjs",
+      "blobSha": "0ed118add72157f7008ffeacedabb2b70f754e0e",
+      "bytes": 5839,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Owns NumericStorage typed memory, host/shared memory domain, dtype association, ownership, readonly, copy/view/clone and transferable descriptors.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/storage.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.mjs",
+        "src/util/storage.cjs",
+        "test/util/storage-column.test.mjs",
+        "scripts/generate-esm.cjs",
+        "package.json"
+      ],
+      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; imports foundation dtype and emits src/foundation/storage.mjs through scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by legacy ./util/storage facade, NDArray, Column and table/tensor compositions.",
+      "publicExposure": "Existing ./util/storage package subpath remains the public compatibility entrypoint; no new foundation package subpath is added.",
+      "hostPlatform": "Foundation storage contract for host typed arrays and SharedArrayBuffer. It does not allocate device memory or select an execution target.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
+    },
+    {
+      "path": "src/foundation/storage.mjs",
+      "blobSha": "c6a0a812b2ac058f795f46d957febad1d55cf870",
+      "bytes": 6290,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "foundation",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "foundation",
+      "targetLayers": [
+        "foundation"
+      ],
+      "targetLayer": "foundation",
+      "responsibility": "Provides generated ESM NumericStorage and host/shared memory ownership contract.",
+      "confidence": "High for source ownership, consumers, public exposure and host boundary from exact source/package/test evidence; full dependency-edge audit remains a separate gate.",
+      "evidenceStatus": "source-consumer-public-facade-host-boundary-and-generated-esm-reviewed",
+      "sourceEvidence": [
+        "src/foundation/storage.cjs",
+        "src/foundation/dtype.mjs",
+        "src/foundation/storage.mjs",
+        "src/util/storage.mjs",
+        "test/util/storage-column.test.mjs",
+        "scripts/generate-esm.cjs"
+      ],
+      "generatedSourceOutputRelationship": "Generated ESM sibling of src/foundation/storage.cjs by scripts/generate-esm.cjs.",
+      "note": "Foundation ownership is explicit; compatibility facades remain under src/util and preserve existing public paths.",
+      "consumers": "Consumed by the legacy ./util/storage ESM facade and ESM NDArray/Column modules.",
+      "publicExposure": "Existing ./util/storage ESM package subpath remains the public compatibility entrypoint.",
+      "hostPlatform": "Foundation storage contract for host typed arrays and SharedArrayBuffer. It does not allocate device memory or select an execution target.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module."
     },
     {
       "path": "src/index.cjs",
@@ -9802,6 +10119,66 @@
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
     },
     {
+      "path": "src/shared/random.cjs",
+      "blobSha": "c20db4e091af30117f9975116a3132642c2f60de",
+      "bytes": 1339,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Host-neutral random identifier primitives: default alphabet and injected-byte rejection-sampling algorithm.",
+      "confidence": "High: source imports no provider or layer and uses only ECMAScript built-ins; secure entropy remains outside this module.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sourceEvidence": [
+        "src/shared/random.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/random.cjs",
+        "src/util/random-browser.mjs",
+        "test/util/random.test.mjs"
+      ],
+      "reviewedSourceBlobSha": "c20db4e091af30117f9975116a3132642c2f60de",
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS implementation.",
+      "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
+      "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
+      "hostPlatform": "Host-independent ECMAScript built-ins only; receives random bytes through an injected function and never acquires entropy itself.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
+    },
+    {
+      "path": "src/shared/random.mjs",
+      "blobSha": "3cd9210ab2fb3fc475d2deba64247b6e083f71d5",
+      "bytes": 1595,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Host-neutral random identifier primitives: default alphabet and injected-byte rejection-sampling algorithm.",
+      "confidence": "High: source imports no provider or layer and uses only ECMAScript built-ins; secure entropy remains outside this module.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sourceEvidence": [
+        "src/shared/random.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/random.cjs",
+        "src/util/random-browser.mjs",
+        "test/util/random.test.mjs"
+      ],
+      "reviewedSourceBlobSha": "c20db4e091af30117f9975116a3132642c2f60de",
+      "generatedSourceOutputRelationship": "Generated from src/shared/random.cjs by scripts/generate-esm.cjs; do not edit directly.",
+      "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
+      "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
+      "hostPlatform": "Host-independent ECMAScript built-ins only; receives random bytes through an injected function and never acquires entropy itself.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
+    },
+    {
       "path": "src/util/array.cjs",
       "blobSha": "0e20330894450d36edb436b13c2cbfcfef813be2",
       "bytes": 27991,
@@ -13209,14 +13586,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13228,18 +13605,21 @@
       ],
       "sourceEvidence": [
         "src/util/dtype.cjs",
-        "package.json",
-        "src/util/index.cjs",
-        "src/util/modules.cjs",
-        "test/util",
-        "src/util/dtype.mjs"
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "package.json"
       ],
       "reviewedSourceBlobSha": "573624443b7d51d4018971c1dd51621ca7a4c638",
       "consumers": "Internal consumers include src/util/storage.cjs, src/util/nd-array.cjs and src/util/column.cjs; downstream Table/Series/Tensor implementations compose those domain types. No direct package export targets dtype.cjs/mjs.",
       "publicExposure": "No direct ./util/dtype package subpath. Dtype behavior is indirectly observable through public storage/NDArray/Column/Table/Series/Tensor APIs; it is a foundation contract candidate, not an independent public package entry.",
       "hostPlatform": "Foundation numeric/logical dtype and typed-array metadata/promotion/casting primitives; depends only on ECMAScript typed arrays and standard numeric behavior.",
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module.",
-      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; paired ESM file src/util/dtype.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
+      "generatedSourceOutputRelationship": "Compatibility facade only; implementation ownership resides in src/foundation.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation."
     },
     {
       "path": "src/util/dtype.mjs",
@@ -13248,25 +13628,28 @@
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sourceEvidence": [
+        "src/util/dtype.mjs",
+        "src/util/dtype.cjs",
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
         "scripts/generate-esm.cjs",
-        "package.json",
-        "src/util/index.cjs",
-        "src/util/modules.cjs",
-        "test/util",
-        "src/util/dtype.cjs"
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "package.json"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "generatedSourceOutputRelationship": "Generated ESM compatibility facade importing the foundation-owned ESM implementation; generator mapping is explicit in scripts/generate-esm.cjs.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation.",
       "consumers": "Internal consumers include src/util/storage.cjs, src/util/nd-array.cjs and src/util/column.cjs; downstream Table/Series/Tensor implementations compose those domain types. No direct package export targets dtype.cjs/mjs.",
       "publicExposure": "No direct ./util/dtype package subpath. Dtype behavior is indirectly observable through public storage/NDArray/Column/Table/Series/Tensor APIs; it is a foundation contract candidate, not an independent public package entry.",
       "hostPlatform": "Foundation numeric/logical dtype and typed-array metadata/promotion/casting primitives; depends only on ECMAScript typed arrays and standard numeric behavior.",
@@ -17779,22 +18162,26 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Provides immutable Unit, Option, Result and tagged Variant primitives with validation, map/flatMap, unwrap and fallback operations.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for public export and implementation role from exact source and package map; semantic ownership remains subject to dependency-edge audit.",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sourceEvidence": [
         "src/util/primitives/index.cjs",
-        "src/util/primitives/index.d.ts",
-        "test/util/primitives",
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
         "package.json"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits index.mjs.",
-      "note": "Foundational value types; keep runtime implementation and declaration contracts synchronized.",
+      "generatedSourceOutputRelationship": "Compatibility facade only; implementation ownership resides in src/foundation.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation.",
       "consumers": "Public package subpath ./util/primitives resolves to this CommonJS immutable Unit/Option/Result/Variant primitive API; used by foundation/runtime contracts.",
       "publicExposure": "Explicit package export ./util/primitives: require -> ./src/util/primitives/index.cjs.",
       "hostPlatform": "Host-neutral ECMAScript algebraic/data primitives; no Node/browser host API, I/O or native provider dependency.",
@@ -17808,24 +18195,27 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Provides the generated ESM Unit, Option, Result and Variant primitive API.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for public export and implementation role from exact source and package map; semantic ownership remains subject to dependency-edge audit.",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sourceEvidence": [
-        "src/util/primitives/index.cjs",
         "src/util/primitives/index.mjs",
+        "src/util/primitives/index.cjs",
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
         "scripts/generate-esm.cjs",
-        "src/util/primitives/index.d.ts",
-        "package.json",
-        "test/util/primitives"
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "package.json"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of index.cjs by scripts/generate-esm.cjs.",
-      "note": "Generated foundation module; do not edit independently.",
+      "generatedSourceOutputRelationship": "Generated ESM compatibility facade importing the foundation-owned ESM implementation; generator mapping is explicit in scripts/generate-esm.cjs.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation.",
       "consumers": "Public package subpath ./util/primitives resolves to this ESM immutable Unit/Option/Result/Variant primitive API; used by foundation/runtime contracts.",
       "publicExposure": "Explicit package export ./util/primitives: import -> ./src/util/primitives/index.mjs.",
       "hostPlatform": "Host-neutral ECMAScript algebraic/data primitives; no Node/browser host API, I/O or native provider dependency.",
@@ -20240,56 +20630,51 @@
     },
     {
       "path": "src/util/random-browser.mjs",
-      "blobSha": "fe249082b4bd98c810740eb764754d9b3061b46e",
-      "bytes": 1647,
+      "blobSha": "719cbbf73e8c119ed37d2a704eb56d48724d6710",
+      "bytes": 791,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
         "env"
       ],
       "targetLayer": "env",
-      "responsibility": "Provides browser/edge random utilities backed by secure Web Crypto random bytes from util.crypto.",
+      "responsibility": "Browser/edge random facade using host Web Crypto for entropy and shared host-neutral identifier shaping.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sourceEvidence": [
         "src/util/random-browser.mjs",
+        "src/shared/random.mjs",
         "src/util/crypto.mjs",
         "src/util/index-browser.mjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
-        "scripts/generate-esm.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained browser-specific implementation; not generated from the Node random module because its secure entropy provider boundary differs.",
+      "generatedSourceOutputRelationship": "Hand-maintained browser facade; imports the shared random default export inside its module wrapper to avoid top-level binding collisions, and imports util.crypto for secure Web Crypto.",
       "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries.",
-      "consumers": "Public ./util/random browser/default ESM condition and the browser utility aggregate src/util/index-browser.mjs; delegates secure entropy to util.crypto.",
+      "consumers": "Public ./util/random browser/default ESM condition and browser utility aggregate.",
       "publicExposure": "Explicit package export ./util/random: browser/default import -> ./src/util/random-browser.mjs; Node require/import select separate targets.",
-      "hostPlatform": "Browser/edge ECMAScript environment using secure Web Crypto through util.crypto. No node:crypto fallback or insecure PRNG is used.",
+      "hostPlatform": "Browser/edge ECMAScript environment using secure Web Crypto through util.crypto; no node:crypto fallback or insecure PRNG.",
       "vendorProvenanceLicense": "CrossJS-authored browser provider facade under repository MIT license; cryptographic primitives are delegated to host Web Crypto."
     },
     {
       "path": "src/util/random.cjs",
-      "blobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66",
-      "bytes": 1613,
+      "blobSha": "e07c9b080ec26398cd9916700766012fdd5580c5",
+      "bytes": 856,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: shared deterministic helpers, env secure entropy",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
-        "shared",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "targetLayer": "env",
+      "responsibility": "Host-bound secure random identifier facade; delegates alphabet and injected-byte shaping to shared and secure entropy to host providers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20301,21 +20686,18 @@
       ],
       "sourceEvidence": [
         "src/util/random.cjs",
+        "src/shared/random.cjs",
+        "src/util/crypto.cjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
         "scripts/generate-esm.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/index-browser.mjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "reviewedSourceBlobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66",
-      "consumers": "Public ./util/random Node/default require target and aggregate util namespace; resolves secure entropy through util.crypto and Node crypto fallback.",
+      "reviewedSourceBlobSha": "e07c9b080ec26398cd9916700766012fdd5580c5",
+      "consumers": "Public ./util/random Node/default require target and aggregate util namespace; composes shared random primitives with util.crypto and Node crypto fallback.",
       "publicExposure": "Explicit package export ./util/random: require -> ./src/util/random.cjs; browser and ESM conditions select random-browser.mjs or random.mjs according to the package condition map.",
-      "hostPlatform": "Split host behavior: prefers target/global Web Crypto secure random; Node CJS may use node:crypto.randomBytes fallback. Secure entropy is provider-owned, while alphabet/ID shaping is portable logic.",
+      "hostPlatform": "Compatibility facade; secureBytes prefers Web Crypto and falls back to Node crypto, while customRandom is imported from the host-neutral shared module.",
       "vendorProvenanceLicense": "CrossJS-authored random-ID helper under repository MIT license; cryptographic bytes come from host Web Crypto or Node crypto, not bundled third-party code.",
-      "generatedSourceOutputRelationship": "Canonical CommonJS secure random/nanoid helper; scripts/generate-esm.cjs emits random.mjs. Browser implementation is separately maintained in random-browser.mjs."
+      "generatedSourceOutputRelationship": "Canonical CommonJS compatibility facade; scripts/generate-esm.cjs emits random.mjs."
     },
     {
       "path": "src/util/random.js",
@@ -20355,37 +20737,35 @@
     },
     {
       "path": "src/util/random.mjs",
-      "blobSha": "343edeec0204f46235779672b7bdf9d5cd1eb075",
-      "bytes": 1945,
+      "blobSha": "0fd983d823dd6e94f8738045fd5fb48889fe5475",
+      "bytes": 1227,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "Split: shared deterministic helpers, env secure entropy",
+      "targetOwnerDecision": "env: secure entropy facade composing shared identifier shaping",
       "targetLayers": [
-        "shared",
         "env"
       ],
-      "targetLayer": null,
-      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "targetLayer": "env",
+      "responsibility": "Host-bound secure random identifier facade; delegates alphabet and injected-byte shaping to shared and secure entropy to host providers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sourceEvidence": [
+        "src/util/random.cjs",
+        "src/shared/random.cjs",
         "scripts/generate-esm.cjs",
+        "src/util/crypto.mjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/index-browser.mjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from random.cjs by scripts/generate-esm.cjs.",
+      "generatedSourceOutputRelationship": "Generated from src/util/random.cjs by scripts/generate-esm.cjs; do not edit directly.",
       "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
-      "consumers": "Public ./util/random Node ESM condition target; generated counterpart of random.cjs. Browser default import uses random-browser.mjs instead.",
+      "consumers": "Public ./util/random Node ESM condition and util aggregate; generated counterpart of random.cjs.",
       "publicExposure": "Explicit package export ./util/random: node.import -> ./src/util/random.mjs; default browser import -> ./src/util/random-browser.mjs.",
-      "hostPlatform": "Node ESM facade generated from CJS and statically references node:crypto as secure fallback; not browser portable. Browser/edge provider resolution is isolated in random-browser.mjs.",
-      "vendorProvenanceLicense": "Generated from CrossJS-authored random.cjs under repository MIT license; delegates entropy to host node:crypto or Web Crypto."
+      "hostPlatform": "Node ESM facade imports shared identifier shaping and env crypto; statically references node:crypto as secure fallback.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored random.cjs under repository MIT license; delegates entropy to host node:crypto or Web Crypto.",
+      "reviewedSourceBlobSha": "e07c9b080ec26398cd9916700766012fdd5580c5"
     },
     {
       "path": "src/util/rtree.cjs",
@@ -20739,20 +21119,20 @@
     },
     {
       "path": "src/util/runtime/feature-registry.cjs",
-      "blobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
-      "bytes": 11046,
+      "blobSha": "8fc00e00bb2f15223b4893ac8cf89812889740a6",
+      "bytes": 174,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Maintains feature registration and capability metadata independent of a particular feature implementation.",
+      "responsibility": "Preserves the legacy util/runtime registry import path while delegating to the foundation-owned immutable capability registry.",
       "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-registry-facade-identity-tested;generated-from-canonical-foundation-json",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20763,63 +21143,58 @@
         }
       ],
       "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
         "src/util/runtime/feature-registry.cjs",
-        "package.json",
-        "src/util/runtime/feature-registry.json",
         "scripts/generate-feature-registry.cjs",
-        "test/runtime-features.test.mjs",
-        "test/util/runtime.test.mjs",
-        "test/util/virtual-fs.test.mjs",
-        "test/util/runtime-package-installer.test.mjs",
-        "test/util/runtime-sandbox.test.mjs",
-        "test/util/runtime-worker.test.mjs",
-        "test/util/webgpu.test.mjs"
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs"
       ],
-      "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
+      "reviewedSourceBlobSha": "8fc00e00bb2f15223b4893ac8cf89812889740a6",
       "consumers": "Generated CommonJS feature metadata imported by feature-loader.cjs and root feature orchestration.",
       "publicExposure": "Available through ./util/runtime/* wildcard require; public runtime API exposes the registry through runtime index/feature loader.",
       "hostPlatform": "Host-neutral frozen metadata describing feature domains, status, CJS/ESM loader paths, globals and native mappings.",
-      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json.",
-      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json."
+      "vendorProvenanceLicense": "Generated compatibility facade under repository MIT license; canonical source is src/foundation/feature-registry.json.",
+      "generatedSourceOutputRelationship": "Generated compatibility facade importing the foundation-owned CJS/ESM registry; canonical data is src/foundation/feature-registry.json.",
+      "note": "Legacy runtime registry path retained for compatibility; the runtime loader remains separate from the foundation metadata contract."
     },
     {
       "path": "src/util/runtime/feature-registry.mjs",
-      "blobSha": "d0e16544100149c487fb34c6eadd5215104f5437",
-      "bytes": 11061,
+      "blobSha": "e3026d15345b49d250561a51f93789d78421b08d",
+      "bytes": 201,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Defines the authoritative runtime feature registry, including domain, status, CJS/ESM paths, globals and native feature mappings.",
+      "responsibility": "Preserves the legacy util/runtime registry import path while delegating to the foundation-owned immutable capability registry.",
       "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-registry-facade-identity-tested;generated-from-canonical-foundation-json",
       "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
         "src/util/runtime/feature-registry.mjs",
-        "src/util/runtime/index.cjs",
-        "src/util/runtime/index.mjs",
-        "package.json",
-        "test/util/runtime",
-        "src/util/runtime/feature-registry.json",
         "scripts/generate-feature-registry.cjs",
-        "test/runtime-features.test.mjs",
-        "test/util/runtime.test.mjs",
-        "test/util/virtual-fs.test.mjs",
-        "test/util/runtime-package-installer.test.mjs",
-        "test/util/runtime-sandbox.test.mjs",
-        "test/util/runtime-worker.test.mjs",
-        "test/util/webgpu.test.mjs"
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "generatedSourceOutputRelationship": "Generated compatibility facade importing the foundation-owned CJS/ESM registry; canonical data is src/foundation/feature-registry.json.",
+      "note": "Legacy runtime registry path retained for compatibility; the runtime loader remains separate from the foundation metadata contract.",
       "consumers": "Generated ESM feature metadata imported by feature-loader.mjs.",
       "publicExposure": "Available through ./util/runtime/* wildcard import; public runtime API re-exports the registry.",
       "hostPlatform": "Host-neutral frozen metadata; it describes host capabilities but does not probe or instantiate them.",
-      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json."
+      "vendorProvenanceLicense": "Generated compatibility facade under repository MIT license; canonical source is src/foundation/feature-registry.json.",
+      "reviewedSourceBlobSha": "e3026d15345b49d250561a51f93789d78421b08d"
     },
     {
       "path": "src/util/runtime/index.cjs",
@@ -21368,14 +21743,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for package routing and implementation role from exact source/package exports. Layer ownership remains provisional until complete dependency-edge and semantic review.",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21387,20 +21762,21 @@
       ],
       "sourceEvidence": [
         "src/util/storage.cjs",
-        "package.json",
-        "test/util",
-        "src/util/dtype.cjs",
-        "src/util/nd-array.cjs",
-        "src/util/column.cjs",
-        "src/util/table.cjs",
-        "src/util/storage.mjs"
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "package.json"
       ],
       "reviewedSourceBlobSha": "0ed118add72157f7008ffeacedabb2b70f754e0e",
       "consumers": "Public package subpath ./util/storage resolves to this exact CommonJS require implementation. Downstream consumers compose the declared foundation/domain contracts; direct package export is the public entrypoint.",
       "publicExposure": "Explicit package export ./util/storage: require -> ./src/util/storage.cjs.",
       "hostPlatform": "Foundation storage abstraction over typed numeric buffers, copy/borrow, ownership and transfer descriptors; no device-specific allocation provider is implemented here.",
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module.",
-      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; ESM sibling src/util/storage.mjs is generated by scripts/generate-esm.cjs."
+      "generatedSourceOutputRelationship": "Compatibility facade only; implementation ownership resides in src/foundation.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation."
     },
     {
       "path": "src/util/storage.mjs",
@@ -21409,27 +21785,28 @@
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "foundation",
+      "targetOwnerDecision": "foundation compatibility facade",
       "targetLayers": [
         "foundation"
       ],
       "targetLayer": "foundation",
-      "responsibility": "Owns typed numerical buffers, copy/borrow, ownership and transfer descriptors; imports dtype primitives.",
+      "responsibility": "Preserves the existing public/legacy util namespace path while delegating to the foundation-owned implementation; no duplicate semantics or language/platform API are implemented.",
       "confidence": "High for package routing and implementation role from exact source/package exports. Layer ownership remains provisional until complete dependency-edge and semantic review.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "package-export-consumer-host-and-provenance-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "foundation-facade-identity-tested;foundation-implementation-owner",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs",
-        "package.json",
-        "test/util",
-        "src/util/dtype.cjs",
+        "src/util/storage.mjs",
         "src/util/storage.cjs",
-        "src/util/nd-array.cjs",
-        "src/util/column.cjs",
-        "src/util/table.cjs"
+        "src/foundation/primitives/index.cjs",
+        "src/foundation/dtype.cjs",
+        "src/foundation/storage.cjs",
+        "scripts/generate-esm.cjs",
+        "test/util/primitives.test.mjs",
+        "test/util/storage-column.test.mjs",
+        "package.json"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "generatedSourceOutputRelationship": "Generated ESM compatibility facade importing the foundation-owned ESM implementation; generator mapping is explicit in scripts/generate-esm.cjs.",
+      "note": "Legacy utility path retained to preserve public and internal import compatibility. This facade is foundation-owned (not the language/platform compat layer) because it only delegates to the foundation implementation.",
       "consumers": "Public package subpath ./util/storage resolves to this exact ESM import implementation. Downstream consumers compose the declared foundation/domain contracts; direct package export is the public entrypoint.",
       "publicExposure": "Explicit package export ./util/storage: import -> ./src/util/storage.mjs.",
       "hostPlatform": "Foundation storage abstraction over typed numeric buffers, copy/borrow, ownership and transfer descriptors; no device-specific allocation provider is implemented here.",
@@ -32926,6 +33303,26 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/foundation/feature-registry.json",
+      "blobSha": "c9e06377e9b5d2290ff735cc1f686f281ff21c55",
+      "bytes": 10790,
+      "extension": "json",
+      "kind": "other",
+      "currentRoot": "foundation",
+      "artifactRole": "canonical-machine-readable-contract",
+      "responsibility": "Canonical declarative feature/capability registry data used to generate immutable CJS/ESM views and the separate runtime loader table.",
+      "evidenceStatus": "canonical-source-generator-and-consumer-reviewed",
+      "confidence": "High. Canonical source and generated outputs are explicit in scripts/generate-feature-registry.cjs.",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
+      ]
+    },
+    {
       "path": "src/node/canvas/binding.gyp",
       "blobSha": "858b6e5230d8095aed2e5e60fb0a28ab224d5e5d",
       "bytes": 7572,
@@ -35221,10 +35618,14 @@
       "extension": "json",
       "kind": "other",
       "currentRoot": "util",
-      "artifactRole": "package-or-provenance-metadata",
-      "responsibility": "Package, feature, upstream or provenance metadata used to build, validate or describe a source subtree.",
-      "evidenceStatus": "tracked-path-and-component-context-reviewed",
-      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+      "artifactRole": "generated-source-output-metadata",
+      "responsibility": "Generated legacy JSON mirror of the canonical foundation capability registry source; consumed only for compatibility/tooling and never edited independently.",
+      "evidenceStatus": "generated-mirror-source-relationship-verified",
+      "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit.",
+      "sourceEvidence": [
+        "src/foundation/feature-registry.json",
+        "scripts/generate-feature-registry.cjs"
+      ]
     },
     {
       "path": "src/web/api-manifest.js",
@@ -37145,6 +37546,22 @@
       "severity": "nonblocking",
       "status": "open",
       "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
+    }
+  ],
+  "incrementalReconciliations": [
+    {
+      "milestone": "ARCH-MIG-021",
+      "branch": "dev/architecture-audit-quality",
+      "baseline_head": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+      "change": "Extracted host-neutral random identifier shaping to src/shared/random; retained secure entropy acquisition in util/provider facades.",
+      "paths": [
+        "src/shared/random.cjs",
+        "src/shared/random.mjs",
+        "src/util/random.cjs",
+        "src/util/random.mjs",
+        "src/util/random-browser.mjs"
+      ],
+      "validation": "The dependency-complete gate correction passed its dedicated CI test step in run 53327123013. That run then exposed a Node 18 focused-utility failure: generated random.mjs had retained a spaced typeof-require guard, so ESM lacked the Node crypto fallback when Web Crypto was absent. Updated scripts/generate-esm.cjs to normalize whitespace in typeof-require checks and regenerated src/util/random.mjs to the resulting true guard. Exact generator check and full CI rerun pending."
     }
   ]
 }

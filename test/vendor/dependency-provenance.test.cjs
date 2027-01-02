@@ -7,8 +7,34 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
 const { buildReport, checkReport, findVendorRuntimeReferences } = require('../../scripts/dependencies/audit-provenance.cjs');
+const { verifyPackageBoundary } = require('../../scripts/dependencies/verify-package-boundary.cjs');
 
 const root = path.resolve(__dirname, '../..');
+
+test('npm pack excludes top-level vendor staging and installs as a CommonJS/ESM consumer', {
+  skip: process.env.GITHUB_JOB !== 'vendor-provenance',
+  timeout: 600000
+}, () => {
+  const evidence = verifyPackageBoundary(root);
+  const recordedEvidence = require('../../conformance/package-boundary-evidence.json');
+  process.stdout.write('Fresh npm package boundary evidence before comparison:\\n' +
+    JSON.stringify(evidence, null, 2) + '\\n');
+  assert.equal(evidence.verified, true);
+  assert.equal(evidence.packageVersion, recordedEvidence.packageVersion);
+  assert.equal(evidence.tarball, recordedEvidence.tarball);
+  assert.equal(evidence.tarballSize, recordedEvidence.tarballSize);
+  assert.equal(evidence.tarballSha256, recordedEvidence.tarballSha256);
+  assert.equal(evidence.fileCount, recordedEvidence.fileCount);
+  assert.equal(evidence.packageName, 'crossjs');
+  assert.equal(evidence.topLevelVendorIncluded, false);
+  assert.equal(evidence.topLevelVendorFileCount, 0);
+  assert.equal(evidence.internalizedRealDomIncluded, true);
+  assert.equal(evidence.consumerInstall.succeeded, true);
+  assert.equal(evidence.consumerInstall.cjsRoot, true);
+  assert.equal(evidence.consumerInstall.cjsUtilSubpath, true);
+  assert.equal(evidence.consumerInstall.esmRoot, true);
+  assert.equal(evidence.consumerInstall.esmUtilSubpath, true);
+});
 
 test('dependency provenance audit confirms top-level vendor staging is excluded from publication', () => {
   const report = buildReport(root);
@@ -16,8 +42,13 @@ test('dependency provenance audit confirms top-level vendor staging is excluded 
   assert.equal(report.generatedBy, 'scripts/dependencies/audit-provenance.cjs');
   assert.ok(report.summary.vendorManifestRecords > 0);
   assert.equal(report.publication.vendorIncludedByPackageAllowlist, false);
-  assert.equal(report.publication.tarballInclusionVerified, false);
+  assert.equal(report.publication.tarballInclusionVerified, true);
   assert.equal(report.publication.policyCompliant, true);
+  assert.equal(report.evidence.tarballEvidence.verified, true);
+  assert.equal(report.evidence.tarballEvidence.packageVersion, require('../../package.json').version);
+  assert.equal(report.evidence.tarballEvidence.topLevelVendorIncluded, false);
+  assert.equal(report.evidence.tarballEvidence.internalizedRealDomIncluded, true);
+  assert.equal(report.evidence.tarballEvidence.consumerInstall.succeeded, true);
   assert.equal(report.publication.policyStatus, 'vendor-staging-excluded-by-package-allowlist');
   assert.match(report.evidence.tarballEvidenceRequired, /npm pack/);
   assert.ok(report.runtime.limitations.length >= 3);
@@ -124,7 +155,16 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(webrtc.upstreamCommit, 'ddb7a263b5e480dcc7f86f2aacb2689f0c37c535');
   assert.equal(webrtc.license, 'MPL-2.0');
   assert.equal(webrtc.abi, 'Node-API v8');
-  assert.ok(webrtc.metadataGaps.includes('platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'));
+  assert.ok(webrtc.metadataGaps.includes('platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited'));
+  assert.equal(webrtc.runtimeRequirements.node.minimumVersion, '20.0.0');
+  assert.deepEqual(webrtc.runtimeRequirements.nativeAbi, {
+    kind: 'Node-API', version: 8,
+    evidence: 'upstream CMakeLists.txt sets WEBRTC_NODE_NAPI_VERSION to 8 unless explicitly overridden; release asset names also encode napi-v8.'
+  });
+  assert.equal(webrtc.runtimeRequirements.platforms.length, 8);
+  assert.equal(webrtc.runtimeRequirements.sharedLibraryClosure.status, 'not-audited');
+  assert.equal(webrtc.runtimeRequirements.nativeBuildDependencies.find(item => item.name === 'libdatachannel').commit,
+    '724d78c5a4675294880025a10e18363c0fb23957');
   assert.equal(webrtc.assets.length, 8);
   assert.ok(webrtc.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)));
   assert.match(webrtc.unavailableBehavior, /returns null/);
@@ -140,6 +180,12 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));
   assert.ok(!dawn.metadataGaps.includes('license'));
   assert.ok(dawn.metadataGaps.includes('abi'));
+  assert.equal(dawn.runtimeRequirements.gpuDriver.required, true);
+  assert.equal(dawn.runtimeRequirements.gpuDriver.bundled, false);
+  assert.equal(dawn.runtimeRequirements.nativeAbi.status, 'not-declared-by-upstream-release-manifest');
+  assert.equal(dawn.runtimeRequirements.platforms.length, 5);
+  assert.equal(dawn.runtimeRequirements.sharedLibraryClosure.status, 'not-audited');
+  assert.ok(dawn.metadataGaps.includes('platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited'));
   assert.equal(canvas.optional, true);
   assert.equal(canvas.category, 'performance-accelerator');
   assert.equal(canvas.version, '3.2.5');
@@ -172,6 +218,35 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(canvasRecord.nativeProvider.qualificationEvidence.workflowRun, 53233713380);
   assert.deepEqual(canvasRecord.nativeProvider.declaredBuildConditions.nonWindowsRequiredLibraries,
     ['pixman-1', 'cairo', 'libpng', 'pangocairo', 'freetype2']);
+});
+
+test('optional WebGL and Wasmtime loaders are classified as consumer-provided providers', () => {
+  const report = buildReport(root);
+  assert.equal(report.summary.optionalExternalProviderCandidateCount, 2);
+  const gl = report.optionalExternalProviderCandidates.find(provider => provider.id === 'headless-gl');
+  const wasmtime = report.optionalExternalProviderCandidates.find(provider => provider.id === 'wasmtime-node-bindings');
+  assert.ok(gl && wasmtime);
+  assert.deepEqual(gl.packageNames, ['gl']);
+  assert.equal(gl.source, 'src/web/webgl.js');
+  assert.equal(gl.requiredByDefault, false);
+  assert.equal(gl.bundled, false);
+  assert.equal(gl.rootDependencyDeclared, false);
+  assert.match(gl.absenceBehavior, /returns null/);
+  assert.match(gl.loadFailureBehavior, /other import or native ABI\/load errors are rethrown/);
+  assert.equal(gl.licenseClaim, 'BSD-2-Clause');
+  assert.equal(gl.version, '8.1.6');
+  assert.equal(gl.licenseEvidenceStatus, 'version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded');
+  assert.equal(gl.platformQualification, 'not-established');
+  assert.deepEqual(wasmtime.packageNames, ['wasmtime', '@bytecodealliance/wasmtime']);
+  assert.equal(wasmtime.source, 'src/web/wasmtime-bridge.js');
+  assert.equal(wasmtime.requiredByDefault, false);
+  assert.equal(wasmtime.bundled, false);
+  assert.equal(wasmtime.rootDependencyDeclared, false);
+  assert.match(wasmtime.activation, /explicit call to tryLoadWasmtime/);
+  assert.match(wasmtime.absenceBehavior, /returns module=null/);
+  assert.match(wasmtime.loadFailureBehavior, /ABI\/load failures are not distinguished/);
+  assert.equal(wasmtime.licenseEvidenceStatus, 'not-established');
+  assert.equal(wasmtime.platformQualification, 'not-established');
 });
 
 test('TypeScript source files are included in literal vendor-loader scans', () => {

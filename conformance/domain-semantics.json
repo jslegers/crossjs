@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "id": "CROSSJS-L3-DOMAIN-SEMANTICS",
+  "version": 1,
+  "status": "draft",
+  "authority": "ARCH-MIG-009",
+  "layer": "domain",
+  "normativeLayerOrder": [
+    "ecosystems",
+    "interoperability",
+    "domain",
+    "foundation",
+    "compat",
+    "env"
+  ],
+  "layerlessRoot": {
+    "name": "shared",
+    "importsNoLayers": true
+  },
+  "sourceBaseline": {
+    "observedBranchHead": "1c2338263464b93843b780e2bf5996cd4b7e14b5",
+    "moduleOwnershipInventory": "conformance/module-ownership-inventory.json",
+    "moduleOwnershipInventorySourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+    "moduleOwnershipInventoryStatus": "stale-for-current-head",
+    "note": "The module ownership inventory is pinned to an earlier source head. Treat it as provisional context, not exact-head relocation evidence. It currently assigns several src/web/vendor/@webqit/realdom browser-runtime files to domain; this conflicts with the documented Web-platform boundary and requires separate ownership reconciliation."
+  },
+  "principles": [
+    "Each domain concept has one CrossJS-owned canonical semantic contract.",
+    "Domain families are peers, not product silos or one universal engine.",
+    "Providers implement domain contracts and never own domain semantics.",
+    "Interoperability translates formats/protocols to and from domain contracts; it does not redefine domain meaning.",
+    "Ecosystem facades preserve selected external observable behavior over CrossJS contracts; compatibility requirements, CrossJS extensions and implementation choices remain distinct.",
+    "Logical dtype is distinct from physical storage representation.",
+    "Storage location is distinct from execution target.",
+    "Ownership, mutability, lifetime, view/copy, transfer and synchronization semantics are explicit.",
+    "Conversions, copies, transfers, readbacks and fallback behavior are never silent.",
+    "Same-layer dependencies are explicit and acyclic; cross-layer dependencies follow the normative downward order.",
+    "Public compatibility paths and CJS/ESM behavior remain stable during internal relocation."
+  ],
+  "dependencyRules": {
+    "allowedCrossLayerDirection": "ecosystems -> interoperability -> domain -> foundation -> compat -> env",
+    "sharedImportsNoLayer": true,
+    "sameLayerDependencies": "explicit-and-acyclic",
+    "domainSemanticsOwnedBy": "domain",
+    "providerSelectionAndDeviceMechanicsOwnedBy": [
+      "foundation",
+      "env"
+    ],
+    "providersImplementContracts": true,
+    "providersOwnSemantics": false,
+    "implicitConversions": false,
+    "implicitCopies": false,
+    "implicitTransfers": false,
+    "implicitReadbacks": false,
+    "implicitFallback": false,
+    "dtypeAndPhysicalStorageSeparate": true,
+    "storageLocationAndExecutionTargetSeparate": true
+  },
+  "contractFamilies": [
+    {
+      "id": "domain.array.ndarray",
+      "family": "array",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.array",
+      "currentModules": [
+        "src/util/nd-array.cjs",
+        "src/util/nd-array.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/nd-array"
+      ],
+      "dependencies": [
+        "foundation.dtype",
+        "foundation.storage"
+      ],
+      "observableSemantics": [
+        "rank, shape, strides and offsets",
+        "indexing, slicing and negative-stride views",
+        "broadcasting and shape compatibility",
+        "logical dtype and explicit casting/promotion",
+        "view versus copy and aliasing",
+        "mutability, ownership and lifetime",
+        "zero-sized dimensions and boundary behavior"
+      ],
+      "existingEvidence": [
+        "test/util/nd-array.test.mjs"
+      ]
+    },
+    {
+      "id": "domain.columnar.column",
+      "family": "columnar",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.columnar",
+      "currentModules": [
+        "src/util/column.cjs",
+        "src/util/column.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/column"
+      ],
+      "dependencies": [
+        "domain.array.ndarray",
+        "foundation.dtype",
+        "foundation.storage"
+      ],
+      "observableSemantics": [
+        "validity/null/missing representation",
+        "null versus NaN distinction",
+        "typed storage and offset semantics",
+        "view/copy and mutation behavior",
+        "length and dtype invariants"
+      ],
+      "existingEvidence": [
+        "test/util/storage-column.test.cjs"
+      ]
+    },
+    {
+      "id": "domain.columnar.table",
+      "family": "columnar",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.columnar",
+      "currentModules": [
+        "src/util/table.cjs",
+        "src/util/table.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/table"
+      ],
+      "dependencies": [
+        "domain.columnar.column",
+        "domain.array.ndarray"
+      ],
+      "observableSemantics": [
+        "column identity and schema",
+        "row/column length invariants",
+        "index and duplicate-label behavior",
+        "ordering and alignment",
+        "explicit missing/null semantics"
+      ],
+      "existingEvidence": [
+        "test/util/storage-column.test.cjs"
+      ]
+    },
+    {
+      "id": "domain.columnar.series",
+      "family": "columnar",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.columnar",
+      "currentModules": [
+        "src/util/series.cjs",
+        "src/util/series.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/series"
+      ],
+      "dependencies": [
+        "domain.columnar.table"
+      ],
+      "observableSemantics": [
+        "index alignment",
+        "arithmetic and broadcasting",
+        "missing-value propagation",
+        "ordering and shape behavior"
+      ],
+      "existingEvidence": [
+        "test/util/series.test.mjs"
+      ]
+    },
+    {
+      "id": "domain.tensor.tensor",
+      "family": "tensor",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.tensor",
+      "currentModules": [
+        "src/util/ml/tensor.cjs",
+        "src/util/ml/tensor.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/tensor",
+        "./util/ml"
+      ],
+      "dependencies": [
+        "domain.array.ndarray",
+        "foundation.dtype",
+        "foundation.storage"
+      ],
+      "observableSemantics": [
+        "shape and logical dtype",
+        "CPU reference operation semantics",
+        "explicit storage location and execution target",
+        "copy/view/transfer behavior",
+        "provider capability and failure semantics",
+        "no implicit GPU or backend fallback"
+      ],
+      "existingEvidence": [
+        "test/util/ml-tensor.test.mjs",
+        "test/util/tensor-interoperability-conformance.test.mjs"
+      ],
+      "openQuestions": [
+        "MID-001 must reconcile Tensor, NDArray, NumericStorage, ComputeRegistry, resource lifetime, storage location and execution target before provider semantics are frozen."
+      ]
+    },
+    {
+      "id": "domain.numerical.metrics",
+      "family": "numerical",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.numerical",
+      "currentModules": [
+        "src/util/ml/metrics.cjs",
+        "src/util/ml/metrics.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/ml",
+        "./util/tensor"
+      ],
+      "dependencies": [
+        "domain.array.ndarray",
+        "domain.tensor.tensor"
+      ],
+      "observableSemantics": [
+        "vector metric input shape and validation",
+        "finite/non-finite value handling",
+        "precision and numerical tolerance",
+        "explicit mismatch errors; no silent reshaping or casting"
+      ],
+      "existingEvidence": [
+        "test/util/ml-tensor.test.mjs"
+      ]
+    },
+    {
+      "id": "domain.numerical.compute-registry",
+      "family": "numerical",
+      "status": "pending-MID-001-reconciliation",
+      "canonicalOwner": "domain.numerical",
+      "currentModules": [
+        "src/util/ml/compute.cjs",
+        "src/util/ml/compute.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/ml",
+        "./util/tensor"
+      ],
+      "dependencies": [
+        "foundation.capabilities",
+        "domain.tensor.tensor"
+      ],
+      "observableSemantics": [
+        "operation registration and capability matching",
+        "provider-neutral dispatch",
+        "explicit unsupported-operation behavior",
+        "no provider or device availability inferred from metadata"
+      ],
+      "existingEvidence": [
+        "test/util/ml-tensor.test.mjs"
+      ],
+      "openQuestions": [
+        "Keep semantic operation contracts in domain while provider capability/lifecycle remains foundation/env; resolve with MID-001 before relocating."
+      ]
+    },
+    {
+      "id": "domain.geospatial.geodesy",
+      "family": "geospatial",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.geospatial",
+      "currentModules": [
+        "src/util/geodesy.cjs",
+        "src/util/geodesy.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/geodesy"
+      ],
+      "dependencies": [
+        "foundation.primitives"
+      ],
+      "observableSemantics": [
+        "CRS and axis-order identity",
+        "units and ellipsoid parameters",
+        "forward/inverse projection behavior",
+        "unsupported-domain errors",
+        "WKT parse/serialize semantics"
+      ],
+      "existingEvidence": [
+        "test/util/geodesy.test.mjs"
+      ],
+      "limitations": [
+        "Existing CRS/projection coverage is limited; no broad GIS ecosystem parity is implied."
+      ]
+    },
+    {
+      "id": "domain.spatial.indexes",
+      "family": "spatial",
+      "status": "legacy-implementation-contract-draft",
+      "canonicalOwner": "domain.spatial",
+      "currentModules": [
+        "src/util/rtree.cjs",
+        "src/util/rtree.mjs",
+        "src/util/quadtree.cjs",
+        "src/util/quadtree.mjs",
+        "src/util/packed-rtree.cjs",
+        "src/util/packed-rtree.mjs"
+      ],
+      "publicSubpaths": [
+        "./util/rtree",
+        "./util/quadtree",
+        "./util/packed-rtree"
+      ],
+      "dependencies": [
+        "foundation.primitives"
+      ],
+      "observableSemantics": [
+        "query completeness and no false negatives",
+        "boundary/intersection semantics",
+        "deterministic result ordering where promised",
+        "snapshot/mutation lifecycle",
+        "nearest-neighbor and range-query behavior"
+      ],
+      "existingEvidence": [
+        "test/util/spatial-index-parity.test.mjs",
+        "test/util/packed-rtree.test.cjs",
+        "test/util/quadtree.test.cjs",
+        "test/util/rtree.test.cjs"
+      ]
+    },
+    {
+      "id": "domain.geometry",
+      "family": "geometry",
+      "status": "contract-design-required",
+      "canonicalOwner": "domain.geometry",
+      "currentModules": [],
+      "publicSubpaths": [],
+      "dependencies": [
+        "foundation.primitives"
+      ],
+      "references": [
+        "docs/EARTH-GEOMETRY-CONTRACTS.md",
+        "conformance/earth/geometry-contracts.d.ts"
+      ],
+      "observableSemantics": [
+        "coordinate spaces and units",
+        "geometry structure and topology",
+        "precision/tolerance and validity",
+        "bounds, measurements and transformations"
+      ],
+      "openQuestions": [
+        "Keep Web DOMMatrix/DOMPoint compatibility separate from CrossJS domain geometry."
+      ]
+    },
+    {
+      "id": "domain.visualization",
+      "family": "visualization",
+      "status": "contract-design-required",
+      "canonicalOwner": "domain.visualization",
+      "currentModules": [],
+      "publicSubpaths": [],
+      "dependencies": [
+        "domain.geometry",
+        "domain.spatial.indexes",
+        "foundation.capabilities"
+      ],
+      "references": [
+        "docs/EARTH-PORT-ARCHITECTURE.md"
+      ],
+      "observableSemantics": [
+        "scene composition and coordinate-space boundaries",
+        "view/camera and visibility semantics",
+        "render data contracts independent of backend/device resources"
+      ],
+      "openQuestions": [
+        "Scene/render contracts are domain semantics; WebGPU/WebGL/Canvas providers remain environment/platform implementations."
+      ]
+    },
+    {
+      "id": "domain.physics",
+      "family": "physics",
+      "status": "planned-peer-domain",
+      "canonicalOwner": "domain.physics",
+      "currentModules": [],
+      "publicSubpaths": [],
+      "dependencies": [
+        "foundation.units",
+        "foundation.primitives"
+      ],
+      "references": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "observableSemantics": [
+        "units and dimensions",
+        "coordinate frames and simulation time",
+        "determinism and integration semantics",
+        "mechanics models and solver error behavior"
+      ],
+      "openQuestions": [
+        "Physics is a peer L3 domain, not a GIS or visualization submodule; no implementation or compatibility claim is made here."
+      ]
+    }
+  ],
+  "publicCompatibility": {
+    "existingSubpaths": [
+      "./util/tensor",
+      "./util/ml",
+      "./util/column",
+      "./util/nd-array",
+      "./util/table",
+      "./util/geodesy",
+      "./util/quadtree",
+      "./util/rtree",
+      "./util/packed-rtree",
+      "./util/series"
+    ],
+    "preserveSubpaths": true,
+    "preserveCjsEsmBehavior": true,
+    "preserveCurrentTypeDeclarations": true,
+    "legacyUtilModulesBecomeExplicitFacadesOnlyAfterPerSliceConformance": true,
+    "packageExportsChangeOnlyThroughAnOwnedAndTestedMigration": true
+  },
+  "excludedOrUnresolvedOwnership": [
+    {
+      "pathPrefix": "src/web/vendor/@webqit/realdom/",
+      "currentInventoryTarget": "domain",
+      "disposition": "do-not-migrate-as-domain",
+      "reason": "Browser DOM runtime/compatibility implementation; its current domain assignment in the stale module ownership inventory conflicts with the Web-platform boundary and must be reconciled by the ownership-audit workstream."
+    },
+    {
+      "path": "src/web/geometry.js",
+      "disposition": "web-platform-compatibility",
+      "reason": "Exports DOMMatrix/DOMPoint behavior; it is not the CrossJS geometry engine."
+    },
+    {
+      "path": "src/util/audio.js",
+      "disposition": "deferred-provenance-and-boundary-review",
+      "reason": "Transformers.js-derived audio helper source and AudioContext-facing behavior require provenance and env/domain separation before claiming canonical CrossJS ownership."
+    },
+    {
+      "pathPrefix": "src/util/ml.cjs",
+      "disposition": "deferred-provenance-review",
+      "reason": "Generated Transformers.js-derived helper bundle; preserve Apache-2.0 attribution and exact upstream revision evidence before treating selected algorithms as CrossJS-owned domain semantics."
+    },
+    {
+      "path": "src/util/random.js",
+      "disposition": "ownership-review-required",
+      "reason": "Deterministic random utility may be shared/foundation/domain depending on contract; do not infer ownership from its current util path."
+    }
+  ],
+  "existingEvidenceStatus": "Existing test/util suites are evidence for legacy observable behavior. They do not yet prove that src/domain implementations exist, that multiple providers conform, or that the migration is complete.",
+  "openQuestions": [
+    "MID-001: reconcile NumericStorage, NDArray, Tensor and ComputeRegistry contracts with resource lifetime, storage location and execution target.",
+    "Refresh conformance/module-ownership-inventory.json against the current source head before moving modules; its recorded source head is stale.",
+    "Reconcile the current inventory's src/web/vendor/@webqit/realdom domain assignments before any domain source relocation.",
+    "Pin exact upstream revisions and provenance for Transformers.js/TensorFlow.js-derived helper bundles before treating them as canonical CrossJS algorithms.",
+    "Separate generic geometry semantics from Web DOMMatrix/DOMPoint compatibility and Earth-specific geospatial geometry.",
+    "Define visualization and physics contracts as peer domain families without making either a prerequisite for arrays, tables, tensors or spatial indexing."
+  ],
+  "conformanceStatus": "draft-only; no new runtime implementation, provider parity or ecosystem conformance is claimed."
+}

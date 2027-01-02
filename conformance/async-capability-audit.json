@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "workItem": "ARCH-MIG-016",
+  "subject": "util.async",
+  "publicSubpath": "./util/async",
+  "entrypoints": {
+    "commonjs": "src/util/async.cjs",
+    "esm": "src/util/async.mjs",
+    "declarations": "types/util.d.ts"
+  },
+  "exports": [
+    "promiseProps",
+    "sleep",
+    "retry",
+    "mapLimit",
+    "flowAsync",
+    "debounceAsync"
+  ],
+  "runtimeDependencies": [],
+  "hostCapabilities": {
+    "ambientGlobals": [
+      "setTimeout",
+      "clearTimeout"
+    ],
+    "parameterCapabilities": [
+      "AbortSignal-like signal supplied to sleep and retry"
+    ],
+    "injectedScheduler": false,
+    "injectedClock": false
+  },
+  "behavior": {
+    "promiseProps": "Enumerates own enumerable string keys, awaits each value with Promise.all, and returns a plain object preserving key order. Nullish input yields an empty object; rejection propagates.",
+    "sleep": "Rejects non-finite or negative delays with RangeError. A pre-aborted signal rejects immediately; an in-flight abort clears the timer, removes the abort listener and rejects with signal.reason or a fallback Error.",
+    "retry": "retries is the number of additional attempts (maximum calls = retries + 1). fn receives zero-based attempt index. delay grows as delay * factor^attempt. retryIf=false rethrows the original error. Cancellation is checked before each attempt and during backoff; a running fn is not preempted.",
+    "mapLimit": "Consumes the input with Array.from, validates a positive integer limit, runs at most limit mapper calls concurrently and preserves input order. On failure it stops scheduling new items, but already-running mapper calls are not cancelled.",
+    "flowAsync": "The first function receives all original arguments and this; later functions receive one prior result and the same this. Promise-like intermediate results are chained. With no functions, the first argument is returned.",
+    "debounceAsync": "Coalesces calls until the wait timer fires. The last call's arguments and this are used for one fn invocation; all promises in that batch resolve or reject with that invocation's result. It exposes no cancel or flush operation."
+  },
+  "cancellation": {
+    "sleep": "Supports AbortSignal-style pre-abort and in-flight abort.",
+    "retry": "Checks signal before each attempt and delegates backoff cancellation to sleep; cannot interrupt a currently executing fn.",
+    "mapLimit": "No signal or cancellation API; in-flight mappers continue after one mapper fails.",
+    "debounceAsync": "No cancellation, flush or dispose API."
+  },
+  "edgeCases": [
+    "retry permits factor=0 and delay=0; retries must be a non-negative integer.",
+    "retryIf exceptions propagate instead of being converted to the original fn error.",
+    "mapLimit constructs Array.from(xs) before validating limit, so non-iterable input can fail before limit validation.",
+    "flowAsync does not validate its functions at construction time; invalid entries fail when invoked.",
+    "debounceAsync does not validate wait; host setTimeout coercion determines behavior for negative, NaN or non-numeric values.",
+    "sleep uses ambient global timers and does not inject a scheduler."
+  ],
+  "recommendedLayerClassification": {
+    "facade": "Keep the public ./util/async subpath and CJS/ESM behavior stable for compatibility.",
+    "sharedCandidates": [
+      "promiseProps",
+      "mapLimit",
+      "flowAsync"
+    ],
+    "hostCapabilityFunctions": [
+      "sleep",
+      "retry",
+      "debounceAsync"
+    ],
+    "recommendation": "Treat the module as a mixed shared/host-capability facade. The three shared candidates are host-independent; timer-based functions currently rely on ambient setTimeout/clearTimeout, while sleep/retry additionally accept AbortSignal-like cancellation. A future split should introduce an explicit scheduler capability behind the existing facade, only with separately approved behavior-preserving work."
+  },
+  "declarationGap": {
+    "path": "types/util.d.ts",
+    "publicSubpath": "./util/async",
+    "status": "resolved",
+    "declaredExports": [
+      "promiseProps",
+      "sleep",
+      "retry",
+      "mapLimit",
+      "flowAsync",
+      "debounceAsync"
+    ],
+    "evidence": {
+      "commit": "8a68916f8aa33dcf3544b900b0efaa2c8468c5d3",
+      "lineRange": {
+        "start": 110,
+        "end": 125
+      },
+      "typeFixture": "conformance/typescript-contracts/util.mts",
+      "fixtureCoverage": [
+        "promiseProps",
+        "sleep",
+        "retry",
+        "mapLimit",
+        "flowAsync",
+        "debounceAsync"
+      ]
+    },
+    "disposition": "ARCH-MIG-007 added all six declarations and the existing TypeScript utility fixture exercises all six. No declaration handoff is required; ARCH-MIG-016 does not modify types/util.d.ts, package.json or generated ESM."
+  },
+  "evidence": {
+    "behaviorTests": "test/util/async.test.cjs",
+    "cjsEsmParity": "test/util/async.test.cjs",
+    "exactHeadCiStatus": "async-suite-passed-in-node-matrix; unrelated-vendor-provenance-failure",
+    "testCoverageReview": "Expanded assertions explicitly prove promiseProps own-key semantics, retry's non-preemptive active-call cancellation boundary, and mapLimit's stop-scheduling-but-do-not-cancel-in-flight behavior.",
+    "testBlobSha": "7100fc11beb942dc26db9a0279f678ce1dd93153",
+    "sourceBlobSha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+    "esmBlobSha": "bbba5337581cc4a0b005c2634d3fcb4973014788",
+    "localExecution": {
+      "command": "node --test test/util/async.test.cjs",
+      "runtime": "Node.js v22.16.0",
+      "result": {
+        "testsPerRun": 19,
+        "passedPerRun": 19,
+        "failedPerRun": 0,
+        "skippedPerRun": 0,
+        "aggregateRuns": 4,
+        "aggregateTests": 76,
+        "aggregatePassed": 76,
+        "aggregateFailed": 0,
+        "aggregateSkipped": 0
+      },
+      "provenance": "Executed in an isolated temporary directory reconstructed from the exact Git blob contents identified above; the test and both implementation entrypoints were verified byte-for-byte with git hash-object before execution. The same exact blob reconstruction passed four consecutive runs to check timer/concurrency test stability.",
+      "limitation": "This is focused local Node 22 evidence, not the repository's full npm test chain or exact-head GitHub Actions CI.",
+      "repetitions": 4
+    },
+    "nodeMatrixExecution": {
+      "workflow": "CI",
+      "runId": 53286486340,
+      "validatedHead": "c08233cb312da391d62c743301811821d638f013",
+      "jobs": [
+        {
+          "node": 18,
+          "jobId": 165021844834,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 20,
+          "jobId": 165021844776,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 22,
+          "jobId": 165021844822,
+          "asyncSuite": "passed"
+        },
+        {
+          "node": 24,
+          "jobId": 165021844803,
+          "asyncSuite": "passed"
+        }
+      ],
+      "execution": "The full Node matrix unit-suite step ran test/util/async.test.cjs and all seven top-level tests, including CJS and ESM subtests, passed on each Node version.",
+      "qualificationBoundary": "The Node jobs did not all pass overall: each full unit-suite step also failed the unrelated generated vendor provenance snapshot test in test/vendor/dependency-provenance.test.cjs. The separate Vendor and native-provider provenance (Node 22) job also failed. These failures are outside ARCH-MIG-016 and are tracked by the dependency/provenance migration work; no vendor files or provenance policy were changed here."
+    }
+  },
+  "testCoverage": {
+    "promiseProps": [
+      "own enumerable string keys only",
+      "key order",
+      "nullish input",
+      "resolved values",
+      "rejection propagation"
+    ],
+    "sleep": [
+      "finite non-negative delay validation",
+      "pre-aborted signal",
+      "in-flight abort"
+    ],
+    "retry": [
+      "additional-attempt count and zero-based attempt index",
+      "retryIf=false propagation",
+      "invalid retry options",
+      "pre-abort",
+      "backoff cancellation",
+      "active operation is not preempted by later abort"
+    ],
+    "mapLimit": [
+      "positive integer limit validation",
+      "input-order results",
+      "bounded concurrency",
+      "stop scheduling after failure",
+      "already-running mapper continues after first failure"
+    ],
+    "flowAsync": [
+      "initial argument and this propagation",
+      "sync/async chaining",
+      "empty pipeline identity"
+    ],
+    "debounceAsync": [
+      "batch coalescing",
+      "last-call context and arguments",
+      "shared resolution",
+      "shared rejection"
+    ]
+  }
+}

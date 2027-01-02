@@ -813,6 +813,110 @@
         "Fresh clone, fork or export recovery fails.",
         "Maintainers approve a revised storage or security model."
       ]
+    },
+    {
+      "id": "DEC-ARCH-003",
+      "title": "Detailed unified platform architecture review recommendation",
+      "status": "proposed",
+      "decision": "Agent review recommendation: approve docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md as a detailed architecture supplement to the already accepted DEC-ARCH-001 baseline, with conditions. This is not a maintainer decision and does not adopt the proposal. The existing normative core architecture remains authoritative until the maintainer records an explicit disposition.",
+      "motivation": "The proposal is coherent with the six-layer architecture already accepted by DEC-ARCH-001 and usefully integrates scientific computing, EARTH/geospatial, physics, foundation contracts, providers, interoperability and ecosystem profiles. Its architecture-level boundaries are compatible with the normative core, but several contract schemas, ownership details and conformance mechanisms remain provisional or incomplete.",
+      "alternatives": [
+        "Approve the detailed proposal as a normative supplement immediately",
+        "Approve with conditions while retaining the existing core as the normative baseline",
+        "Defer adoption until additional bottom-up and contract evidence is complete",
+        "Reject the proposal and retain only the current core architecture"
+      ],
+      "evidence": [
+        "Reviewed proposal at commit 1ab0f5ce113e959bc6cf8088bdf273b745c7a98b; Git blob 28f20e1bc0cb6c9ae9c831f7721f81a30fc6ced4",
+        "Normative core architecture docs/CORE-ARCHITECTURE.md (blob 465688a026eef9104ddd01bf3a252a6bf6baabb8)",
+        "Machine architecture conformance/core-architecture.json (blob 9d88fc20974e5afdd5991848ee78fcccb27c39f4), which already records the six layers and marks the detailed proposal proposed-not-yet-adopted",
+        "Accepted DEC-ARCH-001 already adopts the six-layer env/compat/foundation/domain/interoperability/ecosystems architecture and layerless shared root",
+        "Exact-tree report-only architecture audit run 53286486331/job 165021184250: 1062 source files, 997 classified, 0 unclassified, 0 upward dependency edges, 367 vendor-review files and 42 external package import edges",
+        "Module ownership inventory: 1017 runtime modules, 1017 assigned owners, 0 unresolved ownership entries, 8 top-down/bottom-up conflicts reconciled; deep evidence fields are populated but evidence strength and semantic reconciliation remain open",
+        "docs/FOUNDATION-CONTRACTS.md records a partial foundation migration slice, not complete foundation coverage",
+        "docs/COMPUTE-INTEROPERABILITY-ARCHITECTURE.md records implemented subsets and explicitly unimplemented interoperability/provider capabilities",
+        "docs/GEOSPATIAL-COMPATIBILITY-ARCHITECTURE.md and docs/EARTH-PORT-ARCHITECTURE.md retain draft/partial status and bounded 3D Tiles implementation gaps",
+        "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md remains a proposed first-draft contract and not a production validator or compatibility claim",
+        "Proposal section 15 explicitly leaves stable contract IDs, dtype registry, storage/resource interfaces, provider lifecycle, determinism/tolerance, format mappings, composition metadata, profile schema and evidence provenance unresolved"
+      ],
+      "consequences": [
+        "No change to normative authority, source ownership, public exports, production dependencies or implementation status follows from this recommendation.",
+        "The proposal's six-layer baseline is not a new decision: it is already adopted by DEC-ARCH-001; the new review concerns the proposal's additional cross-domain and contract-governance detail.",
+        "If the maintainer approves, reconcile machine-readable proposal status and agent-facing guidance to the exact approved proposal revision, then create separate post-approval work items for contract catalogue, profile schema, provider lifecycle and remaining cross-domain seams.",
+        "Keep unresolved items in section 15 explicitly provisional and evidence-backed; do not treat architectural adoption as implementation or conformance completion.",
+        "Retain the architecture migration plan as the authority for staged source migration and preserve the no-flag-day, no-automatic-relocation constraint."
+      ],
+      "revisit_when": [
+        "Maintainer records an explicit approve, approve-with-conditions, defer or reject disposition for the exact reviewed proposal revision",
+        "Bottom-up migration evidence materially changes ownership, dependency, provider or contract feasibility",
+        "A proposed condition or unresolved design item receives new source-backed contract and conformance evidence"
+      ],
+      "review": {
+        "proposalCommit": "1ab0f5ce113e959bc6cf8088bdf273b745c7a98b",
+        "proposalGitBlob": "28f20e1bc0cb6c9ae9c831f7721f81a30fc6ced4",
+        "recommendation": "approve-with-conditions",
+        "maintainerDisposition": "pending",
+        "reviewStatus": "complete-agent-review-awaiting-maintainer-disposition",
+        "postApprovalReconciliation": "not-authorized"
+      }
+    },
+    {
+      "id": "DEC-REL-002",
+      "title": "Separate stable package release metadata from volatile roadmap status",
+      "status": "trial",
+      "decision": "Keep package.json crossjs.release limited to version, status, and source references. Publish work-item counts, blockers, and priority breakdown in a generated, non-packaged conformance/release-status.json report. Update package.json only when the maturity-derived version or status changes.",
+      "motivation": "Claims, completions, and newly registered work items change roadmap counts and blockers without necessarily changing release maturity. Persisting these volatile fields in package.json changes the npm tarball hash and invalidates package-boundary and dependency-provenance evidence, creating a serialization bottleneck for concurrent agents.",
+      "alternatives": [
+        "Keep all roadmap metrics in package.json and regenerate package-boundary evidence after every registry change",
+        "Remove detailed roadmap metrics entirely",
+        "Store volatile metrics in a non-packaged generated report while keeping stable version/status metadata in package.json"
+      ],
+      "evidence": [
+        "Repeated exact-head release-status failures after registry-only transitions",
+        "CI run 53289851040 on package head a7b7902 generated tarball SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 at 60389483 bytes; subsequent roadmap transitions changed package.json metadata and invalidated the evidence",
+        "The package files allowlist excludes docs/ROADMAP-WORK-REGISTRY.json and conformance/release-status.json"
+      ],
+      "consequences": [
+        "Ordinary work-item registration, claim, and completion transitions do not change the npm tarball while version/status remain unchanged",
+        "conformance/release-status.json becomes the generated report for counts, blockers, and incompleteByPriority",
+        "release:status:check validates both stable package metadata and the volatile report",
+        "Package-boundary evidence changes only when packaged content or maturity version/status changes"
+      ],
+      "revisit_when": [
+        "Package consumers require additional release metadata beyond version/status",
+        "Release maturity policy or package publication process changes"
+      ]
+    },
+    {
+      "id": "DEC-DOM-001",
+      "title": "Operationalize L3 as peer domain contracts with preserved legacy facades",
+      "status": "trial",
+      "decision": "Establish a machine-readable L3 domain contract catalogue. Each domain family has one CrossJS-owned semantic contract; implementations/providers conform to it; interoperability and ecosystem adapters translate or expose behavior without owning semantics. Preserve existing public ./util/* subpaths, CJS/ESM behavior and declarations as compatibility facades during source relocation. Same-layer dependencies must remain acyclic.",
+      "motivation": "The architecture migration plan already establishes L3 domain as the owner of arrays, tables, tensors, numerical, geometry, geospatial, spatial and visualization semantics. Existing implementations remain under src/util and public exports resolve there. A staged contract-first migration preserves observable behavior while separating canonical semantics from legacy paths, providers and external ecosystems.",
+      "alternatives": [
+        "Leave domain semantics permanently embedded in the util namespace",
+        "Create one monolithic domain engine for all domains",
+        "Create separate packages and public paths for every domain family before contracts are stable",
+        "Copy upstream ecosystem implementations rather than reproducing observable contracts"
+      ],
+      "evidence": [
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md defines ARCH-MIG-009 and the normative six-layer order",
+        "docs/ARCHITECTURE-MODULE-MAP.md assigns NDArray, Column, Table, Series, Tensor, numerical and spatial semantics to L3 domain",
+        "Current package.json exports expose legacy ./util/* subpaths for arrays, columnar data, tensors, geodesy and spatial indexes",
+        "Existing test/util suites provide legacy behavior evidence but no src/domain implementation root exists",
+        "MID-001 remains open for storage lifetime/location/execution-target reconciliation"
+      ],
+      "consequences": [
+        "L3 semantics are catalogued in conformance/domain-semantics.json with a human-readable companion",
+        "Legacy public paths remain stable until a per-family canonical implementation passes shared conformance",
+        "Domain families can be decomposed into disjoint implementation work items after the shared contract/DAG is established",
+        "No provider, format or ecosystem adapter may become the semantic owner"
+      ],
+      "revisit_when": [
+        "Maintainer review changes core layer invariants or public compatibility guarantees",
+        "Exact-head ownership inventory or MID-001 evidence changes domain boundaries",
+        "A domain family needs a new cross-domain dependency or public export"
+      ]
     }
   ]
 }

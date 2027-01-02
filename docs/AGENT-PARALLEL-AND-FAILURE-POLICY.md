@@ -40,7 +40,7 @@ Whenever a tracked workflow on the shared development PR concludes **failure** (
 - Optional workflow artifact with a compact failure summary when available; the repository-owned queue remains authoritative.
 - Workflow artifact with a compact failure summary when available.
 
-Tracked workflows: `CI`, `Documentation architecture integrity`, `API accuracy`, `Architecture layer audit`, `Development lane policy`, `Agent handoff capability`, `Project history documentation`, `Native canvas`, and `Full WPT conformance`. The queue workflow ignores superseded runs whose PR head is no longer the current shared-development head.
+Tracked workflows: `CI`, `Documentation architecture integrity`, `API accuracy`, `Architecture layer audit`, `Development lane policy`, `Agent handoff capability`, `Project history documentation`, `Native canvas`, and `Full WPT conformance`. The queue workflow ignores superseded runs whose PR head is no longer the current shared-development head and does not enqueue cancelled runs (cancellation is not a failure signal). Historical cancelled entries are classified as superseded/duplicate, never as passed or as actionable open failures.
 
 The workflow writes only the machine-readable queue file to the configured shared development branch. It accepts same-repository runs only, uses non-force Git updates with bounded retries, and ignores the validation run triggered by its own bookkeeping commit to prevent recursive queue writes. It does not post PR comments or use issue APIs.
 
@@ -134,6 +134,10 @@ Human input may be requested only after the agent has inspected the complete rec
 
 Every switch and skipped candidate must include a concrete reason and be persisted in the canonical repository records. Never represent a queued, action-required, cancelled, skipped or unavailable check as passed. Resume the loop after each new commit or workflow result.
 
+**Regression enforcement:** `test/scripts/agent-autonomy-policy.test.cjs` asserts the machine-readable no-idle gate, autonomous work-selection rules, and the matching `AGENTS.md` and policy-document requirements. The full per-Node coverage runner discovers every `*.test.cjs`/`*.test.mjs` file under `test/`, so this policy regression runs on each supported Node.js matrix job.
+
+**Observed validation:** CI run [53287866810](https://github.com/jslegers/crossjs/actions/runs/53287866810) executed all three policy assertions successfully on Node.js 18, 20, 22 and 24. That enclosing run was not green: the independent release-status and vendor package-provenance checks failed, so this evidence validates the no-idle policy regression only, not the complete CI workflow.
+
 ## Autonomous execution-order continuation (mandatory)
 
 The roadmap registry's recommended priority order is authoritative. A blocked or completed assignment is not a reason to idle while another safe item can proceed.
@@ -164,3 +168,17 @@ This loop does not relax priority, dependency, ownership, validation, no-GitHub-
 - The recommended migration candidates were rechecked: `ARCH-MIG-006` depends on ARCH-MIG-005; `ARCH-MIG-007` overlaps ENG-CI-001's CI/inventory/registry paths; `ARCH-MIG-015` overlaps ENG-CI-001 and VENDOR-STAGING-RECONCILE-001. Their leases and file scopes were not disturbed.
 - Switched to `TS-023`, whose dependency `TS-022` is done and whose type-contract scope has no active file-scope conflict. Claim and release are recorded in `docs/ROADMAP-WORK-REGISTRY.json`; machine-readable selection details are recorded in `.github/ai-development-policy.json`.
 - No fresh audit/new item was necessary because an unblocked, dependency-ready work item was available. Re-run the selection loop after TS-023 or as blockers resolve.
+
+
+## Repository-first communication and human-intervention minimization (mandatory)
+
+The repository is the system of record; chat is only a notification surface. Agents must not use chat as a substitute for doing the work or recording it. Do not send routine progress narration, status-only updates, repeated summaries, permission-seeking prompts, or requests for human reassignment while safe autonomous work remains.
+
+For every material finding, decision, blocker, work-item switch, implementation, and validation result:
+1. Persist the evidence in the canonical machine-readable repository record and update its Markdown companion when useful.
+2. Continue the autonomous execution-order and failure-repair loops; do not pause to narrate the update.
+3. Notify the maintainer only when a meaningful milestone is complete, a consequential human-only decision/permission is required for the next action, or a fresh full audit proves no autonomous work remains.
+
+A human-only gate blocks only the affected action. It never authorizes waiting while another safe, disjoint task, repair, audit, or verification remains. Routine implementation, testing, debugging, documentation, work selection, and coordination are agent-owned. Do not ask the maintainer to approve ordinary implementation details already within the accepted architecture and task scope.
+
+When a notification is warranted, keep it concise and link/reference the committed repository evidence and exact validation. Never claim a finding is recorded until the repository write succeeds. This communication rule does not relax explicit approval requirements for breaking/public-contract changes, consequential architecture decisions, secrets/permissions, destructive actions, production merge, release, or deployment.

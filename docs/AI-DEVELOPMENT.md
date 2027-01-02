@@ -12,7 +12,7 @@ This document defines how AI coding agents and maintainers execute normal CrossJ
 
 ## Human–AI iterative delivery protocol
 
-Follow [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) for all roadmap and architecture work. The default sequence is: (1) document unambiguous, dependency-linked milestones; (2) implement a meaningful executable first draft; (3) defer ordinary human review until that draft and initial evidence exist; (4) initiate structured human–AI dialogue grounded in implementation findings, pros/cons, alternatives and actual test/benchmark/interoperability evidence; and (5) iterate until human and AI agree the work is production-ready, then repeat. When uncertain between pure-JavaScript designs, implement independent alternatives behind one interface and compare them using identical smoke, differential, workload and interoperability tests. Escalate before the first draft only for legal, safety, security, permission, irreversible or consequential public-contract decisions. This protocol never authorizes merge, release or deployment.
+Follow [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) for all roadmap and architecture work. The default sequence is: (1) document unambiguous, dependency-linked milestones; (2) implement a meaningful executable first draft; (3) keep routine human review out of the execution loop; (4) record a structured, evidence-based decision brief in repository-owned records; and (5) iterate autonomously until technical acceptance criteria are met. Human dialogue is event-driven and required only for consequential decisions or explicit production/promotion gates—not a routine pause after each milestone. When uncertain between pure-JavaScript designs, implement independent alternatives behind one interface and compare them using identical smoke, differential, workload and interoperability tests. Escalate before the first draft only for legal, safety, security, permission, irreversible or consequential public-contract decisions. This protocol never authorizes merge, release or deployment.
 
 Record consequential decisions in the linked Markdown and JSON decision logs. Preserve provisional status and revisit triggers; implementation evidence may supersede an earlier proposal. Use the A–F protocol for ecosystem compatibility work.
 
@@ -58,9 +58,9 @@ A reviewer distinct from the implementation pass checks the task specification a
 
 Findings include severity, affected file/line, impact, and a concrete fix. Critical and high findings block completion. Until a dedicated automated reviewer workflow is implemented, record this as an agent-assisted review—not as a GitHub approval or enforced status check.
 
-### 6. Repair and repeat
+### 6. Repair and continue
 
-Return findings and failed checks to the implementation agent. It fixes the issue, reruns the failed and affected regression checks, and requests a fresh independent review. Allow at most three automatic repair iterations. Stop and escalate if a consequential decision is needed, required permissions are unavailable, high-severity findings remain, or the validation environment cannot establish safety.
+Return findings and failed checks to the implementation agent. It fixes the issue, reruns the failed and affected regression checks, and obtains a fresh independent review where available. Bound repeated attempts on the same repair to three iterations; if the same issue remains unresolved, record the blocker and residual risk, then continue with another safe, disjoint work item or audit. Escalate only the affected action when a consequential decision is needed, required permissions are unavailable, high-severity findings remain, or the validation environment cannot establish safety. Do not stop the overall execution loop while other safe work remains.
 
 ### 7. Report and integrate
 
@@ -81,9 +81,11 @@ A task is complete only when all applicable gates in the machine-readable policy
 
 The policy defines required checks and their applicability. It is not yet a CI workflow and does not by itself enforce GitHub merge rules. Automated test gates already present in the repository remain authoritative for the checks they execute; the independent AI review and repair loop are the next automation milestone.
 
-## Human involvement
+## Human involvement and communication
 
-Humans should not be asked to perform routine implementation, test authoring, lint repair, documentation updates, or ordinary regression fixes. Escalate only for:
+The repository is the system of record; chat is a notification surface, not a work log. Do not send routine progress narration, status-only updates, repeated summaries, permission-seeking prompts, or requests for reassignment while safe autonomous work remains. Persist findings, decisions, blockers, work switches and validation evidence in repository-owned records first, then continue working. Notify the maintainer only for a meaningful completed milestone, a consequential human-only decision/permission, or after a fresh full audit proves no autonomous work remains.
+
+Humans should not be asked to perform routine implementation, test authoring, lint repair, documentation updates, ordinary regression fixes, work selection, or routine design review. Escalate only for:
 - Requirements that remain materially ambiguous after repository inspection.
 - Breaking API, compatibility, or architecture decisions.
 - Critical/high residual risk or untrustworthy verification.

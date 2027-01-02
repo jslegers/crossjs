@@ -64,6 +64,22 @@ function rejectSymlinkComponents(base, relativePath) {
   }
 }
 
+
+function ensureSafeDirectoryTree(root, relativeDirectory) {
+  let cursor = root;
+  for (const part of relativeDirectory.split(path.sep).filter(Boolean)) {
+    cursor = path.join(cursor, part);
+    try {
+      const stat = fs.lstatSync(cursor);
+      if (stat.isSymbolicLink()) fail('Symlink directory components are not supported: ' + relativeDirectory);
+      if (!stat.isDirectory()) fail('Handoff directory component is not a directory: ' + relativeDirectory);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      fs.mkdirSync(cursor);
+    }
+  }
+}
+
 function resolveArtifactSource(root, relativePath) {
   if (typeof relativePath !== 'string' || !relativePath || path.isAbsolute(relativePath)) {
     fail('Artifact path must be a non-empty repository-relative path');
@@ -204,11 +220,13 @@ function createHandoff(options) {
   const handoffId = safeId(options.handoffId || generatedId, 'handoffId');
   const relativeDirectory = path.join(RECORDS_ROOT, taskId, handoffId);
   const destination = path.resolve(root, relativeDirectory);
-  if (!isInside(root, destination) || fs.existsSync(destination)) {
+  if (!isInside(root, destination)) {
+    fail('Handoff destination is unsafe: ' + relativeDirectory);
+  }
+  ensureSafeDirectoryTree(root, path.dirname(relativeDirectory));
+  if (fs.existsSync(destination)) {
     fail('Handoff destination already exists or is unsafe: ' + relativeDirectory);
   }
-
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
   const temporary = destination + '.tmp-' + process.pid;
   if (fs.existsSync(temporary)) fail('Temporary handoff path already exists');
   fs.mkdirSync(temporary);
@@ -414,6 +432,52 @@ function recoverHandoff(options) {
   };
 }
 
+
+function findDuplicateHandoffs(options = {}) {
+  const root = repositoryRoot(options.repoRoot || process.cwd());
+  const records = path.resolve(root, RECORDS_ROOT);
+  if (!isInside(root, records)) fail('Handoff records path is outside the repository');
+  if (!fs.existsSync(records)) return [];
+  const realRecords = fs.realpathSync(records);
+  if (!isInside(root, realRecords)) fail('Handoff records path resolves outside the repository');
+
+  const identities = new Map();
+  for (const taskEntry of fs.readdirSync(records, { withFileTypes: true })) {
+    if (taskEntry.isSymbolicLink()) fail('Symlink task directories are not supported');
+    if (!taskEntry.isDirectory()) continue;
+    const taskDirectory = path.join(records, taskEntry.name);
+    for (const handoffEntry of fs.readdirSync(taskDirectory, { withFileTypes: true })) {
+      if (handoffEntry.isSymbolicLink()) fail('Symlink handoff directories are not supported');
+      if (!handoffEntry.isDirectory()) continue;
+      const capsulePath = path.join(taskDirectory, handoffEntry.name);
+      validateHandoff({
+        repoRoot: root,
+        capsulePath: path.relative(root, capsulePath)
+      });
+      const manifest = JSON.parse(fs.readFileSync(path.join(capsulePath, 'manifest.json'), 'utf8'));
+      const identity = manifest.taskId + ':' + manifest.headCommit;
+      const entries = identities.get(identity) || [];
+      entries.push(path.relative(root, capsulePath).split(path.sep).join('/'));
+      identities.set(identity, entries);
+    }
+  }
+
+  return [...identities.entries()]
+    .filter(([, handoffs]) => handoffs.length > 1)
+    .map(([identity, handoffs]) => {
+      const separator = identity.indexOf(':');
+      return {
+        taskId: identity.slice(0, separator),
+        headCommit: identity.slice(separator + 1),
+        handoffs: handoffs.sort()
+      };
+    })
+    .sort((left, right) =>
+      left.taskId.localeCompare(right.taskId) ||
+      left.headCommit.localeCompare(right.headCommit)
+    );
+}
+
 function parseArguments(argumentsList) {
   const positional = [];
   const values = {};
@@ -456,6 +520,7 @@ function usage() {
     '  node scripts/agent-handoff.cjs create --task-id ID --contributor ID --base SHA --head SHA [--id ID] [--artifact PATH ...]',
     '  node scripts/agent-handoff.cjs verify <capsule-path>',
     '  node scripts/agent-handoff.cjs recover <capsule-path> --into <existing-clean-repository>',
+    '  node scripts/agent-handoff.cjs duplicates',
     '',
     'create writes a local capsule only; commit it through the shared development workflow.',
     'recover imports objects into refs/crossjs/handoffs/<id> and never checks out a branch.'
@@ -478,6 +543,11 @@ function main(argumentsList) {
     console.log(JSON.stringify(validateHandoff({
       capsulePath: parsed.positional[0]
     }), null, 2));
+  } else if (command === 'duplicates') {
+    console.log(JSON.stringify({
+      status: 'passed',
+      duplicates: findDuplicateHandoffs()
+    }, null, 2));
   } else if (command === 'recover') {
     if (!parsed.positional[0] || !parsed.values.into) {
       fail('recover requires a capsule path and --into');
@@ -506,5 +576,6 @@ module.exports = {
   validateHandoff,
   recoverHandoff,
   validateManifestShape,
+  findDuplicateHandoffs,
   parseArguments
 };

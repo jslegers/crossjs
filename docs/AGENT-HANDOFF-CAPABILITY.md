@@ -53,11 +53,16 @@ npm run handoff:recover -- .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --i
 node scripts/agent-handoff.cjs create --task-id ARCH-MIG-005 --contributor agent-session-id --base <base-commit> --head <head-commit> --artifact docs/research-notes.md
 node scripts/agent-handoff.cjs verify .agent/handoffs/records/ARCH-MIG-005/<handoff-id>
 node scripts/agent-handoff.cjs recover .agent/handoffs/records/ARCH-MIG-005/<handoff-id> --into /path/to/clean-crossjs-clone
+node scripts/agent-handoff.cjs duplicates
 ```
 
 Create writes a local capsule only. Inspect it, then commit the capsule files on the shared development branch through the existing workflow. It never pushes or claims remote durability. After the capsule commit is pushed, a clean clone should verify the fetched capsule and recover the bundle into a disposable repository to establish readback/recovery evidence.
 
 Recover imports objects under refs/crossjs/handoffs/<handoff-id>. It does not create a branch, check out a commit, alter the index or working tree, or merge source changes. The integrator reviews recovered commits and integrates them through the shared development lane using the existing process.
+
+
+
+The `duplicates` command verifies archived capsules and reports repeated `(taskId, headCommit)` identities. Integrators should review the reported capsule paths and integrate a given source head at most once; duplicate capsules remain preserved as evidence rather than being deleted.
 
 ## Protocol
 
@@ -76,8 +81,9 @@ Recover imports objects under refs/crossjs/handoffs/<handoff-id>. It does not cr
 
 - Workspace loss before capsule publication: no durable checkpoint exists; local work may be unrecoverable. Contributors should checkpoint frequently.
 - Interrupted capsule creation: temporary output is removed; rerun with the same task and a new handoff ID.
-- Failed commit/push: report not durable; retry after refetching the latest development head. Never force-push.
-- Stale shared head: rebase/re-evaluate in the contributor's isolated clone, create a new capsule and retry. Never overwrite another capsule.
+- Failed commit/push (including a non-fast-forward rejection): the local capsule is not remotely durable. Fetch the latest `dev/architecture-audit-quality`, rebase the publication commit onto that head, re-run `handoff:verify` for every capsule being published, then retry a normal fast-forward push. If the rebase conflicts, preserve both capsule directories and resolve only the publication-tree conflict; never force-push or replace an existing capsule.
+- Concurrent publication: publishers create unique task/handoff directories. A rejected stale push must be retried after fetching the latest shared head; the losing publisher must not regenerate or overwrite the other publisher's capsule. The two-publisher disposable-bare-remote test exercises this rejection/rebase/retry path and verifies both capsules from the resulting shared head.
+- Stale source head: re-evaluate source commits in the contributor's isolated clone. If source commits themselves need rebasing, create a new capsule with a new handoff ID for the rewritten commit sequence; preserve the old capsule as historical evidence. Never overwrite another capsule.
 - Corrupt or mismatched bundle/artifact: verification fails closed; preserve the failed record for diagnosis and create a corrected new capsule.
 - Duplicate submission: unique handoff IDs plus task/head identity permit detection; integration must be idempotent and reject already integrated source commits.
 - Session/agent disappearance after remote readback: recover from the capsule in an ordinary CrossJS clone.
@@ -87,7 +93,7 @@ Recover imports objects under refs/crossjs/handoffs/<handoff-id>. It does not cr
 
 The first draft uses Node.js built-ins and the Git executable only. It does not execute content from a capsule. It does not attempt automated semantic conflict detection, authenticate contributor identity beyond recorded metadata, enforce immutable GitHub refs, or guarantee server-side branch protection. Those controls remain governed by existing repository policy and must not be inferred from local CLI checks.
 
-The first draft stores a self-contained bundle of base/head reachable history. This favors recovery correctness and portability over minimal size; measure bundle and repository growth before adoption. It rejects symlink artifacts and repository path traversal. Runtime validation is included so the core capability has no external schema-validator dependency.
+The first draft stores a self-contained bundle of base/head reachable history. This favors recovery correctness and portability over minimal size; measure bundle and repository growth before adoption. It rejects symlink artifacts and repository path traversal. Runtime validation is included so the core capability has no external schema-validator dependency. Capsules are append-only by protocol: corrections use a new handoff ID, and the CLI refuses to create over an existing destination. Git history retains committed capsules subject to the repository's ordinary object-retention and backup behavior; this capability does not implement a retention scheduler, protected immutable refs, or a guarantee against privileged history rewriting. Do not delete old capsules as routine cleanup.
 
 ## Initial task contract
 
@@ -116,3 +122,23 @@ node --test test/scripts/agent-handoff.test.cjs
 The tests use disposable local Git repositories and exercise creation, hash validation, clean-repository recovery without checkout, invalid identifiers, ancestry rejection, CLI option parsing and symlink rejection.
 
 **Focused CI evidence:** workflow run [53257451045](https://github.com/jslegers/crossjs/actions/runs/53257451045), commit `4097e60bdb47892778cf4483e23c05dbc8be2604`, Node.js 22.24.0 and Git 2.56.1. JavaScript syntax checks, schema JSON loading and all seven tests passed, including Git-safe identifier validation. This validates the first-draft CLI path only; it does not prove multi-contributor publication, immutable remote retention, production security or acceptable repository-growth costs.
+
+
+## Concurrent publication and retention qualification
+
+Two contributors can start from the same shared development head and independently create uniquely named capsules. Their commits may diverge; only the first normal push can fast-forward. The other publisher fetches the new shared head, rebases its publication commit, verifies both retained capsules, and retries a normal push. The repository test `two concurrent publishers retry a rejected shared-branch push without losing either capsule` exercises this exact protocol with two clones and a disposable bare remote. A separate append-only test proves an existing capsule cannot be replaced by reusing its ID and that a correction with a new ID leaves the original bytes intact.
+
+Retention is deliberately conservative: committed capsules remain in Git history; there is no automated pruning. This is an append-only application protocol, not cryptographic or server-enforced immutability. Git administrators with history-rewrite or repository deletion privileges can still remove history; independent backup remains a separate disaster-recovery control.
+
+
+### Repository-size measurement
+
+The focused workflow run [53267735311](https://github.com/jslegers/crossjs/actions/runs/53267735311), at PR head `360a9da22b5c07d97f821e94876302b039f9a99c`, measured a representative PR-sized handoff from base `c7bd18758791fa5da792b4658f3b48fae2fd4f63` to checked-out head `16457b1393e88b27c17838be8c5238f983a73ee3`:
+
+| Measurement | Result |
+|---|---:|
+| Git bundle | 13,772,054 bytes |
+| Capsule directory (bundle + manifest) | 13,775,709 bytes |
+| Staged Git object-store growth | 13,488,128 bytes |
+
+The GitHub repository size reported during the audit was 16,564 KB. The measured capsule is therefore a substantial fraction of the current repository footprint (roughly four fifths by these approximate size measures). This confirms that self-contained bundles provide strong recovery portability at a significant repository-growth cost. The benchmark is one representative shared-branch PR range, not a statistical distribution. The same run's simulated ten-contributor pilot used ten isolated clones starting from the same head: 9 stale-push retries, 11 capsules retained, one duplicate task/head identity detected, publication elapsed 2,385 ms, and 11 clean-clone recoveries completed in 430 ms. All 11 tests passed. This is a reproducible repository-level simulation, not a live ten-human contributor trial. Operator findings: unique handoff IDs plus task/head identity expose duplicate submissions, and the new `duplicates` CLI scan verifies capsules and reports repeated identities; integrators must still choose one source head to integrate. Stale publishers fetch/rebase and verify before retrying; no force-push or overwrite is needed. Do not describe the format as storage-efficient or production-qualified. A future design review may compare a prerequisite-based bundle (assuming a clean CrossJS clone contains the declared base) with the current fully self-contained bundle; that would change the recovery contract and requires explicit maintainer acceptance before adoption.

@@ -49,5 +49,75 @@
   "licenseNote": "The upstream node-webgpu v0.6.2 package.json declares MIT but the tagged source tree contains no standalone LICENSE file; the bundled Dawn native component's BSD-3-Clause notice is retained. Dawn's own source revision is not separately pinned.",
   "license": "BSD-3-Clause",
   "abi": null,
-  "metadataNotes": "The upstream v0.6.2 release tag resolves to the immutable commit above. The release LICENSE.md contains the BSD 3-Clause terms; upstream package.json has a conflicting MIT metadata field, so the license classification follows the retained release license text. The exact Node-API/N-API ABI level is not declared and remains unqualified."
+  "metadataNotes": "The upstream v0.6.2 release tag resolves to the immutable commit above. The release LICENSE.md contains the BSD 3-Clause terms; upstream package.json has a conflicting MIT metadata field, so the license classification follows the retained release license text. The exact Node-API/N-API ABI level is not declared and remains unqualified. Runtime requirements now explicitly record the host GPU-driver requirement and distinguish asset-integrity verification from platform runtime qualification. The Node ABI, minimum OS/driver versions and shared-library closure remain unestablished or unaudited.",
+  "runtimeRequirements": {
+    "node": {
+      "minimumVersion": null,
+      "status": "not-established",
+      "evidence": []
+    },
+    "gpuDriver": {
+      "required": true,
+      "bundled": false,
+      "minimumVersion": null,
+      "status": "host-driver-required; per-platform minimums not established",
+      "evidence": [
+        "src/web/webgpu.js:resolveWebGpu error text identifies GPU drivers as a host requirement."
+      ]
+    },
+    "nativeAbi": {
+      "kind": null,
+      "version": null,
+      "status": "not-declared-by-upstream-release-manifest"
+    },
+    "platforms": [
+      {
+        "target": "darwin-universal",
+        "os": "darwin",
+        "architecture": "universal",
+        "libc": "not-applicable",
+        "minimumOsVersion": null,
+        "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+      },
+      {
+        "target": "linux-arm64",
+        "os": "linux",
+        "architecture": "arm64",
+        "libc": "not-established",
+        "minimumOsVersion": null,
+        "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+      },
+      {
+        "target": "linux-x64",
+        "os": "linux",
+        "architecture": "x64",
+        "libc": "not-established",
+        "minimumOsVersion": null,
+        "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+      },
+      {
+        "target": "win32-arm64",
+        "os": "win32",
+        "architecture": "arm64",
+        "libc": "not-applicable",
+        "minimumOsVersion": null,
+        "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+      },
+      {
+        "target": "win32-x64",
+        "os": "win32",
+        "architecture": "x64",
+        "libc": "not-applicable",
+        "minimumOsVersion": null,
+        "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+      }
+    ],
+    "sharedLibraryClosure": {
+      "status": "not-audited",
+      "method": null,
+      "auditedAt": null,
+      "evidence": [],
+      "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded; GPU driver and platform runtime dependencies are not inferred from the asset filenames."
+    }
+  }
 }

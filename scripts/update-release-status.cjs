@@ -9,6 +9,7 @@ const LOCK_PATH = path.join(ROOT, 'package-lock.json');
 const README_PATH = path.join(ROOT, 'README.md');
 const CJS_ENTRY_PATH = path.join(ROOT, 'src/index.cjs');
 const ESM_ENTRY_PATH = path.join(ROOT, 'index.mjs');
+const REPORT_PATH = path.join(ROOT, 'conformance/release-status.json');
 const START = '<!-- crossjs:release-status:start -->';
 const END = '<!-- crossjs:release-status:end -->';
 
@@ -68,6 +69,14 @@ function deriveRelease(policy, roadmap) {
   };
 }
 
+function packageReleaseMetadata(release) {
+  return { version: release.version, status: release.status, roadmap: release.roadmap, policy: release.policy };
+}
+
+function buildReleaseStatusReport(release) {
+  return { schemaVersion: 1, generatedBy: 'scripts/update-release-status.cjs', ...release };
+}
+
 function renderReadme(release) {
   const labels = { experimental: 'Experimental', alpha: 'Alpha', beta: 'Beta', 'release-candidate': 'Release candidate', stable: 'Stable' };
   const label = labels[release.status];
@@ -100,11 +109,12 @@ function buildOutputs() {
   const pkg = readJson(PACKAGE_PATH);
   pkg.version = release.version;
   pkg.crossjs = pkg.crossjs || {};
-  pkg.crossjs.release = release;
+  pkg.crossjs.release = packageReleaseMetadata(release);
   const lock = readJson(LOCK_PATH);
   lock.version = release.version;
   if (lock.packages && lock.packages['']) lock.packages[''].version = release.version;
-  return { release, packageJson: JSON.stringify(pkg, null, 2) + '\n',
+  return { release, releaseReport: JSON.stringify(buildReleaseStatusReport(release), null, 2) + '\n',
+    packageJson: JSON.stringify(pkg, null, 2) + '\n',
     packageLock: JSON.stringify(lock, null, 2) + '\n',
     readme: updateReadme(fs.readFileSync(README_PATH, 'utf8'), { status: pkg.crossjs.release.status, version: pkg.version }),
     cjsEntry: updateVersionSource(fs.readFileSync(CJS_ENTRY_PATH, 'utf8'), pkg.version, 'cjs'),
@@ -113,9 +123,9 @@ function buildOutputs() {
 
 function main() {
   const outputs = buildOutputs();
-  const expected = [[PACKAGE_PATH, outputs.packageJson], [LOCK_PATH, outputs.packageLock], [README_PATH, outputs.readme],
+  const expected = [[PACKAGE_PATH, outputs.packageJson], [REPORT_PATH, outputs.releaseReport], [LOCK_PATH, outputs.packageLock], [README_PATH, outputs.readme],
     [CJS_ENTRY_PATH, outputs.cjsEntry], [ESM_ENTRY_PATH, outputs.esmEntry]];
-  const stale = expected.filter(([file, content]) => fs.readFileSync(file, 'utf8') !== content).map(([file]) => path.relative(ROOT, file));
+  const stale = expected.filter(([file, content]) => !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content).map(([file]) => path.relative(ROOT, file));
   if (process.argv.includes('--check')) {
     if (stale.length) {
       console.error('Release status is stale. Run: npm run release:status');
@@ -124,11 +134,11 @@ function main() {
     } else console.log('Release status is current: ' + outputs.release.status + ' (' + outputs.release.version + ').');
     return;
   }
-  for (const [file, content] of expected) fs.writeFileSync(file, content);
+  for (const [file, content] of expected) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content); }
   console.log('Updated release status: ' + outputs.release.status + ' (' + outputs.release.version + ').');
 }
 
 if (require.main === module) {
   try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { deriveRelease, renderReadme, updateReadme, updateVersionSource };
+module.exports = { deriveRelease, renderReadme, updateReadme, updateVersionSource, packageReleaseMetadata, buildReleaseStatusReport };

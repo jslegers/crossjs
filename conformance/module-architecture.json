@@ -200,27 +200,27 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352",
-    "sourceTreeSha": "4f58cd006d833c42f3224db9f480e9744bc3139e",
+    "sourceHead": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+    "sourceTreeSha": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
     "counts": {
-      "trackedSrcFiles": 1245,
-      "runtimeModules": 1007,
-      "jsTsModules": 960,
+      "trackedSrcFiles": 1256,
+      "runtimeModules": 1017,
+      "jsTsModules": 970,
       "nativeModules": 47,
-      "supportingArtifacts": 238
+      "supportingArtifacts": 239
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 1007,
-      "ownerAssigned": 1007,
+      "runtimeModules": 1017,
+      "ownerAssigned": 1017,
       "unresolved": 0,
       "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules.",
-      "singleOwnerModules": 946,
+      "singleOwnerModules": 956,
       "multiOwnerModules": 41,
       "layerlessCompositionRoots": 20
     },
@@ -232,7 +232,7 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 1007,
+      "fullyReconciled": 1017,
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 993 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
@@ -254,13 +254,13 @@
       "vendorOnlyCycles": 9,
       "externalPackageImports": 120,
       "runtimeExternalPackageImports": 0,
-      "sourceTreeSha": "fe8739e9ed7c6d05dc8ee6b5c2cac71091fce06b",
-      "verifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "workflowRun": 53237716932,
-      "artifactId": 18441346766,
-      "status": "Previous exact-head report predates ARCH-MIG-007 bytes/object extraction; rerun required before treating edge counts as current.",
+      "sourceTreeSha": "3ecb4b9aa85f947df0bebe3068352d3155d2999c",
+      "verifiedAuditHead": "03be2d392dfa250860d1aeada88af833101e61f0",
+      "workflowRun": 53284437331,
+      "artifactId": 18460142178,
+      "status": "Report-only architecture audit passed on PR merge head 03be2d392dfa250860d1aeada88af833101e61f0 (workflow 53284437331, artifact 18460142178): 0 upward dependency edges and 0 unclassified source files. This is not a production-readiness promotion; unresolved loader sites, vendor provenance and later gated-layer work remain open.",
       "previousVerifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "pendingSourceHead": "b2c8844a7a25c661f1b17014130eb09169acc352"
+      "pendingSourceHead": null
     }
   },
   "dependencyEdgeOverrides": [

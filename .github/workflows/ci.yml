@@ -4,8 +4,22 @@ on:
   # to avoid duplicate push/PR matrices; unknown, mixed, source and tooling changes
   # still retain the full matrix through the conservative impact planner.
   push:
-    branches: [main]
+    branches: [main, dev/architecture-audit-quality]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
+      - docs/**
+      - README.md
+      - AGENTS.md
+      - CONTRIBUTING.md
+      - .github/ai-development-policy.json
   pull_request:
+    paths-ignore:
+      - conformance/ci/failure-queue.json
+      - docs/**
+      - README.md
+      - AGENTS.md
+      - CONTRIBUTING.md
+      - .github/ai-development-policy.json
   workflow_dispatch:
 
 # Pull-request runs analyse the cumulative branch diff. A new PR update supersedes

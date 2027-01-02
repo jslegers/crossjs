@@ -2358,7 +2358,7 @@ A bounded two-dimensional point quadtree. Coordinates are finite numbers; bounds
 **Module:** `util.random`
 **Source:** `src/util/random.cjs`
 
-Standalone random utilities.
+Host-bound secure random identifier helpers.
 
 ### Class: `RTree`
 
@@ -2377,7 +2377,7 @@ One-dimensional labelled data backed by the shared Column and TableIndex contrac
 ### Module: `util.storage`
 
 **Module:** `util.storage`
-**Source:** `src/util/storage.cjs`
+**Source:** `src/foundation/storage.cjs`
 
 Shared typed numerical memory with explicit copy, ownership and transfer semantics.
 
@@ -2785,7 +2785,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 
 | Import | CommonJS / ESM target |
 |---|---|
-| `.` | browser > import: `./index.browser.mjs`<br>browser > require: `./index.cjs`<br>types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
+| `.` | types > import: `./types/index.d.mts`<br>types > require: `./types/index.d.cts`<br>browser > import: `./index.browser.mjs`<br>browser > require: `./index.cjs`<br>import: `./index.mjs`<br>require: `./index.cjs` |
 | `./browser` | `./browser.mjs` |
 | `./node/path` | browser > types: `./types/node-path-browser.d.ts`<br>browser > import: `./src/node/path-browser.mjs`<br>browser > require: `./src/node/path-browser.cjs`<br>types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
 | `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |

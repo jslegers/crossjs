@@ -62,8 +62,8 @@ The WebRTC and Dawn fetch scripts perform SHA-256 and size checks before atomica
 | WebGPU / Dawn wrapper | JS wrapper internalized under `src/web/webgpu`; native binaries under `binaries/` | Retain as an optional environment provider; validate binary manifest, hashes, supported OS/architecture and absence path. |
 | GPU.js 2.24.2 | Internalized under `src/util/gpu`; loaded lazily; CPU mock implementation also internalized | Provenance is now pinned to upstream tag 2.24.2 / commit `f432419abe138b0900aad3631e1a59a89092adce`, byte-identical source blob and retained full MIT notice. Remaining work is API/behavioral qualification and provider benchmark evidence, not source-license discovery. |
 | IndexedDB 0.0.1 | Implementation internalized under `src/web/indexeddb`; helper closure under `src/util/bigeasy` | Local source closure and MIT notice are verified; native-first browser path and opt-in Node backend are explicit. Upstream immutable commit is not yet pinned; exact-head persistence and consumer-install tests remain pending. |
-| WebGL headless provider (`gl`) | Optional dynamic import in `src/web/webgl.js`; not bundled | Native Node provider is separately installed and currently has no root optional peer declaration. Version/license evidence identifies `gl` 8.1.6 BSD-2-Clause; decide whether it meets the non-JS provider exception and whether to declare an optional peer or remove the external loader. |
-| Wasmtime bindings (`wasmtime`, `@bytecodealliance/wasmtime`) | Optional dynamic import candidates in `src/web/wasmtime-bridge.js`; not bundled | Exact package identity/version/license and optionality are not verified; no root peer declaration exists. Resolve whether these are supported native providers, injected-only capabilities or dead loader candidates before production qualification. |
+| WebGL headless provider (`gl`) | Optional dynamic import in `src/web/webgl.js`; not bundled | Consumer-provided optional native provider, not required by the default package path and intentionally not declared as a root dependency. Version 8.1.6 and BSD-2-Clause are recorded; immutable upstream commit, full license text and platform qualification remain open. |
+| Wasmtime bindings (`wasmtime`, `@bytecodealliance/wasmtime`) | Explicit-call optional dynamic import candidates in `src/web/wasmtime-bridge.js`; not bundled | Classified as consumer-provided optional providers; the default WASI path uses host WebAssembly. No root dependency is declared. Package identity/version/license/ABI/platform qualification remain unverified. |
 | Dawn / node-webgpu 0.6.2 | Native binaries packaged under `binaries/webgpu`; five target assets hash-pinned | Release tag/commit and binary hashes are recorded. node-webgpu package metadata declares MIT but the tagged source tree has no standalone MIT LICENSE; Dawn component has a separate retained BSD-3-Clause notice. Dawn source revision remains unpinned. |
 | WebRTC 1.1.0 | Source internalized under `src/web/webrtc/upstream`; native binaries packaged | Treat native binaries as an optional non-JS provider; verify capability/absence behavior, Node-API version, integrity and platform coverage. |
 | node-canvas | Native C/C++ implementation under `src/node/canvas`; `node-addon-api` recorded build-time-only | Audit as an optional native provider; keep JS build tooling out of runtime dependency metadata. |
@@ -230,3 +230,57 @@ The root package defines `build:canvas` and `test:canvas-native`, but neither `.
 Updated the independent `vendor-provenance` job in `.github/workflows/ci.yml` to install the documented Ubuntu 24.04 native build prerequisites, run `npm run build:canvas`, then run `npm run test:canvas-native` before the dependency-provenance test. Increased that job's timeout from 15 to 30 minutes to cover package installation and native compilation. This is a single Linux x64 CI qualification path, not a declaration of support for other OS/architecture combinations. The existing browser/software fallback tests remain in the regular web test suite.
 
 The workflow change is committed on the shared branch, but the latest-head workflow result has not yet been observed. Treat the native provider as unqualified until the dedicated job completes successfully; a build or conformance failure must be diagnosed rather than waived.
+
+
+## Package publication boundary qualification — 2027-01-02
+
+The source/provenance audit currently finds zero literal runtime references into top-level vendor/node_modules. The RealDOM runtime loader resolves to source-internalized code under src/web/vendor/@webqit/realdom; this source closure is intentionally shipped as part of src/, while the top-level vendor/ tree remains development staging and must not enter the published package.
+
+The package files allowlist alone is not tarball evidence. ARCH-MIG-015 now adds a dedicated package-boundary verifier and a Node 22 vendor-provenance test that runs only in the existing vendor-provenance job (GITHUB_JOB=vendor-provenance), avoiding repeated npm pack/prepack work in the four-version Node matrix. It executes npm pack --json with the normal prepack lifecycle, asserts that no top-level vendor files are packed and that the source-internalized RealDOM entry is present, installs the resulting tarball into a clean consumer with install lifecycle scripts disabled, and smoke-tests both CommonJS and ESM root/util-string subpath imports. The verifier emits the tarball filename, size, SHA-256, file count and consumer results as machine-readable JSON.
+
+Until that dedicated job passes and its output is committed as conformance/package-boundary-evidence.json, conformance/dependency-provenance.json correctly remains at tarballInclusionVerified=false. No top-level vendor files or production dependencies are modified by this qualification task.
+
+
+### Verified npm package boundary (2027-01-02)
+
+**Verified** The normal npm prepack lifecycle and clean consumer-install smoke test passed in vendor-provenance run [53272548259](https://github.com/jslegers/crossjs/actions/runs/53272548259), job `164976738286`, and were re-run successfully by the integrated provenance gate in full CI run [53273251595](https://github.com/jslegers/crossjs/actions/runs/53273251595), job `164979138368`.
+
+- Package: `crossjs@0.1.0-0.dev.0`
+- Tarball: `crossjs-0.1.0-0.dev.0.tgz`, 60,381,730 bytes, 1,501 files
+- SHA-256: `707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79`
+- Top-level `vendor/` files in tarball: **0**
+- Source-internalized `src/web/vendor/@webqit/realdom/src/index.js`: included
+- Clean consumer install: passed
+- CommonJS and ESM root imports: passed
+- CommonJS and ESM `crossjs/util/string` subpath imports: passed
+
+The evidence is persisted in `conformance/package-boundary-evidence.json`; `conformance/dependency-provenance.json` now reports `publication.tarballInclusionVerified: true`. The generated provenance snapshot and CLI `--check` pass in the dedicated Node 22 vendor-provenance job. Consumer lifecycle scripts are disabled during installation to model a published tarball install; the normal package `prepack` lifecycle is executed during `npm pack`.
+
+### Structured native-provider runtime requirements and closure status — 2027-01-02
+
+The binary manifests now distinguish artifact integrity from executable runtime qualification. A verified asset size and SHA-256 do not establish that the addon loads on the target OS, architecture, libc, Node release, driver stack or shared-library environment.
+
+**WebRTC Node provider** (binaries/webrtc/manifest.json):
+- Node backend selection requires Node.js 20 or newer (src/web/webrtc.js).
+- Node-API v8 is the configured upstream build target (src/web/webrtc/upstream/CMakeLists.txt), and the release asset names encode napi-v8.
+- Eight platform target records now include OS, architecture, libc where applicable, minimum OS version (explicitly unknown), and qualification status. Asset integrity is verified; runtime execution is not thereby qualified.
+- The upstream libdatachannel source is pinned to commit 724d78c5a4675294880025a10e18363c0fb23957. CMake configures static shared-library builds for libdatachannel dependencies, but also links OpenSSL::Crypto with static OpenSSL disabled by default. The final per-platform runtime closure therefore remains unaudited; the manifest does not infer that every dependency is statically linked.
+
+**Dawn WebGPU Node provider** (binaries/webgpu/manifest.json):
+- Five platform targets now have structured OS/architecture and qualification records. Their asset size and SHA-256 are verified, but minimum OS versions and runtime execution qualification remain unknown.
+- The adapter explicitly treats GPU drivers as a host requirement and does not bundle them (src/web/webgpu.js). Minimum driver versions and per-platform driver/runtime requirements are not yet established.
+- The upstream release manifest does not declare a Node-API/N-API level. The ABI is recorded as unknown rather than inferred from the .node suffix.
+- The final per-platform shared-library closure remains unaudited.
+
+**Node Canvas** remains separately described by vendor/manifest.json#node-canvas.nativeProvider. It records the declared build conditions, observed Linux system-library versions and a Linux x64 glibc qualification result. Minimum runtime library versions, complete linkage closure and the exact Node-API target remain unresolved. Its manifest ownership is retained by the vendor-staging reconciliation work item; this change does not edit that file.
+
+The generated conformance/dependency-provenance.json now carries these structured runtime requirements and keeps the remaining seven metadata gaps visible. No platform is promoted from artifact-integrity-only to runtime-qualified without direct execution evidence.
+
+### Optional external native-provider imports — 2027-01-02
+
+The dependency audit now classifies the two remaining external native-provider loader families rather than treating them as implicit base-package dependencies:
+
+- **WebGL / headless-gl**: `src/web/webgl.js#loadHeadlessGL` dynamically imports `gl` only when a host-native canvas context is unavailable and the caller has not selected the native-only backend. A missing package returns `null`; `resolveWebGL` then reports an explicit unavailable error if no host context exists. The loader is optional, not bundled and not declared in root dependencies. Version 8.1.6 and BSD-2-Clause are recorded, but the upstream immutable revision, full license text and platform qualification remain unverified.
+- **Wasmtime bindings**: `src/web/wasmtime-bridge.js#tryLoadWasmtime` explicitly probes `wasmtime` and `@bytecodealliance/wasmtime`. The normal `runWasiModule` path uses host WebAssembly plus CrossJS's bounded WASI imports and does not call this loader. Missing bindings produce an explicit `module: null` result; all import errors are swallowed, so missing-package and ABI/load failures are not distinguished. Neither package is bundled or declared in root dependencies; version, license, ABI and platform qualification remain unestablished.
+
+Both are consumer-provided optional native providers, not dependencies required by the default CrossJS package path. Their classifications are machine-readable in `conformance/dependency-provenance.json` under `optionalExternalProviderCandidates`. They must not be silently promoted to required dependencies or described as bundled/qualified without separate evidence.
