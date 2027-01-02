@@ -161,7 +161,8 @@
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
         "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
         "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
-        "docs/internalization/**"
+        "docs/internalization/**",
+        "docs/ARCHITECTURE-MODULE-MAP.md"
       ],
       "generator": null,
       "validation": [
