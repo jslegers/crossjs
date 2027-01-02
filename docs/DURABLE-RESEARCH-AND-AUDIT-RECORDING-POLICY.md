@@ -11,6 +11,16 @@ Every audit, investigation, research effort, experiment, design exploration, arc
 
 A chat may be used to communicate, discuss or summarize findings. It is not the archive. Losing a chat must not lose project knowledge, evidence, options, conclusions or next steps.
 
+## 1A. Prohibited external and conversational record systems
+
+GitHub Issues are not part of the CrossJS workflow. Contributors, agents and automation MUST NOT create GitHub Issues for tasks, bugs, audits, research, decisions, questions, agent coordination, handoffs or any other project purpose. Existing issue archives under `conformance/governance/` are historical migration artifacts only; they do not authorize or establish a continuing issue workflow.
+
+Issue comments MUST NOT be used as durable evidence, findings, decisions, task specifications, progress records or handoffs. No repository workflow, test, build, governance check, agent protocol or contribution process may require GitHub Issues access, issue state, issue comments, issue labels or issue webhooks.
+
+Chat conversations, model memory, local agent context, transient tool output and pull-request discussions are communication surfaces only. None is a canonical project record. Material information from any such surface MUST be transferred into the appropriate repository-owned machine-readable record (with human-readable Markdown where useful) before it is treated as an accepted finding, decision, work item, evidence or handoff. A pull request may link to repository records and facilitate review, but its discussion cannot substitute for them.
+
+Repository policy cannot technically prevent a person with unrestricted GitHub permissions from opening an issue outside the repository workflow. CrossJS does not rely on host-side issue restrictions: its own contributors, agents and automation are prohibited from creating or depending on issues, and repository validation must detect issue-dependent workflow or policy regressions where feasible.
+
 ## 2. Record before downstream use
 
 Before using research or audit findings as the basis for implementation, documentation claims, architecture changes, roadmap work items or milestones, the agent must first persist the supporting research in an appropriate repository artifact.
