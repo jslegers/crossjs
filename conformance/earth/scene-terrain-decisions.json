@@ -87,6 +87,16 @@
       "id": "EARTH-SCENE-010",
       "decision": "Compose column-major tile transforms using parent-world multiplied by child-local, while keeping ancestor-chain propagation outside the matrix primitive.",
       "rationale": "A small pure matrix operation is independently testable and reusable. Separating it from hierarchy traversal keeps transform mathematics deterministic and avoids coupling scene descriptors to a particular traversal/cache implementation."
+    },
+    {
+      "id": "EARTH-SCENE-011",
+      "decision": "Use OGC Morton Z-order and per-level offsets for implicit tile availability indices, with child-subtree availability indexed at the level immediately below a subtree.",
+      "rationale": "Tile and content availability concatenate levels in Morton order, while child-subtree availability covers only the next level. Keeping the two index calculations separate prevents off-by-level errors."
+    },
+    {
+      "id": "EARTH-SCENE-012",
+      "decision": "Read packed availability bits least-significant-bit first and retain an explicit bit offset and bit length in the neutral availability descriptor.",
+      "rationale": "The OGC 3D Metadata boolean encoding defines bit i using byte floor(i/8) and bit i mod 8. Explicit ranges make shared buffer views and partial bitstreams safe to inspect."
     }
   ],
   "artifacts": {
