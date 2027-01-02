@@ -3,6 +3,7 @@
  * Design-only declarations; not a published or implemented API.
  */
 import type { EarthCRSDefinition, EarthCoordinateValue } from './core-geodesy-contracts.js';
+import type { EarthSceneTileTransform } from './scene-tile-transform-contracts.js';
 import type { EarthGeometryBounds } from './geometry-contracts.js';
 import type { EarthDataAvailability, EarthLayerDescriptor, EarthLayerId, EarthLayerState, EarthResourceMetadata, EarthSpatialLinearUnit, EarthTileAddress, EarthTileMatrixSet } from './ecosystem-interoperability-contracts.js';
 
@@ -29,6 +30,8 @@ export interface EarthSceneTileDescriptor {
   /** Source geometric error is a non-negative distance, not a screen-space threshold. */
   readonly geometricError: number;
   readonly geometricErrorUnit: 'metre';
+  /** Optional source-local transform; composition follows parent-world × local. */
+  readonly transform?: EarthSceneTileTransform;
   /** Omitted refinement inherits the parent value at the source-format boundary. */
   readonly refinement: 'add' | 'replace';
   readonly children?: readonly EarthSceneTileId[];
