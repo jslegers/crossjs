@@ -25525,17 +25525,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/abort-controller.cjs",
         "src/web/polyfills/abort-controller.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; abort-controller.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/abort-controller resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/abort-controller: require -> ./src/web/polyfills/abort-controller.cjs; import -> ./src/web/polyfills/abort-controller.mjs.",
+      "hostPlatform": "Pure-JavaScript AbortController/AbortSignal fallback with abort, any and timeout helpers; native host constructors are preferred by the higher-level facade.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/abort-controller.mjs",
@@ -25551,17 +25563,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/abort-controller.mjs",
         "src/web/polyfills/abort-controller.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of abort-controller.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/abort-controller resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/abort-controller: require -> ./src/web/polyfills/abort-controller.cjs; import -> ./src/web/polyfills/abort-controller.mjs.",
+      "hostPlatform": "Pure-JavaScript AbortController/AbortSignal fallback with abort, any and timeout helpers; native host constructors are preferred by the higher-level facade.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/blob.cjs",
@@ -25577,17 +25601,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/blob.cjs",
         "src/web/polyfills/blob.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; blob.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/blob resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/blob: require -> ./src/web/polyfills/blob.cjs; import -> ./src/web/polyfills/blob.mjs.",
+      "hostPlatform": "Byte-backed pure-JavaScript Blob/File data model using local streams and text-encoding polyfills; native host Blob/File are preferred by callers.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/blob.mjs",
@@ -25603,17 +25639,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/blob.mjs",
         "src/web/polyfills/blob.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of blob.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/blob resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/blob: require -> ./src/web/polyfills/blob.cjs; import -> ./src/web/polyfills/blob.mjs.",
+      "hostPlatform": "Byte-backed pure-JavaScript Blob/File data model using local streams and text-encoding polyfills; native host Blob/File are preferred by callers.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/fetch.cjs",
@@ -25629,17 +25677,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/fetch.cjs",
         "src/web/polyfills/fetch.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; fetch.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/fetch resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/fetch: require -> ./src/web/polyfills/fetch.cjs; import -> ./src/web/polyfills/fetch.mjs.",
+      "hostPlatform": "Fetch API compatibility facade for Headers/Request/Response and related body handling. Network transport delegates to host Fetch resolver; it does not bundle or load Undici or another network stack.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/fetch.mjs",
@@ -25655,17 +25715,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/fetch.mjs",
         "src/web/polyfills/fetch.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of fetch.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/fetch resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/fetch: require -> ./src/web/polyfills/fetch.cjs; import -> ./src/web/polyfills/fetch.mjs.",
+      "hostPlatform": "Fetch API compatibility facade for Headers/Request/Response and related body handling. Network transport delegates to host Fetch resolver; it does not bundle or load Undici or another network stack.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/form-data.cjs",
@@ -25681,17 +25753,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/form-data.cjs",
         "src/web/polyfills/form-data.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; form-data.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/form-data resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/form-data: require -> ./src/web/polyfills/form-data.cjs; import -> ./src/web/polyfills/form-data.mjs.",
+      "hostPlatform": "Pure-JavaScript ordered FormData and multipart helpers over local Blob/File and encoding/streams; native FormData is preferred when present.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/form-data.mjs",
@@ -25707,17 +25791,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/form-data.mjs",
         "src/web/polyfills/form-data.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of form-data.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/form-data resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/form-data: require -> ./src/web/polyfills/form-data.cjs; import -> ./src/web/polyfills/form-data.mjs.",
+      "hostPlatform": "Pure-JavaScript ordered FormData and multipart helpers over local Blob/File and encoding/streams; native FormData is preferred when present.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/streams.cjs",
@@ -25733,17 +25829,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/streams.cjs",
         "src/web/polyfills/streams.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; streams.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/streams resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/streams: require -> ./src/web/polyfills/streams.cjs; import -> ./src/web/polyfills/streams.mjs.",
+      "hostPlatform": "Selected Web Streams Readable/Writable/Transform subset including queuing, readers and limited BYOB behavior; native Web Streams are preferred and full standards parity is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/streams.mjs",
@@ -25759,17 +25867,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/streams.mjs",
         "src/web/polyfills/streams.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of streams.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/streams resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/streams: require -> ./src/web/polyfills/streams.cjs; import -> ./src/web/polyfills/streams.mjs.",
+      "hostPlatform": "Selected Web Streams Readable/Writable/Transform subset including queuing, readers and limited BYOB behavior; native Web Streams are preferred and full standards parity is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/text-encoding.cjs",
@@ -25785,17 +25905,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/text-encoding.cjs",
         "src/web/polyfills/text-encoding.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; text-encoding.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/text-encoding resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/text-encoding: require -> ./src/web/polyfills/text-encoding.cjs; import -> ./src/web/polyfills/text-encoding.mjs.",
+      "hostPlatform": "CrossJS pure-JavaScript TextEncoder/TextDecoder fallback: UTF-8 encoder and UTF-8/UTF-16/common single-byte decoder support; not full Encoding Standard coverage.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/text-encoding.mjs",
@@ -25811,17 +25943,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/text-encoding.mjs",
         "src/web/polyfills/text-encoding.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of text-encoding.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/text-encoding resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/text-encoding: require -> ./src/web/polyfills/text-encoding.cjs; import -> ./src/web/polyfills/text-encoding.mjs.",
+      "hostPlatform": "CrossJS pure-JavaScript TextEncoder/TextDecoder fallback: UTF-8 encoder and UTF-8/UTF-16/common single-byte decoder support; not full Encoding Standard coverage.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/url.cjs",
@@ -25837,17 +25981,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/url.cjs",
         "src/web/polyfills/url.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; url.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/url resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/url: require -> ./src/web/polyfills/url.cjs; import -> ./src/web/polyfills/url.mjs.",
+      "hostPlatform": "Pure-JavaScript URL/URLSearchParams compatibility subset with partial WHATWG URL and IDNA behavior; no host URL delegation, and full WHATWG conformance is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/url.mjs",
@@ -25863,17 +26019,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/url.mjs",
         "src/web/polyfills/url.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of url.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/url resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/url: require -> ./src/web/polyfills/url.cjs; import -> ./src/web/polyfills/url.mjs.",
+      "hostPlatform": "Pure-JavaScript URL/URLSearchParams compatibility subset with partial WHATWG URL and IDNA behavior; no host URL delegation, and full WHATWG conformance is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/urlpattern/parseShorthand.ts",
@@ -35195,8 +35363,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 962,
-      "remainingRuntimeModules": 31,
+      "fullyReconciledRuntimeModules": 976,
+      "remainingRuntimeModules": 17,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
@@ -35578,8 +35746,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 962,
-      "remainingRuntimeModules": 31,
+      "fullyReconciledRuntimeModules": 976,
+      "remainingRuntimeModules": 17,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35937,6 +36105,20 @@
       "reviewed": 16,
       "finding": "EventTarget shim provenance, EventSource, FormData/Headers, Web root/install composition, storage write queue, locks/message-channel, observer/performance/permission subsets and generated geometry are explicitly bounded and traced.",
       "limitations": "Same-realm locks/channels and observer/permission/performance stubs are not full native browser semantics."
+    },
+    "webPolyfillPairReview": {
+      "reviewed": 14,
+      "subpaths": [
+        "./web/polyfills/abort-controller",
+        "./web/polyfills/blob",
+        "./web/polyfills/fetch",
+        "./web/polyfills/form-data",
+        "./web/polyfills/streams",
+        "./web/polyfills/text-encoding",
+        "./web/polyfills/url"
+      ],
+      "finding": "All seven public Web polyfill CJS/ESM pairs have exact package export, canonical source, generated ESM, local dependency and host behavior evidence.",
+      "limitations": "Polyfills are bounded compatibility subsets and do not claim complete WHATWG/Encoding/Streams/Fetch parity."
     }
   },
   "topDownBottomUpConflicts": [
