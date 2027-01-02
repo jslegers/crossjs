@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:51:28.376Z",
+  "updated_at": "2027-01-02T07:58:12.775Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -998,6 +998,32 @@
         "node scripts/docs/documentation-inventory.cjs --check"
       ],
       "update_trigger": "Review this record whenever public declaration policy, escape-hatch exceptions, conformance fixtures or ownership changes."
+    },
+    {
+      "id": "DOC-TS-ROOT-CONTRACT-001",
+      "title": "Format-specific CommonJS and ESM root TypeScript contracts",
+      "authority": "human_authored_with_machine_references",
+      "status": "human_authored_summary",
+      "source_paths": [
+        "package.json",
+        "types/index.d.cts",
+        "types/index.d.mts",
+        "index.cjs",
+        "index.mjs",
+        "test/lazy-root.test.cjs",
+        "conformance/typescript-contracts/root.cts",
+        "conformance/typescript-contracts/root.mts"
+      ],
+      "output_paths": [
+        "docs/ROOT-TYPESCRIPT-CONTRACTS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "node scripts/test-root-declarations.cjs",
+        "node --test test/lazy-root.test.cjs",
+        "Root TypeScript declarations workflow"
+      ],
+      "update_trigger": "Review when root CJS/ESM exports, conditional type targets, runtime result shapes or root consumer contract tests change."
     }
   ],
   "known_gaps": [
