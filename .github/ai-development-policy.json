@@ -346,7 +346,8 @@
       "repeat-work-selection-until-no-executable-item-remains",
       "if-no-work-is-executable-perform-a-new-evidence-based-repository-audit",
       "minimize-human-involvement-and-continue-other-safe-work-while-decisions-are-pending",
-      "persist-all-work-switches-skipped-candidates-and-audit-findings-in-repository-records"
+      "persist-all-work-switches-skipped-candidates-and-audit-findings-in-repository-records",
+      "no-human-input-until-no-open-autonomous-work-remains"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -393,7 +394,8 @@
         "record-exact-unavailable-secret-or-permission",
         "record-required-consequential-maintainer-decision",
         "record-unsafe-or-destructive-action",
-        "continue-with-another-safe-blocker-where-possible"
+        "continue-with-another-safe-blocker-where-possible",
+        "do-not-request-human-input-until-no-autonomous-work-remains"
       ],
       "guardrails": [
         "no-main-writes",
@@ -421,7 +423,7 @@
       ],
       "stopCondition": "The recommended execution order contains no currently executable work item.",
       "noWorkAvailable": "Run a fresh evidence-based repository audit across architecture/migration, dependency and ownership graphs, stale leases, CI/failure queues, documentation/inventory ownership, test/conformance gaps, runtime/vendor provenance and acceptance evidence. Register only non-duplicate, repository-grounded work with dependencies, non-overlapping file scope, acceptance criteria, validation plan, priority and evidence.",
-      "humanInvolvement": "Avoid routine human triage, reassignment, diagnosis, implementation and validation. Escalate only consequential contract/architecture decisions, unavailable permissions/secrets, destructive or irreversible actions, or residual high risk; continue other safe work while awaiting any required decision.",
+      "humanInvolvement": "Do not request or await human input while any issue can be repaired, open work item can be advanced, or further evidence-based audit/safe improvement remains. Record human-only approval/permission/decision blockers and continue disjoint safe work. Ask only after a fresh full audit proves no autonomous work remains.",
       "persistence": [
         "work-item-claim-and-lease-events",
         "skipped-candidate-and-blocker-reasons",
