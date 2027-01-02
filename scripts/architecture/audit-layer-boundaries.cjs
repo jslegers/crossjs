@@ -91,6 +91,7 @@ function auditArchitecture({graph,allPaths,config,architecture,packageJson,modul
   else if(fromLayer&&toLayer&&fromLayer!=='shared'&&toLayer!=='shared'&&order.has(fromLayer)&&order.has(toLayer)&&order.get(fromLayer)<order.get(toLayer))upward.push({from:e.from,fromLayer,to:e.to,toLayer,kind:e.kind});
   else if((!fromLayer||!toLayer)||a.classification==='unclassified'||b.classification==='unclassified')unclassified.push({from:e.from,fromLayer,to:e.to,toLayer,kind:e.kind});
  }
+ for(const rule of config.dependencyEdgeOverrides||[]){const key=rule.from+'\\0'+rule.to+'\\0'+rule.kind;if(!matchedDependencyEdgeOverrides.has(key))staleDependencyEdgeOverrides.push({...rule,reason:'configured override has no matching runtime dependency edge'});}
  for(const mapping of config.computedLoaderMappings||[])if(byPath.has(mapping.from))productionVendorBoundaryEdges.push({...mapping,evidence:mapping.evidence||'manual-source-inspection',status:'computed-loader-mapping'});
  const packages=[];
  for(const field of ['dependencies','optionalDependencies','peerDependencies'])for(const [name,version] of Object.entries(packageJson[field]||{}))packages.push({name,version,manifestField:field,optional:field==='optionalDependencies'||packageJson.peerDependenciesMeta?.[name]?.optional===true,classification:'review-required'});
