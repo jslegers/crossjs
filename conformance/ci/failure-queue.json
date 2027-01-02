@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:39:51.886Z",
+  "updated_at": "2027-01-02T16:41:15.417Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12378,7 +12378,7 @@
     },
     {
       "id": "CI-FAIL-53325597091",
-      "status": "open",
+      "status": "resolved",
       "workflow": "API accuracy",
       "conclusion": "failure",
       "run_id": 53325597091,
@@ -12402,7 +12402,32 @@
       ],
       "recorded_at": "2027-01-02T16:39:51.886Z",
       "lease": null,
-      "notes": "Manually recorded from exact API accuracy job log. Both generated API publications were corrected in commits b7c5777729038021dac478a411af7ba61e290ddb and d35974ccaec101abef56e46a5a7cc056f1de82c5. Keep open until the API accuracy workflow passes on a later exact head."
+      "notes": "Manually recorded from exact API accuracy job log. Both generated API publications were corrected in commits b7c5777729038021dac478a411af7ba61e290ddb and d35974ccaec101abef56e46a5a7cc056f1de82c5. Keep open until the API accuracy workflow passes on a later exact head. Resolved by exact-head API accuracy run 53326040039 on 8c3719330174b05e7dcf37d090ca84e7bc1ba0b3. The regenerated documentation verification, `test:api`, public API traceability, and Chromium/Firefox/WebKit browser API parity jobs all passed. The stale generated API description was refreshed in docs/API.md and src/util/docs/API.md.",
+      "resolved_at": "2027-01-02T16:41:15.417Z",
+      "resolution_evidence": {
+        "validated_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+        "run_id": 53326040039,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53326040039",
+        "jobs": {
+          "test_api": {
+            "id": 165145759697,
+            "conclusion": "success"
+          },
+          "browser_chromium": {
+            "id": 165145759363,
+            "conclusion": "success"
+          },
+          "browser_webkit": {
+            "id": 165145759620,
+            "conclusion": "success"
+          },
+          "browser_firefox": {
+            "id": 165145759674,
+            "conclusion": "success"
+          }
+        }
+      }
     }
   ]
 }
