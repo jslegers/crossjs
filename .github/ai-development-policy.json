@@ -52,9 +52,9 @@
     ]
   },
   "enforcement": {
-    "current": "automated_branch_inventory_and_pull_request_gate; repository_ruleset_restrict_creations_pending",
+    "current": "repository_ruleset_missing; branch_protection_missing; documented_policy_and_workflow_audit_only",
     "automated": "The development-lane workflow audits branch create/delete/push events, all PR targets, and the full remote branch inventory; it rejects every branch except main and dev/architecture-audit-quality and permits at most one open PR from that shared branch into main. GitHub Actions cannot block ref creation itself; repository administration must enable a ruleset with Restrict creations for server-side prevention. Actions may open only the shared development PR and publish CI failure-queue events. Agents push only to the shared development branch; humans merge to main.",
-    "note": "This policy defines the task contract. The Actions workflow detects and fails closed on unexpected branches/PRs; true prevention of branch-ref creation additionally requires the repository ruleset described in docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md.",
+    "note": "Live inspection on 2027-01-02 found no repository rulesets and both main and the shared development branch reported protected=false. Until an administrator installs and verifies the required rulesets, direct-write prevention is not technically enforced. See docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md.",
     "automatedWorkflows": [
       ".github/workflows/ci-failure-queue.yml",
       ".github/workflows/development-lane.yml"
@@ -65,7 +65,10 @@
       "mustNotMergeToProduction": true,
       "operatingLoop": "docs/AGENT-OPERATING-LOOP.md",
       "ownership": "docs/OWNERSHIP-AND-ROLES.md"
-    }
+    },
+    "productionBranchProtectionRequired": true,
+    "noAgentOrAutomationBypass": true,
+    "policyDocument": "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md"
   },
   "workflow": {
     "productionBranch": "main",
@@ -110,7 +113,17 @@
     ],
     "prohibitAnyOtherBranches": true,
     "branchInventoryEnforcement": ".github/workflows/development-lane.yml audits create/delete/push, all PR targets and remote branch inventory; unexpected branches fail the check.",
-    "branchCreationRestriction": "Repository ruleset with Restrict creations on all branches; narrowly scoped maintainer bypass required. Actions-only enforcement does not prevent ref creation."
+    "branchCreationRestriction": "Repository ruleset with Restrict creations on all branches; narrowly scoped maintainer bypass required. Actions-only enforcement does not prevent ref creation.",
+    "aiAgentsMayWriteToProduction": false,
+    "humanDirectProductionEdits": false,
+    "requiredSequence": [
+      "document_on_shared_development_branch",
+      "implement_on_shared_development_branch",
+      "fully_validate_on_shared_development_branch",
+      "human_approved_pull_request_promotion_to_main"
+    ],
+    "developmentMustNotBeBehindMain": true,
+    "promotionRequiresZeroCommitsBehindMain": true
   },
   "taskSpecification": {
     "required": [
