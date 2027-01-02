@@ -45,11 +45,12 @@ The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`,
 Initial mappings:
 
 - Tile hierarchy and lazy child loading → `EarthSceneTileDescriptor` and `EarthSceneTileSource.getChildren`.
+- Implicit quadtree/octree roots → `EarthImplicitTilingDescriptor`; subtree availability is represented separately by `EarthSubtreeDescriptor`.
 - Non-negative geometric error in metres → `geometricError` plus explicit `geometricErrorUnit: 'metre'`. Screen-space error remains a view-dependent selection concern.
 - `ADD` / `REPLACE` refinement → neutral `add` / `replace`, preserving inherited refinement when omitted.
 - Region / oriented box / sphere → CRS-bound `EarthSpatialVolume` variants. Region coordinates require explicit WGS 84, radian and vertical-unit conversion; never treat them as degree-valued coordinates.
-- Per-content bounding volumes → `EarthSceneTilePayload.bounds`, separate from the tile-wide enclosing volume.
-- Multiple content resources → separate opaque payloads with preserved media types.
+- Per-content bounding volumes → `EarthSceneTileContentDescriptor.bounds`, separate from the tile-wide enclosing volume.
+- Multiple content resources → separate URI-bearing descriptors and independently retrieved opaque payloads; media type is taken from the response when available, otherwise from declared content metadata.
 
 The OGC specification defines geometric error in metres, additive and replacement refinement, and region, box and sphere bounding volumes. It also defines implicit quadtree/octree tiling and subtree availability. [3D Tiles 1.1 specification](https://docs.ogc.org/cs/22-025r4/22-025r4.html).
 
