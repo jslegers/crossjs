@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 166.
+Public API entries: 165.
 
 ### Function: `decompressBzip2`
 
@@ -1612,12 +1612,6 @@ Dynamic two-dimensional R-tree for axis-aligned bounding boxes. Bounds are [minX
 **Source:** `src/util/series.cjs`
 
 One-dimensional labelled data backed by the shared Column and TableIndex contracts. Alignment is label-based; positional access is explicit.
-### Module: `util.storage`
-
-**Module:** `util.storage`
-**Source:** `src/util/storage.cjs`
-
-Shared typed numerical memory with explicit copy, ownership and transfer semantics.
 ### Module: `util.string`
 
 **Module:** `util.string`
