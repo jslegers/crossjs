@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T10:56:53.069Z",
+  "updated_at": "2027-01-02T10:57:14.979Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -9400,7 +9400,7 @@
     },
     {
       "id": "CI-FAIL-53285228747",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53285228747,
@@ -9466,7 +9466,10 @@
       ],
       "recorded_at": "2027-01-02T10:53:08.076Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as duplicate of CI-FAIL-53285221984: same CI workflow, same head SHA 3b38a05136f8147215f4e685ffba658a00b79ff2, same failed job set and same underlying package/documentation/Node failures. The push run remains the canonical open incident.",
+      "duplicate_reason": "same-head-duplicate-workflow-run",
+      "duplicate_of": "CI-FAIL-53285221984",
+      "classified_at": "2027-01-02T10:57:14.979Z"
     },
     {
       "id": "CI-FAIL-53287116653",
