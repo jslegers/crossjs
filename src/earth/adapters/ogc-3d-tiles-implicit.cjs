@@ -41,10 +41,10 @@ function expandOgcImplicitUriTemplate(template, address) {
   if (typeof template !== 'string' || template.length === 0) {
     fail('EARTH_3DTILES_INVALID_URI_TEMPLATE', 'URI template must be a non-empty string.');
   }
-  if (arity === 2 && /\\{z\\}/.test(template)) {
+  if (arity === 2 && /\{z\}/.test(template)) {
     fail('EARTH_3DTILES_INVALID_URI_TEMPLATE', 'A quadtree URI template cannot contain {z}.');
   }
-  if (arity === 3 && /\\{z\\}/.test(template) === false) {
+  if (arity === 3 && /\{z\}/.test(template) === false) {
     fail('EARTH_3DTILES_INVALID_URI_TEMPLATE', 'An octree URI template must include {z}.');
   }
   return template
