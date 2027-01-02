@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { loadFeature as loadLazyFeature, loadFeatures as loadLazyFeatures, featureStatus as lazyFeatureStatus } from '../lazy.mjs';
 import * as rootEsm from '../index.mjs';
+import { registry as foundationRegistry } from '../src/foundation/feature-registry.mjs';
 import {
   createFeatureRuntime,
   registry,
@@ -13,8 +14,12 @@ import {
 
 const require = createRequire(import.meta.url);
 const commonjs = require('../src/util/runtime/feature-loader.cjs');
+const foundationRegistryCjs = require('../src/foundation/feature-registry.cjs');
 
-test('ESM and CommonJS feature registries remain in sync', () => {
+test('foundation owns the feature registry and legacy CJS/ESM paths preserve identity', () => {
+  assert.strictEqual(registry, foundationRegistry);
+  assert.strictEqual(commonjs.registry, foundationRegistryCjs);
+  assert.strictEqual(require('../src/util/runtime/feature-registry.cjs'), foundationRegistryCjs);
   assert.deepEqual(Object.keys(registry), Object.keys(commonjs.registry));
   for (const [feature, descriptor] of Object.entries(registry)) {
     const cjs = commonjs.registry[feature];
