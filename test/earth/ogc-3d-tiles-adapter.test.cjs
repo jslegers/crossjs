@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
+const { createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
 
 const mappedVolume = Object.freeze({ kind: 'bounds' });
 function makeAdapter(calls = []) {
@@ -304,4 +304,16 @@ test('OGC sphere and box fixtures reject malformed source tuples', () => {
   assert.throws(() => mapVolume({ box: [0, 0, 0] }),
     error => error.code === 'EARTH_3DTILES_INVALID_BOX');
   assert.throws(() => mapVolume(null), error => error.code === 'EARTH_3DTILES_INVALID_VOLUME');
+});
+
+test('OGC tile transform composition applies parent-world multiplied by child-local', () => {
+  const parentWorld = [2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 0, 10, 20, 30, 1];
+  const childLocal = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 4, 5, 1];
+  const world = composeOgc3DTilesTransforms(parentWorld, childLocal);
+  assert.deepEqual(world, [2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 0, 16, 32, 50, 1]);
+});
+
+test('OGC transform composition rejects malformed matrices', () => {
+  assert.throws(() => composeOgc3DTilesTransforms([], Array(16).fill(0)),
+    error => error.code === 'EARTH_3DTILES_INVALID_TRANSFORM');
 });
