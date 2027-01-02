@@ -13,6 +13,9 @@
     "src/web/webgpu.js",
     "src/web/webgpu/node.mjs",
     "src/util/webgpu.mjs",
+    "src/web/webgpu/LICENSE.dawn",
+    "src/util/gpu/UPSTREAM.json",
+    "src/util/licenses/gpujs-MIT.txt",
     "src/**/*.{js,mjs,cjs,ts,mts,cts}"
   ],
   "evidence": {
@@ -36,7 +39,7 @@
     "vendorManifestRecords": 24,
     "nativeProviderCount": 3,
     "nativeProvidersWithStructuredBinaryIntegrity": 2,
-    "nativeProviderMetadataGaps": 6,
+    "nativeProviderMetadataGaps": 7,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -179,7 +182,7 @@
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
       "version": "0.6.2",
       "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
-      "license": "BSD-3-Clause",
+      "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
       "abi": null,
       "targets": [
         "darwin-universal",
@@ -222,9 +225,13 @@
       ],
       "metadataGaps": [
         "abi",
+        "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
         "platform runtime and driver requirements are documented outside the binary manifest"
       ],
-      "integrity": "Native binary size/SHA-256 verified before atomic placement."
+      "integrity": "Native binary size/SHA-256 verified before atomic placement.",
+      "packageLicense": "MIT",
+      "binaryLicense": "BSD-3-Clause",
+      "licenseNote": "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately."
     },
     {
       "id": "node-canvas",
@@ -279,15 +286,15 @@
       "name": "webgpu",
       "packageName": null,
       "version": "0.6.2",
-      "license": "BSD-3-Clause",
+      "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
-      "upstreamCommit": null,
+      "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
       "status": "wrapper-internalized; native-binaries-packaged",
       "usedBy": [
         "src/web/webgpu/node.mjs",
         "src/web/webgpu.js"
       ],
-      "notes": "The Dawn JavaScript wrapper and GPUDevice buffer-unmapping patch now live in src/web/webgpu/node.mjs. The adapter resolves only CrossJS's local binaries/webgpu artifacts; native artifacts are fetched and hash-verified during packaging/CI, never installation or runtime."
+      "notes": "node-webgpu v0.6.2 release is pinned to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Its package.json declares MIT; the tagged source tree has no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn. Binary assets are size/SHA-256 pinned in binaries/webgpu/manifest.json; Dawn source revision is not independently pinned."
     },
     {
       "name": "gpu.js",
@@ -295,13 +302,13 @@
       "version": "2.24.2",
       "license": "MIT",
       "upstream": "https://github.com/gpujs/gpu.js",
-      "upstreamCommit": null,
+      "upstreamCommit": "f432419abe138b0900aad3631e1a59a89092adce",
       "status": "internalized",
       "usedBy": [
         "src/util/gpu.cjs",
         "src/util/gpu/vendor.js"
       ],
-      "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
+      "notes": "GPU.js 2.24.2 is byte-identical to gpujs/gpu.js dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce (Git blob 6955be49395a0720acc50e0b4f487ea511303346). Full upstream MIT notice is retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json. Loaded lazily from local source; no consumer-installed package is required."
     },
     {
       "name": "indexeddb",
