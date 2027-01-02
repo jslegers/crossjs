@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:48:51.544Z",
+  "updated_at": "2027-01-02T07:55:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1242,7 +1242,11 @@
         "index.mjs",
         "src/index.cjs",
         "conformance/typescript-contracts/root.mts",
-        "test/lazy-root.test.cjs"
+        "test/lazy-root.test.cjs",
+        "conformance/typescript-contracts/root.cts",
+        "scripts/test-root-declarations.cjs",
+        "scripts/test-typescript-contracts.cjs",
+        ".github/workflows/typescript-root-contracts.yml"
       ],
       "acceptance": [
         "Every CJS and ESM root export and signature is mapped to the correct declaration condition.",
@@ -1255,8 +1259,8 @@
         "owner": "ChatGPT",
         "session_id": "ts-024-root-declaration-qualification-20270102",
         "claimed_at": "2027-01-02T07:49:00.000Z",
-        "heartbeat_at": "2027-01-02T07:49:00.000Z",
-        "expires_at": "2027-01-02T09:19:00.000Z",
+        "heartbeat_at": "2027-01-02T07:55:00.000Z",
+        "expires_at": "2027-01-02T09:25:00.000Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 234,
         "takeover": false
@@ -1264,18 +1268,28 @@
       "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Claimed for root TypeScript declaration qualification. Begin with a complete CJS/ESM export/signature audit and conditional declaration comparison; preserve all runtime behavior and public compatibility.",
-        "changed_paths": [],
-        "verification": "No TS-024 implementation changes or validation claims yet.",
+        "summary": "Claimed for root TypeScript declaration qualification. Begin with a complete CJS/ESM export/signature audit and conditional declaration comparison; preserve all runtime behavior and public compatibility.\n\n2027-01-02T07:55:00Z: Root CJS/ESM source audit confirmed the shared `types/index.d.ts` misrepresents both formats: it declares ESM-only `web`/native-first helpers for CommonJS, omits CJS-only `loadWeb`/`installWeb`/`ensureWeb`, and fails to model ESM `install` mode, `uninstall` result and required `capabilities.web`. Added format-specific `types/index.d.cts` (`export =` namespace matching CommonJS module.exports) and `types/index.d.mts` (ESM named/default exports). Updated package root conditional exports to select `.d.cts` for require and `.d.mts` for import, preserving the legacy `types/index.d.ts` fallback. Added NodeNext positive/negative `.cts` and `.mts` consumer fixtures, a dedicated TypeScript 5.9.3 NodeNext compiler script and push/PR workflow, plus runtime tests for CJS/ESM default/named exports, install result, uninstall and capabilities differences. Scope expanded to include the new compiler/workflow and runtime test files because they are required to satisfy TS-024's acceptance criteria. Initial NodeNext CI run 53268767591 succeeded at synthetic merge head 5199bc0b96784580b97e16be10b2a54282ff56f8, verifying both declaration conditions; final workflow now also runs runtime tests and is pending a fresh exact-head run.",
+        "changed_paths": [
+          "types/index.d.cts",
+          "types/index.d.mts",
+          "package.json",
+          "conformance/typescript-contracts/root.cts",
+          "conformance/typescript-contracts/root.mts",
+          "scripts/test-root-declarations.cjs",
+          "scripts/test-typescript-contracts.cjs",
+          ".github/workflows/typescript-root-contracts.yml",
+          "test/lazy-root.test.cjs"
+        ],
+        "verification": "No TS-024 implementation changes or validation claims yet.\nNodeNext type fixture workflow run 53268767591 passed TypeScript 5.9.3 with both root.mts and root.cts on synthetic merge head 5199bc0b96784580b97e16be10b2a54282ff56f8; log reports `Root TypeScript import/require declarations: PASS (TypeScript 5.9.3, NodeNext)`. Runtime parity test and final workflow extension were committed after this run; new exact-head run pending.",
         "executionOrderAudit": {
-          "timestamp": "2027-01-02T07:49:00.000Z",
+          "timestamp": "2027-01-02T07:55:00.000Z",
           "branch": "dev/architecture-audit-quality",
           "pullRequest": 234,
           "activeLeases": [
             {
               "id": "TS-024",
               "session_id": "ts-024-root-declaration-qualification-20270102",
-              "expires_at": "2027-01-02T09:19:00.000Z"
+              "expires_at": "2027-01-02T09:25:00.000Z"
             },
             {
               "id": "ARCH-MIG-005",
@@ -1291,18 +1305,18 @@
           "skippedCandidates": [
             {
               "id": "ARCH-MIG-015",
-              "reason": "Its broad types/** scope overlaps the active ARCH-MIG-005 lease on types/env*.d.ts; do not claim the entire item."
+              "reason": "Broad types/** scope overlaps active ARCH-MIG-005's types/env*.d.ts; defer until that lease releases."
             },
             {
               "id": "ARCH-ADOPTION-001",
-              "reason": "Overlaps ARCH-MIG-016's shared roadmap registry path and requires maintainer disposition of normative layer ownership."
+              "reason": "Overlaps active ARCH-MIG-016's shared registry path and requires normative architecture disposition."
             },
             {
               "id": "ENG-CI-001",
-              "reason": "Available and dependency-ready, but lower in the migration execution order; retain as next candidate after TS-024."
+              "reason": "Dependency-ready and available, but TS-024 is a higher-priority selected root-contract prerequisite; re-evaluate after qualification."
             }
           ],
-          "conclusion": "TS-024 is the highest-priority dependency-ready item with no active file-scope overlap. Continue the root declaration audit, then re-scan."
+          "conclusion": "TS-024 remains the highest-priority dependency-ready item with no active file-scope overlap. Format-specific declarations and exact NodeNext validation are now implemented; complete runtime parity and exact-head verification before closing."
         }
       }
     },
