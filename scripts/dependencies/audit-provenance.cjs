@@ -209,6 +209,22 @@ function buildNativeProviderInventory(root, vendorPackages) {
 
 function buildReport(root = path.resolve(__dirname, '../..')) {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const packageBoundaryEvidence = JSON.parse(fs.readFileSync(
+    path.join(root, 'conformance/package-boundary-evidence.json'), 'utf8'
+  ));
+  const packageBoundaryVerified = Boolean(
+    packageBoundaryEvidence.verified === true &&
+    packageBoundaryEvidence.packageName === packageJson.name &&
+    packageBoundaryEvidence.packageVersion === packageJson.version &&
+    packageBoundaryEvidence.topLevelVendorIncluded === false &&
+    packageBoundaryEvidence.topLevelVendorFileCount === 0 &&
+    packageBoundaryEvidence.internalizedRealDomIncluded === true &&
+    packageBoundaryEvidence.consumerInstall?.succeeded === true &&
+    packageBoundaryEvidence.consumerInstall?.cjsRoot === true &&
+    packageBoundaryEvidence.consumerInstall?.cjsUtilSubpath === true &&
+    packageBoundaryEvidence.consumerInstall?.esmRoot === true &&
+    packageBoundaryEvidence.consumerInstall?.esmUtilSubpath === true
+  );
   const vendorManifest = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'));
   const vendorPackage = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package.json'), 'utf8'));
   const vendorLock = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package-lock.json'), 'utf8'));
@@ -319,6 +335,7 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     generatedBy: 'scripts/dependencies/audit-provenance.cjs',
     sourceInputs: [
       'package.json',
+      'conformance/package-boundary-evidence.json',
       'vendor/manifest.json',
       'vendor/package.json',
       'vendor/package-lock.json',
@@ -341,8 +358,8 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       vendorPackageLock: 'vendor/package-lock.json',
       sourceScanRoot: 'src/',
       sourceFileExtensions: [...SOURCE_EXTENSIONS].sort(),
-      tarballEvidence: null,
-      tarballEvidenceRequired: 'npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests'
+      tarballEvidence: packageBoundaryEvidence,
+      tarballEvidenceRequired: 'npm pack --json with normal prepack lifecycle scripts, followed by clean consumer-install smoke tests'
     },
     summary: {
       vendorManifestRecords: packages.length,
@@ -368,10 +385,12 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
     },
     publication: {
       vendorIncludedByPackageAllowlist: vendorAllowlisted,
-      tarballInclusionVerified: false,
+      tarballInclusionVerified: packageBoundaryVerified,
       policyCompliant: !vendorAllowlisted,
       policyStatus: vendorAllowlisted ? 'vendor-staging-included-by-package-allowlist' : 'vendor-staging-excluded-by-package-allowlist',
-      note: 'The files allowlist is not tarball evidence. Verify with npm pack --dry-run and a consumer-install test.'
+      note: packageBoundaryVerified
+        ? 'Verified with npm pack --json, top-level vendor exclusion, source-internalized RealDOM inclusion, and CommonJS/ESM consumer installation.'
+        : 'The files allowlist is not tarball evidence. The package-boundary evidence is missing, stale or incomplete.'
     },
     runtime: {
       vendorNodeModulesReferences: runtimeReferences,
