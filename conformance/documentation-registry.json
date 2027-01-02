@@ -154,7 +154,8 @@
       "authority": "machine_registry",
       "source_paths": [
         "conformance/architecture-migration-plan.json",
-        "conformance/module-architecture.json"
+        "conformance/module-architecture.json",
+        "conformance/module-ownership-inventory.json"
       ],
       "output_paths": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
