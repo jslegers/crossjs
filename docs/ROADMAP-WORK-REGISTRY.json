@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:32:00Z",
+  "updated_at": "2027-01-02T02:05:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3050,7 +3050,7 @@
       "lease": null,
       "owner": null,
       "progress": {
-        "summary": "Four ecosystem candidate profiles and the shared OGC 3D Tiles 1.1 mapping remain draft. Added portable hierarchical scene-tile contracts and an initial pure-JavaScript node normalizer covering root/child IDs, metre-valued geometric error, ADD/REPLACE inheritance, multiple URI-addressed contents and injected CRS-aware volume mapping. Unsupported transforms, viewer request volumes and implicit tiling fail explicitly. Metadata/feature identity, content fetching, subtree availability and view-dependent refinement remain unimplemented. No compatibility claim is made. Refined the adapter against OGC 3D Tiles 1.1 requirements: root refinement is mandatory, child refinement is inherited when omitted, and the mutually exclusive content/contents fields are validated. Unsupported semantics fail explicitly.",
+        "summary": "The first pure-JavaScript OGC 3D Tiles adapter slice now includes root/child normalization, refinement inheritance, multiple content descriptors, injected cancellable payload retrieval, response media type/ETag handling, fixture-based region conversion, delegated sphere/box conversion, preserved column-major tile-local transforms, and preserved implicit-tiling root metadata. Transform composition, implicit address expansion and subtree availability decoding remain incomplete; viewer request volumes and metadata/feature identity remain unsupported. No ecosystem compatibility claim is made.",
         "changed_paths": [
           "conformance/earth/scene-terrain-contracts.d.ts",
           "conformance/earth/scene-terrain-contracts.mts",
@@ -3063,9 +3063,15 @@
           "src/earth/adapters/ogc-3d-tiles.cjs",
           "test/earth/ogc-3d-tiles-adapter.test.cjs",
           "conformance/earth/component-architecture.json",
-          "package.json"
+          "package.json",
+          "conformance/earth/scene-tile-transform-contracts.d.ts",
+          "conformance/earth/scene-tile-transform-contracts.mts",
+          "conformance/earth/implicit-tiling-contracts.d.ts",
+          "conformance/earth/implicit-tiling-contracts.mts",
+          "conformance/earth/ecosystem-adapter-profiles.json",
+          "scripts/test-earth-scene-terrain-contracts.cjs"
         ],
-        "verification": "The adapter and focused Node tests are wired into npm run test:types. OGC specification rules were checked against the official 3D Tiles 1.1 specification. Exact-head test execution and CI remain pending; no passing result is claimed."
+        "verification": "Strict TypeScript compiler fixtures now include separate tile-transform and implicit-tiling declarations, and Node tests cover content retrieval, spatial-volume fixtures, transform preservation and implicit root metadata. These checks are wired into npm run test:types. Exact-head compiler execution and CI are not yet observed; no passing result is claimed."
       }
     }
   ]
