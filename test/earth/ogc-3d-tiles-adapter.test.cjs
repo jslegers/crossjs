@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
+const { createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms, isOgcViewerRequestAllowed, Earth3DTilesAdapterError } = require('../../src/earth/adapters/ogc-3d-tiles.cjs');
 
 const mappedVolume = Object.freeze({ kind: 'bounds' });
 function makeAdapter(calls = []) {
@@ -400,4 +400,16 @@ test('OGC implicit tiling may begin at a child tile and enforces implicit-root r
       subtrees: { uri: 'subtrees/{level}/{x}/{y}.subtree' }
     }
   }, root.id, 1, root.refinement), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_ROOT');
+});
+
+test('viewer request volume evaluation delegates CRS-aware containment explicitly', () => {
+  assert.equal(isOgcViewerRequestAllowed(undefined), true);
+  const volume = { kind: 'sphere' };
+  const camera = { crs: 'fixture:world', coordinates: [0, 0, 0] };
+  assert.equal(isOgcViewerRequestAllowed(volume, camera, (point, candidate) => point.coordinates[0] === 0 && candidate === volume), true);
+  assert.equal(isOgcViewerRequestAllowed(volume, camera, () => false), false);
+  assert.throws(() => isOgcViewerRequestAllowed(volume),
+    error => error.code === 'EARTH_3DTILES_VIEWER_REQUEST_CONTEXT_REQUIRED');
+  assert.throws(() => isOgcViewerRequestAllowed(volume, camera, () => 'inside'),
+    error => error.code === 'EARTH_3DTILES_INVALID_VIEWER_REQUEST_RESULT');
 });
