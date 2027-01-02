@@ -3,6 +3,6 @@
  * @module node.async_hooks
  * @publicApi
  */
-export * from 'node:async_hooks';
-import nativeApi from 'node:async_hooks';
+export * from '../env/node/async_hooks.mjs';
+import nativeApi from '../env/node/async_hooks.mjs';
 export default nativeApi;
