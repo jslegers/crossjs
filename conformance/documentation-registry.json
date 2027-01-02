@@ -814,11 +814,14 @@
       "source_paths": [
         "conformance/release-policy.json",
         "docs/ROADMAP-WORK-REGISTRY.json",
-        "README.md"
+        "README.md",
+        "scripts/update-release-status.cjs",
+        "test/scripts/update-release-status.test.cjs"
       ],
       "output_paths": [
         "package.json",
-        "package-lock.json"
+        "package-lock.json",
+        "conformance/release-status.json"
       ],
       "generator": "scripts/update-release-status.cjs",
       "validation": [
@@ -826,7 +829,7 @@
         "node --test test/scripts/update-release-status.test.cjs"
       ],
       "status": "machine_source_manual_markdown_sync",
-      "update_trigger": "Regenerate release metadata whenever the roadmap work registry, release policy, package version, or release-status README block changes."
+      "update_trigger": "Regenerate stable package release metadata and the non-packaged release-status report whenever the roadmap work registry, release policy, package version, or README release-status block changes."
     },
     {
       "id": "DOC-EARTH-CONTRACTS-001",

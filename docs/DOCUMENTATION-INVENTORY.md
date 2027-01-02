@@ -4,14 +4,15 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 273
-- Owned by a registry entry: 271
+- Documentation-like artifacts inspected: 274
+- Owned by a registry entry: 272
 - Explicitly excluded by policy: 2
 - Unowned artifacts: 0
 
 ## Registry coverage
 
 | Registry entry | Artifact references |
+|---|---:|
 |---|---:|
 | DOC-AGENT-HANDOFF-001 | 6 |
 | DOC-AI-001 | 2 |
@@ -49,14 +50,14 @@
 | DOC-RAPIDS-001 | 2 |
 | DOC-README-001 | 2 |
 | DOC-REFERENCE-001 | 69 |
-| DOC-REL-STATUS-001 | 3 |
+| DOC-REL-STATUS-001 | 4 |
 | DOC-REPOSITORY-GOV-001 | 20 |
 | DOC-RESEARCH-AUDIT-001 | 5 |
 | DOC-RESEARCH-INDEX-001 | 2 |
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
 | DOC-SCI-001 | 2 |
-| DOC-STANDARDS-001 | 113 |
+| DOC-STANDARDS-001 | 114 |
 | DOC-TESTEVIDENCE-001 | 12 |
 | DOC-TS-CONTRACT-001 | 2 |
 | DOC-TS-POLICY-001 | 3 |
