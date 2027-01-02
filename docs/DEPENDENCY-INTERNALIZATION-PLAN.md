@@ -243,7 +243,7 @@ Until that dedicated job passes and its output is committed as conformance/packa
 
 ### Verified npm package boundary (2027-01-02)
 
-<badge>Verified</badge> The normal npm prepack lifecycle and clean consumer-install smoke test passed in vendor-provenance run [53272548259](https://github.com/jslegers/crossjs/actions/runs/53272548259), job `164976738286`, and were re-run successfully by the integrated provenance gate in full CI run [53273251595](https://github.com/jslegers/crossjs/actions/runs/53273251595), job `164979138368`.
+**Verified** The normal npm prepack lifecycle and clean consumer-install smoke test passed in vendor-provenance run [53272548259](https://github.com/jslegers/crossjs/actions/runs/53272548259), job `164976738286`, and were re-run successfully by the integrated provenance gate in full CI run [53273251595](https://github.com/jslegers/crossjs/actions/runs/53273251595), job `164979138368`.
 
 - Package: `crossjs@0.1.0-0.dev.0`
 - Tarball: `crossjs-0.1.0-0.dev.0.tgz`, 60,381,730 bytes, 1,501 files
