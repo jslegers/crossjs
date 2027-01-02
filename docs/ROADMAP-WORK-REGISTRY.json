@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:04:00Z",
+  "updated_at": "2027-01-02T02:05:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1520,7 +1520,7 @@
         "owner": "ChatGPT",
         "session_id": "migration-first-20270102",
         "claimed_at": "2027-01-01T22:15:19.529Z",
-        "heartbeat_at": "2027-01-02T01:47:00Z",
+        "heartbeat_at": "2027-01-02T02:05:00Z",
         "expires_at": "2027-01-02T05:05:00Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 207,
@@ -1614,7 +1614,7 @@
       "id": "ARCH-MIG-004",
       "title": "Reconcile target module ownership and migration order",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "ARCH-MIG-002",
         "ARCH-MIG-003",
@@ -1640,7 +1640,7 @@
         "Facade and rollback plan for every move."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete."
+        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency."
       }
     },
     {
