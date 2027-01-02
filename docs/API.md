@@ -655,27 +655,6 @@ Invoke uninstall hooks for selected features where provided.
 
 - `{Object} [options] Feature and realm selection.`
 
-### Class: `Arrays`
-
-**Module:** `src/util/array`
-**Source:** `src/util/array.cjs`
-
-Array helpers adapted from the Arrays portion of javascript.util.
-
-### Function: `Arrays.asList`
-
-**Module:** `src/util/array`
-**Source:** `src/util/array.cjs`
-
-Create an independent ArrayList from an array or iterable.
-
-### Function: `Arrays.sort`
-
-**Module:** `src/util/array`
-**Source:** `src/util/array.cjs`
-
-Sort an array in place, optionally restricting the sort to [fromIndex, toIndex). A comparator may be either a function or an object with compare(a, b).
-
 ### Class: `ArrayList`
 
 **Module:** `src/shared/collections`
@@ -717,6 +696,27 @@ Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup 
 **Source:** `src/shared/collections.cjs`
 
 Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
+
+### Class: `Arrays`
+
+**Module:** `src/util/array`
+**Source:** `src/util/array.cjs`
+
+Array helpers adapted from the Arrays portion of javascript.util.
+
+### Function: `Arrays.asList`
+
+**Module:** `src/util/array`
+**Source:** `src/util/array.cjs`
+
+Create an independent ArrayList from an array or iterable.
+
+### Function: `Arrays.sort`
+
+**Module:** `src/util/array`
+**Source:** `src/util/array.cjs`
+
+Sort an array in place, optionally restricting the sort to [fromIndex, toIndex). A comparator may be either a function or an object with compare(a, b).
 
 ### Function: `createOptionalLoader`
 
