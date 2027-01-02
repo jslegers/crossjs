@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:47:00.000Z",
+  "updated_at": "2027-01-02T16:48:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12515,7 +12515,7 @@
       ],
       "recorded_at": "2027-01-02T16:41:48.310Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Disjoint diagnosis 2027-01-02: focused utility tests passed on Node 18/20/22/24. The run's dependency-complete ledger gate failed because policy replacement_job_groups treats node/focused-node as mutually exclusive, while ENG-CI-002 explicitly makes focused-node additive for mixed changes. ENG-CI-003 owns the policy/test correction. Generated ESM drift in src/shared/random.mjs and src/util/random.mjs has been corrected under ARCH-MIG-021; vendor-provenance and documentation failures remain in ARCH-MIG-015's active scope. Keep this incident open until those separate repairs and exact-head full CI pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Disjoint diagnosis 2027-01-02: focused utility tests passed on Node 18/20/22/24. The run's dependency-complete ledger gate failed because policy replacement_job_groups treats node/focused-node as mutually exclusive, while ENG-CI-002 explicitly makes focused-node additive for mixed changes. ENG-CI-003 owns the policy/test correction. Generated ESM drift in src/shared/random.mjs and src/util/random.mjs has been corrected under ARCH-MIG-021; vendor-provenance and documentation failures remain in ARCH-MIG-015's active scope. Keep this incident open until those separate repairs and exact-head full CI pass. ENG-CI-003 correction committed on the shared branch: dependency-complete policy no longer treats node/focused-node as globally mutually exclusive; the gate test now accepts additive mixed execution while preserving isolated focused-node replacement. Exact gate test and full CI rerun remain pending. Vendor-provenance and documentation failures remain separate ARCH-MIG-015-owned work."
     },
     {
       "id": "CI-FAIL-53326035843",
