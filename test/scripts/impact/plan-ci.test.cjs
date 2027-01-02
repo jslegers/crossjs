@@ -255,20 +255,30 @@ test('nested utility test paths retain the full matrix because the utility runne
   assert.ok(!plan.executionJobs.includes('focused-node'));
 });
 
-test('focused utility selection fails closed for mixed changes and unsupported test paths', () => {
+test('focused utility tests are additive for mixed changes and never narrow the full matrix', () => {
   const mixed = buildPlan(['test/util/series.test.mjs', 'src/util/series.cjs'], { catalog, ...impactMetadata });
   assert.equal(mixed.mode, 'full-matrix');
+  assert.equal(mixed.safeToNarrow, false);
   assert.ok(mixed.executionJobs.includes('node'));
-  assert.ok(!mixed.executionJobs.includes('focused-node'));
+  assert.ok(mixed.executionJobs.includes('focused-node'));
 
   const unsupported = buildPlan(['test/web/dom.test.mjs'], { catalog, ...impactMetadata });
   assert.equal(unsupported.mode, 'full-matrix');
   assert.ok(unsupported.executionJobs.includes('node'));
   assert.ok(unsupported.executionJobs.includes('browsers'));
+  assert.ok(!unsupported.executionJobs.includes('focused-node'));
 
   const mixedTests = buildPlan(['test/util/series.test.mjs', 'test/web/dom.test.mjs'], { catalog, ...impactMetadata });
   assert.equal(mixedTests.mode, 'full-matrix');
   assert.ok(mixedTests.executionJobs.includes('node'));
+  assert.ok(mixedTests.executionJobs.includes('browsers'));
+  assert.ok(mixedTests.executionJobs.includes('focused-node'));
+
+  const unknown = buildPlan(['test/util/series.test.mjs', 'unknown/change.bin'], { catalog, ...impactMetadata });
+  assert.equal(unknown.mode, 'full-matrix');
+  assert.equal(unknown.fallback, true);
+  assert.ok(unknown.executionJobs.includes('node'));
+  assert.ok(unknown.executionJobs.includes('focused-node'));
 });
 
 test('source markdown files cannot enter documentation-only mode', () => {
