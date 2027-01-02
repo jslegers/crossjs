@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T03:17:16.582Z",
+  "generatedAt": "2027-01-02T03:20:59.555Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "a16b1fa8edece6954e2494e0657b1bfc670c815b",
-  "sourceTreeSha": "7fbcaa6decca2f3214b0b1fab910d88123e1158c",
+  "sourceHead": "a096473a0bdf657eb19e7459c8b341a8f05d3739",
+  "sourceTreeSha": "38d80cd9e972fbcd8c95b0516e9f7ff25afad4bf",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1233,
@@ -5425,8 +5425,8 @@
     },
     {
       "path": "src/node/os.cjs",
-      "blobSha": "6dc1b42edea6f481c6d2ab045e681dc6fbfdb8e9",
-      "bytes": 274,
+      "blobSha": "818e2b129dc459def80a60f58d65806239770303",
+      "bytes": 329,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "node",
@@ -5467,7 +5467,7 @@
       "publicExposure": "Explicit package export ./node/os: require -> ./src/node/os.cjs; this path remains stable.",
       "hostPlatform": "Node-only passthrough to native node:os through the env provider. Browser/worker consumers continue to route to the separate constrained metadata facade with neutral sentinels.",
       "vendorProvenanceLicense": "CrossJS-authored OS compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
-      "reviewedSourceBlobSha": "6dc1b42edea6f481c6d2ab045e681dc6fbfdb8e9"
+      "reviewedSourceBlobSha": "818e2b129dc459def80a60f58d65806239770303"
     },
     {
       "path": "src/node/os.mjs",
