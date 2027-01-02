@@ -12156,8 +12156,8 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Implements cross-component byte-view conversion, concatenation and Base64 encoding/decoding.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12170,10 +12170,17 @@
       "sourceEvidence": [
         "src/util/bytes.cjs",
         "package.json",
-        "test/util"
+        "test/util",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "src/util/bytes.mjs"
       ],
       "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity.",
+      "consumers": "Public package subpath ./util/bytes resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/bytes maps require to ./src/util/bytes.cjs.",
+      "hostPlatform": "Host-neutral byte-view and encoding primitives over ArrayBuffer/typed-array views; preserves byteOffset/byteLength and uses standard ECMAScript typed arrays.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/bytes.mjs",
@@ -12189,17 +12196,23 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Implements cross-component byte-view conversion, concatenation and Base64 encoding/decoding.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
         "src/util/bytes.cjs",
         "src/util/bytes.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/util"
+        "test/util",
+        "src/util/index.cjs",
+        "src/util/modules.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
-      "note": "Ownership follows the reviewed canonical CJS implementation."
+      "note": "Ownership follows the reviewed canonical CJS implementation.",
+      "consumers": "Public package subpath ./util/bytes resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/bytes maps import to ./src/util/bytes.mjs.",
+      "hostPlatform": "Host-neutral byte-view and encoding primitives over ArrayBuffer/typed-array views; preserves byteOffset/byteLength and uses standard ECMAScript typed arrays.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/cache.cjs",
@@ -12357,8 +12370,8 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype.",
-      "confidence": "High. Preserve separate logical null/missing semantics and physical storage.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12369,9 +12382,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/column.cjs"
+        "src/util/column.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/column.mjs"
       ],
-      "reviewedSourceBlobSha": "85a38973ec4259d002732331a28fe9ef70406b5f"
+      "reviewedSourceBlobSha": "85a38973ec4259d002732331a28fe9ef70406b5f",
+      "consumers": "Public package subpath ./util/column resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/column maps require to ./src/util/column.cjs.",
+      "hostPlatform": "Domain-level nullable column implementation composed over foundation dtype/storage and NDArray contracts; it does not own host storage allocation or native provider selection.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; paired ESM file src/util/column.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
     },
     {
       "path": "src/util/column.mjs",
@@ -12386,14 +12409,23 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Implements nullable/missing-aware typed column behavior and composes NumericStorage, NDArray and dtype.",
-      "confidence": "High. Preserve separate logical null/missing semantics and physical storage.",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/column.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Public package subpath ./util/column resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/column maps import to ./src/util/column.mjs.",
+      "hostPlatform": "Domain-level nullable column implementation composed over foundation dtype/storage and NDArray contracts; it does not own host storage allocation or native provider selection.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/crypto.cjs",
@@ -12409,8 +12441,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Resolves secure Web Crypto providers and exposes capability helpers while delegating cryptographic primitives to the host/provider.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12423,10 +12455,17 @@
       "sourceEvidence": [
         "src/util/crypto.cjs",
         "package.json",
-        "test/util"
+        "test/util",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "src/util/crypto.mjs"
       ],
       "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity."
+      "note": "Preserve the explicit shared/domain or host-provider responsibility and CJS/ESM parity.",
+      "consumers": "Public package subpath ./util/crypto resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/crypto maps require to ./src/util/crypto.cjs.",
+      "hostPlatform": "Environment-facing Web Crypto provider resolver/capability descriptor. It delegates cryptographic primitives to an explicit or host provider and does not implement cryptographic algorithms.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/crypto.mjs",
@@ -12442,17 +12481,23 @@
       ],
       "targetLayer": "env",
       "responsibility": "Resolves secure Web Crypto providers and exposes capability helpers while delegating cryptographic primitives to the host/provider.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
         "src/util/crypto.cjs",
         "src/util/crypto.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/util"
+        "test/util",
+        "src/util/index.cjs",
+        "src/util/modules.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CJS implementation by scripts/generate-esm.cjs.",
-      "note": "Ownership follows the reviewed canonical CJS implementation."
+      "note": "Ownership follows the reviewed canonical CJS implementation.",
+      "consumers": "Public package subpath ./util/crypto resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/crypto maps import to ./src/util/crypto.mjs.",
+      "hostPlatform": "Environment-facing Web Crypto provider resolver/capability descriptor. It delegates cryptographic primitives to an explicit or host provider and does not implement cryptographic algorithms.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/date.cjs",
@@ -12539,16 +12584,25 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the CrossJS public lifecycle wrapper for the internalized BigEasy Destructible coordinator.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
         "src/util/destructible.cjs",
         "src/util/bigeasy/destructible/destructible.cjs",
         "src/util/bigeasy/LICENSE",
-        "package.json"
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/destructible.mjs",
+        "src/util/bigeasy/manifest.json"
       ],
       "generatedSourceOutputRelationship": "CommonJS compatibility wrapper over the reviewed BigEasy source closure.",
-      "note": "Third-party source ownership remains recorded separately; this wrapper is a shared lifecycle facade."
+      "note": "Third-party source ownership remains recorded separately; this wrapper is a shared lifecycle facade.",
+      "consumers": "Public package subpath ./util/destructible resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/destructible maps require to ./src/util/destructible.cjs.",
+      "hostPlatform": "Node-only ESM/CJS lifecycle compatibility wrapper over the internalized BigEasy Destructible implementation; the wrapper is not a host-neutral lifecycle primitive.",
+      "vendorProvenanceLicense": "CrossJS wrapper around the internalized BigEasy Destructible source closure. Alan Gutierrez and supporting authors' MIT notices are retained in src/util/bigeasy/LICENSE and its manifest."
     },
     {
       "path": "src/util/destructible.mjs",
@@ -12564,15 +12618,24 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the Node-only ESM lifecycle wrapper over the CommonJS Destructible implementation.",
-      "confidence": "Medium. Source module and dependency/aggregation boundary are explicit; upstream generation or public export relationships are recorded where applicable. Consumer coverage and cross-runtime behavior remain subject to focused tests.",
-      "evidenceStatus": "utility-source-and-aggregation-boundary-reviewed",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
         "src/util/destructible.mjs",
         "src/util/destructible.cjs",
-        "package.json"
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/bigeasy/LICENSE",
+        "src/util/bigeasy/manifest.json"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM bridge using node:module createRequire; not generated by generate-esm.cjs.",
-      "note": "Node-only shared utility entrypoint; browser conditional behavior must remain explicit."
+      "note": "Node-only shared utility entrypoint; browser conditional behavior must remain explicit.",
+      "consumers": "Public package subpath ./util/destructible resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/destructible maps import to ./src/util/destructible.mjs.",
+      "hostPlatform": "Node-only ESM/CJS lifecycle compatibility wrapper over the internalized BigEasy Destructible implementation; the wrapper is not a host-neutral lifecycle primitive.",
+      "vendorProvenanceLicense": "CrossJS wrapper around the internalized BigEasy Destructible source closure. Alan Gutierrez and supporting authors' MIT notices are retained in src/util/bigeasy/LICENSE and its manifest."
     },
     {
       "path": "src/util/dtype.cjs",
@@ -12588,8 +12651,8 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
-      "confidence": "High. Reconcile all ESM/generated variants and declarations before migration.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12600,9 +12663,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/dtype.cjs"
+        "src/util/dtype.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/dtype.mjs"
       ],
-      "reviewedSourceBlobSha": "573624443b7d51d4018971c1dd51621ca7a4c638"
+      "reviewedSourceBlobSha": "573624443b7d51d4018971c1dd51621ca7a4c638",
+      "consumers": "Internal consumers include src/util/storage.cjs, src/util/nd-array.cjs and src/util/column.cjs; downstream Table/Series/Tensor implementations compose those domain types. No direct package export targets dtype.cjs/mjs.",
+      "publicExposure": "No direct ./util/dtype package subpath. Dtype behavior is indirectly observable through public storage/NDArray/Column/Table/Series/Tensor APIs; it is a foundation contract candidate, not an independent public package entry.",
+      "hostPlatform": "Foundation numeric/logical dtype and typed-array metadata/promotion/casting primitives; depends only on ECMAScript typed arrays and standard numeric behavior.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; paired ESM file src/util/dtype.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
     },
     {
       "path": "src/util/dtype.mjs",
@@ -12617,14 +12690,23 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Defines numeric and logical dtype metadata, typed-array recognition, promotion and casting primitives consumed by storage and arrays.",
-      "confidence": "High. Reconcile all ESM/generated variants and declarations before migration.",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/dtype.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Internal consumers include src/util/storage.cjs, src/util/nd-array.cjs and src/util/column.cjs; downstream Table/Series/Tensor implementations compose those domain types. No direct package export targets dtype.cjs/mjs.",
+      "publicExposure": "No direct ./util/dtype package subpath. Dtype behavior is indirectly observable through public storage/NDArray/Column/Table/Series/Tensor APIs; it is a foundation contract candidate, not an independent public package entry.",
+      "hostPlatform": "Foundation numeric/logical dtype and typed-array metadata/promotion/casting primitives; depends only on ECMAScript typed arrays and standard numeric behavior.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/errors.cjs",
@@ -12806,8 +12888,8 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency.",
-      "confidence": "High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12818,9 +12900,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/geodesy.cjs"
+        "src/util/geodesy.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/geodesy.mjs"
       ],
-      "reviewedSourceBlobSha": "d6b919216d9b6b28bc1a2826bad12b12e255d867"
+      "reviewedSourceBlobSha": "d6b919216d9b6b28bc1a2826bad12b12e255d867",
+      "consumers": "Public package subpath ./util/geodesy resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/geodesy maps require to ./src/util/geodesy.cjs.",
+      "hostPlatform": "Domain-level geodesy/CRS/ellipsoid/projection/WKT semantics implemented in portable ECMAScript; no external geospatial runtime or host provider is loaded.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; paired ESM file src/util/geodesy.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
     },
     {
       "path": "src/util/geodesy.mjs",
@@ -12835,14 +12927,23 @@
       ],
       "targetLayer": "domain",
       "responsibility": "Defines ellipsoid, coordinate-reference metadata, geodesy/projection and WKT semantics without external runtime dependency.",
-      "confidence": "High. Existing CRS/projection coverage remains limited; do not infer full GIS compatibility.",
+      "confidence": "High for consumer, public export and implementation boundary from exact source/package map. Layer ownership remains subject to dependency-edge and semantic review.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "generated-esm-sibling-mapped-to-reviewed-cjs-source",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled",
       "sourceEvidence": [
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/geodesy.cjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of the reviewed CommonJS source; generator mapping is explicit in scripts/generate-esm.cjs. The CJS source remains canonical for this module family.",
-      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship."
+      "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
+      "consumers": "Public package subpath ./util/geodesy resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/geodesy maps import to ./src/util/geodesy.mjs.",
+      "hostPlatform": "Domain-level geodesy/CRS/ellipsoid/projection/WKT semantics implemented in portable ECMAScript; no external geospatial runtime or host provider is loaded.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license. No third-party implementation source is copied into this module."
     },
     {
       "path": "src/util/gpu.cjs",
@@ -12858,8 +12959,8 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Provides a CrossJS integration facade over the internally bundled GPU.js 2.24.2 runtime and deterministic gpu-mock implementation.",
-      "confidence": "High for ecosystem interoperability ownership; GPU.js source provenance/license and optional backend capabilities remain separately audited.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for bundled version/header and runtime facade; low for legal source pin completeness because full license text and immutable upstream revision are not recorded.",
+      "evidenceStatus": "consumer-export-host-reconciled;upstream-license-text-and-immutable-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12884,10 +12985,22 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/gpu.cjs"
+        "src/util/gpu.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/gpu.mjs",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
       ],
       "reviewedSourceBlobSha": "a38f556361457c782b19c4116b3ad77d0fc3c940",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public package subpath ./util/gpu resolves to this exact CommonJS require module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/gpu maps require to ./src/util/gpu.cjs.",
+      "hostPlatform": "Interoperability facade over the internally bundled GPU.js 2.24.2 runtime and deterministic CPU mock. Backend capability depends on GPU.js runtime and host WebGL/CPU facilities; it does not load an npm package at runtime.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 bundled source header identifies MIT and Copyright (c) 2026 gpu.js Team. However, the full upstream MIT license text and an immutable upstream source commit are not currently recorded in src/util/licenses or the provenance manifest; this is an open license-retention/revision-evidence finding, not a closed legal gate.",
+      "generatedSourceOutputRelationship": "Hand-maintained canonical CommonJS source; paired ESM file src/util/gpu.mjs is generated by scripts/generate-esm.cjs where the generator mapping is explicitly recorded."
     },
     {
       "path": "src/util/gpu.mjs",
@@ -12901,8 +13014,8 @@
       "targetLayers": [],
       "targetLayer": null,
       "responsibility": "Generated ESM wrapper; not an independent implementation.",
-      "confidence": "High; the file identifies itself as generated from src/util/gpu.cjs by scripts/generate-esm.cjs, so ownership follows the reviewed interop facade.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for bundled version/header and runtime facade; low for legal source pin completeness because full license text and immutable upstream revision are not recorded.",
+      "evidenceStatus": "consumer-export-host-reconciled;upstream-license-text-and-immutable-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12915,9 +13028,20 @@
       "sourceEvidence": [
         "src/util/gpu.mjs",
         "src/util/gpu.cjs",
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "src/util/index.cjs",
+        "src/util/modules.cjs",
+        "test/util",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
       ],
-      "reviewedSourceBlobSha": "81ef1b4a773e6a53b60425e0cd02169df1f2719f"
+      "reviewedSourceBlobSha": "81ef1b4a773e6a53b60425e0cd02169df1f2719f",
+      "consumers": "Public package subpath ./util/gpu resolves to this exact ESM import module. The canonical util namespace may also aggregate its exported symbols where included in src/util/modules.cjs and export-map.cjs.",
+      "publicExposure": "Explicit package export ./util/gpu maps import to ./src/util/gpu.mjs.",
+      "hostPlatform": "Interoperability facade over the internally bundled GPU.js 2.24.2 runtime and deterministic CPU mock. Backend capability depends on GPU.js runtime and host WebGL/CPU facilities; it does not load an npm package at runtime.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 bundled source header identifies MIT and Copyright (c) 2026 gpu.js Team. However, the full upstream MIT license text and an immutable upstream source commit are not currently recorded in src/util/licenses or the provenance manifest; this is an open license-retention/revision-evidence finding, not a closed legal gate.",
+      "generatedSourceOutputRelationship": "Generated or paired ESM module for src/util/gpu.cjs; its exact source/generator relationship is recorded on the source row."
     },
     {
       "path": "src/util/gpu/vendor.js",
@@ -12933,8 +13057,8 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Contains the internally bundled upstream GPU.js 2.24.2 runtime implementation used by the CrossJS GPU.js interoperability facade.",
-      "confidence": "High; this is upstream ecosystem implementation source, not a CrossJS foundation compute-provider contract.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for embedded GPU.js version and runtime consumer; low for complete legal provenance because full license text and immutable upstream revision are missing.",
+      "evidenceStatus": "consumer-and-runtime-provenance-identified;license-text-and-upstream-commit-unresolved",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -12952,10 +13076,18 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/gpu/vendor.js"
+        "src/util/gpu/vendor.js",
+        "src/util/gpu.cjs",
+        "package.json",
+        "src/util/licenses/UPSTREAM.md"
       ],
       "reviewedSourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Imported/embedded by src/util/gpu.cjs as the internal GPU.js runtime implementation; the public ./util/gpu facade exposes the integration API.",
+      "publicExposure": "No direct package export for vendor.js. It is internal implementation behind public ./util/gpu and the aggregate ./util namespace.",
+      "hostPlatform": "Bundled UMD GPU.js 2.24.2 runtime. Its available CPU/WebGL execution modes depend on the host's JS/WebGL capabilities; this file is not a native CUDA/WebGPU provider and does not resolve an external package.",
+      "vendorProvenanceLicense": "Source header identifies GPU.js 2.24.2, MIT and Copyright (c) 2026 gpu.js Team. Full upstream MIT license text and immutable upstream commit are not present in the current repository evidence. Treat as open license/provenance retention gap.",
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream distribution bundle; it is not generated from CrossJS source. src/util/gpu.cjs wraps it and src/util/gpu.mjs is generated from that facade by scripts/generate-esm.cjs."
     },
     {
       "path": "src/util/index-browser.mjs",
@@ -33132,9 +33264,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 768,
-      "remainingRuntimeModules": 225,
-      "newlyReconciledFamily": "26 generic utility CJS/ESM modules plus optional-import helper",
+      "fullyReconciledRuntimeModules": 783,
+      "remainingRuntimeModules": 210,
+      "newlyReconciledFamily": "14 util CJS/ESM modules plus GPU.js internal vendor bundle",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -33515,8 +33647,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 768,
-      "remainingRuntimeModules": 225,
+      "fullyReconciledRuntimeModules": 783,
+      "remainingRuntimeModules": 210,
       "fields": [
         "consumers",
         "publicExposure",
@@ -33757,6 +33889,22 @@
       ],
       "finding": "Generic array/async/cache/collections/date/error/function/number/object/string/timing/traits/when helpers have exact package exposure and host-neutral source evidence. Optional-import is recorded as an internal injected loader, not a public utility contract.",
       "limitations": "Shared ownership remains provisional for candidate modules until complete dependency-edge and semantic reuse analysis; this is not a final layer assignment."
+    },
+    "utilProviderAndDomainReview": {
+      "reviewed": 15,
+      "modules": [
+        "bytes",
+        "column",
+        "crypto",
+        "destructible",
+        "dtype",
+        "geodesy",
+        "gpu"
+      ],
+      "finding": "Reconciled bytes, nullable columns, Web Crypto provider resolution, BigEasy lifecycle wrapper, dtype, geodesy and GPU.js facade/runtime consumer. GPU.js legal evidence is explicitly marked unresolved.",
+      "openFindings": [
+        "GPU.js 2.24.2 full MIT license text and immutable upstream revision are not retained/recorded; do not close dependency provenance acceptance until resolved."
+      ]
     }
   },
   "topDownBottomUpConflicts": [
