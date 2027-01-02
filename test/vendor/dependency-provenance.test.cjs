@@ -126,8 +126,10 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(dawn.category, 'impossible-in-js-host-capability');
   assert.equal(dawn.version, '0.6.2');
   assert.equal(dawn.license, 'BSD-3-Clause');
+  assert.equal(dawn.upstreamCommit, '9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513');
   assert.equal(dawn.assets.length, 5);
-  assert.ok(dawn.metadataGaps.includes('upstreamCommit'));
+  assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));
+  assert.ok(!dawn.metadataGaps.includes('license'));
   assert.ok(dawn.metadataGaps.includes('abi'));
   assert.equal(canvas.optional, true);
   assert.equal(canvas.category, 'performance-accelerator');
