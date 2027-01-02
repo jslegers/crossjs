@@ -4,7 +4,7 @@
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 211,
+    "pull_request": 207,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -498,7 +498,7 @@
         "heartbeat_at": "2027-01-02T01:39:00Z",
         "expires_at": "2027-01-02T03:09:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 211
+        "pr": 207
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -2257,7 +2257,7 @@
       "id": "ENG-DOC-001",
       "title": "Multi-language documentation extraction and evidence-linked publication",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-003",
@@ -2280,20 +2280,16 @@
         "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "eng-doc-001-chatgpt-20270102-0237",
-        "claimed_at": "2027-01-02T02:37:00Z",
-        "heartbeat_at": "2027-01-02T02:37:00Z",
-        "expires_at": "2027-01-02T04:07:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 211
-      },
-      "owner": "ChatGPT",
+      "lease": null,
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Claimed under the repository owner's explicit instruction after completing draft-directory reconciliation and the vendor runtime-use audit. First implementation slice will extend the existing machine-first documentation architecture with evidence-linked multi-language extraction and reproducible publication, without adding production dependencies.",
-        "changed_paths": [],
-        "verification": "Pending. No implementation or test pass is claimed yet."
+        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "changed_paths": [
+          "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
+          "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+          "conformance/architecture-migration-plan.json"
+        ],
+        "verification": "Documentation-only roadmap entry; implementation evidence pending."
       }
     },
     {
@@ -3290,7 +3286,8 @@
       "scope": "After existing-codebase migration and MID-001 qualification, reconcile NumericStorage, NDArray, Tensor/interchange descriptors and ComputeRegistry against explicit resource identity/lifetime, storage-location, logical-layout and execution-target contracts. Define provider capability matching, transfer/synchronization/cancellation/release behavior and cross-provider composition without changing current CPU behavior by assumption.",
       "file_scope": [
         "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
-        "conformance/middle-layer-resource-execution-reconciliation.json"
+        "conformance/middle-layer-resource-execution-reconciliation.json",
+        "drafts/ecosystem-contract-refinement/contracts.d.ts"
       ],
       "acceptance": [
         "Source/declaration/test trace maps every existing NumericStorage, NDArray, Tensor descriptor and ComputeRegistry field to current guarantees and limitations.",
@@ -3340,19 +3337,12 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 211,
+    "sole_open_pr": 207,
     "guardrails": [
       "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
       "No wholesale directory moves; preserve exports, declarations and observable behavior.",
       "CI changes only when required for trustworthy migration validation.",
       "One shared branch and one PR; no parallel feature branches or PRs."
-    ],
-    "authorized_exception": {
-      "work_items": [
-        "ENG-DOC-001"
-      ],
-      "authorized_at": "2027-01-02T02:37:00Z",
-      "rationale": "The repository owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and the vendor-use audit. This is a narrow exception; the migration-first priority remains in force for unrelated work."
-    }
+    ]
   }
 }
