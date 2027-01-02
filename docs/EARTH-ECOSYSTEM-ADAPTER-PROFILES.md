@@ -40,6 +40,8 @@ All entries currently stop at stage 1. No adapter compatibility is claimed.
 
 The first cross-ecosystem mapping is the open OGC 3D Tiles 1.1 standard (22-025r4). It covers hierarchical 3D content and point clouds and is documented across CesiumJS, LuciadRIA, LuciadLightspeed and LuciadFusion. The standard defines content delivery and tile hierarchy, not a mandatory visualization algorithm; Earth therefore maps the data contract without inheriting a vendor renderer or internal tile-selection implementation. [OGC 3D Tiles standard](https://www.ogc.org/standards/3DTiles/).
 
+The neutral scene-tile surface is now represented by `EarthSceneTileDescriptor`, `EarthSceneTileContentDescriptor`, `EarthSceneTilePayload` and `EarthSceneTileSource` in `conformance/earth/scene-terrain-contracts.d.ts`. Spatial bounds use the discriminated `EarthSpatialVolume` union. The typed fixture exercises root discovery, child traversal and per-content retrieval. This is a contract draft, not an adapter implementation or a conformance pass.
+
 Initial mappings:
 
 - Tile hierarchy and lazy child loading → `EarthSceneTileDescriptor` and `EarthSceneTileSource.getChildren`.
