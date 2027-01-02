@@ -47,6 +47,21 @@
       "id": "EARTH-SCENE-007",
       "decision": "Keep tile transforms, viewer request volumes, implicit subdivision/availability and metadata/feature identity as explicit unresolved gaps until their neutral semantics are specified.",
       "rationale": "These behaviours cannot be represented losslessly by the initial tile contract. Explicit gaps are safer than silently discarding semantics or claiming complete compatibility."
+    },
+    {
+      "id": "EARTH-ECO-014",
+      "decision": "Require the OGC 3D Tiles adapter to receive an explicit CRS-aware bounding-volume mapper.",
+      "rationale": "Region, box and sphere conversion depends on CRS axes, units and transformation semantics. An injected mapping boundary prevents hidden assumptions and keeps the adapter renderer-neutral."
+    },
+    {
+      "id": "EARTH-ECO-015",
+      "decision": "Reject currently unsupported 3D Tiles transforms, viewer request volumes and implicit tiling rather than silently dropping them.",
+      "rationale": "Lossy acceptance could produce incorrect spatial results or false compatibility claims. Explicit typed failures make the current contract boundary observable."
+    },
+    {
+      "id": "EARTH-ECO-016",
+      "decision": "Preserve multiple content resources as separately identified URI-bearing descriptors and resolve media type from declared metadata or the fetched payload.",
+      "rationale": "A tile may contain multiple independently addressable resources and the tileset JSON may omit response media types. The contract must preserve resource identity without inventing a MIME type."
     }
   ],
   "artifacts": {
