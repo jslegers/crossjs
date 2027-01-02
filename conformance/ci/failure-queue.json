@@ -12027,7 +12027,7 @@
     },
     {
       "id": "CI-FAIL-53293892472",
-      "status": "claimed",
+      "status": "open",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53293892472,
@@ -12085,16 +12085,8 @@
         "https://github.com/jslegers/crossjs/actions/runs/53293892472/job/165045885197"
       ],
       "recorded_at": "2027-01-02T12:01:32.622Z",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-015-provenance-repair-20270102-1624Z",
-        "claimed_at": "2027-01-02T16:24:00Z",
-        "heartbeat_at": "2027-01-02T16:24:00Z",
-        "expires_at": "2027-01-02T17:54:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
-      },
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. \n\n2027-01-02T16:24Z: Claimed for autonomous repair under docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md. Exact failure is stale generated provenance: package-boundary evidence currently records 60,388,300 bytes / SHA-256 eeb3d9ebcd8d007a57c24bc31cdef426a94346bf57bfb236742ba7838957da07 / 1,510 files, while the committed dependency-provenance snapshot records 60,389,483 bytes / SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 / 1,510 files. The vendor job's exact-head run 53293892472 failed the generated snapshot equality assertion at test/vendor/dependency-provenance.test.cjs:304. Next: regenerate conformance/dependency-provenance.json from current inputs using scripts/dependencies/audit-provenance.cjs, verify --check, run focused provenance tests, then obtain exact-head CI evidence before resolution."
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. \n\n2027-01-02T16:24Z: Claimed for autonomous repair under docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md. Exact failure is stale generated provenance: package-boundary evidence currently records 60,388,300 bytes / SHA-256 eeb3d9ebcd8d007a57c24bc31cdef426a94346bf57bfb236742ba7838957da07 / 1,510 files, while the committed dependency-provenance snapshot records 60,389,483 bytes / SHA-256 32815460a85ca527c1af78889393d12c0c4a6042e2374ead3a75dd5e01685da0 / 1,510 files. The vendor job's exact-head run 53293892472 failed the generated snapshot equality assertion at test/vendor/dependency-provenance.test.cjs:304. Next: regenerate conformance/dependency-provenance.json from current inputs using scripts/dependencies/audit-provenance.cjs, verify --check, run focused provenance tests, then obtain exact-head CI evidence before resolution.\n\n2027-01-02T16:30Z: Paused this claim after committing the evidence-derived snapshot refresh in c0f94f2da0c610fa458b3cc6d0a9de40d9155299. Exact-head CI run 53324539517 is still validating; vendor job 165141023478 remains in progress, so this incident is deliberately left open and unresolved. Switched to the newly surfaced generated-documentation failure, which must be fixed before the same full matrix can qualify."
     },
     {
       "id": "CI-FAIL-53269703092",
@@ -12175,7 +12167,7 @@
     },
     {
       "id": "CI-FAIL-53324543071",
-      "status": "open",
+      "status": "claimed",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53324543071,
@@ -12198,8 +12190,16 @@
         "https://github.com/jslegers/crossjs/actions/runs/53324543071/job/165140775739"
       ],
       "recorded_at": "2027-01-02T16:27:08.919Z",
-      "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-docs-generator-repair-20270102-1630Z",
+        "claimed_at": "2027-01-02T16:30:00Z",
+        "heartbeat_at": "2027-01-02T16:30:00Z",
+        "expires_at": "2027-01-02T18:00:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 234
+      },
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\n2027-01-02T16:30Z: Claimed for repair under the no-idle failure-pickup policy. Exact-head run 53324543071/job 165140775739 fails only because docs/DOCUMENTATION-ARCHITECTURE.md is stale relative to conformance/documentation-registry.json. Reproduced the generator's render function from the current registry: both files are 24,053 characters, but the first difference is at byte 667 where the generated registry entry order begins DOC-AGENT-HANDOFF-001 while the Markdown still begins DOC-HIST-001. Earlier same-root incident CI-FAIL-53324513772 is also open. Regenerate docs/DOCUMENTATION-ARCHITECTURE.md from the current registry and validate exact output; then re-run documentation architecture integrity and full CI."
     },
     {
       "id": "CI-FAIL-53324539326",
