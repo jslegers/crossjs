@@ -42,3 +42,29 @@ test('browser util declarations match browser root named exports', async () => {
   assert.deepEqual(declared, runtime, 'browser utility declaration names must match browser runtime named exports');
   assert.equal(pkg.exports['./util'].browser.types, './types/util-browser.d.ts');
 });
+
+// Host provider extraction contracts: old paths remain identity-preserving facades.
+test('Node async_hooks facade preserves native CommonJS and ESM identity', async () => {
+  const nativeCjs = require('node:async_hooks');
+  const facadeCjs = require('../../src/node/async_hooks.cjs');
+  assert.equal(facadeCjs, nativeCjs);
+  const nativeEsm = await import('node:async_hooks');
+  const facadeEsm = await import('../../src/node/async_hooks.mjs');
+  assert.equal(facadeEsm.default, nativeEsm);
+  for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `async_hooks export ${name}`);
+});
+
+test('Node OS facade preserves native CommonJS and ESM identity', async () => {
+  const nativeCjs = require('node:os');
+  const facadeCjs = require('../../src/node/os.cjs');
+  assert.equal(facadeCjs, nativeCjs);
+  const nativeEsm = await import('node:os');
+  const facadeEsm = await import('../../src/node/os.mjs');
+  assert.equal(facadeEsm.default, nativeEsm);
+  for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `os export ${name}`);
+  assert.equal(pkg.exports['./node/os'].browser.import, './src/node/os-browser.mjs');
+  assert.equal(pkg.exports['./node/os'].browser.require, './src/node/os-browser.cjs');
+  const browserFacade = await import('../../src/node/os-browser.mjs');
+  assert.equal(browserFacade.default.platform(), 'browser');
+  assert.equal(browserFacade.default.arch(), 'unknown');
+});
