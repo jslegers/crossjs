@@ -267,3 +267,31 @@ test('OGC implicit tiling rejects malformed subdivision and level metadata', () 
     implicitTiling: { subdivisionScheme: 'TRIANGLE', subtreeLevels: 0, availableLevels: 2, subtrees: { uri: 's/{level}.subtree' } }
   }) }), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_TILING');
 });
+
+test('OGC region fixture converts radians to degree-valued CRS axes', () => {
+  const degreeCrs = {
+    ...regionCrsLonLatHeight,
+    id: 'fixture:WGS84-degrees',
+    axes: [
+      { name: 'longitude', direction: 'east', kind: 'angular', unit: 'degree' },
+      { name: 'latitude', direction: 'north', kind: 'angular', unit: 'degree' },
+      regionCrsLonLatHeight.axes[2]
+    ]
+  };
+  const result = createOgc3DTilesVolumeMapper({ regionCRS: degreeCrs })({
+    region: [-Math.PI / 2, -Math.PI / 4, Math.PI / 2, Math.PI / 4, 0, 100]
+  });
+  assert.deepEqual(result.bounds.minimum, [-90, -45, 0]);
+  assert.deepEqual(result.bounds.maximum, [90, 45, 100]);
+});
+
+test('OGC sphere and box fixtures reject malformed source tuples', () => {
+  const mapVolume = createOgc3DTilesVolumeMapper({
+    regionCRS: regionCrsLonLatHeight,
+    mapCartesianVolume: () => ({ kind: 'sphere' })
+  });
+  assert.throws(() => mapVolume({ sphere: [0, 0, 0, -1] }),
+    error => error.code === 'EARTH_3DTILES_INVALID_SPHERE');
+  assert.throws(() => mapVolume({ box: [0, 0, 0] }),
+    error => error.code === 'EARTH_3DTILES_INVALID_BOX');
+});
