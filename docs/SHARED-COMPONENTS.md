@@ -49,7 +49,7 @@ These are candidates for separately scoped work after the current shared-root mi
 
 | Current module | Evidence | Proposed disposition / caveat |
 |---|---|---|
-| `src/util/string.cjs` | No imports; only ECMAScript string, Unicode-regex and normalization built-ins. | Strong next shared candidate. Preserve locale-sensitive `capitalize` behavior and Unicode tokenization; add CJS/ESM and legacy-facade identity tests. |
+| `src/util/string.cjs` | No imports; only ECMAScript string, Unicode-regex and normalization built-ins. Package subpath `./util/string` and aggregated util exports are confirmed in `package.json`/`src/util/export-map.cjs`. No `test/util/string.*` suite exists and `types/util.d.ts` contains no declarations for its 14 exports. | Strong next shared candidate after ARCH-MIG-007. Before moving, add CJS/ESM and legacy-facade identity tests plus complete public declarations. Preserve locale-sensitive `capitalize`, Unicode tokenization/normalization, code-point `reverse`, UTF-16-length `pad`/`truncate`, and case-folding semantics; characterize edge cases rather than silently changing behavior. |
 | `src/util/number.cjs` | No imports; scalar numeric helpers and `Math.random`. | Candidate after reviewing whether aggregate functions (`sum`, `average`, `median`) belong with domain/statistics rather than shared scalar primitives. |
 | `src/util/date.cjs` | No imports; Date/UTC/local-calendar built-ins only. | Candidate with explicit local-time-zone, DST, month-end and invalid-date semantics; do not assume timezone-independent behavior. |
 | `src/util/traits.cjs` | No imports; uses reflection, property descriptors and prototypes. | Candidate, but review whether structural runtime contracts belong in foundation rather than the layerless shared root. |
@@ -62,3 +62,16 @@ These are candidates for separately scoped work after the current shared-root mi
 | `src/util/destructible.cjs` | Imports the BigEasy lifecycle coordinator. | Keep dependency/provenance and internalization concerns explicit; not an independent shared move. |
 
 **Selection result:** no additional source move is started under this audit. The strongest follow-up is a separate string-utility extraction after ARCH-MIG-007 closes; other candidates require the stated semantic/ownership decisions first.
+
+
+### String utility follow-up evidence (2027-01-02)
+
+A focused read-only source/export/type/test audit confirmed the following:
+
+- `src/util/string.cjs` is import-free and uses ECMAScript built-ins; `src/util/string.mjs` is generated from it by `scripts/generate-esm.cjs`.
+- `package.json` exposes `./util/string` for both CommonJS and ESM, and `src/util/export-map.cjs` publishes 14 named string functions through the aggregate utility namespace.
+- No `test/util/string.test.cjs`, `test/util/string.test.mjs`, or shared string test suite exists at the current source head.
+- `types/util.d.ts` has no declarations for `words`, `capitalize`, `titleCase`, `camelCase`, `pascalCase`, `kebabCase`, `snakeCase`, `truncate`, `pad`, `escapeHtml`, `includes`, `slugify`, `reverse` or `repeat`.
+- Ownership inventory rows for both CJS and ESM already classify the implementation as a provisional `shared` candidate, while explicitly retaining the semantic review requirement.
+
+**Proposed next migration item:** `ARCH-MIG-017`, dependent on `ARCH-MIG-007`, covering `src/shared/string.cjs` and generated `.mjs`, the existing `src/util/string.*` compatibility facade pair, focused CJS/ESM behavior and identity tests, public declarations, ownership-inventory evidence and this architecture note. Do not start the move before ARCH-MIG-007 is qualified; registration also requires the normal synchronized roadmap-derived package count update. This audit is read-only and does not change current exports or runtime behavior.
