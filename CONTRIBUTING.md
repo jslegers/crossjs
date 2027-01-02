@@ -10,9 +10,15 @@ The purpose is to keep integration centralized, make the complete in-flight chan
 
 - **`main` — production source of truth.** It contains the production-ready codebase. Changes reach `main` only through a human-approved development PR after all required validation gates pass. Direct edits and pushes to `main` are prohibited for AI agents and must be avoided by human contributors.
 - **One shared development branch — integration lane.** All normal development is committed to the same shared branch. The current branch is identified in the active development PR. Do not create a separate branch for an individual feature, fix, audit, test suite, or documentation task.
-- **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single place for review discussion, CI results, validation evidence, and the complete proposed change set. Do not open parallel development PRs.
+- **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single integration and review surface for the proposed change set. CI and review discussion may point to repository-owned evidence, but the PR is not the canonical record. Do not open parallel development PRs.
 
 The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and at most one open development PR at a time. After a PR is merged, continue on the same branch and open the next PR only when new changes are ready.
+
+### No GitHub Issues; repository records are canonical
+
+GitHub Issues are prohibited for all CrossJS project purposes. Do not create issues for tasks, bugs, audits, research, decisions, questions, agent coordination or handoffs. Do not use issue comments as durable evidence or project records. No workflow or contribution process may require GitHub Issues access.
+
+Chat, model memory and PR discussions are communication only, never canonical project history. Create or update repository-owned machine-readable records first, with human-readable Markdown companions where useful. PR discussions may point to these records but must not replace them. Existing issue archives in `conformance/governance/` are historical migration records only.
 
 ### AI-first task execution
 
@@ -24,7 +30,7 @@ Human input is reserved for consequential ambiguity, breaking API or architectur
 
 ### AI quality assurance
 
-Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in the PR discussion. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
+Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in repository-owned machine-readable records (with Markdown where useful). PR discussion may link to those records but is not their substitute. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
 
 ### Draft-first design and decision records
 
