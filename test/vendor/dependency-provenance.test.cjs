@@ -148,6 +148,20 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.match(canvas.fallback, /Software Canvas/);
   assert.ok(canvas.systemLibraries.includes('cairo'));
   assert.ok(canvas.metadataGaps.length > 0);
+  assert.equal(canvas.manifest, 'vendor/manifest.json#node-canvas.nativeProvider');
+  assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
+  assert.equal(canvas.buildCommand, 'npm run build:canvas');
+  assert.equal(canvas.runtimeAdapter, 'src/web/canvas.js');
+  assert.equal(canvas.qualificationStatus, 'unqualified');
+  assert.deepEqual(canvas.targets, []);
+  assert.deepEqual(canvas.assets, []);
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('supported platform matrix')));
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('exact Node-API/N-API target')));
+  const canvasRecord = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'))
+    .packages.find(record => record.name === 'node-canvas');
+  assert.equal(canvasRecord.nativeProvider.optional, true);
+  assert.deepEqual(canvasRecord.nativeProvider.declaredBuildConditions.nonWindowsRequiredLibraries,
+    ['pixman-1', 'cairo', 'libpng', 'pangocairo', 'freetype2']);
 });
 
 test('TypeScript source files are included in literal vendor-loader scans', () => {
