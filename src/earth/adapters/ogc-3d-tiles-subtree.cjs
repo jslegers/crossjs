@@ -188,7 +188,6 @@ async function parseOgcSubtree(input, options = {}) {
     fail('EARTH_3DTILES_SUBTREE_TOO_LARGE', 'Subtree availability exceeds the configured parsing limit.');
   }
   let hasAvailableTile = false;
-  const contentAvailabilityRaw = json.contentAvailability;
   for (let level = 0; level < subtreeLevels; level++) {
     const side = 2 ** level;
     for (let z = 0; z < (arity === 3 ? side : 1); z++) {
@@ -221,6 +220,23 @@ async function parseOgcSubtree(input, options = {}) {
     }
     contentAvailability = json.contentAvailability.map((entry, index) =>
       makeAvailability(entry, Number(tileBits), bufferViews, buffers, 'contentAvailability[' + index + ']'));
+    for (let contentIndex = 0; contentIndex < contentAvailability.length; contentIndex++) {
+      for (let level = 0; level < subtreeLevels; level++) {
+        const side = 2 ** level;
+        for (let z = 0; z < (arity === 3 ? side : 1); z++) {
+          for (let y = 0; y < side; y++) {
+            for (let x = 0; x < side; x++) {
+              const tileAddress = { subdivisionScheme: scheme, level, x, y, ...(arity === 3 ? { z } : {}) };
+              const index = getOgcImplicitTileAvailabilityIndex(tileAddress, subtreeLevels);
+              if (readOgcSubtreeAvailability(contentAvailability[contentIndex], index) &&
+                  !readOgcSubtreeAvailability(tileAvailability, index)) {
+                fail('EARTH_3DTILES_INVALID_CONTENT_AVAILABILITY_HIERARCHY', 'Content cannot be available when its tile is unavailable.', { contentIndex, address: tileAddress });
+              }
+            }
+          }
+        }
+      }
+    }
   }
   const address = options.address;
   if (!address) fail('EARTH_3DTILES_SUBTREE_ADDRESS_REQUIRED', 'Subtree address is required.');
