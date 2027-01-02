@@ -1,0 +1,285 @@
+# Middle-layer contract reconciliation
+
+**Milestone:** MID-001  
+**Status:** Design draft; implementation and composition qualification not claimed  
+**Scope:** Reconcile existing data, operation and provider contracts without introducing runtime classes or changing public behavior.
+
+This document is a source-backed design synthesis for the middle layer between CrossJS foundation primitives and domain-facing arrays, columns, tables, series and tensors. It is subordinate to [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md), [DATA-MEMORY-CONTRACT.md](DATA-MEMORY-CONTRACT.md), [COMPUTE-INTEROPERABILITY-ARCHITECTURE.md](COMPUTE-INTEROPERABILITY-ARCHITECTURE.md), and the [contract design procedure](CONTRACT-DESIGN-PROCEDURE.md). It does not declare new public APIs or imply that a future provider or device backend exists.
+
+## 1. Executive synthesis
+
+CrossJS already has a coherent *implementation composition* for the CPU path:
+
+- `NumericStorage` owns the typed numeric allocation relationship, numeric dtype, host/shared allocation domain, read-only access flag and transfer descriptor.
+- `NDArray` composes `NumericStorage` with shape, element strides, offset and numeric indexing/broadcast/view semantics.
+- Numeric `Column` composes `NumericStorage` with one-dimensional view metadata and separate null/missing masks.
+- `ValueColumn` owns a copied JavaScript value sequence for non-numeric logical values and Date snapshot semantics.
+- `TableIndex`, `Table` and `Series` define labelled/tabular and alignment semantics over those column representations.
+- `Tensor` is a CPU-backed facade over `NDArray`; it does not own another storage engine.
+- `ComputeRegistry` is a separate deterministic registry for explicitly registered handlers. It is not currently connected to `Tensor` or to an automatic operation planner.
+
+The missing middle-layer work is therefore primarily **contract reconciliation**, not another hierarchy of concrete storage/array/tensor classes. Adopt structural contracts for the seams, keep existing classes as current implementations, and make the conversion and execution boundaries explicit.
+
+The design must preserve three independent axes:
+
+1. **Logical value semantics** — dtype, validity, labels, shape and operation meaning.
+2. **Physical representation** — buffers, typed arrays, masks, strides, offsets, ownership and storage domain.
+3. **Execution placement** — CPU, WebGPU, WASM, native or another provider, including transfers and completion.
+
+No one axis should be inferred from another.
+
+## 2. Source-backed implementation baseline
+
+| Contract area | Current implementation and guarantee | Current limitation / non-claim |
+|---|---|---|
+| Dtype | `src/util/dtype.cjs` defines numeric typed-array dtypes and logical descriptors for bigint, string, boolean, date and mixed. Numeric promotion and casting are explicit CrossJS policies. | The logical descriptors do not imply that every dtype is backed by NumericStorage or supported by every operation/provider. Promotion is not full NumPy parity. |
+| Numeric storage | `src/util/storage.cjs` defines contiguous typed-array storage, `host`/`shared` allocation domains, `owned`/`borrowed`/`shared` relationship labels, read-only metadata, views, cloning and versioned transfer descriptors. | Read-only is an API guard, not immutable memory. Public aliases can mutate borrowed/shared/backing buffers. Shared memory does not imply synchronization. |
+| Array layout | `src/util/nd-array.cjs` composes storage with shape, element strides and offset; supports negative strides, broadcasting and storage-sharing views; materializing operations allocate independent storage. | Current implementation is numeric and CPU/host-storage based. A view is not necessarily contiguous. Reshape does not silently materialize. |
+| Nullable numeric column | `src/util/column.cjs` composes storage and a one-dimensional offset/stride with separate null and missing masks. | It is not a general mixed-value column. Raw storage and mask aliases remain externally mutable. Conversion to NDArray rejects null/missing unless caller opts into a fill policy. |
+| General value column | `ValueColumn` in `src/util/table.cjs` copies values into an owned host-side sequence, snapshots Date values and clones Dates on reads. | It is not typed-array/device storage and has no zero-copy numeric-view guarantee. |
+| Index/table | `TableIndex` preserves ordered labels and duplicates; `Table` owns schema/row-count/index composition and column access. | Table is eager. Index is a label axis separate from physical column storage; duplicate labels are allowed. |
+| Series | `src/util/series.cjs` composes a column with a TableIndex. Equal complete indexes pair positionally; differing indexes use outer alignment and duplicate-label Cartesian matching. | This is a bounded CrossJS contract, not a blanket pandas/Polars compatibility claim. |
+| Tensor | `src/util/ml/tensor.cjs` is a facade over NDArray and exposes CPU storage. Interchange descriptors preserve array layout and storage metadata. | No device-resident Tensor storage, DLPack or GPU tensor interchange is established. |
+| Compute/provider | `src/util/ml/compute.cjs` registers explicit operation handlers and capability lists; selection is deterministic by preference, priority and registration order. `execute` awaits the selected handler. | It is not wired into Tensor/NDArray operations, has no standard OperationSpec, no automatic fallback after handler failure, and its `memoryDomains` labels currently describe execution matching, not NumericStorage allocation domains. |
+
+### 2.1 Validity is not one boolean
+
+Current column semantics distinguish:
+
+- A concrete value, including numeric `NaN`.
+- Explicit `null`.
+- Missing `undefined`.
+
+Numeric Column represents null and missing in distinct masks; the numeric payload is not the validity authority. ValueColumn stores null and undefined as JavaScript values. Table and Series operations have their own documented propagation rules. A generic middle-layer validity contract must preserve these distinctions; it must not collapse them into a single nullable bit or treat NaN as missing.
+
+### 2.2 Layout is not allocation
+
+For NDArray, logical shape and element strides describe how a view indexes storage. Storage is contiguous as a typed-array span, but the NDArray view may be transposed, sliced, reversed, broadcast or otherwise non-contiguous. A Column's one-dimensional stride is also a view property. A provider must consume the logical layout it advertises or request an explicit materialization/packing conversion.
+
+### 2.3 Storage location is not execution target
+
+The current vocabulary is deliberately not interchangeable:
+
+| Concern | Current vocabulary | Meaning |
+|---|---|---|
+| Storage allocation | `host`, `shared` | ArrayBuffer or SharedArrayBuffer backing |
+| Compute selection | e.g. `cpu`, `webgpu` | Where a handler can execute |
+| Tensor facade | `cpu` | Current Tensor storage/device report |
+
+A CPU provider may read host or shared storage. A WebGPU provider generally requires a device resource and an explicit upload from host/shared storage. The future contract must model the source storage domain and destination execution target separately, with an explicit transfer/resource-binding step.
+
+## 3. Canonical semantic ownership
+
+The following ownership assignment is the recommended convergence point. It is a logical responsibility map, not a demand to relocate files immediately.
+
+| Semantic responsibility | Canonical owner | Contract boundary |
+|---|---|---|
+| Logical dtype identity, kind, precision/range metadata and numeric promotion/casting policy | Foundation dtype metadata | Domain APIs may define additional logical types, but must register/describe them without redefining numeric storage representation. |
+| Value validity (value/null/missing; NaN as a value) | Foundation validity/value contract, consumed by domain columns | Adapters preserve validity distinctions or declare a lossy policy. |
+| Allocation, ownership relationship, read-only access, lifetime/transfer metadata and storage domain | Foundation storage | Storage does not own array shape, table labels or operation meaning. |
+| Shape, strides, offset, indexing, broadcasting and view/materialization semantics | Array domain contract | Layout is represented structurally over a storage span; it is not a second allocator. |
+| Logical column values and validity | Tabular domain contract | Numeric Column and ValueColumn are implementation representations of a common logical column contract, not competing dtype authorities. |
+| Index labels, duplicate-label behavior, row/column schema and Series alignment | Tabular domain | Labels are independent of storage offsets and provider placement. |
+| Tensor shape/value facade and ML-specific operation meaning | Tensor/ML domain | Tensor composes array/storage contracts and does not claim device residency unless a device resource is actually attached. |
+| Operation semantics, input/output requirements, numerical/validity behavior and observable errors | Owning domain (array, table, tensor, geometry, etc.) | An operation specification describes semantics; it does not choose a provider. |
+| Provider capabilities, resource binding, execution lifecycle, synchronization and device transfer | Environment/provider boundary, with foundation capability vocabulary | Provider reports what it can execute; it does not redefine domain operation semantics. |
+| External-format translation and explicit conversion loss | Interoperability | Interop maps between canonical CrossJS contracts and external representations. |
+
+**Rule:** A semantic owner may expose structural contracts and delegate implementation to another layer, but it may not duplicate the meaning. For example, an Arrow adapter may map Arrow validity into CrossJS null/missing semantics; Arrow does not become the authority for CrossJS null behavior.
+
+## 4. Structural contracts — accept without adding runtime classes
+
+### 4.1 LogicalColumn
+
+**Decision: accept as a structural contract, not a new concrete runtime class.**
+
+A LogicalColumn is the minimum consumer-facing behavior needed by Table/Series and column-oriented algorithms:
+
+- A stable logical dtype descriptor and length.
+- Indexed value access that can distinguish concrete values, null and missing.
+- Explicit read-only/mutation capability.
+- A declared storage/view relationship when available (not every column must be zero-copy or numeric).
+- A conversion/materialization operation whose copy and validity policy is explicit.
+
+Numeric `Column` and `ValueColumn` already implement much of this shape. They should remain distinct concrete representations. The structural contract must not require every column to expose a typed-array buffer, strides, a device handle or a numeric mask.
+
+The existing `TableColumn` declaration is a useful TypeScript starting point; any refinement must be checked against runtime methods and must not expose the internal ValueColumn implementation as a required public class.
+
+### 4.2 TensorView
+
+**Decision: accept as a structural view contract, not a new TensorView class.**
+
+A TensorView describes a numeric multidimensional view using:
+
+- Logical dtype.
+- Shape and element strides.
+- Offset into an explicitly identified storage/resource.
+- Read-only access state.
+- Layout predicates (for example contiguous) derived from shape/strides.
+- An explicit way to materialize or bind to a provider-supported representation.
+
+The existing NDArray is the CPU-backed implementation. Tensor composes NDArray. A future device-backed tensor/view may implement the same structural semantics over a device resource, but it must not pretend that a device allocation is NumericStorage or expose a host typed-array alias for it.
+
+### 4.3 Provider-neutral capability descriptors
+
+Use plain immutable data contracts for provider discovery. Avoid a base class hierarchy. A capability descriptor should identify supported operation IDs, logical dtype constraints, accepted layouts, input storage domains or resource kinds, execution target, relevant limits, and lifecycle requirements. Omit a capability when it is unknown; do not infer support from provider name or kind.
+
+The existing ComputeRegistry capabilities are a useful narrow predecessor, but they currently model only operation names, optional dtype names, memory-domain strings and priority. Do not silently reinterpret its existing fields in place.
+
+## 5. Conversions and materialization policy
+
+Every boundary must classify its conversion as one of the following. The classification is about semantic information and observable cost, not merely whether a copy occurs.
+
+| Class | Meaning | Required contract |
+|---|---|---|
+| **Lossless / representation-preserving** | Same logical values and validity; no semantic information is discarded. May be zero-copy or copy. | State aliasing, ownership and lifetime. Zero-copy only when layout/domain/lifetime permit it. |
+| **Lossless / materializing** | Same logical values and validity, but new storage/layout is created. | State allocation, traversal order, output layout and mutability. |
+| **Lossy with explicit opt-in** | Information is discarded or normalized under a caller-selected policy. | Name the policy and describe exact loss (e.g. null/missing fill, precision reduction, timezone removal, stringification). |
+| **Unsupported** | The target cannot represent the source semantics under the declared policy. | Reject deterministically with a documented error; never silently coerce. |
+
+Representative existing and target conversions:
+
+| From → to | Classification | Current/required behavior |
+|---|---|---|
+| NumericStorage → NDArray view | Lossless, representation-preserving | Shares storage; preserves dtype, ownership and read-only; shape/strides/offset are separately validated. |
+| NDArray view → NDArray copy | Lossless, materializing | Copies logical element order into contiguous owned storage. |
+| Numeric Column → NDArray | Lossless view only when no null/missing and copy is not requested; otherwise requires explicit fill/materialization | Current API requires `nulls: "zero"` for null/missing and uses fillValue/default zero. The opt-in must remain explicit. |
+| ValueColumn → numeric NDArray | Lossy with explicit conversion policy or unsupported | No implicit generic coercion. Caller must choose dtype, invalid-value handling and conversion rules; reject unrepresentable values. |
+| host/shared storage → device provider | Lossless only if representation and dtype are supported; ordinarily materializing/transfer | Explicit upload, resource lifetime and synchronization. SharedArrayBuffer is not automatically GPU-shareable. |
+| NDArray non-contiguous view → contiguous provider input | Lossless, materializing | Pack in logical iteration order; report/track the materialization. |
+| BigInt → Arrow integer | Conditional lossless or unsupported | Validate signed/unsigned 64-bit range; never round through Number. |
+| Date → Arrow timestamp | Currently bounded, conditional | Only timezone-null millisecond timestamps within Date range; higher precision/timezone-aware values remain unsupported. |
+| null/missing → one validity bitmap | Potentially lossy | Only when target semantics distinguish neither; explicit policy required. |
+| Date → JS Number/Date-compatible timestamp | Potentially lossy | Precision/timezone contract must be stated; do not imply arbitrary precision or retained zone identity. |
+
+**Conversion invariant:** Conversion must not change the source object. It returns a view, a new materialization, or an explicit error. Any destructive transfer (for example transferable ArrayBuffer detachment) must be a separate, named lifecycle action with caller-visible consequences.
+
+## 6. Operation and provider boundary
+
+### 6.1 Operation semantics belong to the domain
+
+An operation is defined by its observable contract, independent of provider:
+
+- Stable operation identity/version.
+- Input and output logical types/shapes/validity expectations.
+- Scalar, broadcasting, indexing and alignment semantics as applicable.
+- Numerical precision, overflow, rounding, determinism and NaN behavior.
+- Null/missing propagation or rejection.
+- Mutability/aliasing and whether the operation may materialize.
+- Error conditions and cancellation semantics where applicable.
+
+Do not put a backend name, GPU buffer type or scheduling policy into the meaning of an operation.
+
+### 6.2 OperationSpec is a proposed structural descriptor
+
+A future OperationSpec may describe the above requirements as immutable metadata plus a domain-owned implementation/validation function where needed. It should not be a new runtime base class. The operation's semantics remain authoritative in the domain implementation and its tests; the descriptor is machine-readable metadata for selection, validation and documentation.
+
+### 6.3 ProviderCapabilities is a proposed structural descriptor
+
+A provider descriptor should state, at minimum:
+
+- Supported operation IDs/versions.
+- Supported logical dtypes and any restrictions by operation.
+- Accepted layouts (contiguous, strided, broadcast/zero-stride, negative-stride, alignment).
+- Accepted input resource/storage kinds and explicit transfer requirements.
+- Execution target and asynchronous/synchronous completion model.
+- Resource limits, alignment constraints and optional features.
+- Determinism/numerical guarantees and known limitations.
+- Provider lifecycle and failure/recovery behavior.
+
+A provider must not claim an operation solely because it can accept its bytes. It must satisfy the operation's semantic and numerical requirements.
+
+### 6.4 Selection, execution and fallback
+
+Keep the stages distinct:
+
+1. Validate operation inputs against domain semantics.
+2. Determine compatible provider capabilities for the requested dtype, layout, storage/resource and options.
+3. Select deterministically according to explicit preference/policy.
+4. Bind or transfer resources; make materialization observable.
+5. Execute and await completion.
+6. Synchronize/read back results as required.
+7. Validate/construct the result under the domain contract.
+
+No provider is a semantic fallback merely because it has the same operation name. A fallback is permitted only when it is explicitly declared compatible with the same operation contract and the caller's fallback policy permits it. The current ComputeRegistry does **not** retry another backend after a selected handler throws; preserve that behavior unless a separately reviewed API change defines fallback semantics.
+
+### 6.5 Async completion and resource lifetime
+
+The current ComputeRegistry.execute is asynchronous because it awaits the selected handler, but this alone does not define device completion, readback or resource lifetime. Future provider contracts must state whether handler resolution means:
+
+- command submission only,
+- device execution complete,
+- result available in host memory, or
+- a provider-owned result/resource that remains valid until explicit release.
+
+Do not equate promise resolution with GPU synchronization unless the provider contract guarantees it. Cancellation, disposal and in-flight work ownership must be explicit before persistent device resources are introduced.
+
+### 6.6 Errors
+
+Separate at least these categories in the contract, even if current implementations use ordinary Error subclasses:
+
+- Invalid operation input / semantic precondition failure.
+- Unsupported dtype, layout, storage domain or capability.
+- Transfer/materialization failure.
+- Provider unavailable or resource acquisition failure.
+- Provider execution failure.
+- Synchronization/readback failure.
+- Result contract violation.
+
+Do not silently retry after execution failure unless the operation is declared retry-safe and the retry policy is explicit. Never return an unvalidated result from a provider that violates the operation's output contract.
+
+## 7. Composition and conformance test matrix
+
+The following tests are required before this milestone can be marked complete. They should be added to existing suites rather than creating duplicate test-only abstractions. Run both CommonJS and ESM variants where the public surface supports both.
+
+| ID | Composition | Required assertions |
+|---|---|---|
+| MID-C01 | NumericStorage → NDArray | Dtype, ownership, read-only, memory domain and buffer aliasing survive view construction; copy becomes independent owned storage. |
+| MID-C02 | NDArray view → materialization | Transpose, negative stride, slice and broadcast produce correct logical order; materialization is contiguous and independent; no implicit reshape copy. |
+| MID-C03 | Column → NDArray | No-null view shares the expected storage span/stride; null and missing reject without explicit policy; explicit fill is materialized and exact. |
+| MID-C04 | Column + ValueColumn → Table | Mixed logical dtypes remain distinct; row count/schema/index preserved; Date snapshots and read copies remain isolated. |
+| MID-C05 | Table → Series | Values and index labels compose without conflating index labels with storage offsets; duplicate labels and positional access remain deterministic. |
+| MID-C06 | Series alignment | Equal complete indexes pair positionally; unequal indexes outer-align; duplicate matches use the documented Cartesian behavior; null/missing propagation is retained. |
+| MID-C07 | NDArray → Tensor → NDArray | Tensor facade preserves shape, strides, offset, dtype, read-only and storage aliasing unless copy is requested; Tensor remains CPU-backed. |
+| MID-C08 | Tensor transfer descriptor round-trip | Shape/layout, storage domain, ownership, read-only and values survive; malformed or inconsistent layout is rejected. |
+| MID-C09 | OperationSpec + provider selection | Incompatible dtype/layout/resource is rejected before execution; deterministic selection respects preference/priority/registration order. |
+| MID-C10 | Provider execution lifecycle | Async completion semantics are explicit; execution failure does not silently invoke another provider; invalid output is rejected. |
+| MID-C11 | Conversion policy | Lossless, materializing, opt-in lossy and unsupported paths are distinguishable; null/missing/NaN, BigInt and Date boundaries are covered. |
+| MID-C12 | CJS/ESM and cross-realm composition | Public contracts compose across module systems and supported cross-realm descriptors without relying solely on instanceof where branded structural recognition is already required. |
+
+The existing focused tests cover portions of C01–C08 and current ComputeRegistry selection/execution behavior. They do not, by themselves, establish the entire matrix. The matrix is a qualification target, not a claim that all tests have been run.
+
+## 8. Open decisions and explicit non-goals
+
+| ID | Question | Proposed handling |
+|---|---|---|
+| MID-D01 | Should logical dtype metadata become extensible beyond the current fixed registry? | Defer until a concrete non-numeric/domain dtype consumer requires it. Preserve a clear distinction between logical dtype and NumericStorage-supported dtype. |
+| MID-D02 | Should null and missing be unified for some external adapters? | No global unification. Permit adapter-specific lossy mapping only with explicit opt-in and round-trip limitations. |
+| MID-D03 | Should shared memory be treated as a provider execution capability? | No. Keep allocation domain separate from execution target; provider must explicitly advertise accepted resource kinds and synchronization requirements. |
+| MID-D04 | Should ComputeRegistry be wired directly into Tensor now? | No. First specify operation semantics, provider resource/lifecycle contracts and composition tests. No implicit GPU claim. |
+| MID-D05 | Should a universal operation planner be introduced? | No. Current deterministic registry is a small explicit selector. Planner, graph fusion, automatic transfers and fallback require separate evidence and scope. |
+| MID-D06 | Should LogicalColumn/TensorView become exported classes? | No. Accept only structural contracts; retain current concrete implementations. |
+| MID-D07 | Should provider capability metadata include performance estimates? | Not in the minimum contract. Add only with reproducible calibration, workload context and a policy for stale/host-specific estimates. |
+| MID-D08 | Should device resources share NumericStorage's ownership vocabulary? | Reuse the semantic concepts where appropriate, but do not pretend a device handle is an ArrayBuffer. Specify provider-specific release and lifetime semantics separately. |
+
+Non-goals for MID-001:
+
+- No new runtime class or public export.
+- No physical source-tree migration.
+- No change to dtype promotion, null/missing semantics, Series alignment, Tensor device reporting or ComputeRegistry fallback behavior.
+- No promise of NumPy, pandas, Polars, PyTorch, Arrow or GPU backend parity.
+- No device allocation implementation or benchmark claim.
+
+## 9. Exit criteria and evidence status
+
+| Acceptance criterion | Status |
+|---|---|
+| Consumer requirements mapped to source-backed guarantees and limitations | **Drafted** in sections 2 and 7 |
+| Canonical semantic ownership assigned | **Drafted** in section 3 |
+| Logical dtype vs physical storage, storage domain vs execution target, logical layout vs strides distinguished | **Drafted** in sections 2 and 5 |
+| LogicalColumn and TensorView accepted/rejected with rationale | **Drafted** as structural contracts in section 4 |
+| Lossless, lossy-with-opt-in, materializing and unsupported conversions explicit | **Drafted** in section 5 |
+| Operation/provider capability, async completion, synchronization, fallback and failure behavior specified | **Drafted** in section 6 |
+| Composition tests prove higher abstractions preserve lower guarantees | **Not yet qualified**; see section 7 |
+
+MID-001 remains a design draft until the required composition tests are mapped to actual test files, missing cases are added, and exact-head CI evidence is recorded. Any proposal that changes observable behavior, adds public API, changes storage/device ownership, or introduces provider lifecycle behavior must go through the architecture evolution and human–AI iterative delivery procedures before implementation.
