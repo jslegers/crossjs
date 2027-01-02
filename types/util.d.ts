@@ -206,7 +206,7 @@ export declare function pick<T extends object, K extends keyof T>(object: T, key
 export declare function omit<T extends object, K extends keyof T>(object: T, keys: readonly K[]): Partial<Omit<T, K>>;
 export declare function mapValues<T extends Record<string, unknown>, TValue>(object: T, mapper: (value: T[keyof T], key: keyof T, source: T) => TValue): { [K in keyof T]: TValue };
 export declare function mapKeys<T extends Record<string, unknown>, K extends PropertyKey>(object: T, mapper: (value: T[keyof T], key: keyof T, source: T) => K): Partial<Record<K, T[keyof T]>>;
-export declare function mapEntries<T extends Record<string, unknown>, TValue>(object: T, mapper: (entry: [string, T[keyof T]], index: number) => [PropertyKey, TValue]): Partial<Record<PropertyKey, TValue>>;
+export declare function mapEntries<T extends Record<string, unknown>, TValue>(object: T, mapper: (entry: [string, T[keyof T]], index: number) => readonly [PropertyKey, TValue]): Partial<Record<PropertyKey, TValue>>;
 export declare function invert<T extends Record<string, PropertyKey>>(object: T): Partial<Record<PropertyKey, Extract<keyof T, string>>>;
 export declare function isPlainObject(value: unknown): value is Record<PropertyKey, unknown>;
 export declare function shallowClone<T>(value: T): T;
