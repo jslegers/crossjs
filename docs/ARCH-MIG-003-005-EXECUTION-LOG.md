@@ -518,3 +518,16 @@ Ownership inventory source head: `e11c2982a87a0d795d357105f14cb7bd10926652`; roo
 Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/path.cjs` native passthrough and generator's direct `node:path` ESM special case, restore the original generated `src/node/path.mjs`, and remove the path identity test. Package exports and declarations need no rollback because they were not changed.
 
 **Gate:** do not move another provider until the exact current head passes architecture audit, generated-source/API checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.
+
+
+### Exact-head validation — third env tranche accepted
+
+The Node path tranche passed the full required CI matrix on head `80f8ea3ab169526e81c3bfa5b35450e7be38f007`:
+
+- Architecture layer audit **53244345590**: passed.
+- Documentation architecture integrity **53244345544**: passed.
+- API accuracy **53244345339**: passed, including Chromium, Firefox and WebKit.
+- Full CI **53244345394**: passed. Impact plan selected T3 full-matrix validation. Node 18, 20, 22 and 24 all passed; Chromium, Firefox, WebKit and Edge passed; provider provenance, runtime interoperability, generated prerequisites, report and test-run ledger passed.
+- The Node 18/20/22/24 job logs each show successful `async_hooks`, `os` and `path` facade CJS/ESM identity subtests. Node 22 additionally verified native provider/package contents, completed `npm run test:bundle`, packed the package with lifecycle hooks, and loaded `crossjs` from a clean consumer install.
+
+This validates the first three small ARCH-MIG-005 extractions as one incremental series. The package export map and public declarations remain unchanged; old entrypoints and browser condition targets remain intact. ARCH-MIG-005 remains in progress pending the remaining env ownership candidates; no fourth move has been made yet.
