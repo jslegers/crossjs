@@ -66,7 +66,7 @@ test('OGC 3D Tiles mappings resolve to concrete neutral scene-tile contracts', (
     assert.match(declaration, new RegExp('(?:interface|type) ' + contract + '\\b'));
   }
   assert.match(declaration, /geometricErrorUnit: 'metre'/);
-  assert.match(declaration, /readonly refinement\?: 'add' \| 'replace'/);
+  assert.match(declaration, /readonly refinement: 'add' | 'replace'/);
   assert.match(declaration, /readonly contents: readonly EarthSceneTileContentDescriptor\[\]/);
   assert.match(declaration, /getChildren\(tileId: EarthSceneTileId/);
   assert.match(declaration, /getContent\(tileId: EarthSceneTileId, contentId: EarthSceneTileContentId/);
