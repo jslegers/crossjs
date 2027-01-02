@@ -196,7 +196,9 @@
     "sceneTileTransformTypes": "conformance/earth/scene-tile-transform-contracts.d.ts",
     "sceneTileTransformFixture": "conformance/earth/scene-tile-transform-contracts.mts",
     "implicitTilingTypes": "conformance/earth/implicit-tiling-contracts.d.ts",
-    "implicitTilingFixture": "conformance/earth/implicit-tiling-contracts.mts"
+    "implicitTilingFixture": "conformance/earth/implicit-tiling-contracts.mts",
+    "ogc3DTilesImplicitHelpers": "src/earth/adapters/ogc-3d-tiles-implicit.cjs",
+    "ogc3DTilesImplicitTests": "test/earth/ogc-3d-tiles-implicit.test.cjs"
   },
   "integrationBoundaries": {
     "adapterBoundary": {
@@ -247,11 +249,14 @@
             "delegated sphere and oriented-box conversion",
             "column-major tile-local transform preservation with root/child reference frames",
             "implicit-tiling root scheme, levels and URI-template preservation",
-            "pure parent-world multiplied by child-local column-major transform composition"
+            "pure parent-world multiplied by child-local column-major transform composition",
+            "implicit quadtree/octree URI template expansion",
+            "Morton and level-offset availability indexing",
+            "LSB-first constant/bitstream availability reads"
           ],
           "explicitUnsupported": [
             "automatic ancestor-chain transform propagation through hierarchy traversal",
-            "implicit tile address expansion and subtree/content availability decoding",
+            "subtree JSON/binary buffer-view parsing and availability integration into complete tile traversal",
             "viewer request volumes",
             "metadata and feature identity",
             "view-dependent refinement"
