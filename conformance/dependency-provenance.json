@@ -100,7 +100,7 @@
       "version": "1.1.0",
       "upstreamCommit": "ddb7a263b5e480dcc7f86f2aacb2689f0c37c535",
       "license": "MPL-2.0",
-      "abi": "Node-API v8 (encoded in each asset filename)",
+      "abi": "Node-API v8",
       "targets": [
         "darwin-arm64",
         "darwin-x64",
@@ -162,7 +162,7 @@
         }
       ],
       "metadataGaps": [
-        "abi and license are not fields in the binary manifest itself"
+        "platform runtime requirements and transitive shared-library closure are not structured in the binary manifest"
       ],
       "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon."
     },
