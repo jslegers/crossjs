@@ -503,3 +503,18 @@ The shared-branch owners corrected the documentation inventory ownership and the
 - Full CI run **53242184825** was still pending with no jobs started at the time of this update.
 
 The two provider extractions remain the only ARCH-MIG-005 physical moves: Node `async_hooks` and Node `os`. Their native CJS/ESM identity and browser-condition tests are present in `test/node/exports.test.mjs`; the full CI run is still required to execute the Node test suite, generated-source checks, package lifecycle/tarball validation and the complete matrix on the migration head. No further env module is moved before that full CI result.
+
+
+### ARCH-MIG-005 third extraction — Node path provider
+
+After the async_hooks and OS tranches passed the full Node/browser/provider CI matrix, the third small env extraction was committed. The native Node path passthrough now lives in `src/env/node/path.cjs` and `src/env/node/path.mjs`; the public `src/node/path.cjs` and generated `.mjs` paths remain compatibility facades. The Node provider preserves the native platform-selected default plus `posix` and `win32` namespaces. The browser/worker `src/node/path-browser.*` implementation remains the separate portable POSIX subset; it does not gain or claim win32 semantics.
+
+The ESM generator now emits the legacy Node path ESM facade to `../env/node/path.mjs`. Its existing browser path generation remains unchanged. Package export map and declaration files are unchanged: `./node/path` continues to route Node require/import through the same public paths, while browser conditions continue to select `src/node/path-browser.*`.
+
+Focused tests in `test/node/exports.test.mjs` assert strict CJS identity, ESM default and named export identity, preservation of native `posix`/`win32` references, unchanged browser conditional targets, and portable browser POSIX behavior. The tests are committed; exact-head CI is pending for this third tranche.
+
+Ownership inventory source head: `e11c2982a87a0d795d357105f14cb7bd10926652`; root tree: `54355a6fd6ae5bf6a6f48d053eb38a93210d8468`. The two old public path records are now owned by `compat`; the two new provider records are owned by `env`. Counts are 1,235 tracked `src/` files, 997 runtime modules (950 JS/TS and 47 native), and 238 supporting artifacts. Layer memberships now report env 234 and compat 245; single-layer modules 936, multi-layer 41, and layerless composition roots 20.
+
+Rollback is one reversible tranche: revert the new env provider pair, restore the original `src/node/path.cjs` native passthrough and generator's direct `node:path` ESM special case, restore the original generated `src/node/path.mjs`, and remove the path identity test. Package exports and declarations need no rollback because they were not changed.
+
+**Gate:** do not move another provider until the exact current head passes architecture audit, generated-source/API checks, Node 18/20/22/24 full tests, browser parity, lifecycle-aware packaging and clean-consumer install, and native/provider provenance checks.
