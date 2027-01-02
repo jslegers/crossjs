@@ -196,7 +196,10 @@ test('a clean disposable vendor install materializes all 47 locked direct depend
   const vendorDir = path.join(temporaryRoot, 'vendor');
   try {
     fs.mkdirSync(vendorDir, { recursive: true });
-    fs.copyFileSync(path.join(root, 'package.json'), path.join(temporaryRoot, 'package.json'));
+    const rootPackage = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+    fs.writeFileSync(path.join(temporaryRoot, 'package.json'), JSON.stringify({
+      name: rootPackage.name, version: rootPackage.version, private: true
+    }));
     fs.copyFileSync(path.join(root, 'vendor/package.json'), path.join(vendorDir, 'package.json'));
     fs.copyFileSync(path.join(root, 'vendor/package-lock.json'), path.join(vendorDir, 'package-lock.json'));
     const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
