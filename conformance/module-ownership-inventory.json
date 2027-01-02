@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T03:49:06.696Z",
+  "generatedAt": "2027-01-02T03:58:06.364Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "e11c2982a87a0d795d357105f14cb7bd10926652",
-  "sourceTreeSha": "54355a6fd6ae5bf6a6f48d053eb38a93210d8468",
+  "sourceHead": "f3f115b615708cc912cbb719e249c02aa9662341",
+  "sourceTreeSha": "786af7cec49261d64eecb0eb058aa9440b5d5b31",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1235,
-    "runtimeModules": 997,
-    "jsTsModules": 950,
+    "trackedSrcFiles": 1237,
+    "runtimeModules": 999,
+    "jsTsModules": 952,
     "nativeModules": 47,
     "supportingArtifacts": 238
   },
@@ -473,6 +473,66 @@
       "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers use the separate CrossJS portable POSIX path implementation.",
       "vendorProvenanceLicense": "CrossJS-authored node:path provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
       "reviewedSourceBlobSha": "33d325c062c90c67e7d06bc0892583e55c52b140"
+    },
+    {
+      "path": "src/env/node/util-types.cjs",
+      "blobSha": "0608bf762aa891b53aa70bfe21bd54598285c1cb",
+      "bytes": 327,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider that directly returns the native node:util/types CommonJS API object.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sourceEvidence": [
+        "src/env/node/util-types.cjs",
+        "src/node/util-types.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation for V8-backed util/types predicates. Browser/worker consumers remain on the separate explicit unavailable-operation facade.",
+      "consumers": "src/node/util-types.cjs compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:util/types. Browser/worker consumers use the separate explicit unavailable-operation facade with ERR_FEATURE_UNAVAILABLE_ON_PLATFORM.",
+      "vendorProvenanceLicense": "CrossJS-authored node:util/types provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "0608bf762aa891b53aa70bfe21bd54598285c1cb"
+    },
+    {
+      "path": "src/env/node/util-types.mjs",
+      "blobSha": "9443d887373dd03946e56614f4229c759ece607c",
+      "bytes": 156,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider re-exporting the native node:util/types ESM named and default exports.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sourceEvidence": [
+        "src/env/node/util-types.mjs",
+        "src/node/util-types.mjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation for V8-backed util/types predicates. Browser/worker consumers remain on the separate explicit unavailable-operation facade.",
+      "consumers": "src/node/util-types.mjs compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:util/types. Browser/worker consumers use the separate explicit unavailable-operation facade with ERR_FEATURE_UNAVAILABLE_ON_PLATFORM.",
+      "vendorProvenanceLicense": "CrossJS-authored node:util/types provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "9443d887373dd03946e56614f4229c759ece607c"
     },
     {
       "path": "src/es/array-at.cjs",
@@ -8582,61 +8642,63 @@
     },
     {
       "path": "src/node/util-types.cjs",
-      "blobSha": "3fd964945421af51334251bfad589924e7e59ba9",
-      "bytes": 233,
+      "blobSha": "a674d673acc55f820b73b94457b0e05506c8975c",
+      "bytes": 244,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Passes through the native Node.js util/types builtin API without reimplementing host semantics.",
-      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public CommonJS compatibility facade preserving the existing ./node/util/types subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sourceEvidence": [
         "src/node/util-types.cjs",
-        "src/node/util-types.mjs",
+        "src/env/node/util-types.cjs",
         "package.json",
         "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
-      "consumers": "Public package subpath ./node/util/types resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
-      "publicExposure": "Explicit package export ./node/util/types: require -> ./src/node/util-types.cjs; browser condition selects the corresponding unavailable facade.",
-      "hostPlatform": "Node-only native built-in passthrough to node:util/types; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
-      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:util/types without copying or vendoring the Node runtime implementation."
+      "generatedSourceOutputRelationship": "Hand-maintained compatibility facade forwarding to the env provider; no generated source output.",
+      "note": "Legacy public util/types path retained as a compat facade; native implementation moved to src/env/node/util-types.cjs.",
+      "consumers": "Package CommonJS consumer entrypoint; delegates to src/env/node/util-types.cjs.",
+      "publicExposure": "Explicit package export ./node/util/types: require -> ./src/node/util-types.cjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:util/types, preserving V8-backed predicate behavior. Browser/worker consumers continue to route to the separate explicit unavailable-operation facade.",
+      "vendorProvenanceLicense": "CrossJS-authored Node util/types provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "a674d673acc55f820b73b94457b0e05506c8975c"
     },
     {
       "path": "src/node/util-types.mjs",
-      "blobSha": "b2e40d314d93b3dfe5d10d531bee3ecf220d593d",
-      "bytes": 268,
+      "blobSha": "52e01fe3fc94f72e6d52d619674babe9bd848a3c",
+      "bytes": 290,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Passes through the native Node.js util/types builtin API without reimplementing host semantics.",
-      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public ESM compatibility facade preserving the existing ./node/util/types subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sourceEvidence": [
         "src/node/util-types.mjs",
-        "src/node/util-types.cjs",
+        "src/env/node/util-types.mjs",
         "package.json",
         "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
-      "consumers": "Public package subpath ./node/util/types resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
-      "publicExposure": "Explicit package export ./node/util/types: import -> ./src/node/util-types.mjs; browser condition selects the corresponding unavailable facade.",
-      "hostPlatform": "Node-only native built-in passthrough to node:util/types; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
-      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:util/types without copying or vendoring the Node runtime implementation."
+      "generatedSourceOutputRelationship": "Hand-maintained compatibility facade forwarding to the env provider; no generated source output.",
+      "note": "Legacy public util/types path retained as a compat facade; native implementation moved to src/env/node/util-types.mjs.",
+      "consumers": "Package ESM consumer entrypoint; delegates to src/env/node/util-types.mjs.",
+      "publicExposure": "Explicit package export ./node/util/types: import -> ./src/node/util-types.mjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:util/types, preserving V8-backed predicate behavior. Browser/worker consumers continue to route to the separate explicit unavailable-operation facade.",
+      "vendorProvenanceLicense": "CrossJS-authored Node util/types provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "52e01fe3fc94f72e6d52d619674babe9bd848a3c"
     },
     {
       "path": "src/node/util.cjs",
