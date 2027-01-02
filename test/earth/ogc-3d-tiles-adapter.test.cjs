@@ -294,4 +294,5 @@ test('OGC sphere and box fixtures reject malformed source tuples', () => {
     error => error.code === 'EARTH_3DTILES_INVALID_SPHERE');
   assert.throws(() => mapVolume({ box: [0, 0, 0] }),
     error => error.code === 'EARTH_3DTILES_INVALID_BOX');
+  assert.throws(() => mapVolume(null), error => error.code === 'EARTH_3DTILES_INVALID_VOLUME');
 });
