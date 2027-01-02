@@ -282,7 +282,9 @@ function inferValueType(values) {
 }
 function makeColumn(values, name, dtype) {
   const list=Array.from(values);
-  const numeric=list.every(v=>v===null||v===undefined||typeof v==='number');
+  const numeric = dtype === undefined
+    ? list.every(value => value === null || value === undefined || typeof value === 'number')
+    : Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, dtype);
   return numeric ? Column.from(list,{name,dtype:dtype||'float64'}) : new ValueColumn(list,{name,dtype});
 }
 
