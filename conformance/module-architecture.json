@@ -219,7 +219,10 @@
       "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
-      "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
+      "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules.",
+      "singleOwnerModules": 932,
+      "multiOwnerModules": 41,
+      "layerlessCompositionRoots": 18
     },
     "deepEvidenceReconciliation": {
       "fields": [
@@ -233,6 +236,19 @@
       "remaining": 0,
       "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
       "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
+    },
+    "dependencyEdgeReconciliation": {
+      "adjudicatedSplitOwnerEdges": 100,
+      "unadjudicatedAmbiguousEdges": 0,
+      "upwardDependencies": 0,
+      "sharedDependencyViolations": 0,
+      "invalidOverrides": 0,
+      "layerlessTargetEdges": 0,
+      "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
+      "auditHead": "bd97ea739d77353cbd37e92e82731b92670d9bf6",
+      "workflowRun": 53235868413,
+      "artifactId": 18440915225,
+      "status": "verified-report-only"
     }
   },
   "dependencyEdgeOverrides": [

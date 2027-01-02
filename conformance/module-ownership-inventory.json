@@ -19922,14 +19922,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Delegates compression/decompression to the canonical util.io codec implementation.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public CommonJS compression facade delegating to the canonical util.io interoperability codec aggregate; it owns no compression semantics.",
+      "confidence": "High. Exact source and package consumers show this module is a public alias, registry or dispatch/composition entrypoint with no independent layer semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/compression.cjs",
         "src/util/runtime/index.cjs",
@@ -19947,7 +19945,7 @@
         "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CommonJS facade over util.io; ESM sibling is separately maintained.",
-      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "note": "Layerless public alias to util.io; do not make shared depend on the I/O composition root.",
       "consumers": "Public runtime wildcard subpath ./util/runtime/compression and runtime/index.cjs aggregate; delegates all codecs to src/util/io/index.cjs.",
       "publicExposure": "Explicit ./util/runtime/* wildcard export maps require to ./src/util/runtime/*.cjs; no codec implementation is duplicated here.",
       "hostPlatform": "Host-neutral facade over util.io codecs; codec/provider and byte-limit semantics are owned by the canonical I/O interoperability layer.",
@@ -19961,14 +19959,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides the ESM compression/decompression facade over util.io codecs.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public ESM compression facade delegating to the canonical util.io interoperability codec aggregate; it owns no compression semantics.",
+      "confidence": "High. Exact source and package consumers show this module is a public alias, registry or dispatch/composition entrypoint with no independent layer semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/compression.mjs",
         "src/util/runtime/index.cjs",
@@ -19986,7 +19982,7 @@
         "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM facade over util.io; no generated source relationship.",
-      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "note": "Layerless public alias to util.io; keep CJS/ESM facade exports paired.",
       "consumers": "Public runtime wildcard subpath and src/util/runtime/index.mjs aggregate; delegates to util.io ESM codec facade.",
       "publicExposure": "Explicit ./util/runtime/* wildcard export maps import to ./src/util/runtime/*.mjs.",
       "hostPlatform": "Host-neutral ESM facade over canonical util.io codecs; no compression primitive is implemented here.",
@@ -20124,14 +20120,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
-      "targetLayers": [
-        "foundation"
-      ],
-      "targetLayer": "foundation",
-      "responsibility": "Resolves declared runtime features by capability, status and explicit loader, returning structured out-of-scope/not-implemented errors.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Cross-layer feature dispatcher combining the foundation feature registry and layerless loader table to dynamically load ES, Node, Web and runtime features.",
+      "confidence": "High. Exact source and package consumers show this module is a public alias, registry or dispatch/composition entrypoint with no independent layer semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/feature-loader.mjs",
         "src/util/runtime/index.cjs",
@@ -20149,7 +20143,7 @@
         "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM feature loader; imports generated registry and loader table.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "note": "Layerless feature composition root; feature status/contract remains foundation-owned and implementations retain their own layer owners.",
       "consumers": "Public runtime wildcard subpath and runtime/index.mjs; consumes feature-registry.mjs and feature-loaders.mjs to resolve/dispatch declared features.",
       "publicExposure": "Explicit ./util/runtime/* wildcard export maps import to this module; runtime index re-exports its public resolver/error types.",
       "hostPlatform": "Split foundation feature-resolution contract and ESM dynamic-import mechanism. It validates capability/status and invokes explicit local loader functions; it does not invent fallback providers.",
@@ -22316,14 +22310,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Provides the CommonJS dynamic-import bridge for the browser-apis browser/runtime module at src/web/browser-apis.js; exports a Promise for the ESM implementation rather than duplicating its semantics.",
-      "confidence": "High. The package.json conditional export maps this exact require target to the recorded ESM import target; source is a thin dynamic-import bridge.",
-      "evidenceStatus": "source-export-target-host-and-provenance-reconciled",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "CommonJS Promise bridge to the public layerless Web ESM namespace aggregate.",
+      "confidence": "High. Exact source and package consumers show this module is a public alias, registry or dispatch/composition entrypoint with no independent layer semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/web/cjs/browser-apis.cjs",
         "src/web/browser-apis.js",
@@ -22331,7 +22323,7 @@
         "test/web"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CommonJS dynamic-import bridge to src/web/browser-apis.js; the bridge is not generated and does not duplicate the target implementation.",
-      "note": "Interop-only wrapper. Keep the target path synchronized with the ESM implementation and do not assign duplicate domain ownership to this bridge.",
+      "note": "Layerless package-condition bridge to src/web/index.mjs; it owns no interoperability semantics beyond loading the public aggregate.",
       "consumers": "Consumers of public package subpath ./web/browser-apis: CommonJS require resolves to this bridge, while ESM import resolves to src/web/browser-apis.js. The bridge returns the ESM module through a Promise; it does not duplicate target semantics.",
       "publicExposure": "Explicit conditional package export ./web/browser-apis in package.json: require -> ./src/web/cjs/browser-apis.cjs; import -> ./src/web/browser-apis.js.",
       "hostPlatform": "Node-compatible CommonJS package loader for the require condition; the bridge uses dynamic import() to load the paired ESM target. It owns no browser, OS or hardware provider semantics.",

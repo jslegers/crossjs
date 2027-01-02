@@ -332,3 +332,13 @@ ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact 
 ### Follow-up audit correction
 
 The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 100 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
+
+
+### Layerless composition-root reconciliation
+
+The exact-head audit identified four layered-to-layerless target edges. Source inspection established that the *source* files were aliases/dispatchers, not single-layer implementations. Their ownership is corrected to layerless composition roots:
+- `src/util/runtime/compression.cjs` and `.mjs` are public aliases that delegate all codec behavior to the canonical `util.io` aggregate; they own no compression semantics and must not be assigned to shared.
+- `src/util/runtime/feature-loader.mjs` composes the foundation feature registry with the layerless loader table to dispatch across ES, Node, Web and runtime features; feature contract semantics remain foundation-owned.
+- `src/web/cjs/browser-apis.cjs` is the CommonJS Promise bridge to the layerless public Web ESM aggregate, not a standalone interoperability implementation.
+
+The layerless root count is now **18**; single-owner modules are **932** and multi-owner modules **41** (991 total). The refreshed exact-head architecture audit run **53235868413**, artifact **18440915225**, reports **0** layerless-target edges, **0** unadjudicated ambiguous edges, **0** upward edges, **0** shared violations, **0** invalid owner overrides and **100** valid adjudicated split-owner edges. There are 191 composition-root outgoing edges. This is a static ownership/dependency reconciliation, not runtime conformance or authorization for source moves.
