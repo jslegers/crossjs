@@ -2,6 +2,8 @@ name: Architecture layer audit
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   workflow_dispatch:
 permissions:
   contents: read
