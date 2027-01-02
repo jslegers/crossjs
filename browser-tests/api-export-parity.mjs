@@ -27,6 +27,10 @@ function resolveTarget(value) {
 function resolveTypes(value) {
   if (!value || typeof value !== "object") return null;
   if (typeof value.types === "string") return value.types;
+  if (value.types && typeof value.types === "object") {
+    const nested = resolveTypes(value.types);
+    if (nested) return nested;
+  }
   for (const condition of ["import", "require", "default", "node", "browser"]) {
     const found = resolveTypes(value[condition]);
     if (found) return found;
