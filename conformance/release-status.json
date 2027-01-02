@@ -8,7 +8,6 @@
   "blockingWorkItems": [
     "ARCH-ADOPTION-001",
     "ARCH-MIG-006",
-    "ARCH-MIG-008",
     "ARCH-MIG-009",
     "ARCH-MIG-010",
     "ARCH-MIG-012",
@@ -35,13 +34,13 @@
   ],
   "counts": {
     "total": 81,
-    "done": 47,
-    "incomplete": 34,
+    "done": 48,
+    "incomplete": 33,
     "byStatus": {
-      "available": 24,
+      "available": 23,
       "claimed": 3,
       "blocked": 7,
-      "done": 47
+      "done": 48
     }
   },
   "incompleteByPriority": {
@@ -51,7 +50,6 @@
     "P1": [
       "ARCH-ADOPTION-001",
       "ARCH-MIG-006",
-      "ARCH-MIG-008",
       "ARCH-MIG-009",
       "ARCH-MIG-010",
       "ARCH-MIG-012",
