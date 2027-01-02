@@ -239,3 +239,19 @@ The source/provenance audit currently finds zero literal runtime references into
 The package files allowlist alone is not tarball evidence. ARCH-MIG-015 now adds a dedicated package-boundary verifier and a Node 22 vendor-provenance test that runs only in the existing vendor-provenance job (GITHUB_JOB=vendor-provenance), avoiding repeated npm pack/prepack work in the four-version Node matrix. It executes npm pack --json with the normal prepack lifecycle, asserts that no top-level vendor files are packed and that the source-internalized RealDOM entry is present, installs the resulting tarball into a clean consumer with install lifecycle scripts disabled, and smoke-tests both CommonJS and ESM root/util-string subpath imports. The verifier emits the tarball filename, size, SHA-256, file count and consumer results as machine-readable JSON.
 
 Until that dedicated job passes and its output is committed as conformance/package-boundary-evidence.json, conformance/dependency-provenance.json correctly remains at tarballInclusionVerified=false. No top-level vendor files or production dependencies are modified by this qualification task.
+
+
+### Verified npm package boundary (2027-01-02)
+
+<badge>Verified</badge> The normal npm prepack lifecycle and clean consumer-install smoke test passed in vendor-provenance run [53272548259](https://github.com/jslegers/crossjs/actions/runs/53272548259), job `164976738286`, and were re-run successfully by the integrated provenance gate in full CI run [53273251595](https://github.com/jslegers/crossjs/actions/runs/53273251595), job `164979138368`.
+
+- Package: `crossjs@0.1.0-0.dev.0`
+- Tarball: `crossjs-0.1.0-0.dev.0.tgz`, 60,381,730 bytes, 1,501 files
+- SHA-256: `707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79`
+- Top-level `vendor/` files in tarball: **0**
+- Source-internalized `src/web/vendor/@webqit/realdom/src/index.js`: included
+- Clean consumer install: passed
+- CommonJS and ESM root imports: passed
+- CommonJS and ESM `crossjs/util/string` subpath imports: passed
+
+The evidence is persisted in `conformance/package-boundary-evidence.json`; `conformance/dependency-provenance.json` now reports `publication.tarballInclusionVerified: true`. The generated provenance snapshot and CLI `--check` pass in the dedicated Node 22 vendor-provenance job. Consumer lifecycle scripts are disabled during installation to model a published tarball install; the normal package `prepack` lifecycle is executed during `npm pack`.
