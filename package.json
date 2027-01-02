@@ -1334,13 +1334,11 @@
         "ARCH-MIG-015",
         "ARCH-MIG-018",
         "ARCH-MIG-019",
-        "ARCH-MIG-020",
         "ARCH-MIG-023",
         "EARTH-002",
         "EARTH-DISC-001",
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
-        "ENG-CI-002",
         "GOV-001",
         "GPU-MEM-001",
         "MID-001",
@@ -1353,13 +1351,13 @@
       ],
       "counts": {
         "total": 80,
-        "done": 45,
-        "incomplete": 35,
+        "done": 47,
+        "incomplete": 33,
         "byStatus": {
           "available": 23,
-          "claimed": 4,
+          "claimed": 2,
           "blocked": 8,
-          "done": 45
+          "done": 47
         }
       },
       "incompleteByPriority": {
@@ -1378,13 +1376,11 @@
           "ARCH-MIG-015",
           "ARCH-MIG-018",
           "ARCH-MIG-019",
-          "ARCH-MIG-020",
           "ARCH-MIG-023",
           "EARTH-002",
           "EARTH-DISC-001",
           "EARTH-ECO-001",
           "EARTH-SCENE-001",
-          "ENG-CI-002",
           "GPU-MEM-001",
           "MID-001",
           "MID-002",
