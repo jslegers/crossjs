@@ -246,10 +246,11 @@
             "fixtureable region conversion into explicit geographic CRS axes and units",
             "delegated sphere and oriented-box conversion",
             "column-major tile-local transform preservation with root/child reference frames",
-            "implicit-tiling root scheme, levels and URI-template preservation"
+            "implicit-tiling root scheme, levels and URI-template preservation",
+            "pure parent-world multiplied by child-local column-major transform composition"
           ],
           "explicitUnsupported": [
-            "parent-world by local tile transform composition",
+            "automatic ancestor-chain transform propagation through hierarchy traversal",
             "implicit tile address expansion and subtree/content availability decoding",
             "viewer request volumes",
             "metadata and feature identity",
