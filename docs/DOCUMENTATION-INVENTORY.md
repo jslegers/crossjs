@@ -13,7 +13,6 @@
 
 | Registry entry | Artifact references |
 |---|---:|
-|---|---:|
 | DOC-AGENT-HANDOFF-001 | 6 |
 | DOC-AI-001 | 2 |
 | DOC-AI-GUIDANCE-001 | 8 |
