@@ -145,7 +145,7 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(canvas.version, '3.2.5');
   assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
   assert.equal(canvas.license, 'MIT');
-  assert.match(canvas.fallback, /Software Canvas/);
+  assert.match(canvas.fallback, /SoftwareCanvas/);
   assert.ok(canvas.systemLibraries.includes('cairo'));
   assert.ok(canvas.metadataGaps.length > 0);
   assert.equal(canvas.manifest, 'vendor/manifest.json#node-canvas.nativeProvider');
