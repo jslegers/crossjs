@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:25:56.930Z",
+  "updated_at": "2027-01-02T07:26:21.557Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2426,7 +2426,7 @@
       ],
       "recorded_at": "2027-01-02T07:19:35.193Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Exact log diagnosis from job 164953187973: TypeScript contract fixture conformance/typescript-contracts/util.mts had inaccurate object-helper expectations: mapValues/pick/omit/mapKeys/mapEntries/invert return types did not reflect own-enumerable/dynamic output behavior, and set() returned TObject | TValue even for a known existing key. Corrected types/util.d.ts with conservative Partial result types and a known-key set overload; corrected mapValues fixture expectation. Commits: 666c9cf07bfd578ed01ee052cb4e962d0ccf10ce, 43bcf018c84d293e019d90903e466ca1ec643a86, 9c8b70e2626a92601cb2789204bdc5f2acf91e40, and fixture updates 4f21a93190d4e11d1923c219218e9ca34d15c8f and b88aa71a32c2e4711302f762016d8e9953ee20d9. Not resolved: requires successful exact-head API accuracy and full CI."
     },
     {
       "id": "CI-FAIL-53265270802",
