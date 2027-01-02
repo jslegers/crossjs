@@ -363,7 +363,11 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
     assert.equal(cloned.status, 0, cloned.stderr || cloned.stdout);
     git(clone, ['config', 'user.name', 'CrossJS Pilot Agent']);
     git(clone, ['config', 'user.email', 'crossjs-pilot@example.invalid']);
+  }
 
+  // All ten contributors intentionally start from the same remote head.
+  for (let index = 0; index < 10; index++) {
+    const clone = contributors[index];
     const filename = 'pilot-agent-' + index + '.txt';
     fs.writeFileSync(path.join(clone, filename), 'contributor ' + index + '\\n');
     git(clone, ['add', filename]);
