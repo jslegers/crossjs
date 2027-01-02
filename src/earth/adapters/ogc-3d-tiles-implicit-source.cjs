@@ -134,7 +134,9 @@ function createOgcImplicitTileSource(options = {}) {
       baseUrl: url,
       resolveUri: options.resolveUri,
       fetch: options.fetch,
-      signal: requestOptions.signal
+      signal: requestOptions.signal,
+      maxAvailabilityBits: options.maxAvailabilityBits,
+      maxBufferByteLength: options.maxBufferByteLength
     });
     cache.set(key, subtree);
     return subtree;
