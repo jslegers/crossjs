@@ -16,7 +16,13 @@ test('npm pack excludes top-level vendor staging and installs as a CommonJS/ESM 
   timeout: 600000
 }, () => {
   const evidence = verifyPackageBoundary(root);
+  const recordedEvidence = require('../../conformance/package-boundary-evidence.json');
   assert.equal(evidence.verified, true);
+  assert.equal(evidence.packageVersion, recordedEvidence.packageVersion);
+  assert.equal(evidence.tarball, recordedEvidence.tarball);
+  assert.equal(evidence.tarballSize, recordedEvidence.tarballSize);
+  assert.equal(evidence.tarballSha256, recordedEvidence.tarballSha256);
+  assert.equal(evidence.fileCount, recordedEvidence.fileCount);
   assert.equal(evidence.packageName, 'crossjs');
   assert.equal(evidence.topLevelVendorIncluded, false);
   assert.equal(evidence.topLevelVendorFileCount, 0);
