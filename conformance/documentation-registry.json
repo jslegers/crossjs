@@ -1104,7 +1104,19 @@
         "src/util/storage.mjs",
         "scripts/generate-esm.cjs",
         "test/util/primitives.test.mjs",
-        "test/util/storage-column.test.mjs"
+        "test/util/storage-column.test.mjs",
+        "src/foundation/feature-registry.json",
+        "src/foundation/feature-registry.cjs",
+        "src/foundation/feature-registry.mjs",
+        "src/util/runtime/feature-registry.json",
+        "src/util/runtime/feature-registry.cjs",
+        "src/util/runtime/feature-registry.mjs",
+        "src/util/runtime/feature-loader.cjs",
+        "src/util/runtime/feature-loader.mjs",
+        "src/util/runtime/feature-loaders.mjs",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
       ],
       "output_paths": [
         "docs/FOUNDATION-CONTRACTS.md"
@@ -1113,9 +1125,12 @@
         "node scripts/generate-esm.cjs --check",
         "npm run test:util",
         "npm run test:api",
-        "Architecture layer audit"
+        "Architecture layer audit",
+        "node scripts/generate-feature-registry.cjs --check",
+        "test/runtime-feature-loader.test.cjs",
+        "test/runtime-feature-loader.test.mjs"
       ],
-      "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change."
+      "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change. The feature registry schema, canonical JSON source, generated views, legacy facades or runtime loader boundary change."
     }
   ],
   "known_gaps": [
