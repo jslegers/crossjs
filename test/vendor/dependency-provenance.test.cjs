@@ -36,8 +36,13 @@ test('dependency provenance audit confirms top-level vendor staging is excluded 
   assert.equal(report.generatedBy, 'scripts/dependencies/audit-provenance.cjs');
   assert.ok(report.summary.vendorManifestRecords > 0);
   assert.equal(report.publication.vendorIncludedByPackageAllowlist, false);
-  assert.equal(report.publication.tarballInclusionVerified, false);
+  assert.equal(report.publication.tarballInclusionVerified, true);
   assert.equal(report.publication.policyCompliant, true);
+  assert.equal(report.evidence.tarballEvidence.verified, true);
+  assert.equal(report.evidence.tarballEvidence.packageVersion, require('../../package.json').version);
+  assert.equal(report.evidence.tarballEvidence.topLevelVendorIncluded, false);
+  assert.equal(report.evidence.tarballEvidence.internalizedRealDomIncluded, true);
+  assert.equal(report.evidence.tarballEvidence.consumerInstall.succeeded, true);
   assert.equal(report.publication.policyStatus, 'vendor-staging-excluded-by-package-allowlist');
   assert.match(report.evidence.tarballEvidenceRequired, /npm pack/);
   assert.ok(report.runtime.limitations.length >= 3);
