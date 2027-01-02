@@ -183,6 +183,35 @@ async function parseOgcSubtree(input, options = {}) {
   }
   const tileAvailability = makeAvailability(json.tileAvailability, Number(tileBits), bufferViews, buffers, 'tileAvailability');
   const childSubtreeAvailability = makeAvailability(json.childSubtreeAvailability, Number(childBits), bufferViews, buffers, 'childSubtreeAvailability');
+  const maxAvailabilityBits = options.maxAvailabilityBits === undefined ? 10000000 : options.maxAvailabilityBits;
+  if (!Number.isSafeInteger(maxAvailabilityBits) || maxAvailabilityBits < 1 || tileBits > BigInt(maxAvailabilityBits) || childBits > BigInt(maxAvailabilityBits)) {
+    fail('EARTH_3DTILES_SUBTREE_TOO_LARGE', 'Subtree availability exceeds the configured parsing limit.');
+  }
+  let hasAvailableTile = false;
+  const contentAvailabilityRaw = json.contentAvailability;
+  for (let level = 0; level < subtreeLevels; level++) {
+    const side = 2 ** level;
+    for (let z = 0; z < (arity === 3 ? side : 1); z++) {
+      for (let y = 0; y < side; y++) {
+        for (let x = 0; x < side; x++) {
+          const addressAtLevel = { subdivisionScheme: scheme, level, x, y, ...(arity === 3 ? { z } : {}) };
+          const tileIndex = getOgcImplicitTileAvailabilityIndex(addressAtLevel, subtreeLevels);
+          const tileAvailable = readOgcSubtreeAvailability(tileAvailability, tileIndex);
+          if (tileAvailable) {
+            hasAvailableTile = true;
+            if (level > 0) {
+              const parentAddress = { subdivisionScheme: scheme, level: level - 1, x: Math.floor(x / 2), y: Math.floor(y / 2), ...(arity === 3 ? { z: Math.floor(z / 2) } : {}) };
+              const parentIndex = getOgcImplicitTileAvailabilityIndex(parentAddress, subtreeLevels);
+              if (!readOgcSubtreeAvailability(tileAvailability, parentIndex)) {
+                fail('EARTH_3DTILES_INVALID_TILE_AVAILABILITY_HIERARCHY', 'An available tile must have an available parent.', { address: addressAtLevel });
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  if (!hasAvailableTile) fail('EARTH_3DTILES_EMPTY_SUBTREE', 'Each subtree must contain at least one available tile.');
   let contentAvailability = [];
   if (contentCount === 0) {
     if (json.contentAvailability !== undefined) fail('EARTH_3DTILES_UNEXPECTED_CONTENT_AVAILABILITY', 'contentAvailability must be omitted when the implicit root has no content templates.');
