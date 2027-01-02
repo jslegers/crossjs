@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 269,
-  "owned_count": 267,
+  "candidate_count": 270,
+  "owned_count": 268,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -761,7 +761,8 @@
     {
       "path": "conformance/suites.lock.json",
       "owners": [
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-COMPAT-LAYERS-001"
       ],
       "disposition": "owned"
     },
@@ -956,6 +957,13 @@
       "path": "docs/CHATGPT-QUALITY-FRAMEWORK.md",
       "owners": [
         "DOC-AI-GUIDANCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/COMPATIBILITY-LAYERS.md",
+      "owners": [
+        "DOC-COMPAT-LAYERS-001"
       ],
       "disposition": "owned"
     },
