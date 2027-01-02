@@ -1,11 +1,10 @@
 /**
- * Native Node.js operating-system compatibility adapter.
+ * Native Node.js operating-system compatibility facade.
  *
- * Exposes the complete host OS API without synthesizing machine information.
+ * The host provider is owned by env; this legacy public path is retained for
+ * package and source consumers.
  * @module node.os
  * @publicApi
  */
 'use strict';
-
-// OS facts and capabilities must come from the actual host, never guessed fallbacks.
-module.exports = require('node:os');
+module.exports = require('../env/node/os.cjs');
