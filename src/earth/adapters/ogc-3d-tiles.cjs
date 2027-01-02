@@ -24,6 +24,25 @@ function isRecord(value) {
 }
 
 
+
+function composeOgc3DTilesTransforms(parentWorld, local) {
+  const valid = matrix => Array.isArray(matrix) && matrix.length === 16 && matrix.every(Number.isFinite);
+  if (!valid(parentWorld) || !valid(local)) {
+    fail('EARTH_3DTILES_INVALID_TRANSFORM', 'Transform composition requires two sixteen-value finite column-major matrices.');
+  }
+  const world = new Array(16);
+  for (let column = 0; column < 4; column++) {
+    for (let row = 0; row < 4; row++) {
+      let value = 0;
+      for (let k = 0; k < 4; k++) {
+        value += parentWorld[k * 4 + row] * local[column * 4 + k];
+      }
+      world[column * 4 + row] = value;
+    }
+  }
+  return world;
+}
+
 function createOgc3DTilesVolumeMapper(options = {}) {
   const crs = options.regionCRS;
   if (!isRecord(crs) || crs.kind !== 'geographic' || !Array.isArray(crs.axes) || crs.axes.length !== 3) {
@@ -309,4 +328,4 @@ function createOgc3DTilesAdapter(options = {}) {
   });
 }
 
-module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper };
+module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper, composeOgc3DTilesTransforms };
