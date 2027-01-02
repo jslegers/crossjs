@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:45:00Z",
+  "updated_at": "2027-01-02T04:10:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3203,6 +3203,49 @@
           "docs/EARTH-PORT-ARCHITECTURE.md"
         ],
         "verification": "Strict TypeScript fixtures include separate transform and implicit-tiling declarations. Node tests cover content retrieval, spatial-volume fixtures, transform preservation/composition, implicit URI expansion, Morton indices and LSB-first availability reads. These checks are wired into npm run test:types. Exact-head compiler execution and full CI are not yet observed; no passing result is claimed."
+      }
+    },
+    {
+      "id": "MID-002",
+      "title": "Reconcile resource lifetime, storage location and execution target across NumericStorage, NDArray, Tensor and ComputeRegistry",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-004",
+        "MID-001"
+      ],
+      "scope": "After existing-codebase migration and MID-001 qualification, reconcile NumericStorage, NDArray, Tensor/interchange descriptors and ComputeRegistry against explicit resource identity/lifetime, storage-location, logical-layout and execution-target contracts. Define provider capability matching, transfer/synchronization/cancellation/release behavior and cross-provider composition without changing current CPU behavior by assumption.",
+      "file_scope": [
+        "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
+        "conformance/middle-layer-resource-execution-reconciliation.json",
+        "drafts/ecosystem-contract-refinement/contracts.d.ts"
+      ],
+      "acceptance": [
+        "Source/declaration/test trace maps every existing NumericStorage, NDArray, Tensor descriptor and ComputeRegistry field to current guarantees and limitations.",
+        "Storage location, execution target, resource identity, ownership/lifetime and logical layout are independently specified.",
+        "Backward compatibility of host/shared descriptors and CPU Tensor behavior is explicit.",
+        "Provider preflight incompatibility is distinguished from runtime execution failure.",
+        "Transfer, synchronization, cancellation, release and partial-failure semantics are specified.",
+        "Copy, transfer and materialization diagnostics reflect actual events.",
+        "Six-layer ownership is explicit: foundation lifecycle/resources, domain array/tensor/operation semantics, environment providers, interoperability mappings and ecosystem profiles.",
+        "Composition scenarios cover strided host views, borrowed interchange buffers, host-to-device transfer, cancellation/failure cleanup, remote chunk materialization and cross-provider handoff.",
+        "Existing regression suites pass on the exact final PR head; source-level test mapping alone is not treated as qualification.",
+        "Human review approves semantic and compatibility decisions before runtime or public declaration changes."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Documented as the recommended post-migration architectural milestone. Design-only; no runtime or public declaration changes authorized.",
+        "changed_paths": [
+          "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
+          "conformance/middle-layer-resource-execution-reconciliation.json"
+        ],
+        "verification": "JSON parse validation and repository ownership/inventory checks pending. No runtime tests applicable to this design-only proposal.",
+        "next_steps": [
+          "Complete ARCH-MIG-003 and ARCH-MIG-004.",
+          "Qualify and close MID-001.",
+          "Refresh current source/declaration/test evidence, then reconcile the design and draft TypeScript sketch."
+        ]
       }
     }
   ],
