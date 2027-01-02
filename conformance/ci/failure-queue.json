@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:54:20.619Z",
+  "updated_at": "2027-01-02T16:56:31.328Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -12629,7 +12629,7 @@
         "branch": "dev/architecture-audit-quality",
         "work_item": "ARCH-MIG-015"
       },
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on run 53326353742/job 165146706711: package-boundary assertion expected the superseded 60,388,300-byte tarball, while actual npm pack output was 60,388,640 bytes / 1,512 files / SHA-256 850a2039785c37ffbca9fd934bbfb3199e2c91819024f0967e500f9062b25582; clean CJS/ESM consumer installation succeeded and top-level vendor staging was excluded. The same run's documentation job failed because `scripts/generate-esm.cjs --check` found src/shared/random.mjs and src/util/random.mjs stale after shared-random extraction; those generated outputs have since been regenerated and independently byte-compared against the canonical generator. The four Node matrix jobs then failed through npm test's vendor-provenance subtest 1, with ESM/CJS Test262 262/264 (2 skips) on Node 18 and 264/264 on Node 20/22/24. The test-run ledger failure is downstream of those failed jobs. Current branch package-boundary evidence and dependency-provenance tarball evidence match at 60,388,640 bytes / 1,512 files / 850a2039...; keep claimed until exact-head CI and ledger pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on run 53326353742/job 165146706711: package-boundary assertion expected the superseded 60,388,300-byte tarball, while actual npm pack output was 60,388,640 bytes / 1,512 files / SHA-256 850a2039785c37ffbca9fd934bbfb3199e2c91819024f0967e500f9062b25582; clean CJS/ESM consumer installation succeeded and top-level vendor staging was excluded. The same run's documentation job failed because `scripts/generate-esm.cjs --check` found src/shared/random.mjs and src/util/random.mjs stale after shared-random extraction; those generated outputs have since been regenerated and independently byte-compared against the canonical generator. The four Node matrix jobs then failed through npm test's vendor-provenance subtest 1, with ESM/CJS Test262 262/264 (2 skips) on Node 18 and 264/264 on Node 20/22/24. The test-run ledger failure is downstream of those failed jobs. Current branch package-boundary evidence and dependency-provenance tarball evidence match at 60,388,640 bytes / 1,512 files / 850a2039...; keep claimed until exact-head CI and ledger pass. Partial resolution evidence: Vendor and native-provider provenance job 165151545630 passed on exact head 25ab7dd00595f5b30a3a109bc3048341f096fc86 in CI run 53327787079. The refreshed package-boundary evidence and dependency-provenance snapshot are accepted by the canonical audit test. This resolves the vendor-provenance portion only; documentation/release-status and downstream Node/ledger failures remain open until a full exact-head run passes."
     },
     {
       "id": "CI-FAIL-53326794220",
@@ -12869,7 +12869,7 @@
     },
     {
       "id": "CI-FAIL-53327057616",
-      "status": "open",
+      "status": "claimed",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53327057616,
@@ -12934,8 +12934,16 @@
         "https://github.com/jslegers/crossjs/actions/runs/53327057616/job/165150185617"
       ],
       "recorded_at": "2027-01-02T16:51:27.322Z",
-      "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-015-provenance-repair-20270102-1624Z",
+        "claimed_at": "2027-01-02T16:56:31.328Z",
+        "heartbeat_at": "2027-01-02T16:56:31.328Z",
+        "expires_at": "2027-01-02T17:54:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "work_item": "ARCH-MIG-015"
+      },
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Partial resolution evidence: Vendor and native-provider provenance job 165151545630 passed on exact head 25ab7dd00595f5b30a3a109bc3048341f096fc86 in CI run 53327787079. The refreshed package-boundary evidence and dependency-provenance snapshot are accepted by the canonical audit test. This resolves the vendor-provenance portion only; documentation/release-status and downstream Node/ledger failures remain open until a full exact-head run passes."
     },
     {
       "id": "CI-FAIL-53327123013",
