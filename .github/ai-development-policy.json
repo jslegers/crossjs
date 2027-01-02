@@ -5,14 +5,34 @@
   "ownership": {
     "document": "docs/OWNERSHIP-AND-ROLES.md",
     "production": {
-      "surfaces": ["main", "release", "deployment", "repository-administration"],
+      "surfaces": [
+        "main",
+        "release",
+        "deployment",
+        "repository-administration"
+      ],
       "defaultOwner": "human",
       "rule": "A human reviewer must claim ownership of production code. Agents prepare changes on the development lane; humans merge and authorize release/deploy."
     },
     "development": {
-      "surfaces": ["dev/architecture-audit-quality", "shared-development-pr", "implementation", "tests", "ci-repair", "design-within-approved-scope"],
+      "surfaces": [
+        "dev/architecture-audit-quality",
+        "shared-development-pr",
+        "implementation",
+        "tests",
+        "ci-repair",
+        "design-within-approved-scope"
+      ],
       "defaultOwner": "ai-agent",
-      "firstClassAgents": ["Grok", "ChatGPT", "Gemini", "Claude", "Copilot", "DeepSeek", "peer-agents"],
+      "firstClassAgents": [
+        "Grok",
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "Copilot",
+        "DeepSeek",
+        "peer-agents"
+      ],
       "rule": "AI agents are first-class citizens on the development lane and own the design-and-build process. Humans focus on approving and revising roadmap, architecture, scope, and risk—not routine implementation detail."
     },
     "humanPrimaryFocus": [
@@ -32,9 +52,9 @@
     ]
   },
   "enforcement": {
-    "current": "agent_instructions_and_pull_request_process",
-    "automated": "Actions may open the shared development PR and publish CI failure-queue events. Code repair and shared-branch pushes remain agent-owned. Actions must not merge, release, or deploy. Independent review remains manual. Production merge is always human-owned.",
-    "note": "This file defines the task contract and completion gates. It does not itself execute checks or create GitHub status checks.",
+    "current": "automated_branch_inventory_and_pull_request_gate; repository_ruleset_restrict_creations_pending",
+    "automated": "The development-lane workflow audits branch create/delete/push events, all PR targets, and the full remote branch inventory; it rejects every branch except main and dev/architecture-audit-quality and permits at most one open PR from that shared branch into main. GitHub Actions cannot block ref creation itself; repository administration must enable a ruleset with Restrict creations for server-side prevention. Actions may open only the shared development PR and publish CI failure-queue events. Agents push only to the shared development branch; humans merge to main.",
+    "note": "This policy defines the task contract. The Actions workflow detects and fails closed on unexpected branches/PRs; true prevention of branch-ref creation additionally requires the repository ruleset described in docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md.",
     "automatedWorkflows": [
       ".github/workflows/ci-failure-queue.yml",
       ".github/workflows/development-lane.yml"
@@ -51,8 +71,8 @@
     "productionBranch": "main",
     "sharedDevelopmentBranch": "dev/architecture-audit-quality",
     "maximumOpenDevelopmentPullRequests": 1,
-    "developmentPullRequestNumber": null,
-    "developmentPullRequestDiscovery": "List open PRs into main from dev/architecture-audit-quality; ensure-development-pr creates one if missing.",
+    "developmentPullRequestNumber": 208,
+    "developmentPullRequestDiscovery": "At most one open PR in the repository: dev/architecture-audit-quality into main. No PRs from other heads or into other bases.",
     "prohibitFeatureBranches": true,
     "prohibitParallelDevelopmentPullRequests": true,
     "commitStyle": "small_focused_descriptive_commits",
@@ -72,6 +92,7 @@
       "operatingLoop": "docs/AGENT-OPERATING-LOOP.md",
       "ownership": "docs/OWNERSHIP-AND-ROLES.md",
       "rules": [
+        "Exactly two remote branches may exist: main and dev/architecture-audit-quality; no temporary, migration, feature, fix, docs, or agent/session branches.",
         "One shared development branch and one open development PR.",
         "Claim-before-edit with optimistic concurrency on the registry blob SHA.",
         "Non-overlapping file_scope for concurrent claims; serialize writes on shared paths.",
@@ -79,9 +100,17 @@
         "Before claiming a new roadmap milestone, inspect the CI failure queue and open failure-queue PR comments.",
         "Open CI failures outrank new P0/P1 roadmap claims that depend on green validation.",
         "Push to the shared branch only; never open a second development PR.",
-        "Peer agents are equal first-class citizens on the development lane."
+        "Peer agents are equal first-class citizens on the development lane.",
+        "All agents and sessions share dev/architecture-audit-quality; never create or push another remote branch and never open a PR targeting the shared development branch."
       ]
-    }
+    },
+    "allowedBranches": [
+      "main",
+      "dev/architecture-audit-quality"
+    ],
+    "prohibitAnyOtherBranches": true,
+    "branchInventoryEnforcement": ".github/workflows/development-lane.yml audits create/delete/push, all PR targets and remote branch inventory; unexpected branches fail the check.",
+    "branchCreationRestriction": "Repository ruleset with Restrict creations on all branches; narrowly scoped maintainer bypass required. Actions-only enforcement does not prevent ref creation."
   },
   "taskSpecification": {
     "required": [
@@ -288,6 +317,7 @@
       "irreversible-external-side-effect"
     ],
     "nonNegotiableGuardrails": [
+      "only-main-and-one-shared-development-branch-may-exist",
       "one-shared-development-branch-and-one-open-development-pr",
       "never-weaken-tests-or-quality-gates-to-obtain-a-pass",
       "never-report-unexecuted-or-incomplete-validation-as-passed",

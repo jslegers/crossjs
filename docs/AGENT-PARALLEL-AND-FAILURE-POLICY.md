@@ -98,3 +98,23 @@ Tracked workflows (initial set): `CI`, `Documentation governance`, `API accuracy
 - `conformance/ci/failure-queue.json` — open test/CI failures.
 - `.github/workflows/ci-failure-queue.yml` — publishes failure events.
 - `.github/prompts/ci-failure-diagnosis.prompt.yml` — diagnostic prompt for log analysis.
+
+
+## Strict single-branch rule — mandatory
+
+The repository has exactly two permitted branch refs:
+
+- `main` — production.
+- `dev/architecture-audit-quality` — the **only** development/integration branch.
+
+No other branch may be created or used for repository work. This includes branches named `migration/*`, `feature/*`, `fix/*`, `docs/*`, temporary branches, agent/session branches, and branches created only to stage a PR. Migration milestones, CI repairs, documentation, experiments intended for integration, and parallel-agent work all land serially on the shared development branch. Local scratch worktrees are acceptable only if they do not create or push another remote branch.
+
+There is exactly one development PR: `dev/architecture-audit-quality` → `main`. Do not open PRs targeting the development branch or any other base. Do not open a second PR from the shared branch. After the shared PR is merged, the existing branch is reused; the ensure-development-PR workflow opens the next PR for that same branch.
+
+### Automated enforcement
+
+`.github/workflows/development-lane.yml` audits branch creation, deletion, every branch push, all PR targets, and the complete remote branch inventory. It fails when any branch other than `main` and `dev/architecture-audit-quality` exists, or when any open PR is outside the one shared development lane. A scheduled audit catches orphaned branches even if no push or PR event occurs.
+
+**Important boundary:** an Actions check can reject use/merge of a secondary branch, but it cannot prevent the GitHub ref from being created in the first place. Repository administration must additionally configure a GitHub ruleset targeting all branches with **Restrict creations** enabled and a narrowly scoped maintainer bypass. The shared development branch already exists, so normal pushes to it remain allowed. Until that ruleset is enabled, the workflow is fail-closed detection/merge gating, not a server-side prohibition on branch creation.
+
+If an unexpected branch appears, stop work on it, transfer any unique commits to the shared branch without rewriting unrelated history, close its PRs, and remove the redundant branch ref. Never leave a second branch as an alternative integration lane.

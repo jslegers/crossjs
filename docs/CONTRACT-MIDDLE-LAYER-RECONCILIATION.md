@@ -290,15 +290,15 @@ Non-goals for MID-001:
 
 | Acceptance criterion | Status |
 |---|---|
-| Consumer requirements mapped to source-backed guarantees and limitations | **Drafted** in sections 2 and 7 |
-| Canonical semantic ownership assigned | **Drafted** in section 3 |
-| Logical dtype vs physical storage, storage domain vs execution target, logical layout vs strides distinguished | **Drafted** in sections 2 and 5 |
-| LogicalColumn and TensorView accepted/rejected with rationale | **Drafted** as structural contracts in section 4 |
-| Lossless, lossy-with-opt-in, materializing and unsupported conversions explicit | **Drafted** in section 5 |
-| Operation/provider capability, async completion, synchronization, fallback and failure behavior specified | **Drafted** in section 6 |
-| Composition tests prove higher abstractions preserve lower guarantees | **Not yet qualified**; see section 7 |
+| Consumer requirements mapped to source-backed guarantees and limitations | **Documented and owner-approved** in sections 2 and 7 |
+| Canonical semantic ownership assigned | **Documented and owner-approved** in section 3 |
+| Logical dtype vs physical storage, storage domain vs execution target, logical layout vs strides distinguished | **Documented and owner-approved** in sections 2 and 5 |
+| LogicalColumn and TensorView accepted/rejected with rationale | **Owner-approved** as structural contracts with rationale in section 4 |
+| Lossless, lossy-with-opt-in, materializing and unsupported conversions explicit | **Documented and owner-approved** in section 5 |
+| Operation/provider capability, async completion, synchronization, fallback and failure behavior specified | **Documented** in section 6, with future-provider boundaries explicit |
+| Composition tests prove higher abstractions preserve lower guarantees | **Executed and passed** on exact head `052063fe`; see section 10 |
 
-MID-001 remains a design draft until the required composition tests are mapped to actual test files, missing cases are added, and exact-head CI evidence is recorded. Any proposal that changes observable behavior, adds public API, changes storage/device ownership, or introduces provider lifecycle behavior must go through the architecture evolution and human–AI iterative delivery procedures before implementation.
+MID-001 remains a design-only reconciliation. The current CPU/storage/tabular/Tensor compositions are qualified by the exact-head tests and CI evidence in section 10. Future-provider/device lifecycle behavior remains deferred. Any proposal that changes observable behavior, adds public API, changes storage/device ownership, or introduces provider lifecycle behavior must go through the architecture evolution and human–AI iterative delivery procedures before implementation; owner closure review remains pending.
 
 
 ## Review authorization and current-head evidence — 2027-01-02
@@ -385,3 +385,44 @@ The observed implementation remains CPU-backed for Tensor, with ComputeRegistry 
 After the evidence update, the latest observed branch head advanced to `7026593b7a5bf097a6c5f0712482d14c9d43c13a`. Its only returned push workflow is **Development lane policy** (run `53230251421`, completed successfully). No `pull_request` workflow run was returned for that head. This policy result does not execute or qualify the MID-001 composition suites.
 
 The repository CI workflow declares `workflow_dispatch`, but the connected GitHub integration available in this session exposes workflow-run reads and reruns, not workflow dispatch or arbitrary Actions execution. Therefore no focused test or full CI run is claimed here. The remaining verification requires a CI run on this branch/head (or a later head containing it) and inspection of its focused utility, Node and API-accuracy results.
+
+
+## MID-001 exact-head verification — 2027-01-02
+
+**Verified shared-branch head:** `052063fe17ba70b19a975e1c279ee8a8b785278a` on `dev/architecture-audit-quality`, PR #207.
+
+### Source and test requalification
+
+All eight implementation sources and all six mapped composition-test files were fetched again at this exact head. Every blob SHA matched the values recorded in the source/test tables above. No MID-001 implementation source or mapped composition-test file changed during this qualification.
+
+### Explicit six-suite execution
+
+Documentation architecture integrity workflow run [#53233713331](https://github.com/jslegers/crossjs/actions/runs/53233713331) completed successfully on the exact head. Its documentation/compatibility/dependency-graph test command explicitly included all six MID-001 suites:
+
+- `test/util/storage-column.test.mjs`
+- `test/util/nd-array.test.mjs`
+- `test/util/series.test.mjs`
+- `test/util/ml-compute.test.mjs`
+- `test/util/ml-tensor.test.mjs`
+- `test/util/ml-tensor-worker.test.mjs`
+
+The combined invocation reported **223 tests, 215 passed, 0 failed and 8 skipped**. The eight skips were the optional Transformers.js runtime cases; none of the six MID-001 suites failed. The preceding documentation/audit test invocation reported **49 passed, 0 failed**.
+
+The main CI run's separate impact-aware “Focused utility tests” matrix job was skipped. The explicit documentation workflow invocation above is the execution evidence for the six MID-001 suites; the skipped matrix job is not represented as a pass.
+
+### Exact-head full CI and API accuracy
+
+- Full CI [#53233713380](https://github.com/jslegers/crossjs/actions/runs/53233713380): **passed** on `052063fe17ba70b19a975e1c279ee8a8b785278a`.
+- Node 18 job `164852911562`: passed.
+- Node 20 job `164852911587`: passed.
+- Node 22 job `164852911579`: passed.
+- Node 24 job `164852911550`: passed.
+- Vendor/native-provider provenance job `164852678585`: passed.
+- Documentation job `164852678538`: passed.
+- Browser, worker/runtime, Arrow, PyArrow, Transformers.js and test-run-ledger jobs: passed.
+- API accuracy [#53233713408](https://github.com/jslegers/crossjs/actions/runs/53233713408): **passed** on the same exact head.
+- Documentation architecture integrity [#53233713331](https://github.com/jslegers/crossjs/actions/runs/53233713331): **passed**. The release-status check reported `experimental (0.1.0-0.dev.0)` as current; the documentation inventory and source dependency graph checks also passed.
+
+### Qualification disposition
+
+No current composition gap was exposed by the six suites or the full CI/API checks. No MID-001 runtime source, public declaration or mapped composition-test changes were necessary. The current implemented CPU/storage/tabular/Tensor behavior is qualified; OperationSpec, device-resource lifecycle/synchronization and provider layout/resource matching remain explicit future-provider non-goals. The verification gate is complete. MID-001 remains available for the repository owner's final design-closure review rather than being marked complete without that review.

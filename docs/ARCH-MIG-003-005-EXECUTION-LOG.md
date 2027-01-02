@@ -259,3 +259,86 @@ The current CJS provider is a one-line pass-through to node:async_hooks. The cur
 Perform the paired CJS/ESM extraction as one atomic commit. Keep a single commit containing new env providers and old-path facades. Roll back by reverting that commit; no export-map edits or declaration moves should be mixed into it. If package-export changes become unavoidable, split them into a separately reviewable preparatory commit with before/after export snapshots and a distinct rollback. Do not start until ARCH-MIG-004 accepts the owner/edge/contract ledger and ARCH-MIG-003 has exact-head qualification.
 
 This candidate is the smallest viable env seam identified so far. It remains a plan only; no source files or exports were changed.
+
+
+## ARCH-MIG-003 qualification addendum — exact-head CI evidence
+
+Full CI run **53233713380** completed successfully on head `052063fe17ba70b19a975e1c279ee8a8b785278a`. All 4 Node jobs (18, 20, 22, 24), all 4 browser jobs (Chromium, Firefox, WebKit, Edge), Cloudflare Worker, runtime matrix, Transformers.js, Apache Arrow and PyArrow jobs passed. The report job and test-run ledger publication passed. The focused utility job was skipped by the impact-aware plan; the Node matrix ran the full test suite and complete unit suite. API accuracy run **53233713408** also passed all four jobs.
+
+The Node 22 packaging step **Verify native provider and internalized source package contents** passed. That step ran the normal `prepack` lifecycle via `npm pack --json`, verified provider/package tarball contents and hashes, installed the resulting tarball into a clean consumer directory, and loaded `require('crossjs')`. This is actual packaging/consumer evidence, not a dry-run claim.
+
+The independent native-provider job **164852678585** passed:
+- node-canvas native build against Ubuntu 24.04 host libraries;
+- Cairo-versus-SoftwareCanvas conformance: 12 tests passed, 0 failed;
+- generated prerequisite build;
+- all 9 dependency provenance tests, including snapshot freshness.
+
+The CI log records observed build environment package versions: pixman-1 0.42.2-1build1; cairo 1.18.0-3build1; libpng 1.6.43-5ubuntu0.7; pangocairo 1.52.1+ds-1ubuntu0.24.04.1; freetype2 2.13.2+dfsg-1ubuntu0.2; libjpeg-turbo 2.1.5-2ubuntu2; gif 5.2.2-1ubuntu1.2; librsvg2 2.58.0+dfsg-1ubuntu0.1. These are observed versions on that CI host, not minimum supported versions.
+
+The node-canvas manifest now records only `linux-x64-glibc` as qualified, tied to run 53233713380, job 164852678585, Node 22.23.5 and the exact head above. The phrase "no prebuilt binary assets" was removed from metadata gaps because this provider is intentionally source-built; it is a distribution model, not missing evidence. The generated snapshot now reports **7** remaining metadata gaps (WebRTC 1, Dawn 3, Canvas 3). Remaining gaps are bounded and non-claims:
+- WebRTC: per-platform runtime shared-library closure remains unknown; archive integrity does not claim platform execution.
+- Dawn: native ABI and driver/runtime requirements remain unknown; the upstream MIT package metadata versus retained BSD-3-Clause release/Dawn notice remains explicitly unresolved pending release/upstream licensing confirmation.
+- Canvas: qualification is limited to the single observed Linux x64 glibc Ubuntu 24.04 host; system-library minimum versions/runtime linkage and exact Node-API target remain unknown.
+
+These are not silently treated as supported-platform guarantees. The providers remain optional, with browser-native or explicit-unavailable behavior and software Canvas fallback. No qualification is inferred beyond the observed host.
+
+
+## ARCH-MIG-004 exact-head edge reconciliation — 2027-01-02
+
+### Baseline provenance and audit
+
+The source inventory remains exact for the current main baseline: inventory source commit `d106b42edf569dcc7730456e7225cc456a924eb9` has `src/` tree SHA `02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b`, identical to the `src/` tree on main commit `ea16f9c6043ff48ef4dac3dd659a987bce256f6e`. Thus the 991-module ownership inventory is not stale relative to main source.
+
+The report-only architecture audit at PR #209 head `d0c04e124ef7f2dfc5e55b743f343e92aa72715a` passed (run **53234941208**, artifact **18440115955**). The documentation-integrity/dependency-graph workflow passed (run **53234941206**, artifact **18439583748**). The generated audit reproduces 1,036 runtime/native source files, 991 inventoried runtime modules, 40 multi-owner files before reconciliation, 14 layerless roots, 0 ordinary unambiguous upward edges, 3 shared-to-env edges, 81 ambiguous split-owner edges, 16 potential upward combinations, 3 potential shared combinations, 98 unresolved/computed loaders, 9 vendor-only cycles, 120 external package import edges and **0 runtime external-package edges**.
+
+### Corrected semantic owners
+
+1. `src/util/bigeasy/packages/memento/memento.js` was marked `shared`, but source imports `node:fs/promises`, `node:path`, and `node:assert`, and composes filesystem-backed `Strata`, `Amalgamate`, and `Journalist`. Its three edges to env-owned `amalgamate.js`, `rotator.js`, and `journalist.js` are therefore **env → env**, not shared → env. The module's canonical owner is corrected to env. This resolves all three direct shared-root violations without an exception.
+
+2. `src/web/install.js` combines compatibility installers, interoperability capability reporting (WASI/Wasmtime) and environment observations. It is explicitly recorded as a two-owner transitional split: compat and interoperability; runtime observations delegate to env-owned providers.
+
+3. `src/web/platform.js` combines compatibility bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution. It is explicitly recorded as a three-owner transitional split: compat, interoperability, env. Neither orchestrator is moved or behaviorally changed.
+
+### Per-edge ownership adjudication
+
+All 100 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
+- requires each selected source/target owner to be declared by the corresponding module inventory record;
+- applies the same shared-root and layer-order checks as for single-owner edges;
+- reports valid selections as `adjudicatedDependencyEdges`, not as unexamined ambiguities;
+- reports invalid owner selections as unclassified dependency edges, and illegal owner pairs as ordinary upward/shared violations.
+
+The 16 potential-upward combinations resolve to the source responsibility actually issuing each import: foundation feature-registry linkage; compat Fetch/EventSource/XHR paths; interoperability WASI/Wasmtime paths; and the compat/interoperability/env portions of the two Web bootstrap orchestrators. The three potential shared violations resolve to env-owned secure entropy calls in `random.cjs`/`.mjs` and the env-owned Node persistence adapter call in `storage-persist.js`; the shared write queue remains shared. Generated Web CJS bridges are interoperability-owned and target the relevant lower compat/provider segment. Shared byte/error helpers are selected as shared; format codecs remain interoperability-owned.
+
+### Remaining loader and cycle dispositions
+
+The 98 loader findings are not 98 broken production imports. They include 16 unresolved relative sites, 78 computed loaders, test/benchmark/sandbox/browser harnesses, generated binary/provider resolution, and known runtime capability resolvers. The 23 `src/` sites are itemized in the historical dependency audit and must remain visible:
+- Six unresolved relative imports in `src/util/audio.js` are orphaned/unresolved module references; do not infer a supported audio API.
+- `src/util/random.js` references missing `../env.js`; this is an unresolved alternate source entry, distinct from the tracked CJS/ESM package path and must be fixed or explicitly classified before that file is moved.
+- Computed loaders for zlib, runtime feature files, WebGPU, Canvas, RealDOM, IndexedDB, Fetch/TLS, Wasmtime, WebGL and WebRTC require conditional/runtime-specific treatment and cannot be statically expanded into guessed edges.
+- The Canvas binding's computed `fs` require is Node native build/runtime glue.
+- Vendor-only cycles remain inside retained upstream closures; the audit reports zero non-vendor, mixed-vendor or CrossJS-owned cycles.
+
+### BigEasy external-package review
+
+The graph has 120 external-package import edges, but 0 runtime external-package edges. The 13 apparent published-source candidates in the BigEasy B-tree `efcb` and CLI subtree are not reachable from the exported B-tree entry: `src/util/bigeasy/index.cjs` requires the package main, and `src/util/bigeasy/packages/b-tree/package.json` sets `main` to `strata.js`; the `efcb` subtree has zero inbound static import edges from outside itself. The remaining 16 BigEasy candidates are test/build/CLI/README files. These are retained source/provenance content, not consumer runtime dependency declarations. No external package dependency is introduced.
+
+### Per-move contract and rollback gate
+
+The first environment move remains the paired Node `async_hooks` CJS/ESM passthrough. Before move, its exact export conditions and type targets are unchanged; browser branches remain separate compat implementations. Move providers to `src/env/node/async_hooks.{cjs,mjs}`, retain old files as identity-preserving facades, add explicit strict-identity and named-export parity assertions, and do not alter `package.json` export maps or declarations in the same commit. Rollback is a one-commit revert of the paired move; no partial CJS-only/ESM-only state is permitted.
+
+ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact branch head and the generated report shows zero unadjudicated ambiguous edges, zero upward/shared violations and zero invalid overrides. Unresolved loaders and vendor-only cycles remain separately tracked exceptions with owners and non-claims; they are not silently waived.
+
+
+### Follow-up audit correction
+
+The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 100 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
+
+
+### Layerless composition-root reconciliation
+
+The exact-head audit identified four layered-to-layerless target edges. Source inspection established that the *source* files were aliases/dispatchers, not single-layer implementations. Their ownership is corrected to layerless composition roots:
+- `src/util/runtime/compression.cjs` and `.mjs` are public aliases that delegate all codec behavior to the canonical `util.io` aggregate; they own no compression semantics and must not be assigned to shared.
+- `src/util/runtime/feature-loader.mjs` composes the foundation feature registry with the layerless loader table to dispatch across ES, Node, Web and runtime features; feature contract semantics remain foundation-owned.
+- `src/web/cjs/browser-apis.cjs` is the CommonJS Promise bridge to the layerless public Web ESM aggregate, not a standalone interoperability implementation.
+
+The layerless root count is now **18**; single-owner modules are **932** and multi-owner modules **41** (991 total). The refreshed exact-head architecture audit run **53235868413**, artifact **18440915225**, reports **0** layerless-target edges, **0** unadjudicated ambiguous edges, **0** upward edges, **0** shared violations, **0** invalid owner overrides and **100** valid adjudicated split-owner edges. There are 191 composition-root outgoing edges. This is a static ownership/dependency reconciliation, not runtime conformance or authorization for source moves.
