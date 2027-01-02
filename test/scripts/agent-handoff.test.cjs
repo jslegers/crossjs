@@ -190,3 +190,85 @@ test('rejects symlink evidence files', t => {
   }), /Symlink artifacts are not supported/);
   t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
 });
+
+
+test('two concurrent publishers retry a rejected shared-branch push without losing either capsule', t => {
+  const source = createRepository();
+  const remote = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-remote-'));
+  const contributorA = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-a-'));
+  const contributorB = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-b-'));
+  const branch = 'dev/architecture-audit-quality';
+
+  git(remote, ['init', '--bare']);
+  git(source.root, ['push', remote, source.base + ':refs/heads/' + branch]);
+
+  for (const clone of [contributorA, contributorB]) {
+    const cloned = spawnSync('git', ['clone', '--branch', branch, remote, clone], {
+      encoding: 'utf8'
+    });
+    assert.equal(cloned.status, 0, cloned.stderr || cloned.stdout);
+    git(clone, ['config', 'user.name', 'CrossJS Concurrent Test']);
+    git(clone, ['config', 'user.email', 'crossjs-concurrent@example.invalid']);
+  }
+
+  function publish(clone, contributor, filename, handoffId) {
+    fs.writeFileSync(path.join(clone, filename), contributor + '\\n');
+    git(clone, ['add', filename]);
+    git(clone, ['commit', '-m', contributor + ' source work']);
+    const head = git(clone, ['rev-parse', 'HEAD']);
+    const created = createHandoff({
+      repoRoot: clone,
+      taskId: 'CONCURRENT-001',
+      handoffId,
+      contributor,
+      base: source.base,
+      head
+    });
+    git(clone, ['add', created.relativePath]);
+    git(clone, ['commit', '-m', 'publish handoff ' + handoffId]);
+    return created.relativePath;
+  }
+
+  const capsuleA = publish(contributorA, 'agent-a', 'agent-a.txt', 'handoff-agent-a');
+  const capsuleB = publish(contributorB, 'agent-b', 'agent-b.txt', 'handoff-agent-b');
+
+  git(contributorA, ['push', 'origin', branch]);
+  const stalePush = spawnSync('git', ['push', 'origin', branch], {
+    cwd: contributorB,
+    encoding: 'utf8'
+  });
+  assert.notEqual(stalePush.status, 0, 'second publisher must encounter the stale-head rejection');
+
+  git(contributorB, ['fetch', 'origin', branch]);
+  git(contributorB, ['rebase', 'origin/' + branch]);
+  git(contributorB, ['push', 'origin', branch]);
+
+  git(contributorA, ['fetch', 'origin', branch]);
+  git(contributorA, ['reset', '--hard', 'origin/' + branch]);
+  assert.equal(validateHandoff({
+    repoRoot: contributorA,
+    capsulePath: capsuleA
+  }).status, 'passed');
+  assert.equal(validateHandoff({
+    repoRoot: contributorA,
+    capsulePath: capsuleB
+  }).status, 'passed');
+  assert.deepEqual(
+    git(contributorA, ['ls-tree', '-r', '--name-only', 'HEAD', '.agent/handoffs/records/CONCURRENT-001'])
+      .split(/\\r?\\n/)
+      .filter(Boolean)
+      .sort(),
+    [
+      '.agent/handoffs/records/CONCURRENT-001/handoff-agent-a/commits.bundle',
+      '.agent/handoffs/records/CONCURRENT-001/handoff-agent-a/manifest.json',
+      '.agent/handoffs/records/CONCURRENT-001/handoff-agent-b/commits.bundle',
+      '.agent/handoffs/records/CONCURRENT-001/handoff-agent-b/manifest.json'
+    ]
+  );
+
+  t.after(() => {
+    for (const directory of [source.root, remote, contributorA, contributorB]) {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+});
