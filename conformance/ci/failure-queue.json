@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:40:32.957Z",
+  "updated_at": "2027-01-02T07:40:52.690Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -5333,7 +5333,7 @@
     },
     {
       "id": "CI-FAIL-53267252268",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53267252268,
@@ -5347,11 +5347,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:38:37.968Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced and no repair is required for this cancelled run.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "b0bfa5230c9a9e528fbb9737d78fc11932918ac9",
+      "classified_at": "2027-01-02T07:40:52.690Z"
     },
     {
       "id": "CI-FAIL-53267252328",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Documentation architecture integrity",
       "conclusion": "cancelled",
       "run_id": 53267252328,
@@ -5375,11 +5378,14 @@
       ],
       "recorded_at": "2027-01-02T07:38:40.620Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced and no repair is required for this cancelled run.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "b0bfa5230c9a9e528fbb9737d78fc11932918ac9",
+      "classified_at": "2027-01-02T07:40:52.690Z"
     },
     {
       "id": "CI-FAIL-53267200652",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53267200652,
@@ -5424,7 +5430,10 @@
       ],
       "recorded_at": "2027-01-02T07:38:40.786Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced and no repair is required for this cancelled run.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "b0bfa5230c9a9e528fbb9737d78fc11932918ac9",
+      "classified_at": "2027-01-02T07:40:52.690Z"
     },
     {
       "id": "CI-FAIL-53267252236",
@@ -5574,11 +5583,11 @@
       ],
       "recorded_at": "2027-01-02T07:39:07.041Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Exact job log shows only `npm run release:status:check` failed because package.json was stale after HANDOFF-001 moved from available to claimed (roadmap counts now available 27 / claimed 4 / blocked 6 / done 37). Re-ran the canonical release generator's derive/render logic and regenerated all five outputs: package.json 21435a62440f04658a85e7251569a63ebac4c29c; package-lock.json 370e49f316dd2b6700b2c055d40224b1b73c972c; README.md c42c5ef08a46df5a14559575c5a9c2adf354bf16; src/index.cjs 584df8ca923e6878a60082aaf4895f8cc2bc5f09; index.mjs b0bfa5230c9a9e528fbb9737d78fc11932918ac9. Keep open until exact-head Documentation architecture integrity passes."
     },
     {
       "id": "CI-FAIL-53267267961",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Agent handoff capability",
       "conclusion": "cancelled",
       "run_id": 53267267961,
@@ -5592,7 +5601,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T07:39:32.463Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled on an older shared development head; no validation result was produced and no repair is required for this cancelled run.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "b0bfa5230c9a9e528fbb9737d78fc11932918ac9",
+      "classified_at": "2027-01-02T07:40:52.690Z"
     },
     {
       "id": "CI-FAIL-53267382209",
