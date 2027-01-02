@@ -1322,7 +1322,6 @@
         "ARCH-ADOPTION-001",
         "ARCH-MIG-005",
         "ARCH-MIG-006",
-        "ARCH-MIG-007",
         "ARCH-MIG-008",
         "ARCH-MIG-009",
         "ARCH-MIG-010",
@@ -1350,13 +1349,13 @@
       ],
       "counts": {
         "total": 74,
-        "done": 37,
-        "incomplete": 37,
+        "done": 39,
+        "incomplete": 35,
         "byStatus": {
           "available": 27,
-          "claimed": 4,
-          "blocked": 6,
-          "done": 37
+          "claimed": 3,
+          "blocked": 5,
+          "done": 39
         }
       },
       "incompleteByPriority": {
@@ -1367,7 +1366,6 @@
           "ARCH-ADOPTION-001",
           "ARCH-MIG-005",
           "ARCH-MIG-006",
-          "ARCH-MIG-007",
           "ARCH-MIG-008",
           "ARCH-MIG-009",
           "ARCH-MIG-010",
@@ -1395,7 +1393,6 @@
         "P2": [
           "ARCH-MIG-011",
           "GPU-ALG-001",
-          "HANDOFF-001",
           "PV-FONT-001",
           "PV-HARDWARE-001",
           "PV-PDF-001",
