@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T10:50:04.453Z",
+  "updated_at": "2027-01-02T10:50:15.252Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -9190,7 +9190,7 @@
     },
     {
       "id": "CI-FAIL-53286745841",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53286745841,
@@ -9204,11 +9204,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:49:39.701Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after shared-branch progress superseded this run. Not recorded as a pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f5112377dd7a9fc19942ee81ba34f7457ec2354b",
+      "classified_at": "2027-01-02T10:50:15.252Z"
     },
     {
       "id": "CI-FAIL-53286862682",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53286862682,
@@ -9222,11 +9225,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:50:02.307Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after shared-branch progress superseded this run. Not recorded as a pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f5112377dd7a9fc19942ee81ba34f7457ec2354b",
+      "classified_at": "2027-01-02T10:50:15.252Z"
     },
     {
       "id": "CI-FAIL-53286862826",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53286862826,
@@ -9240,11 +9246,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:50:04.616Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after shared-branch progress superseded this run. Not recorded as a pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f5112377dd7a9fc19942ee81ba34f7457ec2354b",
+      "classified_at": "2027-01-02T10:50:15.252Z"
     },
     {
       "id": "CI-FAIL-53286862752",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53286862752,
@@ -9258,7 +9267,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T10:50:04.453Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled before producing a validation result after shared-branch progress superseded this run. Not recorded as a pass or actionable failure.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "f5112377dd7a9fc19942ee81ba34f7457ec2354b",
+      "classified_at": "2027-01-02T10:50:15.252Z"
     }
   ]
 }
