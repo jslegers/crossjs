@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:17:20Z",
+  "updated_at": "2027-01-02T06:17:50Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 220,
+    "pull_request": 221,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -3541,7 +3541,7 @@
         "changed_paths": [
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "PR #218 was merged by human account jslegers at 2027-01-02T06:10:10Z, merge commit 57b8b977a96f430800187683e9b903bf632390af. Current main is 57b8b977a96f430800187683e9b903bf632390af; shared dev is a351a6e8839d986a6d7fb22f26799aed705662a2; PR #220 is open, 9 commits ahead and 0 behind. No ruleset or branch-protection evidence is required. GOV-001 remains blocked pending canonical audit-document reconciliation and the migration-first sequence."
+        "verification": "PR #218 was merged by human account jslegers at 2027-01-02T06:10:10Z, merge commit 57b8b977a96f430800187683e9b903bf632390af. PR #220 was subsequently merged by human account jslegers at 2027-01-02T06:17:18Z, merge commit d73c810065eb73fda25f8d81e49e99360b885357. At this registry update, main is d73c810065eb73fda25f8d81e49e99360b885357 and shared dev is ed6f4f764ebbc63e892037711f440ba68a418f6b; PR #221 is the sole open development PR. GOV-001 remains blocked pending canonical portability-audit correction by DOC-RESEARCH-AUDIT-001 and the migration-first sequence. No ruleset or branch-protection evidence is required."
       },
       "dependencies": []
     },
@@ -3627,7 +3627,7 @@
     }
   ],
   "priority_decision": {
-    "date": "2027-01-02T06:17:20Z",
+    "date": "2027-01-02T06:17:50Z",
     "owner_direction": "Existing-codebase migration is the absolute highest-priority workstream. When any blocking dependency is resolved, the next available agent must immediately pick up the next unblocked migration item; do not leave available migration capacity idle. No unrelated work may take precedence. Record all material progress, blockers, decisions, evidence and handoffs durably in this repository. Use only the existing shared development branch and single development PR; preserve single-owner file boundaries. Do not introduce external repository or package dependencies for coordination.",
     "primary_work_items": [
       "ARCH-MIG-002",
@@ -3645,7 +3645,7 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 220,
+    "sole_open_pr": 221,
     "guardrails": [
       "Migration work takes precedence over unrelated architecture, CI enhancement, ecosystem research, documentation-only initiatives and feature expansion.",
       "Immediately assign the next unblocked migration item to available capacity when a blocker is resolved; no idle gap where work can proceed.",
