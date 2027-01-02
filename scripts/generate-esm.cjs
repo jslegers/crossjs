@@ -83,8 +83,8 @@ export default nativeModule;
   }
   if (id === 'node/path') {
     emit(path.join(root, 'src/node/path.mjs'), `// GENERATED from src/node/path.cjs by scripts/generate-esm.cjs. Do not edit.
-export * from 'node:path';
-import nativeModule from 'node:path';
+export * from '../env/node/path.mjs';
+import nativeModule from '../env/node/path.mjs';
 export default nativeModule;
 `);
     continue;
