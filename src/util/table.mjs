@@ -313,7 +313,10 @@ function asColumn(value, name, dtype) {
   }
   if (value == null || typeof value[Symbol.iterator] !== 'function') throw new TypeError('column ' + name + ' must be a Column or iterable');
   const values = Array.from(value);
-  return values.every((item) => item === null || item === undefined || typeof item === 'number') ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
+  const numeric = dtype === undefined
+    ? values.every(item => item === null || item === undefined || typeof item === 'number')
+    : Object.prototype.hasOwnProperty.call(NUMERIC_DTYPES, dtype);
+  return numeric ? Column.from(values, { name, dtype }) : new ValueColumn(values, { name, dtype });
 }
 
 /**
