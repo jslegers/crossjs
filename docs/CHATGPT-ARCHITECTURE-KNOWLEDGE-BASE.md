@@ -547,3 +547,14 @@ The shared dev branch was fast-forwarded to main commit `274564dbd6dc171899c7d26
 The first implementation draft adds `scripts/architecture/audit-layer-boundaries.cjs`, `conformance/module-architecture.json`, regression tests and a report-only CI workflow. Its path rules are provisional; `src/util` remains deliberately unclassified. The audit does not authorize file moves.
 
 All future human–AI development follows [HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md): unambiguous roadmap, executable first draft, ordinary human review after initial evidence, structured dialogue about lessons/trade-offs and iterative production qualification. When pure-JS design choice is uncertain, compare multiple independent implementations using the same conformance/smoke/interoperability tests.
+
+
+### F-ARCH-030 — Test262 conformance gate remains red across the Node matrix
+
+**Status:** Open; tracked by ECMA-TEST262-001. This is separate from the passing full project regression suite and the qualified TS-025 Series arithmetic work.
+
+CI run 53258217476 completed with the full `npm test` step passing on Node 18, 20, 22 and 24, including the Series ESM/CommonJS regression matrix. The subsequent Test262 subset step failed on all four Node versions. Each run exercised 264 selected cases. Node 24: native 258 pass / 6 fail; ESM and CJS each 162 pass / 102 fail. Node 18: native 127 pass / 135 fail / 2 skipped; ESM and CJS each 162 pass / 100 fail / 2 skipped. Node 22: native 247 pass / 17 fail; ESM and CJS each 162 pass / 102 fail. Node 20: native 213 pass / 51 fail; ESM and CJS each 162 pass / 102 fail.
+
+The 100–102 shared ESM/CJS failures and runtime-version-sensitive native failures require case-level classification before changing the compatibility implementation or the Test262 selection. Do not claim full Test262 conformance, silently skip failures, or attribute these results to the Series arithmetic change: the full project test step, including the new Series cases, passed on all four Node versions.
+
+**Evidence:** CI run 53258217476 and its Node 18/20/22/24 job logs. Exact counts and a case-level follow-up are recorded in the roadmap work item ECMA-TEST262-001.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:57:00Z",
+  "updated_at": "2027-01-02T08:01:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 218,
+    "pull_request": 221,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -1791,12 +1791,12 @@
         "heartbeat_at": "2027-01-02T07:45:00Z",
         "expires_at": "2027-01-02T08:33:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 220,
+        "pr": null,
         "takeover": true
       },
       "updated_at": "2027-01-02T05:05:30Z",
       "progress": {
-        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available.",
+        "summary": "Resumed after the prior lease expired and completed the registry/inventory reconciliation slice. Registered the repository-contained agent-handoff capability and four durable research/audit records; regenerated the documentation inventory and architecture publication (274 candidates, 259 owned, 15 explicit exclusions, zero unowned). Refreshed the module-ownership inventory source snapshot and the two changed table source blob records; synchronized implementation inventory counts (1,003 runtime modules: 956 JS/TS and 47 native) and module-map baseline. Added handoff npm aliases, updated handoff protocol documentation and created HANDOFF-001 for deferred production qualification. Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at exact PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 remains in progress. No vendor files/dependencies changed; main remains untouched. Read-only vendor/staging audit is complete and recorded in docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md; root dependency boundary and canonical staging lockfile are consistent, while the tracked vendor/node_modules snapshot is partial and js-pytorch's immutable tag commit is verified but not yet recorded in vendor metadata. No vendor files/dependencies changed; follow-up VENDOR-STAGING-RECONCILE-001 is available. TS-025 is now qualified and done; the read-only vendor/staging audit is done, with VENDOR-STAGING-RECONCILE-001 available for the partial tracked staging tree and stale js-pytorch sourceRevision metadata. Full project npm test passed on Node 18/20/22/24, including Series runtime cases, but Test262 failed on all four Node versions; ECMA-TEST262-001 tracks the case-level audit. PR #220 was merged by jslegers and the dev/main trees are synchronized; no open PR remains.",
         "changed_paths": [
           "conformance/documentation-registry.json",
           "conformance/documentation-inventory.json",
@@ -1811,7 +1811,7 @@
           "docs/ROADMAP-WORK-REGISTRY.json",
           "docs/audits/VENDOR-STAGING-READ-ONLY-AUDIT-2027-01-02.md"
         ],
-        "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed."
+        "verification": "PR #218 was merged by repository maintainer jslegers at 57b8b977a96f430800187683e9b903bf632390af. Post-merge progress and evidence updates are on shared dev branch in auto-opened PR #220 (head af15d38fc3cb25f80aa0e8f439a15233b75de43f). Documentation architecture integrity, architecture layer audit, agent-handoff workflow and API accuracy passed at pre-merge head e29eea90f3c25faec8a3c109d5910e6c184d65aa; exact-head checks for PR #220 are currently running. No vendor files/dependencies changed. CI run 53258217476 completed failure only after the full npm test step passed all Node versions; the Test262 subset step failed with runtime-specific counts now recorded in F-ARCH-030 and ECMA-TEST262-001. PR #220 merge commit d73c810065eb73fda25f8d81e49e99360b885357 has the same tree as dev head 8375453764d0051a07cfca0655c290011cf0f14c."
       },
       "takeover_history": [
         {
@@ -3505,35 +3505,48 @@
     },
     {
       "id": "GOV-001",
-      "title": "Install and verify mandatory protection for main",
+      "title": "Establish portable repository-native governance and promotion enforcement",
       "priority": "P0",
       "status": "blocked",
       "depends_on": [],
-      "scope": "Complete GitHub-enforced protection for main and prove the controls reject unsafe promotion paths. Written policy and CI checks are not substitutes for active repository ruleset enforcement.",
+      "scope": "Define and implement repository-native, host-independent governance for the single shared development branch, promotion to main, branch freshness, policy validation, fresh-history reconstruction and non-destructive reconciliation. All enforcement logic must be version-controlled and runnable without remote APIs, installed hooks, commit history, external repositories or external packages. GitHub workflows may be optional adapters only.",
       "file_scope": [
+        ".github/ai-development-policy.json",
+        ".github/workflows/development-lane.yml",
         "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/AGENT-OPERATING-LOOP.md",
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "scripts/governance/**",
+        "test/governance/**",
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/governance/issue-219.json"
       ],
       "acceptance": [
-        "An active GitHub ruleset targets main and requires pull requests; direct pushes are rejected.",
-        "The ruleset requires the complete named release-critical status checks, including CI, strict TypeScript, documentation/inventory, architecture, provenance and API accuracy; missing, skipped, pending, cancelled, stale or unrecognized checks fail closed.",
-        "The PR branch must be up to date with main before merge.",
-        "At least one authorized human reviewer is required; stale approvals are dismissed after new commits.",
-        "The bypass list is empty; no administrator, app, bot, deploy key or automation bypass can write or merge to main.",
-        "Force pushes and branch deletion are prohibited.",
-        "AI agents and GitHub Actions cannot write to or merge main.",
-        "Read-back evidence records ruleset ID, target, active enforcement, full rule configuration, required checks and bypass list.",
-        "Enforcement tests demonstrate rejection of failing checks, an out-of-date branch, absent human approval, direct pushes and force pushes.",
-        "Governance documentation and this registry contain timestamped exact evidence; the item remains open until all acceptance criteria pass."
+        "One canonical machine-readable governance policy defines the production branch, the single shared development branch, promotion conditions, required local checks, ownership and recovery semantics; other files consume or validate it rather than duplicating branch identities and policy values.",
+        "A repository-owned policy validator runs locally from a fresh checkout and fails closed on missing, malformed, contradictory or unknown policy values.",
+        "A repository-owned promotion evaluator verifies exact source and target refs, development freshness, required test evidence, absence of unresolved blocking failures and explicit human authorization; it does not call GitHub or another remote API.",
+        "A fresh-history conformance test exports the complete repository tree without .git, initializes a new repository with no prior commits or tags, and successfully runs governance validation and promotion-policy tests.",
+        "Governance tests run without installing Git hooks; disabling or bypassing hooks does not bypass the explicit validator/evaluator commands.",
+        "No external repository or package dependency is introduced. Existing runtime dependencies are not added for governance.",
+        "The development-lane GitHub workflow becomes a thin optional adapter over the same repository-owned checks; GitHub-specific PR creation/inventory operations are isolated and can be omitted on forks without disabling local enforcement.",
+        "A non-destructive reconciliation procedure detects main/development divergence, preserves commits from both sides, never force-pushes or silently resets the shared branch, and stops with actionable conflict instructions when automatic reconciliation is unsafe.",
+        "Policy and documentation explicitly state the technical boundary: repository contents can enforce the repository-owned promotion procedure and detect violations, but cannot prevent an unrestricted remote writer from bypassing it outside that procedure.",
+        "Evidence records PR #218's human merge attribution and the current branch/PR state without treating historical ruleset or branch-protection configuration as an acceptance requirement.",
+        "All governance changes pass fresh-history tests, local policy tests, exact-head CI and API/documentation integrity checks on the shared development branch."
       ],
       "lease": null,
-      "owner": "repository administrator",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Partially installed but not qualified. Ruleset 31077728 is active and has an empty bypass list, but requires zero named status checks and does not dismiss stale approvals on push. Enforcement rejection tests have not been demonstrated. An authorized repository administrator must complete the configuration and provide read-back/test evidence.",
-        "changed_paths": [],
-        "verification": "Read-only ruleset inspection recorded in GitHub issue #219 comment 8300478135 on 2027-01-02. Current evidence is insufficient; GOV-001 remains blocked."
-      }
+        "summary": "The complete GitHub issue #219 body and all five issue comments are preserved in conformance/governance/issue-219.json. The portable archive is the discussion record; GOV-001 remains blocked and incomplete.",
+        "changed_paths": [
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/governance/issue-219.json"
+        ],
+        "verification": "Archived issue #219 and all 5 comments in machine-readable JSON on the shared development branch; parsed and verified the committed record. GitHub issue closure is administrative only; GOV-001 remains blocked in this registry."
+      },
+      "dependencies": [],
+      "updated_at": "2027-01-02T08:02:00Z"
     },
     {
       "id": "VENDOR-STAGING-AUDIT-001",
@@ -3614,10 +3627,82 @@
         "changed_paths": [],
         "verification": "Pending; task is available and unclaimed."
       }
+    },
+    {
+      "id": "ECMA-TEST262-001",
+      "title": "Audit and classify the failing Test262 compatibility baseline",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "owner": "Unassigned",
+      "lease": null,
+      "scope": "Audit the selected 264-case Test262 subset across Node 18/20/22/24 and ESM/CommonJS. Extract failing case IDs, distinguish runtime support gaps from harness/runner/environment failures, establish the intended supported subset, and remediate only with explicit compatibility policy and regression evidence. Do not silently skip failures or claim full ECMAScript conformance.",
+      "file_scope": [
+        "conformance/run-test262.cjs",
+        "conformance/fetch-suites.cjs",
+        "conformance/test262/**",
+        "test/test262/**",
+        "compatibility.json",
+        "conformance/compatibility*.json",
+        "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Record per-runtime and per-module-system counts from a reproducible exact-head CI run.",
+        "Extract and classify every failing case by feature, runtime, module system and root cause.",
+        "Determine whether shared ESM/CommonJS failures are implementation gaps, test-runner mapping errors or unsupported features, with evidence.",
+        "Align selected Test262 cases with explicit compatibility claims; any exclusion requires a documented reason and must not hide a regression.",
+        "Add targeted regression tests for fixed cases and rerun exact-head full CI; do not claim complete Test262 conformance unless the complete relevant suite is green."
+      ],
+      "progress": {
+        "summary": "Created from full CI run 53258217476. The full npm test suite passed on Node 18/20/22/24, but the selected 264-case Test262 step failed on all four. Node 24 native 258/264, ESM/CJS 162/264; Node 18 native 127/264 with 2 skipped, ESM/CJS 162/264 with 2 skipped; Node 22 native 247/264; Node 20 native 213/264. The shared ESM/CJS failure count is 100–102. No Test262 implementation or selection changes made.",
+        "changed_paths": [
+          "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Exact CI run 53258217476; case-level classification and remediation pending."
+      }
+    },
+    {
+      "id": "ARCH-ADOPTION-001",
+      "title": "Conduct formal foundational-architecture adoption review",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "owner": "Unassigned",
+      "scope": "Review docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md as a coherent platform proposal. Produce an explicit maintainer disposition under docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md; preserve current normative architecture until approval. Assess six-layer and shared-root model, domain independence, foundation contracts, provider resolution, interoperability, ecosystem profiles, contract ownership/dependencies, security/licensing/provenance/performance/conformance, and migration compatibility. Post-approval reconciliation is gated and must not be performed before explicit approval.",
+      "file_scope": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Maintainers review the full proposal and its relationship to the current normative core.",
+        "Bottom-up evidence and conflicts are documented.",
+        "Every material open decision has an explicit disposition: approve, approve with required amendments, defer pending evidence, or reject.",
+        "Authoritative layer ownership and permitted dependency rules are explicitly decided.",
+        "Existing normative constraints are preserved or explicitly amended through the architecture evolution protocol.",
+        "Contract metadata and catalogue requirements include independent maturity, implementation and conformance states.",
+        "Minimum bottom-up evidence needed for implementation against the post-migration repository is identified.",
+        "Formal disposition and rationale are recorded in synchronized human-readable and machine-readable decision records.",
+        "Only after approval, create separately measurable reconciliation work items; do not infer implementation or conformance from design approval."
+      ],
+      "progress": {
+        "summary": "Migrated from GitHub issue #204. The full original review request is preserved in conformance/governance/issue-204.json. The former issue's reference to PR #203 is historical and is not current coordination state. No architecture adoption decision has been made; current normative architecture remains authoritative.",
+        "changed_paths": [
+          "conformance/governance/issue-204.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Archive JSON parsed successfully; original issue body and zero issue comments preserved. Formal review and maintainer disposition remain outstanding."
+      }
     }
   ],
   "priority_decision": {
-    "date": "2027-01-02T07:30:00Z",
+    "date": "2027-01-02T06:17:50Z",
     "owner_direction": "Existing-codebase migration is the absolute highest-priority workstream. When any blocking dependency is resolved, the next available agent must immediately pick up the next unblocked migration item; do not leave available migration capacity idle. No unrelated work may take precedence. Record all material progress, blockers, decisions, evidence and handoffs durably in this repository. Use only the existing shared development branch and single development PR; preserve single-owner file boundaries. Do not introduce external repository or package dependencies for coordination.",
     "primary_work_items": [
       "ARCH-MIG-002",
@@ -3635,7 +3720,7 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 218,
+    "sole_open_pr": 221,
     "guardrails": [
       "Migration work takes precedence over unrelated architecture, CI enhancement, ecosystem research, documentation-only initiatives and feature expansion.",
       "Immediately assign the next unblocked migration item to available capacity when a blocker is resolved; no idle gap where work can proceed.",
@@ -3644,7 +3729,8 @@
       "Document requirements and decisions before implementation; record evidence and handoffs durably in CrossJS.",
       "No external repository or package dependency may be introduced for agent coordination.",
       "Do not modify vendor/staging content or dependency policy before the read-only vendor/staging audit is complete and recorded.",
-      "No direct writes to main; promotion only after exact-head quality gates and authorized human review."
+      "No AI agent may write directly to main; promotion uses the repository-owned procedure, exact-head quality evidence and authorized human approval.",
+      "Governance enforcement must be repository-native and portable across forks and fresh-history installations; no rulesets, branch-protection settings, external services or host-specific configuration may be required."
     ]
   }
 }

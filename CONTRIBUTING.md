@@ -10,9 +10,15 @@ The purpose is to keep integration centralized, make the complete in-flight chan
 
 - **`main` — production source of truth.** It contains the production-ready codebase. Changes reach `main` only through a human-approved development PR after all required validation gates pass. Direct edits and pushes to `main` are prohibited for AI agents and must be avoided by human contributors.
 - **One shared development branch — integration lane.** All normal development is committed to the same shared branch. The current branch is identified in the active development PR. Do not create a separate branch for an individual feature, fix, audit, test suite, or documentation task.
-- **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single place for review discussion, CI results, validation evidence, and the complete proposed change set. Do not open parallel development PRs.
+- **One development PR — review and merge lane.** Keep one open PR from the shared development branch into `main`. It is the single integration and review surface for the proposed change set. CI and review discussion may point to repository-owned evidence, but the PR is not the canonical record. Do not open parallel development PRs.
 
 The branch name may evolve when the project enters a new milestone, but there must be only one active shared development branch and at most one open development PR at a time. After a PR is merged, continue on the same branch and open the next PR only when new changes are ready.
+
+### No GitHub Issues; repository records are canonical
+
+GitHub Issues are prohibited for all CrossJS project purposes. Do not create issues for tasks, bugs, audits, research, decisions, questions, agent coordination or handoffs. Do not use issue comments as durable evidence or project records. No workflow or contribution process may require GitHub Issues access.
+
+Chat, model memory and PR discussions are communication only, never canonical project history. Create or update repository-owned machine-readable records first, with human-readable Markdown companions where useful. PR discussions may point to these records but must not replace them. Existing issue archives in `conformance/governance/` are historical migration records only.
 
 ### AI-first task execution
 
@@ -24,7 +30,7 @@ Human input is reserved for consequential ambiguity, breaking API or architectur
 
 ### AI quality assurance
 
-Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in the PR discussion. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
+Deterministic CI remains the automated verification gate. Copilot-dependent AI review and CI-diagnosis workflows are disabled. Use a manual, independent ChatGPT-assisted review and diagnosis when appropriate; record findings and evidence in repository-owned machine-readable records (with Markdown where useful). PR discussion may link to those records but is not their substitute. This manual assessment is not a GitHub approval or an enforced status check. AI review findings are evidence to investigate, not automatic truth. Critical/high findings block task completion until corrected or explicitly resolved by the maintainer.
 
 ### Draft-first design and decision records
 
@@ -40,7 +46,7 @@ Every change must be documented first on the shared development branch, implemen
 2. **Work on the shared branch.** Add every normal change directly to the active shared development branch. Coordinate overlapping edits before committing; do not create side branches to work around coordination.
 3. **Keep commits focused.** Use small, logically grouped commits with descriptive messages. A single PR may contain many commits and workstreams; the one-branch/one-PR rule does not require one giant commit.
 4. **Preserve unrelated work.** Inspect the current diff before editing. Do not overwrite, revert, force-push over, or silently remove another contributor's changes. If a change conflicts with in-progress work, coordinate and resolve it on the shared branch.
-5. **Validate each meaningful change.** Run the relevant tests, checks, generators, and build steps. Record exact commands and outcomes in the PR. Clearly distinguish passed, failed, skipped, unavailable, and not-yet-run checks. Never describe a check as passing unless it was actually run and passed.
+5. **Validate each meaningful change.** Run the relevant tests, checks, generators, and build steps. Record exact commands and outcomes in repository-owned evidence records; the PR may link to them but is not their canonical location. Clearly distinguish passed, failed, skipped, unavailable, and not-yet-run checks. Never describe a check as passing unless it was actually run and passed.
 6. **Keep the PR current.** Integrate updates from `main` into the shared branch regularly, resolve conflicts there, and rerun affected checks. Prefer normal fast-forward/integration updates; do not rewrite shared history or force-push as a routine workflow.
 7. **Review in the same PR.** Address review feedback by adding commits to the shared branch. Keep discussion, evidence, and follow-up fixes in the existing PR rather than opening another PR.
 8. **Merge deliberately.** Merge the development PR only when its required reviews and applicable checks pass, the diff is understood, and the release or milestone criteria are met. Do not merge merely to clear the PR queue.

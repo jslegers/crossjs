@@ -10,6 +10,15 @@ Treat documented architecture and roadmaps as intent, not proof that a capabilit
 
 Work AI-first: inspect, plan, implement, test, self-correct, and report. Do not ask a human to perform routine investigation, coding, or bug fixing that can be completed safely from repository evidence. Escalate only when requirements are ambiguous, a decision changes public/API/architecture contracts, permissions or secrets are needed, data could be lost, or verification cannot establish safety.
 
+## Canonical records — no GitHub Issues
+
+- Never create a GitHub Issue for any CrossJS purpose: tasks, bugs, audits, research, decisions, questions, coordination or handoffs.
+- Never use issue comments as durable evidence, findings, decisions, progress records or handoffs. Existing files in `conformance/governance/issue-*.json` are historical archives only.
+- Never require GitHub Issues access, issue state, labels, comments or webhooks in any workflow, test, build, governance check or agent process.
+- Chat, model memory, transient agent context, tool output and PR discussions are not canonical project history. Persist material information in repository-owned machine-readable records first; add Markdown companions when useful. PR discussion may link to or summarize those records but must not replace them.
+- If repository write access is unavailable, report the persistence gap explicitly and do not claim the material has been durably recorded or the task fully complete.
+- Repository policy cannot stop an unrestricted GitHub user from opening an issue outside the project workflow; do not claim otherwise or introduce a host-side issue restriction as a required dependency.
+
 ## Mandatory repository workflow
 
 - Read `CONTRIBUTING.md`, `docs/AI-DEVELOPMENT.md`, `docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md`, `docs/ARCHITECTURE-MIGRATION-PLAN.md`, `docs/CORE-ARCHITECTURE.md`, `docs/CHATGPT-CORE-ARCHITECTURE.md`, `docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md` and `docs/ECOSYSTEM-DRIVEN-COMPATIBILITY-STRATEGY.md` before roadmap or compatibility work. The core architecture is the governing foundation for every roadmap milestone.

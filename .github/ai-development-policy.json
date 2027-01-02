@@ -252,7 +252,7 @@
     "aiConfidenceIsNotEvidence": true,
     "reviewStatusMustNotBeMisrepresentedAsGitHubApproval": true,
     "automatedWorkflow": null,
-    "reportArtifact": "Manual independent review recorded in the pull-request discussion"
+    "reportArtifact": "Repository-owned machine-readable review record (with optional Markdown companion); pull-request discussion may link to it but is not canonical."
   },
   "repairLoop": {
     "enabledAsOperatingProcedure": true,
@@ -297,14 +297,14 @@
   },
   "failureDiagnosis": {
     "automatedWorkflow": ".github/workflows/ci-failure-queue.yml",
-    "trigger": "Tracked workflow conclusion failure, timed_out, or cancelled publishes a failure-queue event (PR comment + queue artifact policy). Agents diagnose with the CI failure prompt and claim the entry before new milestones.",
+    "trigger": "Tracked workflow conclusion failure, timed_out, or cancelled updates the repository-owned failure-queue artifact. Any PR comment is an optional pointer only; the queue artifact is authoritative.",
     "queueArtifact": "conformance/ci/failure-queue.json",
     "policyDoc": "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
     "diagnosticPrompt": ".github/prompts/ci-failure-diagnosis.prompt.yml",
-    "output": "Structured PR comment with marker crossjs-ci-failure-queue; agents update failure-queue.json claim/resolve state; diagnostic findings in PR discussion",
+    "output": "Repository-owned conformance/ci/failure-queue.json is authoritative; any PR comment is an optional pointer and contains no unique durable finding or handoff.",
     "modifiesRepository": false,
     "treatsLogsAsUntrustedData": true,
-    "agentObligation": "Before claiming a new roadmap milestone, inspect open failure-queue entries and either claim/repair them or record an explicit non-blocking reason."
+    "agentObligation": "Before claiming a new roadmap milestone, inspect repository-owned failure-queue entries and either claim/repair them or record an explicit non-blocking reason in repository artifacts."
   },
   "autonomy": {
     "schemaVersion": 1,
@@ -413,6 +413,31 @@
     ],
     "registerAndIndexNewArtifacts": true,
     "taskCompletionRequiresDurableArtifact": true,
-    "ifWriteUnavailable": "Report persistence as outstanding; do not claim research task complete."
+    "ifWriteUnavailable": "Report persistence as outstanding; do not claim research task complete.",
+    "issueTracker": {
+      "githubIssuesProhibited": true,
+      "prohibitedUses": [
+        "tasks",
+        "bugs",
+        "audits",
+        "research",
+        "decisions",
+        "questions",
+        "agent-coordination",
+        "handoffs",
+        "durable-evidence"
+      ],
+      "issueCommentsAreCanonical": false,
+      "issueAccessRequired": false,
+      "issueWebhooksRequired": false,
+      "existingIssueArchivesAreHistoricalOnly": true,
+      "chatIsCanonical": false,
+      "modelMemoryIsCanonical": false,
+      "pullRequestDiscussionIsCanonical": false,
+      "canonicalRecord": "repository-owned-machine-readable-artifacts",
+      "humanReadableCompanions": "optional",
+      "persistBeforeDownstreamUse": true,
+      "externalEnforcementBoundary": "Repository policy cannot prevent an unrestricted GitHub user from opening an issue outside the repository workflow; CrossJS contributors, agents and automation must not create or depend on issues."
+    }
   }
 }
