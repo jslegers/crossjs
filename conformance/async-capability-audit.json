@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "workItem": "ARCH-MIG-016",
+  "subject": "util.async",
+  "publicSubpath": "./util/async",
+  "entrypoints": {
+    "commonjs": "src/util/async.cjs",
+    "esm": "src/util/async.mjs",
+    "declarations": "types/util.d.ts"
+  },
+  "exports": [
+    "promiseProps",
+    "sleep",
+    "retry",
+    "mapLimit",
+    "flowAsync",
+    "debounceAsync"
+  ],
+  "runtimeDependencies": [],
+  "hostCapabilities": {
+    "ambientGlobals": [
+      "setTimeout",
+      "clearTimeout"
+    ],
+    "parameterCapabilities": [
+      "AbortSignal-like signal supplied to sleep and retry"
+    ],
+    "injectedScheduler": false,
+    "injectedClock": false
+  },
+  "behavior": {
+    "promiseProps": "Enumerates own enumerable string keys, awaits each value with Promise.all, and returns a plain object preserving key order. Nullish input yields an empty object; rejection propagates.",
+    "sleep": "Rejects non-finite or negative delays with RangeError. A pre-aborted signal rejects immediately; an in-flight abort clears the timer, removes the abort listener and rejects with signal.reason or a fallback Error.",
+    "retry": "retries is the number of additional attempts (maximum calls = retries + 1). fn receives zero-based attempt index. delay grows as delay * factor^attempt. retryIf=false rethrows the original error. Cancellation is checked before each attempt and during backoff; a running fn is not preempted.",
+    "mapLimit": "Consumes the input with Array.from, validates a positive integer limit, runs at most limit mapper calls concurrently and preserves input order. On failure it stops scheduling new items, but already-running mapper calls are not cancelled.",
+    "flowAsync": "The first function receives all original arguments and this; later functions receive one prior result and the same this. Promise-like intermediate results are chained. With no functions, the first argument is returned.",
+    "debounceAsync": "Coalesces calls until the wait timer fires. The last call's arguments and this are used for one fn invocation; all promises in that batch resolve or reject with that invocation's result. It exposes no cancel or flush operation."
+  },
+  "cancellation": {
+    "sleep": "Supports AbortSignal-style pre-abort and in-flight abort.",
+    "retry": "Checks signal before each attempt and delegates backoff cancellation to sleep; cannot interrupt a currently executing fn.",
+    "mapLimit": "No signal or cancellation API; in-flight mappers continue after one mapper fails.",
+    "debounceAsync": "No cancellation, flush or dispose API."
+  },
+  "edgeCases": [
+    "retry permits factor=0 and delay=0; retries must be a non-negative integer.",
+    "retryIf exceptions propagate instead of being converted to the original fn error.",
+    "mapLimit constructs Array.from(xs) before validating limit, so non-iterable input can fail before limit validation.",
+    "flowAsync does not validate its functions at construction time; invalid entries fail when invoked.",
+    "debounceAsync does not validate wait; host setTimeout coercion determines behavior for negative, NaN or non-numeric values.",
+    "sleep uses ambient global timers and does not inject a scheduler."
+  ],
+  "recommendedLayerClassification": {
+    "facade": "Keep the public ./util/async subpath and CJS/ESM behavior stable for compatibility.",
+    "sharedCandidates": [
+      "promiseProps",
+      "mapLimit",
+      "flowAsync"
+    ],
+    "hostCapabilityFunctions": [
+      "sleep",
+      "retry",
+      "debounceAsync"
+    ],
+    "recommendation": "Treat the module as a mixed shared/host-capability facade. The three shared candidates are host-independent; timer-based functions currently rely on ambient setTimeout/clearTimeout, while sleep/retry additionally accept AbortSignal-like cancellation. A future split should introduce an explicit scheduler capability behind the existing facade, only with separately approved behavior-preserving work."
+  },
+  "declarationGap": {
+    "path": "types/util.d.ts",
+    "publicSubpath": "./util/async",
+    "status": "missing",
+    "missingExports": [
+      "promiseProps",
+      "sleep",
+      "retry",
+      "mapLimit",
+      "flowAsync",
+      "debounceAsync"
+    ],
+    "owner": "ARCH-MIG-007",
+    "disposition": "Do not edit types/util.d.ts, package.json or generated ESM files in ARCH-MIG-016; hand off declaration signatures to ARCH-MIG-007 after its ownership lease releases."
+  },
+  "evidence": {
+    "behaviorTests": "test/util/async.test.cjs",
+    "cjsEsmParity": "test/util/async.test.cjs",
+    "exactHeadCiStatus": "pending"
+  }
+}
