@@ -19942,17 +19942,30 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Delegates compression/decompression to the canonical util.io codec implementation.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/compression.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS facade over util.io; ESM sibling is separately maintained.",
+      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath ./util/runtime/compression and runtime/index.cjs aggregate; delegates all codecs to src/util/io/index.cjs.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps require to ./src/util/runtime/*.cjs; no codec implementation is duplicated here.",
+      "hostPlatform": "Host-neutral facade over util.io codecs; codec/provider and byte-limit semantics are owned by the canonical I/O interoperability layer.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; actual codec implementation and upstream provenance remain on util.io modules."
     },
     {
       "path": "src/util/runtime/compression.mjs",
@@ -19968,17 +19981,30 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Provides the ESM compression/decompression facade over util.io codecs.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/compression.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM facade over util.io; no generated source relationship.",
+      "note": "Provisional shared ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and src/util/runtime/index.mjs aggregate; delegates to util.io ESM codec facade.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps import to ./src/util/runtime/*.mjs.",
+      "hostPlatform": "Host-neutral ESM facade over canonical util.io codecs; no compression primitive is implemented here.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; codec provenance remains on util.io modules."
     },
     {
       "path": "src/util/runtime/crypto.cjs",
@@ -19994,17 +20020,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Exposes a thin adapter over a native Web Crypto provider without implementing cryptographic primitives.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/crypto.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS adapter; ESM sibling is generated by scripts/generate-esm.cjs.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath ./util/runtime/crypto and runtime/index.cjs aggregate; delegates createCrypto to util.crypto.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps require to this module; runtime index also re-exports createCrypto.",
+      "hostPlatform": "Environment adapter over native Web Crypto provider; it implements no cryptographic primitives and exposes provider-specific algorithm/key support.",
+      "vendorProvenanceLicense": "CrossJS-authored thin adapter under repository MIT license; cryptographic implementation is host-provided."
     },
     {
       "path": "src/util/runtime/crypto.mjs",
@@ -20020,17 +20059,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Generated ESM facade for the native Web Crypto provider adapter.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/crypto.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Generated ESM sibling of crypto.cjs by scripts/generate-esm.cjs.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.mjs aggregate; delegates createCrypto to util.crypto ESM implementation.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps import to this module.",
+      "hostPlatform": "Environment adapter over native Web Crypto provider; secure-context, algorithm and key availability are host-defined.",
+      "vendorProvenanceLicense": "Generated CrossJS adapter under repository MIT license; no cryptographic primitives are copied."
     },
     {
       "path": "src/util/runtime/feature-loader.cjs",
@@ -20047,8 +20099,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Runtime feature loader resolves optional capabilities and load paths for runtime-specific facilities.",
-      "confidence": "Medium. Audit the paired registry, generated variants and loader call sites; avoid making arbitrary dynamic loading a lower-layer dependency.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20059,9 +20111,24 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/runtime/feature-loader.cjs"
+        "src/util/runtime/feature-loader.cjs",
+        "package.json",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "reviewedSourceBlobSha": "8a0ed4192b50f71cb44e712e1d1c4883a6426713"
+      "reviewedSourceBlobSha": "8a0ed4192b50f71cb44e712e1d1c4883a6426713",
+      "consumers": "Public runtime wildcard subpath and src/util/runtime/index.cjs; consumes feature-registry.cjs and resolves feature loaders/paths for src/index.cjs and runtime callers.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps require to this module; runtime index re-exports its resolution API.",
+      "hostPlatform": "Split foundation feature-resolution contract and Node environment loader mechanism. CJS implementation uses node:path and require to load registered local modules; capability checks inspect the supplied host root.",
+      "vendorProvenanceLicense": "CrossJS-authored feature registry/loader under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS feature loader; ESM implementation is separately maintained and uses generated loader table."
     },
     {
       "path": "src/util/runtime/feature-loader.mjs",
@@ -20077,17 +20144,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Resolves declared runtime features by capability, status and explicit loader, returning structured out-of-scope/not-implemented errors.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/feature-loader.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM feature loader; imports generated registry and loader table.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.mjs; consumes feature-registry.mjs and feature-loaders.mjs to resolve/dispatch declared features.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export maps import to this module; runtime index re-exports its public resolver/error types.",
+      "hostPlatform": "Split foundation feature-resolution contract and ESM dynamic-import mechanism. It validates capability/status and invokes explicit local loader functions; it does not invent fallback providers.",
+      "vendorProvenanceLicense": "CrossJS-authored feature loader under repository MIT license."
     },
     {
       "path": "src/util/runtime/feature-loaders.mjs",
@@ -20103,17 +20183,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Defines the explicit lazy loader table for supported ECMAScript, Node and runtime feature modules.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/feature-loaders.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Generated ESM loader table imported by feature-loader.mjs; maps implemented registry entries to explicit local dynamic imports.",
+      "publicExposure": "Available through ./util/runtime/* wildcard import mapping, but primarily internal metadata used by feature-loader.mjs.",
+      "hostPlatform": "ESM local-module loading table for CrossJS ECMAScript/Node/runtime features; dynamic import targets are explicit and no arbitrary package name is resolved.",
+      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; implementation modules retain their own provenance."
     },
     {
       "path": "src/util/runtime/feature-registry.cjs",
@@ -20129,8 +20222,8 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Maintains feature registration and capability metadata independent of a particular feature implementation.",
-      "confidence": "Medium. Confirm no platform-specific provider logic leaks through registered values.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20141,9 +20234,24 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/runtime/feature-registry.cjs"
+        "src/util/runtime/feature-registry.cjs",
+        "package.json",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195"
+      "reviewedSourceBlobSha": "57df7e88b24042f7e56017e5fe849ad0c7616195",
+      "consumers": "Generated CommonJS feature metadata imported by feature-loader.cjs and root feature orchestration.",
+      "publicExposure": "Available through ./util/runtime/* wildcard require; public runtime API exposes the registry through runtime index/feature loader.",
+      "hostPlatform": "Host-neutral frozen metadata describing feature domains, status, CJS/ESM loader paths, globals and native mappings.",
+      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json.",
+      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json."
     },
     {
       "path": "src/util/runtime/feature-registry.mjs",
@@ -20159,17 +20267,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Defines the authoritative runtime feature registry, including domain, status, CJS/ESM paths, globals and native feature mappings.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/feature-registry.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Generated by scripts/generate-feature-registry.cjs from src/util/runtime/feature-registry.json.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Generated ESM feature metadata imported by feature-loader.mjs.",
+      "publicExposure": "Available through ./util/runtime/* wildcard import; public runtime API re-exports the registry.",
+      "hostPlatform": "Host-neutral frozen metadata; it describes host capabilities but does not probe or instantiate them.",
+      "vendorProvenanceLicense": "Generated CrossJS metadata under repository MIT license; canonical source is src/util/runtime/feature-registry.json."
     },
     {
       "path": "src/util/runtime/index.cjs",
@@ -20185,17 +20306,29 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Aggregates VirtualFS, workers, crypto, compression, sandbox, package installer, persistent filesystem and feature runtime APIs.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
-        "src/util/runtime/index.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS runtime aggregator; ESM aggregate is separately maintained.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public ./util/runtime CommonJS package subpath; aggregates VirtualFS, workers, crypto, compression, sandbox, PackageInstaller, PersistentVirtualFS and feature runtime APIs.",
+      "publicExposure": "Explicit package export ./util/runtime: require -> ./src/util/runtime/index.cjs.",
+      "hostPlatform": "CommonJS runtime API composition facade over foundation abstractions and environment adapters; it does not itself implement all host providers.",
+      "vendorProvenanceLicense": "CrossJS-authored runtime aggregation facade under repository MIT license; dependencies retain their individual provenance."
     },
     {
       "path": "src/util/runtime/index.mjs",
@@ -20211,17 +20344,29 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides the ESM aggregate for the CrossJS runtime foundation modules.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/index.mjs",
         "src/util/runtime/index.cjs",
-        "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM runtime aggregate; no generated source mapping.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public ./util/runtime ESM package subpath; aggregates matching runtime foundation and provider adapter modules.",
+      "publicExposure": "Explicit package export ./util/runtime: import -> ./src/util/runtime/index.mjs.",
+      "hostPlatform": "ESM runtime API composition facade; it exposes host-neutral VirtualFS/package installation alongside environment-dependent Worker, WebCrypto and iframe sandbox adapters.",
+      "vendorProvenanceLicense": "CrossJS-authored runtime aggregator under repository MIT license."
     },
     {
       "path": "src/util/runtime/package-installer.cjs",
@@ -20237,17 +20382,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Installs npm registry tarballs into VirtualFS with SRI verification, archive limits, safe extraction, dependency/peer resolution and no code evaluation.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/package-installer.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS implementation; ESM sibling is separately maintained.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.cjs; installs npm tarballs into the supplied VirtualFS using injected/global Fetch and host cryptography/decompression capabilities.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; PackageInstaller is also re-exported by public ./util/runtime.",
+      "hostPlatform": "Foundation package installation algorithm over VirtualFS with an injected Fetch transport (global Fetch default), Web Crypto or Node crypto for SRI, and host decompression/stream primitives. Lifecycle hooks are disabled by default; package code is never evaluated.",
+      "vendorProvenanceLicense": "CrossJS-authored installer under repository MIT license. It downloads third-party package contents as data; those packages retain their own licenses and are not dependencies of the installer source."
     },
     {
       "path": "src/util/runtime/package-installer.mjs",
@@ -20263,17 +20421,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides the ESM npm tarball installer with bounded extraction, SRI verification and explicit lifecycle-hook policy.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/package-installer.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM implementation; not generated from the CJS module.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard ESM subpath and runtime/index.mjs; exposes the same bounded npm tarball installer contract.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; also re-exported by public ./util/runtime.",
+      "hostPlatform": "ESM package installer using injected/global Fetch, Web Crypto and Web Streams/Node host capabilities for SRI and decompression; writes only into VirtualFS and never evaluates downloaded code.",
+      "vendorProvenanceLicense": "CrossJS-authored installer under repository MIT license; downloaded packages are data and retain their own provenance."
     },
     {
       "path": "src/util/runtime/persistent-fs.cjs",
@@ -20289,17 +20460,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides snapshot-backed persistence for VirtualFS using memory or IndexedDB stores.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/persistent-fs.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS implementation; ESM sibling separately maintained.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public ./util/runtime/persistent-fs and runtime/index.cjs; snapshots/restores VirtualFS through memory store or supplied/native IndexedDB.",
+      "publicExposure": "Explicit package export ./util/runtime/persistent-fs plus ./util/runtime/* wildcard; also aggregated by ./util/runtime.",
+      "hostPlatform": "Foundation persistence adapter over provider-neutral VirtualFS snapshot data; IndexedDB is an optional host persistence provider, memory is the fallback. No Node filesystem persistence is claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored persistence adapter under repository MIT license; IndexedDB implementation is host-provided."
     },
     {
       "path": "src/util/runtime/persistent-fs.mjs",
@@ -20315,17 +20499,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides the ESM snapshot-backed VirtualFS persistence adapter using memory or IndexedDB.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/persistent-fs.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM implementation; no generated relationship.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public ./util/runtime/persistent-fs ESM export and runtime/index.mjs; uses VirtualFS and memory/IndexedDB snapshot stores.",
+      "publicExposure": "Explicit package export ./util/runtime/persistent-fs plus ./util/runtime/* wildcard; also aggregated by ./util/runtime.",
+      "hostPlatform": "Foundation persistence adapter with memory or browser IndexedDB provider; it does not imply Node filesystem durability.",
+      "vendorProvenanceLicense": "CrossJS-authored ESM persistence adapter under repository MIT license."
     },
     {
       "path": "src/util/runtime/sandbox.cjs",
@@ -20341,17 +20538,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Creates a cross-origin iframe execution bridge with source/origin validation, handshake and request correlation.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/sandbox.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS browser adapter; ESM sibling is separately maintained.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.cjs; creates a separately hosted cross-origin iframe bridge for controlled execution requests.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; createSandbox is also re-exported by ./util/runtime.",
+      "hostPlatform": "Browser environment provider adapter requiring document/iframe, location, postMessage and exact origin/source checks. It is an isolation primitive, not a complete security proof; Node use fails explicitly.",
+      "vendorProvenanceLicense": "CrossJS-authored browser bridge under repository MIT license; separately hosted sandbox page is an external deployment artifact."
     },
     {
       "path": "src/util/runtime/sandbox.mjs",
@@ -20367,17 +20577,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides the ESM cross-origin iframe sandbox bridge with exact-origin message validation and lifecycle control.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/sandbox.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM browser adapter; not generated from CJS.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard ESM subpath and runtime/index.mjs; creates the browser iframe/message bridge.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; createSandbox is also re-exported by ./util/runtime.",
+      "hostPlatform": "Browser-only ESM adapter requiring DOM iframe, location and postMessage; exact origin/source validation is performed, but this is not a complete security proof.",
+      "vendorProvenanceLicense": "CrossJS-authored browser bridge under repository MIT license; sandbox page is deployed separately."
     },
     {
       "path": "src/util/runtime/virtual-fs.cjs",
@@ -20393,17 +20616,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Implements the in-memory POSIX-path-oriented filesystem subset with files, directories, links, watchers, snapshots and sync/async entrypoints.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/virtual-fs.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS implementation; ESM counterpart is separately maintained.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.cjs; foundation storage for package installer and persistence adapters; also used by node:fs compatibility adapter where configured.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; VirtualFS is re-exported by public ./util/runtime.",
+      "hostPlatform": "Foundation in-memory POSIX-path-oriented filesystem subset. It uses Node path.posix only for path normalization; it does not access the host filesystem. Permission bits are simulated metadata, not OS security.",
+      "vendorProvenanceLicense": "CrossJS-authored VirtualFS implementation under repository MIT license."
     },
     {
       "path": "src/util/runtime/virtual-fs.mjs",
@@ -20419,17 +20655,30 @@
       ],
       "targetLayer": "foundation",
       "responsibility": "Provides the ESM VirtualFS implementation and path adapter over the CrossJS Node path compatibility module.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/virtual-fs.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM implementation; no generated source mapping.",
+      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard ESM subpath and runtime/index.mjs; used by package installer/persistence and other runtime adapters.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; VirtualFS is re-exported by public ./util/runtime.",
+      "hostPlatform": "Foundation in-memory POSIX VirtualFS. ESM implementation imports CrossJS Node path facade for POSIX path operations; it performs no host filesystem I/O.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; path helper has its own Node compatibility ownership."
     },
     {
       "path": "src/util/runtime/worker.cjs",
@@ -20445,17 +20694,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Creates a correlated request/reply client for Worker-like endpoints and exposes native structuredClone transfer semantics.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/worker.cjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained CommonJS worker client; ESM counterpart is separately maintained.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard subpath and runtime/index.cjs; provides request/reply correlation over an injected Worker-like endpoint and transfer helper.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; createWorkerClient/transfer are re-exported by public ./util/runtime.",
+      "hostPlatform": "Environment adapter over an injected Worker-compatible object, postMessage, message/error events and native structuredClone/transfer semantics. It does not create workers or choose a worker provider.",
+      "vendorProvenanceLicense": "CrossJS-authored worker protocol/client under repository MIT license; Worker implementation is host-provided."
     },
     {
       "path": "src/util/runtime/worker.mjs",
@@ -20471,17 +20733,30 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides the ESM correlated Worker client and transferable ownership helper.",
-      "confidence": "Medium. Source API contract, direct dependencies and runtime/provider boundaries are explicit; generated relationships are pinned to the named generator where applicable. Host security and platform edge cases remain tested separately.",
-      "evidenceStatus": "runtime-foundation-and-provider-boundary-reviewed",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sourceEvidence": [
         "src/util/runtime/worker.mjs",
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
         "package.json",
-        "test/util/runtime"
+        "test/util/runtime",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained format-specific runtime module; no generated output relationship is claimed.",
-      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM worker client; no CJS-to-ESM generator mapping.",
+      "note": "Provisional env ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "consumers": "Public runtime wildcard ESM subpath and runtime/index.mjs; provides the same request/reply Worker client and transfer helper.",
+      "publicExposure": "Explicit ./util/runtime/* wildcard export; re-exported by public ./util/runtime.",
+      "hostPlatform": "Environment adapter over injected Worker-like endpoints and host structuredClone/transfer semantics; it does not create a worker or implement a scheduler.",
+      "vendorProvenanceLicense": "CrossJS-authored worker protocol/client under repository MIT license."
     },
     {
       "path": "src/util/series.cjs",
@@ -20916,8 +21191,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Resolves browser-native navigator.gpu and lazily loads the CrossJS-packaged Node Dawn binding as an environment-specific WebGPU provider adapter.",
-      "confidence": "High for environment/provider ownership; WebGPU semantic compatibility remains in the public web facade and native provider coverage is platform-dependent.",
-      "evidenceStatus": "source-file-reviewed-and-conflicting-sample-reconciled",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20935,10 +21210,25 @@
         }
       ],
       "sourceEvidence": [
-        "src/util/webgpu.cjs"
+        "src/util/webgpu.cjs",
+        "package.json",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
       "reviewedSourceBlobSha": "2d57649fef251b1bbaf6718c136d920195b96181",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives."
+      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
+      "consumers": "Public ./util/webgpu export; resolves browser navigator.gpu, exposes adapter/device helpers and lazily loads the CrossJS Node Dawn provider through src/web/webgpu/node.mjs.",
+      "publicExposure": "Explicit package export ./util/webgpu: require -> ./src/util/webgpu.cjs; ESM import uses generated webgpu.mjs.",
+      "hostPlatform": "Environment provider resolver for native browser WebGPU or optional Node Dawn addon. loadDawn only runs on Node, uses an injected dynamic importer, and reports unavailable provider explicitly; this module does not implement GPU operations.",
+      "vendorProvenanceLicense": "CrossJS-authored provider adapter under repository MIT license. The Node Dawn provider and its binary/build provenance are recorded separately under src/web/webgpu and binaries/webgpu.",
+      "generatedSourceOutputRelationship": "Canonical CommonJS provider adapter; scripts/generate-esm.cjs emits webgpu.mjs."
     },
     {
       "path": "src/util/webgpu.mjs",
@@ -20952,8 +21242,8 @@
       "targetLayers": [],
       "targetLayer": null,
       "responsibility": "Generated by scripts/generate-esm.cjs; source-of-truth is src/util/webgpu.cjs.",
-      "confidence": "High; the file identifies itself as generated from src/util/webgpu.cjs by scripts/generate-esm.cjs, so ownership follows the reviewed environment provider adapter.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
+      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20966,9 +21256,24 @@
       "sourceEvidence": [
         "src/util/webgpu.mjs",
         "src/util/webgpu.cjs",
-        "scripts/generate-esm.cjs"
+        "scripts/generate-esm.cjs",
+        "package.json",
+        "src/util/runtime/feature-registry.json",
+        "scripts/generate-feature-registry.cjs",
+        "test/runtime-features.test.mjs",
+        "test/util/runtime.test.mjs",
+        "test/util/virtual-fs.test.mjs",
+        "test/util/runtime-package-installer.test.mjs",
+        "test/util/runtime-sandbox.test.mjs",
+        "test/util/runtime-worker.test.mjs",
+        "test/util/webgpu.test.mjs"
       ],
-      "reviewedSourceBlobSha": "91b0ff419e5dd7552847ec2c0a1c234aa2b19e58"
+      "reviewedSourceBlobSha": "91b0ff419e5dd7552847ec2c0a1c234aa2b19e58",
+      "consumers": "Public ./util/webgpu ESM export; generated counterpart of webgpu.cjs, including browser native and optional Node Dawn provider selection.",
+      "publicExposure": "Explicit package export ./util/webgpu: import -> ./src/util/webgpu.mjs.",
+      "hostPlatform": "Generated ESM environment provider resolver for browser navigator.gpu and optional Node Dawn binding; no accelerator operation semantics are defined here.",
+      "vendorProvenanceLicense": "Generated CrossJS provider adapter under repository MIT license; Node Dawn upstream/native license evidence remains with the bundled provider.",
+      "generatedSourceOutputRelationship": "Generated ESM sibling of webgpu.cjs by scripts/generate-esm.cjs."
     },
     {
       "path": "src/util/when.cjs",
@@ -33728,9 +34033,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 831,
-      "remainingRuntimeModules": 162,
-      "newlyReconciledFamily": "ML public aggregators, Tensor/metrics/compute, TensorFlow.js-derived tensor source and generated bundle modules",
+      "fullyReconciledRuntimeModules": 854,
+      "remainingRuntimeModules": 139,
+      "newlyReconciledFamily": "22 runtime foundation/provider modules including feature registry, VirtualFS, package installer, worker/sandbox and WebGPU",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -34111,8 +34416,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 831,
-      "remainingRuntimeModules": 162,
+      "fullyReconciledRuntimeModules": 854,
+      "remainingRuntimeModules": 139,
       "fields": [
         "consumers",
         "publicExposure",
@@ -34412,6 +34717,11 @@
         "Exact immutable upstream revision/version for the selected Transformers.js source and TensorFlow.js source is not pinned in current build/provenance metadata; licenses are retained but revision-level provenance remains open."
       ],
       "limitations": "No full Transformers.js or TensorFlow.js API parity is claimed; only selected numerical/audio/random and tensor shape/layout helper subsets are bundled."
+    },
+    "runtimeFoundationAndProviderReview": {
+      "reviewed": 23,
+      "finding": "Runtime feature registry/loaders, VirtualFS, persistent storage, package installer, worker and sandbox adapters, compression/crypto facades and WebGPU/Dawn provider resolver are traced to exact public wildcard/aggregate exports and source consumers.",
+      "limitations": "This is ownership and boundary evidence only. Feature behavior, sandbox security, package installer hardening and native Dawn platform qualification remain separate conformance/CI gates."
     }
   },
   "topDownBottomUpConflicts": [
