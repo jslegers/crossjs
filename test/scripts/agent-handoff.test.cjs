@@ -318,3 +318,25 @@ test('handoff corrections are append-only and cannot replace an existing capsule
 
   t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
 });
+
+
+test('rejects symlinked handoff archive directories before writing outside the repository', t => {
+  const source = createRepository();
+  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-external-'));
+  fs.symlinkSync(external, path.join(source.root, '.agent'), 'dir');
+
+  assert.throws(() => createHandoff({
+    repoRoot: source.root,
+    taskId: 'SYMLINK-001',
+    handoffId: 'outside-write',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head
+  }), /Symlink directory components are not supported/);
+  assert.deepEqual(fs.readdirSync(external), []);
+
+  t.after(() => {
+    fs.rmSync(source.root, { recursive: true, force: true });
+    fs.rmSync(external, { recursive: true, force: true });
+  });
+});
