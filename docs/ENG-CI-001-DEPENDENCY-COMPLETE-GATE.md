@@ -125,3 +125,43 @@ This supersedes the earlier statement that no CI run was visible for the then-cu
 6. Run targeted tests and obtain exact-head CI evidence. If a run is cancelled or missing, record the reason and do not claim success.
 
 The audit findings above are the implementation baseline. No runtime/workflow change is implied by this documentation update itself.
+
+
+## Implementation iteration 1 — 2027-01-02
+
+This section supersedes the earlier audit-only statement that no implementation changes had been made. Owner approval is recorded above; the following changes were made on the shared development branch within ENG-CI-001 scope.
+
+### Gate enforcement changes
+
+- `scripts/ci/check-dependency-complete-gate.cjs` now reads the planner's `impact-plan.outputs.execution_jobs` value from the test-run ledger's `jobs.impact-plan.outputs` record. Missing or malformed output fails closed.
+- Planner selections must be a unique array of known job names. Unknown names, duplicate entries and malformed JSON fail closed.
+- A required job may be skipped only when it was not planner-selected and is not always-required. A selected or always-required job that is skipped fails the gate.
+- Results outside the explicit acceptable set (`success`, `skipped`) fail closed, including unrecognized statuses.
+- The policy now identifies always-required jobs, planner-known job names and the mutually exclusive `node` / `focused-node` replacement group. The planner's own `test-ledger` entry is recognized as the gate job in its execution list.
+- `test/ci/check-dependency-complete-gate.test.cjs` now covers docs-only skips, full-matrix selected skips, focused-node replacement, mutually exclusive selection, malformed/missing/duplicate/unknown planner output, unknown statuses, failure/cancellation/timeout, missing jobs and provenance.
+- The CI impact-plan job now executes this checker test file, rather than leaving it unreferenced.
+
+### Immutable action references applied
+
+The following mutable references were replaced with verified full commit SHAs and readable release comments:
+
+| Action | Pinned release | Commit |
+|---|---|---|
+| actions/checkout | v4.2.2 | `11bd71901bbe5b1630ceea73d27597364c9af683` |
+| actions/setup-node | v4.4.0 | `49933ea5288caeca8642d1e84afbd3f7d6820020` |
+| actions/upload-artifact | v4.6.2 | `ea165f8d65b6e75b540449e92b4886f43607fa02` |
+| actions/github-script | v7.0.1 | `60a0d83039c74a4aee543508d2ffcb1c3799cdea` |
+| denoland/setup-deno | v2.0.5 | `22d081ff2d3a40755e97629de92e3bcbfa7cf2ed` |
+| oven-sh/setup-bun | v2.2.0 | `0c5077e51419868618aeaa5fe8019c62421857d6` |
+
+Each SHA was resolved against its upstream GitHub repository commit; the Deno, Bun and GitHub Script releases were checked by commit metadata, not inferred from a tag name. Existing pinned checkout/setup-node/upload/download-artifact/setup-python references in CI were retained.
+
+Files updated in this iteration: `scripts/ci/check-dependency-complete-gate.cjs`, `conformance/ci/dependency-complete-gate-policy.json`, `test/ci/check-dependency-complete-gate.test.cjs`, `.github/workflows/ci.yml`, `.github/workflows/documentation-governance.yml`, `.github/workflows/project-history.yml`, `.github/workflows/ci-failure-queue.yml`, and `.github/workflows/development-lane.yml`.
+
+### Deferred, not silently claimed
+
+Reusable `workflow_call` extraction, exact-SHA cross-run artifact retrieval/reuse, compiler caching and bounded retries remain separate qualification items. They are not required to correct the identified fail-open ledger semantics and have not been implemented. No retries were added around deterministic test failures. Artifact retention and same-run upload/download behavior remain as previously documented.
+
+### Verification status
+
+The updated checker tests are wired into CI. The branch's latest PR head and exact-head CI run must be re-queried after the documentation and registry commits below; until the gate test job and the full relevant CI run complete successfully, this implementation is **not** marked verified or complete. No local or exact-head test pass is claimed by this document update.
