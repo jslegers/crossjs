@@ -16,14 +16,9 @@
 
 ### 2.1 Package publication boundary
 
-The current root `package.json` `files` allowlist includes all three of:
-- `src/`
-- `vendor/`
-- `binaries/`
+At the start of the ARCH-MIG-003 audit, the root `package.json` `files` allowlist included all three of `src/`, `vendor/` and `binaries/`. The top-level `vendor/` tree contained **336 tracked files**, including the `vendor/node_modules/` staging tree, a staged `js-pytorch` source snapshot, lockfiles, manifests and other research packages.
 
-The top-level `vendor/` tree currently contains **336 tracked files**, including a `vendor/node_modules/` tree with approximately 293 files under `@webqit`, a staged `js-pytorch` source snapshot, lockfiles, manifests and other research packages.
-
-The `vendor/README.md` describes this material as temporary compatibility/research dependencies and states that the long-term target is to remove generic `vendor/node_modules`. Nevertheless, the root package allowlist currently includes `vendor/`, so the staging tree is included in the npm package candidate. This is a distribution-boundary violation to resolve; do not remove it until runtime references have been migrated and pack/consumer tests prove safety.
+The top-level `vendor/` tree is development/research staging, not a production runtime dependency. **Resolved on 2027-01-02:** `vendor/` and its now-redundant staging-package negations have been removed from the root package `files` allowlist, and the provider-packaging verifier now rejects any top-level `vendor/` path in the npm pack file list. The source checkout retains the tree for development and provenance research. This resolves the allowlist configuration finding; actual tarball inclusion and consumer-install behavior remain unverified until the exact-head CI packaging check passes.
 
 ### 2.2 Resolved production loader boundaries
 
