@@ -58,10 +58,12 @@ test('OGC multiple content resources remain separate with their own media types 
   assert.equal(calls[0].context.scope, 'content');
 });
 
-test('OGC viewer request volumes fail explicitly', () => {
-  const adapter = makeAdapter();
-  assert.throws(() => adapter.normalizeRoot({ root: tile({ viewerRequestVolume: { sphere: [0, 0, 0, 2] } }) }),
-    error => error.code === 'EARTH_3DTILES_UNSUPPORTED_VIEWER_REQUEST_VOLUME');
+test('OGC viewer request volumes are preserved as separately mapped request gates', () => {
+  const calls = [];
+  const adapter = makeAdapter(calls);
+  const result = adapter.normalizeRoot({ root: tile({ viewerRequestVolume: { sphere: [0, 0, 0, 2] } }) });
+  assert.equal(result.viewerRequestVolume, mappedVolume);
+  assert.equal(calls.find(call => call.context.scope === 'viewer-request').volume.sphere[3], 2);
 });
 
 test('OGC malformed geometric error, refinement, contents and volumes are rejected', () => {
@@ -334,4 +336,72 @@ test('OGC content retrieval does not report success when cancelled during body r
   const root = adapter.normalizeRoot({ root: tile({ content: { uri: 'tile.bin' } }) });
   await assert.rejects(adapter.getContent(root.id, root.contents[0].id, { signal: controller.signal }),
     error => error.code === 'EARTH_CANCELLED');
+});
+
+test('OGC tile normalization propagates composed world transforms through descendants', () => {
+  const adapter = makeAdapter();
+  const rootLocal = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 0, 0, 1];
+  const childLocal = [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 3, 0, 0, 1];
+  const root = adapter.normalizeRoot({ root: tile({ transform: rootLocal }) });
+  assert.deepEqual(root.worldTransform, rootLocal);
+  const child = adapter.normalizeChild(tile({ transform: childLocal }), root.id, 0, root.refinement);
+  assert.deepEqual(child.worldTransform, [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 13, 0, 0, 1]);
+  const grandchild = adapter.normalizeChild(tile(), child.id, 0, child.refinement);
+  assert.deepEqual(grandchild.worldTransform, child.worldTransform);
+});
+
+test('OGC tile and content metadata entities and groups are preserved in neutral form', () => {
+  const adapter = makeAdapter();
+  const root = adapter.normalizeRoot({
+    schema: { id: 'buildings', classes: { building: { properties: {} } } },
+    metadata: { class: 'building', properties: { city: 'Ghent' } },
+    groups: [{ class: 'building', properties: { category: 'residential' } }],
+    root: tile({
+      metadata: { class: 'building', properties: { height: 12.5 } },
+      contents: [{
+        uri: 'building.glb', group: 0,
+        metadata: { class: 'building', properties: { source: 'survey' } }
+      }]
+    })
+  });
+  assert.deepEqual(root.metadata, { classId: 'building', properties: { height: 12.5 } });
+  assert.equal(root.contents[0].group, 0);
+  assert.deepEqual(root.contents[0].metadata, { classId: 'building', properties: { source: 'survey' } });
+  assert.deepEqual(adapter.getMetadataContext().metadata, { classId: 'building', properties: { city: 'Ghent' } });
+  assert.equal(adapter.getMetadataContext().groups[0].classId, 'building');
+});
+
+test('OGC metadata group references and malformed entities are rejected', () => {
+  const adapter = makeAdapter();
+  assert.throws(() => adapter.normalizeRoot({ groups: [], root: tile({ content: { uri: 'a.glb', group: 0 } }) }),
+    error => error.code === 'EARTH_3DTILES_CONTENT_GROUP_OUT_OF_RANGE');
+  assert.throws(() => adapter.normalizeRoot({ root: tile({ metadata: { properties: {} } }) }),
+    error => error.code === 'EARTH_3DTILES_INVALID_METADATA_ENTITY');
+});
+
+test('OGC implicit tiling may begin at a child tile and enforces implicit-root restrictions', () => {
+  const adapter = makeAdapter();
+  const root = adapter.normalizeRoot({ root: tile({ children: [tile({
+    refine: undefined,
+    content: { uri: 'content/{level}/{x}/{y}.glb' },
+    implicitTiling: {
+      subdivisionScheme: 'QUADTREE', subtreeLevels: 2, availableLevels: 4,
+      subtrees: { uri: 'subtrees/{level}/{x}/{y}.subtree' }
+    }
+  })] }) });
+  const implicit = adapter.normalizeChild({
+    ...tile({ refine: undefined, content: { uri: 'content/{level}/{x}/{y}.glb' } }),
+    implicitTiling: {
+      subdivisionScheme: 'QUADTREE', subtreeLevels: 2, availableLevels: 4,
+      subtrees: { uri: 'subtrees/{level}/{x}/{y}.subtree' }
+    }
+  }, root.id, 0, root.refinement);
+  assert.equal(implicit.implicitTiling.subdivisionScheme, 'quadtree');
+  assert.throws(() => adapter.normalizeChild({
+    ...tile({ refine: undefined, children: [] }),
+    implicitTiling: {
+      subdivisionScheme: 'QUADTREE', subtreeLevels: 2, availableLevels: 4,
+      subtrees: { uri: 'subtrees/{level}/{x}/{y}.subtree' }
+    }
+  }, root.id, 1, root.refinement), error => error.code === 'EARTH_3DTILES_INVALID_IMPLICIT_ROOT');
 });
