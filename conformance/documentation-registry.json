@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:04:00Z",
+  "updated_at": "2027-01-02T02:57:00Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -669,7 +669,6 @@
       "authority": "human_authored_with_machine_references",
       "status": "human_authored_summary",
       "source_paths": [
-        "drafts/session-33a1e866/ecosystem-contract/**",
         "conformance/ecosystem-compatibility-contract.json",
         "docs/ECOSYSTEM-COMPATIBILITY-CONTRACT.md"
       ],
@@ -874,6 +873,32 @@
         "Architecture evolution protocol and maintainer review"
       ],
       "update_trigger": "Review when the proposed multi-domain architecture or its relationship to the normative core architecture changes."
+    },
+    {
+      "id": "DOC-NATIVE-API-001",
+      "title": "Evidence-linked multi-language native API catalog",
+      "authority": "source_and_generated_inventory",
+      "source_paths": [
+        "conformance/native-api/sources.json",
+        "conformance/strategy-records.schema.json",
+        "types/util-bigeasy.d.ts",
+        "src/node/canvas/src/Canvas.h",
+        "src/util/protobufjs/upstream/google/protobuf/api.proto",
+        "test/scripts/native-api-extract.test.cjs"
+      ],
+      "output_paths": [
+        "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
+        "conformance/native-api/catalog.json",
+        "docs/NATIVE-API-CATALOG.md",
+        "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md"
+      ],
+      "generator": "scripts/docs/native-api-extract.cjs",
+      "validation": [
+        "node scripts/docs/native-api-extract.cjs --check",
+        "node --test test/scripts/native-api-extract.test.cjs"
+      ],
+      "status": "partially_generated_and_audited",
+      "update_trigger": "When a public declaration, native header/Doxygen artifact, rustdoc JSON, WebAssembly WAT/WIT artifact, schema, evidence link, source revision or catalog version changes; regenerate the machine catalog and both Markdown publications, run focused extractor tests, and retain the PR preview artifact."
     }
   ],
   "known_gaps": [],

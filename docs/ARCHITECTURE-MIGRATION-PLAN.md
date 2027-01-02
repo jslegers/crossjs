@@ -180,7 +180,7 @@ No source relocation, vendor deletion or behavior change is authorized by this m
 
 ## Owner-directed priority: finish the existing-codebase migration first
 
-**Priority decision (2027-01-02):** The immediate engineering objective is to complete the migration of the existing CrossJS codebase into the approved six-layer architecture, not to expand new ecosystem/platform capabilities or pursue unrelated quality work. The integration lane remains the single shared branch `dev/architecture-audit-quality` and its sole open PR (#205).
+**Priority decision (2027-01-02):** The immediate engineering objective is to complete the migration of the existing CrossJS codebase into the approved six-layer architecture, not to expand new ecosystem/platform capabilities or pursue unrelated quality work. The integration lane remains the single shared branch `dev/architecture-audit-quality` and its sole open PR (#211).
 
 ### Work sequence
 
@@ -219,3 +219,42 @@ The ownership inventory is pinned to source commit `d106b42edf569dcc7730456e7225
 ## Historical source-tree audit baseline
 
 The exhaustive 2027-01-02 source-tree placement audit and immutable 991-module inventory snapshot are preserved in [ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md](ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md), [architecture-migration-dashboard.json](../conformance/architecture-migration-dashboard.json) and [the archived full inventory](../conformance/history/architecture-migration-inventory-2027-01-02.json). Future audits must add dated successor snapshots and must not overwrite this baseline.
+
+
+## Top-level vendor runtime-use audit — 2027-01-02
+
+The source and manifest audit found no direct production-library imports from the repository's top-level `vendor/` directory. The manifest does contain `usedBy` edges for several upstream packages, but those edges point to source-owned, internalized paths under `src/`, not to top-level vendor files. Examples include WebGPU, GPU.js and GPU mocks, IndexedDB, Bigeasy/Destructible/B-tree, RealDOM and its helper packages, WebRTC, and node-canvas.
+
+The remaining cases are distinct:
+
+- `node-addon-api` is build-time-only through the Canvas `binding.gyp`; it is not a runtime library dependency.
+- `undici` is marked not used; the external runtime fallback was removed.
+- `reflex-js`, `linked-dom`, and the staged numerical/geospatial packages have no library-component runtime `usedBy` edges.
+- `js-pytorch` is source-staged but not integrated; its only recorded path is within its own top-level staging tree.
+- The top-level `vendor/` directory is excluded from the package publication allowlist. The internalized source trees under `src/` remain subject to their own provenance, license and behavior audits.
+
+## Vendor dependency internalization addendum — ARCH-MIG-015
+
+The manifest confirms that vendor-origin dependencies remain active through source-owned, internalized paths under `src/`. This addendum makes complete internalization an explicit migration acceptance gate; it does not authorize direct imports from the top-level `vendor/` staging directory.
+
+1. Every runtime-used vendor-origin package must resolve to an independently maintained, source-owned implementation or compatibility adapter under `src/`. Manifest `usedBy` edges must point to those internalized paths, never to top-level staging files.
+2. No production runtime import may resolve through the top-level `vendor/` directory or a development-only staging copy. Architecture/import-graph CI must fail on such an edge.
+3. Each internalized component must retain pinned source provenance, file/package license and attribution review, notices, source integrity evidence, observable-behavior tests and documented platform/fallback semantics. Compatibility is behavioral; upstream implementation code is not to be copied wholesale.
+4. Build-time-only dependencies such as `node-addon-api` must remain outside the runtime dependency graph and be explicitly identified in build metadata.
+5. Unintegrated staging packages such as `js-pytorch`, `reflex-js`, `linked-dom` and the staged numerical/geospatial packages remain excluded from package publication and must have no library-component runtime imports. Any future adoption requires a separately reviewed migration item with provenance, licensing, conformance and consumer evidence.
+6. Package lifecycle/tarball and clean consumer-install tests must prove that top-level staging is excluded while all required internalized runtime assets are present.
+
+**Current disposition:** the manifest's active package edges resolve to internalized `src/` paths; `node-addon-api` is build-time-only; `undici` is unused; staged/unintegrated packages remain excluded. No direct top-level vendor runtime import was found. ARCH-MIG-015 remains available to execute the remaining import-graph, license, platform and consumer qualification gates.
+
+
+## Build-time documentation extraction boundary — ENG-DOC-001
+
+Cross-language API extraction is a build-time documentation concern, not a new runtime architecture layer or production dependency. The extractor consumes checked-in declarations, headers, schemas and pinned toolchain outputs; it emits provenance-bearing machine-readable records and human-readable, versioned catalog publications.
+
+The first implementation supports JavaScript/TypeScript declaration inventories, conservative C/C++ header scanning and Doxygen XML, rustdoc JSON, WebAssembly text (WAT), WIT, JSON Schema and Protocol Buffers. Rustdoc JSON and WebAssembly text must be generated from pinned toolchains and source revisions. No Rust or WebAssembly implementation source is currently present in the repository, so those adapters are fixture-tested until real inputs are added.
+
+Every catalog record carries a source path, source version/kind, SHA-256 digest, symbol inventory, evidence links and an explicit license-review status. Records marked review-required are not license clearance and cannot be treated as approved for reuse. The catalog is explicitly not a compatibility guarantee, ABI proof or permission to reuse upstream implementation. CI validates deterministic output and publishes a pull-request preview artifact; immutable versioned Markdown is retained under `docs/api/<version>/`.
+
+The extractor uses Node built-ins only. It must not add a production JavaScript dependency, alter runtime provider selection, or displace the pure-JavaScript semantic baseline. Native toolchains remain optional documentation/build inputs; missing toolchains or generated artifacts must be reported as unavailable evidence rather than silently treated as success.
+
+**Priority exception (2027-01-02):** the repository owner explicitly authorized ENG-DOC-001 after draft reconciliation and the vendor-use audit. This is a narrow, documented exception to the migration-first work order; unrelated research, feature expansion and broad quality work remain deferred.

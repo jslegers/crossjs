@@ -5,6 +5,21 @@ on:
       - "package.json"
       - "package-lock.json"
       - "conformance/documentation-registry.json"
+      - ".github/workflows/documentation-governance.yml"
+      - "docs/**"
+      - "conformance/**/*.json"
+      - "scripts/docs/**"
+      - "test/scripts/**"
+      - "vendor/manifest.json"
+      - "conformance/native-api/**"
+      - "conformance/strategy-records.schema.json"
+      - "scripts/docs/native-api-extract.cjs"
+      - "test/scripts/native-api-extract.test.cjs"
+      - "docs/NATIVE-API-CATALOG.md"
+      - "docs/api/**"
+      - "types/util-bigeasy.d.ts"
+      - "src/node/canvas/src/**"
+      - "src/util/protobufjs/upstream/**/*.proto"
       - "conformance/compatibility-targets.json"
       - "conformance/ecosystem-landscape.json"
       - "test/scripts/compatibility-targets.test.cjs"
@@ -72,6 +87,21 @@ on:
       - "package.json"
       - "package-lock.json"
       - "conformance/documentation-registry.json"
+      - ".github/workflows/documentation-governance.yml"
+      - "docs/**"
+      - "conformance/**/*.json"
+      - "scripts/docs/**"
+      - "test/scripts/**"
+      - "vendor/manifest.json"
+      - "conformance/native-api/**"
+      - "conformance/strategy-records.schema.json"
+      - "scripts/docs/native-api-extract.cjs"
+      - "test/scripts/native-api-extract.test.cjs"
+      - "docs/NATIVE-API-CATALOG.md"
+      - "docs/api/**"
+      - "types/util-bigeasy.d.ts"
+      - "src/node/canvas/src/**"
+      - "src/util/protobufjs/upstream/**/*.proto"
       - "conformance/compatibility-targets.json"
       - "conformance/ecosystem-landscape.json"
       - "test/scripts/compatibility-targets.test.cjs"
@@ -162,6 +192,21 @@ jobs:
         run: |
           node scripts/docs/generate-documentation-architecture.cjs --check
           npm run release:status:check
+      - name: Verify native API catalog freshness
+        run: node scripts/docs/native-api-extract.cjs --check
+      - name: Run native API extractor tests
+        run: node --test test/scripts/native-api-extract.test.cjs
+      - name: Publish native API catalog preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: crossjs-native-api-preview-${{ github.sha }}
+          path: |
+            conformance/native-api/catalog.json
+            conformance/native-api/versions/**/catalog.json
+            docs/NATIVE-API-CATALOG.md
+            docs/api/**/NATIVE-API-CATALOG.md
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify repository-wide documentation inventory
         run: node scripts/docs/documentation-inventory.cjs --check
       - name: Build generated prerequisites for MID-001 composition tests

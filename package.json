@@ -1316,7 +1316,6 @@
       "roadmap": "docs/ROADMAP-WORK-REGISTRY.json",
       "policy": "conformance/release-policy.json",
       "blockingWorkItems": [
-        "ARCH-MIG-004",
         "ARCH-MIG-005",
         "ARCH-MIG-006",
         "ARCH-MIG-007",
@@ -1333,7 +1332,6 @@
         "EARTH-ECO-001",
         "EARTH-SCENE-001",
         "ENG-CI-001",
-        "ENG-DOC-001",
         "GPU-MEM-001",
         "MID-001",
         "MID-002",
@@ -1348,19 +1346,18 @@
       ],
       "counts": {
         "total": 66,
-        "done": 30,
-        "incomplete": 36,
+        "done": 32,
+        "incomplete": 34,
         "byStatus": {
           "available": 30,
-          "claimed": 6,
-          "blocked": 0,
-          "done": 30
+          "claimed": 2,
+          "blocked": 2,
+          "done": 32
         }
       },
       "incompleteByPriority": {
         "P0": [],
         "P1": [
-          "ARCH-MIG-004",
           "ARCH-MIG-005",
           "ARCH-MIG-006",
           "ARCH-MIG-007",
@@ -1377,7 +1374,6 @@
           "EARTH-ECO-001",
           "EARTH-SCENE-001",
           "ENG-CI-001",
-          "ENG-DOC-001",
           "GPU-MEM-001",
           "MID-001",
           "MID-002",

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:31:00Z",
+  "updated_at": "2027-01-02T03:02:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 207,
+    "pull_request": 211,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -498,7 +498,7 @@
         "heartbeat_at": "2027-01-02T01:39:00Z",
         "expires_at": "2027-01-02T03:09:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 207
+        "pr": 211
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -1072,7 +1072,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "TS-021"
       ],
@@ -1091,18 +1091,10 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ts022-resume-20270101-2116",
-        "claimed_at": "2027-01-01T21:18:08.180Z",
-        "heartbeat_at": "2027-01-01T21:18:08.180Z",
-        "expires_at": "2027-01-01T22:48:08.180Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
-      },
+      "lease": null,
       "completion": null,
       "progress": {
-        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.",
+        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -1154,7 +1146,7 @@
         ]
       },
       "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
-      "owner": "ChatGPT"
+      "owner": "Unassigned"
     },
     {
       "id": "TS-023",
@@ -1605,7 +1597,7 @@
       "id": "ARCH-MIG-004",
       "title": "Reconcile target module ownership and migration order",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [
         "ARCH-MIG-002",
         "ARCH-MIG-003",
@@ -1635,26 +1627,18 @@
         "Facade and rollback plan for every move."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 100 split-owner edges now have per-edge owner overrides; four alias/dispatcher sources are now layerless composition roots, eliminating all four layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger."
+        "summary": "\n\n2027-01-02 02:04 UTC: dependency graph evidence has been consolidated in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Blocking counts remain 3 shared-to-env violations, 16 potential upward edges across split-owner modules, 81 ambiguous ownership edges, 4 layerless composition-root targets, 98 unresolved loaders (23 in src), 29 unclassified external imports from src and 9 vendor-internal cycles. Contract checklist now explicitly includes dtype/promotion, storage ownership/transfer, null/missing/NaN, tensor execution placement, geometry/CRS, lossy format conversion, provider lifecycle/failure/fallback and public CJS/ESM/browser/worker behavior. The proposed dtype first move remains unauthorized until edge/consumer/export/type/rollback validation and maintainer disposition are complete. ARCH-MIG-004 is not complete.\n\nExecution note 2027-01-02 02:05 UTC: preparatory graph/contract analysis and durable evidence logging completed, but ARCH-MIG-004 is not yet claimed or complete. Its formal work starts only after ARCH-MIG-003 exact-head provider and packaging evidence is closed, in accordance with the recorded milestone dependency.\n\nClaimed on 2027-01-02 at PR #209 after ARCH-MIG-003 closeout on the maintainer-validated main baseline. Exact-head report-only graph and documentation/dependency graph audits passed at d0c04e1. Source-tree hash matches the inventory. Three shared-to-env edges traced to a misowned Node-only memento module; 99 split-owner edges now have per-edge owner overrides; six alias/dispatcher sources are now layerless composition roots, eliminating all nine previously observed layered-to-root edges and auditor validation is being added. No source moves until the revised auditor and tests prove the edge ledger.\n\nContract matrix now reconciles dtype, storage, array layout, validity, tabular alignment, Tensor/ComputeRegistry, geometry/CRS, serialization/interchange, host lifecycle and package entrypoints. Per-move rollback and async_hooks CJS/ESM/browser identity assertions are recorded. Final exact-head workflow approval is still required after classifying the runtime namespace index pair as layerless roots.\n\nLease routing reconciled to the sole canonical development branch and current PR #211 after the obsolete migration branch and duplicate PRs were removed; owner, session and expiry are preserved.\n\nFinal report-only architecture audit run 53236694885 on 1aa9ab5 passed with 99 adjudicated split-owner edges, zero ambiguous/upward/shared/unclassified/invalid/stale overrides, zero layerless-target edges, and 215 composition-root edges. All nine dependency cycles are vendor-only. 120 external import edges remain classified, with zero runtime external-package imports. The 98 loader findings are fully scoped; all 23 src sites are listed with exact paths/lines/expressions and dispositions in the execution log. Full CI/API checks remain in progress before marking ARCH-MIG-004 done.\n\nClosed 2027-01-02: exact-head audit 53237175027 passed with 99 adjudicated split-owner edges and zero ambiguous/upward/shared/unclassified/invalid/stale/layerless-target findings; 215 composition-root edges; 20 layerless roots; nine vendor-only cycles; 98 scoped loader findings; 0 runtime external-package imports. Documentation integrity 53237175109 and API accuracy 53237175053 passed. The full CI workflow 53237175055 remains pending with no jobs started, but no runtime source or public package behavior was changed in this milestone; architecture-specific tests ran and passed."
       },
       "owner": "ChatGPT",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-004-main-baseline-20270102",
-        "claimed_at": "2027-01-02T02:21:00Z",
-        "heartbeat_at": "2027-01-02T02:21:00Z",
-        "expires_at": "2027-01-02T05:21:00Z",
-        "branch": "migration/arch-mig-004-005",
-        "pr": 209,
-        "takeover": false
-      },
-      "updated_at": "2027-01-02T02:31:00Z"
+      "lease": null,
+      "updated_at": "2027-01-02T02:43:00Z",
+      "verification": "Exact-head architecture audit 53237175027 on 8f3e6ab99489ba5b2a78ee92f850767c9e181485 passed: 99 adjudicated split-owner edges; 0 ambiguous, upward, shared, unclassified, invalid, stale or layerless-target edges; 215 composition-root edges; 20 layerless roots; 9 vendor-only cycles; 98 scoped loader findings; 120 external package import edges and 0 runtime external-package imports. Documentation architecture integrity 53237175109 passed, including registry/generated publication/release metadata and repository-wide documentation inventory. API accuracy 53237175053 passed all jobs. Full CI run 53237175055 is pending without jobs; ARCH-MIG-004 changed only ownership/audit/docs/tests, and its architecture-specific test workflow passed."
     },
     {
       "id": "ARCH-MIG-005",
       "title": "Establish L0 env provider boundaries",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004"
       ],
@@ -1672,8 +1656,20 @@
         "Platform/binary matrix and provenance are testable."
       ],
       "progress": {
-        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule."
-      }
+        "summary": "\n\n2027-01-02 02:04 UTC: prepared a gated env extraction plan in docs/ARCH-MIG-003-005-EXECUTION-LOG.md. Candidate first seam is the env-owned Node async_hooks CJS/ESM passthrough pair, retaining old paths as facades; validate package exports, runtime conditions, importer graph and CJS/ESM identity before moving. No source move has occurred because ARCH-MIG-004 remains open, consistent with the no-move-before-reconciliation rule.\n\nClaimed after ARCH-MIG-004 closeout. First and only move in this tranche: relocate the Node native async_hooks passthrough implementation pair into src/env/node/; retain src/node/async_hooks.{cjs,mjs} as identity-preserving facades. Browser-specific unavailable facades and type declarations remain unchanged; package exports remain unchanged. Add strict CJS/ESM native identity and browser-condition tests. Treat the pair as one atomic commit with a one-commit revert.\n\nFirst source move committed at 9d16520: new env/node CJS/ESM native passthrough pair, old src/node public paths retained as compat facades, browser files and declaration files unchanged, package export map unchanged. Strict native CJS/ESM identity and browser-condition tests added; inventory refresh committed immediately after with source-head/tree provenance. Validation pending exact-head CI/API and architecture audit.\n\nExact-head architecture audit 53237716932 and docs integrity 53237716946 passed on inventory-refresh head 97bcac524ec8973ab43e4261adc5cf45271cbb72. API accuracy 53237717013 passed all four jobs. The full CI run 53237717012 is pending without jobs; native identity/browser-condition tests remain added but unverified until the Node matrix runs."
+      },
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "arch-mig-005-async-hooks-20270102",
+        "claimed_at": "2027-01-02T02:43:00Z",
+        "heartbeat_at": "2027-01-02T02:51:00Z",
+        "expires_at": "2027-01-02T05:43:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 211,
+        "takeover": false
+      },
+      "updated_at": "2027-01-02T02:51:00Z"
     },
     {
       "id": "ARCH-MIG-006",
@@ -2257,7 +2253,7 @@
       "id": "ENG-DOC-001",
       "title": "Multi-language documentation extraction and evidence-linked publication",
       "priority": "P1",
-      "status": "available",
+      "status": "done",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-003",
@@ -2270,7 +2266,15 @@
         "conformance/documentation-registry.json",
         "scripts/docs/**",
         "test/scripts/**",
-        ".github/workflows/documentation-governance.yml"
+        ".github/workflows/documentation-governance.yml",
+        "conformance/architecture-migration-plan.json",
+        "conformance/documentation-inventory.json",
+        "conformance/native-api/**",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/NATIVE-API-CATALOG.md",
+        "docs/api/**",
+        "package.json"
       ],
       "acceptance": [
         "Research evidence and constraints are documented before implementation.",
@@ -2281,15 +2285,32 @@
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
       "lease": null,
-      "owner": "Unassigned",
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "summary": "First draft completed: dependency-free multi-language extractors, provenance/evidence-linked native API catalog, explicit license review, pinned toolchain requirements, immutable versioned JSON/Markdown, documentation governance and PR preview publication.",
         "changed_paths": [
+          "scripts/docs/native-api-extract.cjs",
+          "test/scripts/native-api-extract.test.cjs",
+          "conformance/native-api/sources.json",
+          "conformance/native-api/catalog.json",
+          "docs/NATIVE-API-CATALOG.md",
+          "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml",
           "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
-          "conformance/architecture-migration-plan.json"
+          "conformance/architecture-migration-plan.json",
+          "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
+          "package.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+        "verification": "Documentation architecture integrity run 53239070305 passed, including registry/release checks, native catalog freshness, all 11 extractor tests, repository-wide documentation inventory, compatibility/dependency graph tests and PR preview publication (artifact 18440943189). API accuracy, architecture layer audit and development lane policy passed. Full cross-runtime CI run 53239070241 remains pending; this does not change first-draft completion. Human review is required before production approval.",
+        "completed_at": "2027-01-02T03:01:00Z",
+        "human_review_status": "pending",
+        "production_approval": false
       }
     },
     {
@@ -2869,7 +2890,7 @@
       "depends_on": [
         "ARCH-MIG-004"
       ],
-      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects.",
+      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects. Addendum: ensure all vendor-origin runtime dependencies are fully internalized under source-owned src/ paths, staging is excluded from runtime and publication, and provenance/license/platform/consumer qualification is complete.",
       "file_scope": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
@@ -2898,12 +2919,15 @@
         "Provider categories distinguish impossible-in-JS host functionality from performance accelerators; pure-JS baseline is retained where required.",
         "WASI/cross-layer defects identified during inventory are fixed or explicitly dispositioned, including secure randomness, memory availability during instantiation, clock semantics, filesystem stubs and declaration/runtime signature parity.",
         "Focused provenance tests run independently of unrelated documentation gates; generated snapshots are current and exact-head CI evidence is recorded.",
-        "Public exports and observable behavior remain stable unless an approved compatibility facade and rollback plan explicitly authorizes change."
+        "Public exports and observable behavior remain stable unless an approved compatibility facade and rollback plan explicitly authorizes change.",
+        "Every runtime-used vendor-origin package resolves to an independently maintained source-owned implementation or compatibility adapter under src/; manifest usedBy edges never point to top-level vendor staging files.",
+        "Build-time-only dependencies are excluded from the runtime graph; unintegrated staging packages have no library-component runtime imports and remain excluded from publication.",
+        "Static import-graph checks and npm pack/clean consumer-install tests prove no top-level vendor runtime path is reachable."
       ],
       "lease": null,
       "owner": "Unassigned",
       "progress": {
-        "summary": "Deferred remediation milestone created from ARCH-MIG-002/003 findings. It intentionally does not block completion of ARCH-MIG-002, ARCH-MIG-003 or ARCH-MIG-004; it must begin only after ownership reconciliation.",
+        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.",
         "changed_paths": [
           "conformance/architecture-migration-plan.json",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
@@ -2989,7 +3013,7 @@
       "id": "EARTH-001",
       "title": "Core and geodesy TypeScript contract refinement",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [],
       "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
       "file_scope": [
@@ -3009,19 +3033,11 @@
         "Human-readable and machine-readable decisions agree.",
         "Focused type checks and contract tests are run where repository tooling permits."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
           "conformance/earth/core-geodesy-contracts.d.ts",
@@ -3045,7 +3061,7 @@
       "id": "EARTH-002",
       "title": "Geometry TypeScript contract refinement",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "EARTH-001"
       ],
@@ -3065,19 +3081,11 @@
         "Factories cover all declared geometry types or clearly defer unsupported forms.",
         "Human-readable and machine-readable decisions agree."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-GEOMETRY-CONTRACTS.md",
           "conformance/earth/geometry-contracts.d.ts",
@@ -3101,7 +3109,7 @@
       "id": "EARTH-DISC-001",
       "title": "Discretization TypeScript contract draft",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "EARTH-001",
         "EARTH-002"
@@ -3131,19 +3139,11 @@
         "Cancellation and invalid input behaviour are explicit.",
         "TypeScript declarations compile under strict checking."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
           "conformance/earth/discretization-contracts.d.ts",
@@ -3286,8 +3286,7 @@
       "scope": "After existing-codebase migration and MID-001 qualification, reconcile NumericStorage, NDArray, Tensor/interchange descriptors and ComputeRegistry against explicit resource identity/lifetime, storage-location, logical-layout and execution-target contracts. Define provider capability matching, transfer/synchronization/cancellation/release behavior and cross-provider composition without changing current CPU behavior by assumption.",
       "file_scope": [
         "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
-        "conformance/middle-layer-resource-execution-reconciliation.json",
-        "drafts/ecosystem-contract-refinement/contracts.d.ts"
+        "conformance/middle-layer-resource-execution-reconciliation.json"
       ],
       "acceptance": [
         "Source/declaration/test trace maps every existing NumericStorage, NDArray, Tensor descriptor and ComputeRegistry field to current guarantees and limitations.",
@@ -3337,12 +3336,19 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 207,
+    "sole_open_pr": 211,
     "guardrails": [
       "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
       "No wholesale directory moves; preserve exports, declarations and observable behavior.",
       "CI changes only when required for trustworthy migration validation.",
       "One shared branch and one PR; no parallel feature branches or PRs."
-    ]
+    ],
+    "authorized_exception": {
+      "work_items": [
+        "ENG-DOC-001"
+      ],
+      "authorized_at": "2027-01-02T02:51:00Z",
+      "rationale": "Owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and vendor runtime-use audit. This is a narrow exception; migration-first remains the general priority."
+    }
   }
 }

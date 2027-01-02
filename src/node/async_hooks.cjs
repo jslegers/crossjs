@@ -4,4 +4,4 @@
  * @publicApi
  */
 'use strict';
-module.exports = require('node:async_hooks');
+module.exports = require('../env/node/async_hooks.cjs');

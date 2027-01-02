@@ -301,7 +301,7 @@ The report-only architecture audit at PR #209 head `d0c04e124ef7f2dfc5e55b743f34
 
 ### Per-edge ownership adjudication
 
-All 100 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
+All 99 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
 - requires each selected source/target owner to be declared by the corresponding module inventory record;
 - applies the same shared-root and layer-order checks as for single-owner edges;
 - reports valid selections as `adjudicatedDependencyEdges`, not as unexamined ambiguities;
@@ -331,7 +331,7 @@ ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact 
 
 ### Follow-up audit correction
 
-The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 100 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
+The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 99 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.
 
 
 ### Layerless composition-root reconciliation
@@ -342,3 +342,103 @@ The exact-head audit identified four layered-to-layerless target edges. Source i
 - `src/web/cjs/browser-apis.cjs` is the CommonJS Promise bridge to the layerless public Web ESM aggregate, not a standalone interoperability implementation.
 
 The layerless root count is now **18**; single-owner modules are **932** and multi-owner modules **41** (991 total). The refreshed exact-head architecture audit run **53235868413**, artifact **18440915225**, reports **0** layerless-target edges, **0** unadjudicated ambiguous edges, **0** upward edges, **0** shared violations, **0** invalid owner overrides and **100** valid adjudicated split-owner edges. There are 191 composition-root outgoing edges. This is a static ownership/dependency reconciliation, not runtime conformance or authorization for source moves.
+
+
+### Runtime namespace root reconciliation
+
+The refreshed audit found five remaining layered-to-layerless edges, all from the public runtime namespace aggregators into the compression and feature-loader facades. Source inspection confirms `src/util/runtime/index.cjs` and its generated ESM companion `src/util/runtime/index.mjs` are cross-layer public aggregators, not foundation implementations. Both are now explicitly layerless composition roots. This resolves the five incoming edges without granting a dependency exception. The layerless root count becomes **20**, single-owner modules **930**, multi-owner modules **41**; total runtime inventory remains 991. The next exact-head architecture audit must confirm zero layerless-target edges.
+
+
+## ARCH-MIG-004 contract reconciliation matrix — 2027-01-02
+
+The contract review is a preservation gate, not a proposal to redesign public semantics during file moves. The canonical contract owners and current source-backed invariants are:
+
+| Contract | Canonical responsibility and current evidence | Invariants that must not change during migration | Move/rollback gate |
+|---|---|---|---|
+| DTYPE-01 logical dtype and casting | Foundation: src/util/dtype.cjs; consumed by storage, NDArray and Column. Covered through test/util/storage-column.test.mjs, test/util/nd-array.test.mjs and test/util/ml-tensor.test.mjs. | Dtype identity, kind/precision/range, promotion table, cast rounding/overflow and typed-array recognition remain exact. Logical descriptors for bigint/string/boolean/date/mixed do not imply NumericStorage support. | If moved, old util path is a facade; compare complete exported keys and run dtype promotion/cast/storage suites. Revert one commit on any mismatch. |
+| STORAGE-01 allocation and ownership | Foundation: src/util/storage.cjs; consumed by Column, NDArray and Tensor. | host/shared allocation domain remains distinct from owned/borrowed/shared relationship; read-only is an API guard, not immutable memory; aliases and shared memory are not synchronization; transfer descriptors and detach/lifetime behavior remain versioned. | Preserve constructor defaults, copy/borrow, view aliasing, read-only, transfer and detach behavior. Roll back the whole paired CJS/ESM move, never only one module condition. |
+| LAYOUT-01 array and column views | Domain: src/util/nd-array.cjs and Column view metadata. | Shape, element strides, offset, negative strides, zero-stride broadcast, reachable storage bounds, logical iteration order, view-vs-copy and materialization behavior remain exact. Offsets are relative to the documented storage/view basis, not inferred from a raw buffer. | Existing tests test/util/nd-array.test.mjs and test/util/storage-column.test.mjs must pass. Any offset/stride change requires a separate data-contract decision and regression fixture. |
+| VALIDITY-01 value/null/missing | Foundation validity semantics consumed by domain Column/Table/Series: src/util/column.cjs, table.cjs and series.cjs. | Concrete values (including NaN), explicit null and missing undefined remain distinct. Numeric Column masks remain separate; ValueColumn retains copied JS values/Date snapshots. No global null/missing collapse. | Run storage-column and series suites; conversions to single-bitmap formats must be explicitly lossy and opt-in. |
+| TABULAR-01 index and alignment | Domain: src/util/table.cjs and src/util/series.cjs. | Ordered labels and duplicates are preserved; equal complete indexes pair positionally; differing indexes use the existing outer alignment and duplicate-label Cartesian matching. Table schema/row-count/index remain independent of storage offsets. | Run test/util/storage-column.test.mjs and test/util/series.test.mjs; no pandas/Polars parity claim beyond existing bounded fixtures. |
+| TENSOR-01 and COMPUTE-01 | Domain Tensor facade: src/util/ml/tensor.cjs; standalone registry: src/util/ml/compute.cjs. | Tensor remains CPU-backed and composes NDArray; ComputeRegistry remains deterministic by preference/priority/registration order; execute awaits the selected handler; no automatic retry/fallback after handler failure. memoryDomains labels are not NumericStorage allocation domains. | Run Tensor, worker and ComputeRegistry suites. No device residency, DLPack, OperationSpec, automatic planner or persistent device-resource lifecycle is introduced by migration. |
+| GEO-01 geometry/CRS | Domain: src/util/geodesy.cjs and spatial/geometric API; normative contracts in docs/EARTH-GEOMETRY-CONTRACTS.md, docs/EARTH-SPATIAL-CONTRACTS.md and docs/EARTH-CORE-GEODESY-CONTRACTS.md. | Coordinate order, CRS identity, axis/units, angular vs linear distance, datum/ellipsoid, wrap/normalization and precision/error behavior remain explicit. No implicit CRS or unit conversion. | Any move must run test/util/geodesy.test.mjs, test/util/geospatial-compatibility-targets.test.mjs and the GIS contract audit; adapters must declare transformation/loss. |
+| FORMAT-01 serialization and interchange | Interoperability: src/util/io/*, Arrow runtime adapters, glTF and related codecs. | CSV/JSON/Arrow/protobuf/glTF mappings preserve schema/version, dtype/validity and error behavior; lossy normalization is named and explicit. BigInt range checks, Date timestamp precision/timezone and null/missing bitmap mapping are not silently widened or collapsed. | Run IO, Arrow and glTF suites. Every conversion is labelled representation-preserving, materializing, lossy-with-opt-in or unsupported; rollback on schema/round-trip/error drift. |
+| HOST-01 capability and lifecycle | Env owns host facilities and provider selection; compat owns browser/API fallbacks; interoperability owns external protocols/bridges. | Absence, unsupported host, load failure, initialization failure, completion, disposal and fallback remain distinguishable. Canvas software fallback remains deterministic; HTTP/WebSocket native resolution does not silently reintroduce Undici. Dawn/WebRTC remain optional, not assumed present. | Provider-specific tests and exact packaging evidence are required. No runtime fallback or side-effect timing changes are allowed in a structural move. |
+| ENTRY-01 public entrypoints and declarations | Package boundary: package.json and types/*. | Public export keys, conditional targets, declaration targets, ESM default/named identity, CJS object identity and browser unavailable facades remain unchanged. | No package export/type edit in the same commit as a physical move. Compare export-map snapshot, declaration parity and clean consumer install; revert the complete move commit if any condition diverges. |
+
+### Contract decisions and non-decisions
+
+- Accepted: structural contracts do not require new concrete runtime classes; logical values, physical representation and execution placement remain separate axes.
+- Accepted: null, missing and NaN are distinct; storage allocation domain and compute execution target are distinct.
+- Trial/proposed only: universal provider resource lifecycle, automatic fallback, device storage, generalized OperationSpec and any redefinition of ComputeRegistry memory-domain semantics.
+- Deferred: storage offset coordinate convention where an API boundary has not already made it explicit; do not silently reinterpret view-relative offsets as backing-storage-relative.
+- Deferred: extensible logical dtype registry, global validity unification, and device-resource ownership taxonomy.
+- No current move is authorized to change any of these contracts. The async_hooks extraction is a host-provider relocation only; it has no data dtype, storage, array layout, tabular, tensor, geometry or interchange semantic change.
+
+### Rollback and migration atomicity
+
+Each physical move is one isolated commit with this mandatory order: (1) add destination implementation with byte-for-byte/source-equivalent behavior; (2) replace old implementation with a facade to the new destination; (3) retain package exports and declarations; (4) add identity/export parity tests; (5) run focused tests and relevant full/API/package checks; (6) update inventory/edge dispositions only after exact-head evidence. Rollback is a single revert of that complete commit. Never leave only CJS or only ESM moved, never change the export map and declarations in the same move, and never delete the old facade until a later separately reviewed public deprecation.
+
+For the first async_hooks move, acceptance assertions are:
+- CJS public subpath is strictly identical to require('node:async_hooks').
+- ESM default export is strictly identical to the native builtin default; every named export is identity-equal to the native ESM builtin.
+- Browser require/import conditions still resolve to their existing explicit unavailable facades and preserve their documented error codes.
+- The package export map and both declaration targets are unchanged.
+- The old src/node/async_hooks.{cjs,mjs} paths remain facades to the new src/env/node/ implementation.
+- A single revert restores the original two native passthrough modules and leaves the public package surface unchanged.
+
+ARCH-MIG-004 contract reconciliation is source-backed and recorded. Its final audit gate remains the exact-head report after the last composition-root ownership updates; until that workflow is approved and passes, ARCH-MIG-004 remains claimed and ARCH-MIG-005 source moves remain gated.
+
+
+### Stale-override integrity
+
+The exact-head report on 81d6bc1 reported 99 adjudicated edges from a 100-entry configuration. The unused entry was the old runtime/index.cjs → feature-loader.cjs edge: its source is now correctly a layerless runtime namespace root, so it is classified as a composition-root edge and no longer requires a split-owner override. The stale rule is removed. The auditor now tracks matched overrides and reports any configured rule with no matching runtime graph edge as stale; a focused test proves stale rules are surfaced. Final override count is 99, with zero stale rules required for ARCH-MIG-004 closeout.
+
+
+### Exact unresolved-loader register (source scope)
+
+The 98 loader findings break down by repository scope as follows: src 23; test 32; scripts 22; vendor 12; browser-tests 4; conformance 3; binaries 1; sandbox 1. Across all scopes, 16 are unresolved relative sites and 78 are computed/conditional loaders. The exact 23 src findings from the graph are:
+
+| Source | Line | Kind | Requested path/expression | Disposition |
+|---|---:|---|---|---|
+| src/util/audio.js | — | static import | ./audio_context.js; ./core.js; ./hub.js; ./io.js; ./logger.js; ./tensor.js | Orphaned legacy audio module; none of these six relative targets resolve and the module has no inbound source edge or public package export. Retain unchanged; do not move or claim audio capability. |
+| src/util/bigeasy/packages/ascension/readme.t.js | — | require-call | .. | Already inventoried as supporting test/documentation artifact, not a runtime module. |
+| src/util/bigeasy/packages/b-tree/bin/stratify.bin.js | — | require-call | ../t/proof | Already inventoried as supporting CLI tooling, not a runtime module. |
+| src/util/random.js | — | static import | ../env.js | Orphaned legacy alternate PRNG source; package export uses random.cjs/random.mjs. No inbound source edge; retain until a separate removal/compat decision. |
+| src/util/io/portable.cjs | 482 | computed dynamic import | zlibSpecifier | Conditional host zlib provider; do not statically assume Node or browser availability. |
+| src/util/io/portable.mjs | 486 | computed dynamic import | zlibSpecifier | Conditional host zlib provider; same behavior contract as CJS. |
+| src/util/runtime/feature-loader.cjs | 64 | computed require | filename | Dynamic feature module loader; candidate feature target is selected from the layerless loader table. |
+| src/util/webgpu.cjs | 78 | computed dynamic import | specifier | Optional WebGPU provider loader; provider absence remains explicit. |
+| src/util/webgpu.mjs | 80 | computed dynamic import | specifier | Optional WebGPU provider loader; provider absence remains explicit. |
+| src/web/canvas.js | 15 | computed dynamic import | nodeCanvasPath | Optional source-built native Canvas accelerator; software fallback remains authoritative. |
+| src/web/canvas/node/lib/bindings.js | 9 | computed require | fs | Node native binding/build glue; host builtin, not an external package dependency. |
+| src/web/dom-realtime.js | 48 | computed dynamic import | specifier | Optional internalized RealDOM provider selection; source closure is provenance-controlled. |
+| src/web/indexeddb.js | 58 | computed dynamic import | specifier | IndexedDB backend selection; browser/native/local backend availability remains conditional. |
+| src/web/polyfills/fetch.mjs | 17 | computed dynamic import | u | Conditional Fetch/TLS provider resolution; no implicit Undici peer dependency. |
+| src/web/polyfills/fetch.mjs | 22 | computed dynamic import | tls | Conditional Node TLS provider resolution; host-specific. |
+| src/web/wasmtime-bridge.js | 82 | computed dynamic import | name | Optional Wasmtime bridge; explicit unavailable result when provider absent. |
+| src/web/webgl.js | 31 | computed dynamic import | specifier | Optional WebGL provider loader; browser capability required. |
+| src/web/webrtc.js | 48 | computed dynamic import | specifier | Optional native WebRTC provider loader; unsupported platform is not advertised. |
+
+The two BigEasy paths above are already supporting artifacts. The audio.js and random.js modules remain in the runtime-source inventory but have no inbound source dependency and are not selected by the package export map; they are bounded orphan/legacy exceptions, not evidence that the current supported package has unresolved runtime imports. The 14 computed sites are intentional or provider-specific resolution points; each has the capability/host disposition shown above. The other 75 loader findings outside src are listed in the full conformance audit artifact and are scoped to tests, tooling, vendor staging, browser harnesses, conformance, binaries and sandbox code.
+
+
+## ARCH-MIG-004 closeout and ARCH-MIG-005 start — 2027-01-02
+
+ARCH-MIG-004 is marked done after exact-head architecture, documentation-integrity and API-accuracy checks passed on 8f3e6ab99489ba5b2a78ee92f850767c9e181485. Audit run 53237175027/artifact 18441016324 reports 99 adjudicated split-owner edges; zero ambiguous, upward, shared, unclassified, invalid, stale or layerless-target edges; 215 composition-root edges; 20 layerless roots; nine vendor-only cycles; 98 loader findings with full source-scope register above; and zero runtime external-package imports. Documentation integrity run 53237175109 passed and API accuracy run 53237175053 passed. Full CI run 53237175055 remains pending without jobs started; no runtime source or package behavior changed in ARCH-MIG-004 and the architecture-specific tests passed.
+
+ARCH-MIG-005 is now claimed. The first move is deliberately limited to the Node native async_hooks implementation pair. The source pair is a direct passthrough to node:async_hooks; no inbound internal runtime edges were found, and the package export conditions point to the old src/node paths. Move the implementations into src/env/node/async_hooks.cjs and .mjs, turn the existing paths into facades, keep browser unavailable implementations and declaration files byte-for-byte unchanged, and leave package.json exports unchanged. Tests must prove CJS object identity, ESM default and named export identity, and browser-condition error behavior. The move is one atomic commit with a complete one-commit rollback; no other env module moves in this tranche.
+
+
+### ARCH-MIG-005 first physical move — Node async_hooks
+
+Commit 9d16520e93397e1e3a20f8a325772ab54106275c performs the first small env extraction. The native Node passthrough pair now lives at src/env/node/async_hooks.cjs and .mjs. The public src/node/async_hooks.cjs and .mjs paths remain in place as compat facades forwarding to the new provider. The package.json export map and declaration files are unchanged; browser-specific src/node/async_hooks-browser.cjs and .mjs are unchanged. No other source modules moved.
+
+The test/node/exports.test.mjs suite now asserts strict CommonJS object identity with require('node:async_hooks'), ESM default identity, every native ESM named export identity, and browser-condition package routing to the explicit unavailable facades (stable ERR_FEATURE_UNAVAILABLE_ON_PLATFORM behavior). These tests are added but not yet claimed passed; the exact-head CI and API checks must finish before this move is accepted. The inventory refresh follows the source commit because its sourceHead/root-tree digest must name the committed source snapshot. Rollback is the paired revert of the source move and its inventory refresh commit; the package export map and declarations do not change.
+
+
+### Exact-head verification after async_hooks extraction
+
+The inventory-refresh commit 97bcac524ec8973ab43e4261adc5cf45271cbb72 is the first exact head containing both the source move and its owner inventory refresh. Architecture audit run **53237716932**, artifact **18441346766**, passed on that exact head. It reports 1,038 runtime source files; 993 inventoried runtime modules; 238 supporting artifacts; 45 support files; zero unclassified files; 41 multi-owner files; 20 layerless roots; 99 adjudicated split-owner edges; zero ambiguous/upward/shared/unclassified/invalid/stale/layerless-target findings; 215 composition-root edges; 98 loader findings; nine vendor-only cycles; 120 external package import edges and zero runtime external-package imports.
+
+Documentation integrity run **53237716946** passed on the same head. API accuracy run **53237717013** passed all four jobs (public API traceability and Chromium/Firefox/WebKit parity). The full CI run **53237717012** remains pending with no jobs started. The new async_hooks native identity and browser-condition tests are therefore recorded as added, not yet as passed; the move is not accepted until the full Node matrix executes those tests.

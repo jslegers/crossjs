@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "catalog_version": "0.1.0-0.dev.0",
+  "records": [
+    {
+      "id": "bigeasy-public-types",
+      "language": "typescript",
+      "format": "typescript-declarations",
+      "path": "types/util-bigeasy.d.ts",
+      "source_version": "0.1.0-0.dev.0",
+      "source_kind": "public-declaration",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "types/util-bigeasy.d.ts"
+        },
+        {
+          "kind": "runtime-regression-tests",
+          "path": "test/util/bigeasy.test.mjs"
+        }
+      ],
+      "license_review": {
+        "status": "repository-owned",
+        "note": "CrossJS public declaration surface; governed by the repository license.",
+        "evidence": [
+          {
+            "kind": "repository-license",
+            "path": "LICENSE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canvas-native-header",
+      "language": "cpp",
+      "format": "cpp-header",
+      "path": "src/node/canvas/src/Canvas.h",
+      "source_version": "node-canvas@3.2.5",
+      "source_kind": "native-provider-internal",
+      "evidence": [
+        {
+          "kind": "native-header",
+          "path": "src/node/canvas/src/Canvas.h"
+        },
+        {
+          "kind": "adapter-regression-tests",
+          "path": "test/web/canvas.test.mjs"
+        }
+      ],
+      "license_review": {
+        "status": "review-required",
+        "note": "The upstream package license and provenance are recorded, but per-file attribution and redistribution conditions must be reviewed before any new publication or reuse.",
+        "evidence": [
+          {
+            "kind": "component-license",
+            "path": "src/node/canvas/LICENSE"
+          },
+          {
+            "kind": "vendor-provenance",
+            "path": "vendor/manifest.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "protobuf-google-api-schema",
+      "language": "protobuf",
+      "format": "protobuf",
+      "path": "src/util/protobufjs/upstream/google/protobuf/api.proto",
+      "source_version": "repository-source-snapshot",
+      "source_kind": "interoperability-schema",
+      "evidence": [
+        {
+          "kind": "schema-source",
+          "path": "src/util/protobufjs/upstream/google/protobuf/api.proto"
+        }
+      ],
+      "license_review": {
+        "status": "review-required",
+        "note": "This upstream schema snapshot has not received a file-level license/attribution determination; do not treat its inclusion as license clearance.",
+        "evidence": [
+          {
+            "kind": "provenance-index",
+            "path": "vendor/manifest.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "strategy-records-json-schema",
+      "language": "json-schema",
+      "format": "json-schema",
+      "path": "conformance/strategy-records.schema.json",
+      "source_version": "draft-2020-12",
+      "source_kind": "conformance-schema",
+      "evidence": [
+        {
+          "kind": "schema-source",
+          "path": "conformance/strategy-records.schema.json"
+        }
+      ],
+      "license_review": {
+        "status": "repository-owned",
+        "note": "CrossJS conformance schema; governed by the repository license.",
+        "evidence": [
+          {
+            "kind": "repository-license",
+            "path": "LICENSE"
+          }
+        ]
+      }
+    }
+  ]
+}

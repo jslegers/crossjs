@@ -9,9 +9,9 @@
 The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46afe0112c361a` (root tree `4fbc858df380a5df947fd852048ba548bea101ad`).
 
 - 1,229 tracked files under `src/`.
-- 991 runtime modules: 944 JS/TS and 47 native source/header files.
+- 993 runtime modules: 944 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
-- 932 runtime modules have one target layer; 41 have explicit multi-layer ownership; 18 are explicit layerless composition roots.
+- 932 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
 - Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
 - The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
@@ -20,10 +20,10 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 |---|---:|---|---|
 | `shared` | 241 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
 | `env` (L0) | 230 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
-| `compat` (L1) | 239 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
+| `compat` (L1) | 241 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
-| `interoperability` (L4) | 251 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
+| `interoperability` (L4) | 252 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
 | `ecosystems` (L5) | 0 | Versioned compatibility profiles over CrossJS contracts | Reserved target root; no current runtime module is assigned to this layer |
 
 These figures are ownership memberships, not a declaration that all dependencies have been proven legal. The report-only architecture audit remains the source of static dependency-edge evidence. No upward/shared violation is silently waived by this map. The BigEasy `memento` module is classified as `env` because its source imports Node filesystem/path facilities and composes filesystem-backed `amalgamate` and `journalist` components. Public compression aliases and cross-layer feature/Web namespace dispatchers are layerless composition roots, not shared or foundation implementations.
@@ -51,12 +51,13 @@ Forty modules have multiple target layers because their current files combine fa
 - Shared byte/text primitives plus format translation: `src/util/io/portable.cjs`.
 - Foundation capability contract plus env loader: `src/util/runtime/feature-loader.cjs`.
 - Compat installers and interoperability capability reporting: `src/web/install.js`.
+- Node async_hooks native provider: `src/env/node/async_hooks.{cjs,mjs}` (env); the existing `src/node/async_hooks.{cjs,mjs}` public paths are compat facades.
 - Compat bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution: `src/web/platform.js`.
 - Foundation/provider/domain compute registry responsibilities: `src/util/ml/compute.cjs`.
 - Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.
 - Shared deterministic random behavior plus env secure entropy: `src/util/random.cjs` and generated ESM companion.
 
-Eighteen runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js`, `src/web/cjs/browser-apis.cjs`, `src/util/runtime/compression.{cjs,mjs}`, `src/util/runtime/feature-loader.mjs`, and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 991 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
+Twenty runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js`, `src/web/cjs/browser-apis.cjs`, `src/util/runtime/compression.{cjs,mjs}`, `src/util/runtime/feature-loader.mjs`, `src/util/runtime/index.{cjs,mjs}`, and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 991 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
 
 The root composition file stays layerless and coordinates public installation/composition only. Generated outputs inherit the semantic owner of their source and are not separate implementations. Build/test metadata is supporting orchestration, not a runtime layer.
 
@@ -78,7 +79,7 @@ ecosystems -> interoperability -> domain -> foundation -> compat -> env
 - Cross-layer files are transitional ownership splits, not permanent dependency exceptions. Each physical split must retain a facade at the old import path until all consumers and declarations have migrated.
 - No blanket exception is granted for `src/util/`, `src/node/` or `src/web/` legacy prefixes. Module-level inventory decisions override those provisional directory hints.
 
-**Validation status:** the architecture auditor remains report-only, but 81 previously ambiguous split-owner edges now have exact per-edge source/target owner selections in `conformance/module-architecture.json`. The auditor validates that each selected owner exists in the module inventory and applies the ordinary dependency-order rules. Three shared-to-env violations were resolved by correcting the `memento` owner to env. Potential split-owner upward/shared edges are adjudicated by source responsibility; no blanket exception is granted. Four layered-to-composition-root edges were eliminated by correctly classifying the four alias/dispatcher sources as layerless roots. The exact-head audit now reports zero unadjudicated ambiguous, upward, shared, invalid or layerless-target edges. Computed loaders and package-import aliases remain separately reviewed. Any retained edge exception must identify source, target, reason, owner, test and removal trigger in the decision record. Unknown edges remain open.
+**Validation status:** the architecture auditor remains report-only, but 99 split-owner edges now have exact per-edge source/target owner selections in `conformance/module-architecture.json`. The auditor validates that each selected owner exists in the module inventory and applies the ordinary dependency-order rules. Three shared-to-env violations were resolved by correcting the `memento` owner to env. Potential split-owner upward/shared edges are adjudicated by source responsibility; no blanket exception is granted. Four layered-to-composition-root edges were eliminated by correctly classifying the four alias/dispatcher sources as layerless roots. The exact-head audit now reports zero unadjudicated ambiguous, upward, shared, invalid or layerless-target edges. Computed loaders and package-import aliases remain separately reviewed. Any retained edge exception must identify source, target, reason, owner, test and removal trigger in the decision record. Unknown edges remain open.
 
 ## 4. Migration order and facade/rollback policy
 
