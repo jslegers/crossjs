@@ -114,7 +114,7 @@ The first foundation source slice is now present on the shared development lane:
 - The CJS implementations for primitives/dtype/storage are canonical under `scripts/generate-esm.cjs`; the capability registry is generated from `src/foundation/feature-registry.json` by `scripts/generate-feature-registry.cjs`. Both generators emit the legacy ESM facades/mirrors. Exact generated-output comparison is byte-for-byte current.
 - Focused tests assert CJS/ESM identity and preserve existing ByteSpan, dtype and NumericStorage ownership/copy/transfer behavior.
 
-The module ownership inventory now records 1,017 runtime modules (970 JS/TS, 47 native) across 1,256 tracked `src/` files. Exact-head architecture, API and full Node 18/20/22/24 CI checks remain required before this layer is closed. Other foundation candidates (compute registry, feature loader, package installer, persistent filesystem and VirtualFS) remain in their current roots pending separate source-level decomposition; no blanket move is implied.
+The module ownership inventory now records 1,017 runtime modules (970 JS/TS, 47 native) across 1,256 tracked `src/` files. The report-only architecture audit passed on PR merge head `03be2d392dfa250860d1aeada88af833101e61f0` (workflow `53284437331`, artifact `18460142178`) with zero upward edges and zero unclassified source files. API accuracy and full Node 18/20/22/24 CI checks remain pending before this layer is closed. Other foundation candidates (compute registry, feature loader, package installer, persistent filesystem and VirtualFS) remain in their current roots pending separate source-level decomposition; no blanket move is implied.
 
 ## 6. Open reconciliation gates
 
