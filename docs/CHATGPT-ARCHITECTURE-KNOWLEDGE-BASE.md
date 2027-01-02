@@ -473,11 +473,13 @@ Added the optional { dtype?: SeriesDType } argument to all four arithmetic decla
 
 ### F-ARCH-024 — Series arithmetic result types may misrepresent dynamic runtime values
 
-**Status:** Open; requires a deliberate generic/overload/escape-hatch decision.
+**Status:** Implementation and type-fixture changes committed; exact-head runtime qualification pending (TS-025).
 
-The current Series arithmetic declarations return Series<number> for all operations. Runtime uses JavaScript operators and accepts BigInt scalar operands; for compatible BigInt Series values, addition/subtraction/multiplication can preserve BigInt values. String Series addition with another Series can also concatenate values. A single unconditional Series<number> return type therefore does not describe every supported runtime result. Some mixed numeric/BigInt combinations throw native TypeError, and BigInt division has separate dtype-conversion behavior that needs explicit test coverage.
+The runtime audit confirmed that arithmetic follows JavaScript operator semantics rather than a numeric-only contract. Numeric Series with numeric operands preserve numeric results; BigInt Series with BigInt operands preserve BigInt values, and BigInt division truncates toward zero. Mixing non-missing Number and BigInt operands throws native TypeError, while division by a BigInt zero throws RangeError. String addition concatenates (including a numeric or BigInt scalar); subtraction, multiplication and division coerce string values numerically and infer float64 output. Heterogeneous addition can produce mixed values/dtype, while heterogeneous numeric operators can produce float64 values including NaN. A scalar string is rejected by the runtime. Missing/null propagation remains distinct and is preserved by the arithmetic path.
 
-Do not patch this by simply widening everything to any or by narrowing runtime behavior. Audit supported operand combinations and result dtype/value semantics first, then choose precise overloads/conditional types or a narrowly scoped dynamic escape hatch. Tracked as TS-025.
+The declarations now retain precise Series<number> and Series<bigint> overloads for common same-kind arithmetic and use Series<unknown> for dynamic Series-to-Series or non-numeric-Series cases rather than falsely promising Series<number>. Conditional operand helpers reject statically obvious Number/BigInt mixing and reject BigInt operands for string subtraction/multiplication/division while retaining string-plus-BigInt addition. Positive and negative fixtures cover numeric, BigInt, string and heterogeneous use.
+
+**Evidence:** Runtime regression matrix added to test/util/series.test.mjs and runs for both ESM and CommonJS implementations. Type declarations and conformance/typescript-contracts/util.mts updated. API accuracy run 53258219108 passed, including API traceability/type-contract validation, at PR head e29eea90f3c25faec8a3c109d5910e6c184d65aa. Full CI run 53258217476 is still running its Node matrix; runtime test acceptance is not yet claimed.
 
 ### F-ARCH-025 — NDArray.reverse() missing from TypeScript declarations
 
