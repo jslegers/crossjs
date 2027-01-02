@@ -9,6 +9,7 @@ const address: EarthImplicitTileAddress = { subdivisionScheme: 'quadtree', level
 const availability: EarthSubtreeAvailability = { kind: 'bitstream', bytes: new Uint8Array([0b00000101]), bitOffset: 0, bitLength: 3 };
 declare const source: EarthImplicitTileSource;
 async function readSubtree() { return source.getSubtree(address); }
+async function readChildren() { return source.getChildren(address); }
 // @ts-expect-error Quadtree addresses do not require a z coordinate.
 const badAddress: EarthImplicitTileAddress = { subdivisionScheme: 'quadtree', level: 0, x: 0, y: 0, z: 0 };
-void [tiling, availability, readSubtree, badAddress];
+void [tiling, availability, readSubtree, readChildren, badAddress];
