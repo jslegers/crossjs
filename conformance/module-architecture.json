@@ -200,23 +200,23 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
-    "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+    "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+    "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
     "counts": {
-      "trackedSrcFiles": 1225,
-      "runtimeModules": 993,
-      "jsTsModules": 946,
+      "trackedSrcFiles": 1229,
+      "runtimeModules": 991,
+      "jsTsModules": 944,
       "nativeModules": 47,
-      "supportingArtifacts": 232
+      "supportingArtifacts": 238
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 993,
-      "ownerAssigned": 993,
+      "runtimeModules": 991,
+      "ownerAssigned": 991,
       "unresolved": 0,
-      "supportingArtifacts": 232,
+      "supportingArtifacts": 238,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
@@ -229,10 +229,10 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 854,
-      "remaining": 139,
-      "status": "in-progress",
-      "note": "All 993 runtime modules have provisional owner decisions, but only 854 have all five deeper evidence fields reconciled. The complete src/node and src/util runtime families have been reviewed, along with RealDOM, BigEasy, protobuf.js, I/O/glTF, ECMAScript, OGC 3D Tiles, Web CJS bridge/helper families, package/Earth entrypoints, browser-conditional Node facades and native Canvas/WebRTC sources. Remaining 139 modules are all under src/web. This is not a conformance or dependency-edge completion claim. GPU.js license-text/upstream-revision and TensorFlow.js/Transformers.js immutable upstream revision gaps are explicitly open."
+      "fullyReconciled": 991,
+      "remaining": 0,
+      "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
+      "note": "All 991 executable runtime modules have all five deeper evidence fields populated and source-reviewed. Explicit unresolved findings remain: exact upstream revisions for TensorFlow.js/Transformers.js, BigEasy IndexedDB, event-target-shim and the modified path-to-regexp lexer; node-webgpu MIT license-text and Dawn source-revision evidence; optional gl/Wasmtime provider policy/declarations; and exact-head dependency graph, packaging, native provider and CI verification. GPU.js 2.24.2 provenance and full MIT license are now closed. Field population is not final layer ownership, legal closure or behavioral conformance."
     }
   }
 }

@@ -18,3 +18,15 @@ These references do not imply endorsement or affiliation.
 
 - [Hugging Face Transformers.js](https://github.com/huggingface/transformers.js) — Apache-2.0; selected math, audio and deterministic random helpers are retained as first-party build inputs under `src/util/{math,audio,random}.js`. The upstream licence is preserved at `src/util/licenses/transformers-apache-2.0.txt`.
 - [TensorFlow.js](https://github.com/tensorflow/tfjs) — Apache-2.0; selected shape, stride, broadcasting, axis, dtype and layout helpers are maintained as first-party sources under `src/util/ml/transformers/`. The upstream licence is preserved at `src/util/licenses/tfjs-apache-2.0.txt`.
+
+
+## GPU.js
+
+- Upstream: [gpujs/gpu.js](https://github.com/gpujs/gpu.js)
+- Version/tag: `2.24.2`
+- Commit: `f432419abe138b0900aad3631e1a59a89092adce`
+- Internalized file: `src/util/gpu/vendor.js`
+- Upstream source: `dist/gpu-browser.min.js`
+- Exact Git blob match: `6955be49395a0720acc50e0b4f487ea511303346`
+- License: MIT; full notice retained at `src/util/licenses/gpujs-MIT.txt`
+- Machine-readable pin: `src/util/gpu/UPSTREAM.json`

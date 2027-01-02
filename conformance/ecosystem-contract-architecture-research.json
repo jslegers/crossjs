@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "status": "research-proposal-not-normative",
+  "repository": "jslegers/crossjs",
+  "snapshot": {
+    "branch": "dev/architecture-audit-quality",
+    "pull_request": 207,
+    "head": "d49800de9c62b30efbca6d8e9747fc0fa29b645c"
+  },
+  "purpose": "Refine the existing six-layer architecture and TypeScript boundary contracts using Xarray, Zarr, Arrow, GeoArrow, GeoParquet, Substrait, DataFusion, STAC and COG contracts.",
+  "architectural_decision": {
+    "add_layer": false,
+    "preserve_ordered_layers": [
+      "env",
+      "compat",
+      "foundation",
+      "domain",
+      "interoperability",
+      "ecosystems"
+    ],
+    "preserve_layerless_shared_root": true,
+    "refinement": "Add explicit cross-layer contract dimensions and sharpen layer responsibilities; do not introduce a seventh layer.",
+    "cross_layer_dimensions": [
+      "semantic-model",
+      "physical-representation",
+      "storage-location",
+      "execution-target",
+      "access-pattern",
+      "resource-lifetime",
+      "evidence"
+    ]
+  },
+  "layer_refinements": [
+    {
+      "id": "env",
+      "additions": [
+        "filesystem/http/object-store/database providers",
+        "device allocation and synchronization",
+        "provider-specific resource handles",
+        "physical execution and I/o mechanics"
+      ]
+    },
+    {
+      "id": "compat",
+      "clarification": [
+        "language and platform APIs only",
+        "library ecosystem APIs remain L5"
+      ]
+    },
+    {
+      "id": "foundation",
+      "additions": [
+        "resource leases",
+        "ownership/release lifecycle",
+        "storage-location vocabulary",
+        "cancellation/deadline",
+        "async byte/range access",
+        "generic capability and diagnostics primitives"
+      ]
+    },
+    {
+      "id": "domain",
+      "additions": [
+        "labeled multidimensional arrays",
+        "relational expressions and logical plans",
+        "sparse/graph semantics when approved",
+        "event-time semantics when approved",
+        "canonical raster/coverage semantics"
+      ]
+    },
+    {
+      "id": "interoperability",
+      "additions": [
+        "Arrow C Data/IPC/Flight",
+        "GeoArrow/GeoParquet",
+        "Zarr/NetCDF-CF",
+        "Substrait/ADBC/Flight SQL",
+        "STAC/COG/OGC APIs"
+      ]
+    },
+    {
+      "id": "ecosystems",
+      "additions": [
+        "versioned API/workflow profiles with explicit mapping to L3 semantics, L4 bridges and L0 providers"
+      ]
+    }
+  ],
+  "ecosystem_contract_findings": [
+    {
+      "ecosystem": "Xarray",
+      "requires": [
+        "named dimensions",
+        "coordinate variables",
+        "indexes",
+        "label alignment",
+        "named broadcasting",
+        "DataArray/Dataset"
+      ],
+      "owner": "domain",
+      "bridge": "ecosystems",
+      "formats": [
+        "NetCDF-CF",
+        "Zarr",
+        "Arrow"
+      ],
+      "recommendation": "Create a LabeledArray/LabeledDataset domain model separate from positional NDArray."
+    },
+    {
+      "ecosystem": "Zarr v3",
+      "requires": [
+        "shape/dtype metadata",
+        "chunk grid",
+        "chunk key encoding",
+        "codec pipeline",
+        "store abstraction",
+        "sharding/extensions"
+      ],
+      "owner": "interoperability",
+      "foundation": [
+        "async byte store",
+        "range reads",
+        "cancellation",
+        "resource lifecycle"
+      ],
+      "recommendation": "Keep chunked storage separate from materialized NumericStorage and NDArray."
+    },
+    {
+      "ecosystem": "Apache Arrow C Data",
+      "requires": [
+        "separate schema and array descriptors",
+        "producer release callbacks",
+        "opaque private data",
+        "in-process zero-copy constraints"
+      ],
+      "owner": "interoperability",
+      "foundation": [
+        "resource lease",
+        "borrowed lifetime",
+        "release semantics"
+      ],
+      "recommendation": "Model explicit lease/release and schema/data lifetimes."
+    },
+    {
+      "ecosystem": "GeoArrow/GeoParquet",
+      "requires": [
+        "geometry extension names",
+        "array-level CRS metadata",
+        "file/column metadata",
+        "edge model",
+        "orientation",
+        "bbox",
+        "coordinate epoch"
+      ],
+      "owner": "interoperability",
+      "domain": [
+        "geometry",
+        "CRS",
+        "edge semantics"
+      ],
+      "recommendation": "Keep semantic geometry metadata in L3 and encodings in L4."
+    },
+    {
+      "ecosystem": "Substrait/DataFusion/Ibis",
+      "requires": [
+        "typed logical expressions",
+        "nullability",
+        "explicit casts",
+        "function extensions",
+        "logical/physical plan separation",
+        "partition metrics"
+      ],
+      "owner": "domain",
+      "providers": "env",
+      "bridge": "interoperability",
+      "recommendation": "Define CrossJS logical plans independently of provider physical plans."
+    },
+    {
+      "ecosystem": "STAC/COG",
+      "requires": [
+        "catalog/item/asset distinction",
+        "HTTP byte ranges",
+        "ETag/content-range",
+        "partial raster access",
+        "georeferencing and overviews"
+      ],
+      "owner": "interoperability",
+      "foundation": [
+        "async range source"
+      ],
+      "domain": [
+        "raster semantics"
+      ],
+      "recommendation": "Separate catalog discovery, asset byte access, format decoding and raster meaning."
+    }
+  ],
+  "proposed_contracts": [
+    {
+      "id": "EC-RFC-01",
+      "title": "Six layers plus explicit contract dimensions",
+      "status": "proposed"
+    },
+    {
+      "id": "EC-RFC-02",
+      "title": "Storage location distinct from execution target",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-03",
+      "title": "Resource lease/release lifecycle",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-04",
+      "title": "Asynchronous byte store and range source",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-05",
+      "title": "Chunked array descriptor separate from NDArray/NumericStorage",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-06",
+      "title": "Labeled multidimensional array domain model",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-07",
+      "title": "Logical relational plan distinct from physical provider plan",
+      "status": "proposed",
+      "priority": "high"
+    },
+    {
+      "id": "EC-RFC-08",
+      "title": "Evidence-backed ecosystem profile with conversion costs",
+      "status": "proposed"
+    },
+    {
+      "id": "EC-RFC-09",
+      "title": "Typed GeoArrow/GeoParquet metadata bridge",
+      "status": "proposed"
+    },
+    {
+      "id": "EC-RFC-10",
+      "title": "Provider capabilities and execution diagnostics refinement",
+      "status": "proposed"
+    }
+  ],
+  "sequencing": [
+    "complete ARCH-MIG-003 and ARCH-MIG-004",
+    "reconcile draft interfaces against source/tests",
+    "separate storage locations from execution targets",
+    "add resource lease/release contract",
+    "prototype byte/range source and Zarr/COG",
+    "prototype labeled arrays against Xarray fixtures",
+    "prototype logical plans and Substrait",
+    "add GeoArrow/GeoParquet and STAC profiles",
+    "only then consider normative architecture and public declaration changes"
+  ],
+  "guardrails": [
+    "No normative architecture change before evolution procedure and maintainer approval.",
+    "No public TypeScript declaration change during migration.",
+    "No claim of ecosystem parity from structural similarity.",
+    "Zero-copy must be explicitly proven and lifecycle-safe.",
+    "Logical semantics must remain CrossJS-owned.",
+    "External engines remain optional providers.",
+    "Unknown CRS, timezone, units and null semantics must not be guessed."
+  ],
+  "references": [
+    "https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html",
+    "https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html",
+    "https://zarr-specs.readthedocs.io/en/latest/v3/core/",
+    "https://arrow.apache.org/docs/format/CDataInterface.html",
+    "https://geoarrow.org/extension-types.html",
+    "https://geoarrow.org/",
+    "https://github.com/opengeospatial/geoparquet/blob/main/format-specs/geoparquet.md",
+    "https://substrait.io/types/type_system/",
+    "https://substrait.io/spec/specification/",
+    "https://datafusion.apache.org/python/user-guide/dataframe/execution-metrics.html",
+    "https://stacspec.org/en/about/stac-spec/",
+    "https://www.ogc.org/standards/ogc-cloud-optimized-geotiff/"
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 247,
-  "owned_count": 232,
+  "candidate_count": 257,
+  "owned_count": 242,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -178,6 +178,22 @@
     {
       "path": "conformance/api-test-map.json",
       "owners": [
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/architecture-dependency-audit-2027-01-02.json",
+      "owners": [
+        "DOC-ARCHMIG-001",
+        "DOC-STANDARDS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/architecture-migration-dashboard.json",
+      "owners": [
+        "DOC-ARCHMIG-001",
         "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
@@ -392,6 +408,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/ecosystem-contract-architecture-research.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-ECO-CONTRACT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/ecosystem-contract-full-review.json",
       "owners": [
         "DOC-STANDARDS-001",
@@ -436,6 +460,14 @@
       "owners": [
         "DOC-STANDARDS-001",
         "DOC-GIS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/history/architecture-migration-inventory-2027-01-02.json",
+      "owners": [
+        "DOC-HIST-001",
+        "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
     },
@@ -550,6 +582,14 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/middle-layer-resource-execution-reconciliation.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-MID-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/ml-001-tensor-compute-audit.json",
       "owners": [
         "DOC-AUDIT-001",
@@ -568,6 +608,7 @@
     {
       "path": "conformance/module-ownership-inventory.json",
       "owners": [
+        "DOC-ARCHMIG-001",
         "DOC-STANDARDS-001"
       ],
       "disposition": "owned"
@@ -738,6 +779,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/ARCH-MIG-003-005-EXECUTION-LOG.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/ARCHITECTURE-EVOLUTION-HISTORY.md",
       "owners": [
         "DOC-HIST-001"
@@ -752,10 +800,24 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/ARCHITECTURE-MIGRATION-PLAN.md",
       "owners": [
         "DOC-ARCHMIG-001",
         "DOC-MIGRATION-STATUS-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ARCHITECTURE-MODULE-MAP.md",
+      "owners": [
+        "DOC-ARCHMIG-001"
       ],
       "disposition": "owned"
     },
@@ -1036,6 +1098,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md",
+      "owners": [
+        "DOC-ECO-CONTRACT-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
       "owners": [
         "DOC-ECO-CONTRACT-REVIEW-001"
@@ -1161,6 +1230,13 @@
       "path": "docs/LIMITATIONS.md",
       "owners": [
         "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
+      "owners": [
+        "DOC-MID-001"
       ],
       "disposition": "owned"
     },

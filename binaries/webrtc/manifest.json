@@ -52,5 +52,10 @@
       "size": 2850754,
       "sha256": "006d2713dec530763cca3d93175768731129a7540b2d552cfb8365ac009bc2f2"
     }
-  ]
+  ],
+  "upstream": "https://github.com/webrtc-node/webrtc",
+  "license": "MPL-2.0",
+  "licenseFile": "src/web/webrtc/upstream/LICENSE",
+  "abi": "Node-API v8",
+  "metadataNotes": "The upstream v1.1.0 source commit, MPL-2.0 license notice and Node-API v8 target are pinned explicitly. Runtime shared-library requirements and per-platform execution qualification remain separate evidence gates."
 }

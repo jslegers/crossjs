@@ -77,22 +77,36 @@ for (const file of [
   'src/web/webrtc/upstream/package.json',
   'src/web/webgpu/node.mjs',
   'src/web/webgpu.js',
+  'src/web/webgpu/LICENSE.dawn',
+  'src/util/gpu/UPSTREAM.json',
+  'src/util/licenses/gpujs-MIT.txt',
   'binaries/webgpu/manifest.json',
   'binaries/webrtc/manifest.json'
 ]) requirePacked(file);
 
 const webgpu = readJson('binaries/webgpu/manifest.json');
-const dawn = webgpu.assets.find(asset => asset.target === 'linux-x64');
-if (!dawn) throw new Error('WebGPU manifest does not declare the linux-x64 CI target');
-verifySha256('binaries/webgpu/dist/' + dawn.filename, dawn.size, dawn.sha256);
-
+const webrtc = readJson('binaries/webrtc/manifest.json');
 const nodeMajor = Number(process.env.CROSSJS_NODE_VERSION || process.versions.node.split('.')[0]);
-if (nodeMajor >= 20) {
-  const webrtc = readJson('binaries/webrtc/manifest.json');
-  const asset = webrtc.assets.find(item => item.target === 'linux-x64-glibc');
-  if (!asset) throw new Error('WebRTC manifest does not declare the linux-x64-glibc CI target');
-  const relativePath = 'binaries/webrtc/linux-x64-glibc/' + webrtc.module;
-  verifyPackedBinary(relativePath);
+const fullQualification = process.env.CROSSJS_FULL_PACKAGE_QUALIFICATION === '1';
+
+const dawnAssets = fullQualification
+  ? webgpu.assets
+  : webgpu.assets.filter(asset => asset.target === 'linux-x64');
+if (!dawnAssets.length) throw new Error('WebGPU manifest does not declare the selected CI target');
+for (const asset of dawnAssets) {
+  verifySha256('binaries/webgpu/dist/' + asset.filename, asset.size, asset.sha256);
 }
 
-console.log('Provider package contents verified: ' + pack.files.length + ' files; RealDOM source/licenses and host native provider artifacts are present.');
+const webrtcAssets = fullQualification
+  ? webrtc.assets
+  : (nodeMajor >= 20 ? webrtc.assets.filter(asset => asset.target === 'linux-x64-glibc') : []);
+if (nodeMajor >= 20 && !webrtcAssets.length) {
+  throw new Error('WebRTC manifest does not declare the selected CI target');
+}
+for (const asset of webrtcAssets) {
+  verifyPackedBinary('binaries/webrtc/' + asset.target + '/' + webrtc.module);
+}
+
+console.log('Provider package contents verified: ' + pack.files.length +
+  ' files; ' + dawnAssets.length + ' Dawn target(s), ' + webrtcAssets.length +
+  ' WebRTC target(s), RealDOM source and licenses are present.');

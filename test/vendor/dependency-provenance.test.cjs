@@ -102,6 +102,66 @@ test('vendor provenance records retain source revisions and auditable metadata',
   ));
   assert.equal(report.vendorPackages.find(record => record.name === 'delta-api').upstreamCommit,
     'c06c3fad1c46606b88decb6412ffdb54330a97e0');
+  const gpu = report.vendorPackages.find(record => record.name === 'gpu.js');
+  assert.equal(gpu.upstreamCommit, 'f432419abe138b0900aad3631e1a59a89092adce');
+  assert.match(gpu.notes, /gpujs-MIT\.txt/);
+  assert.ok(fs.existsSync(path.join(root, 'src/util/licenses/gpujs-MIT.txt')));
+  assert.ok(fs.existsSync(path.join(root, 'src/util/gpu/UPSTREAM.json')));
+});
+
+
+test('native providers have explicit optionality, capability selection, fallback and provenance evidence', () => {
+  const report = buildReport(root);
+  assert.equal(report.summary.nativeProviderCount, 3);
+  assert.equal(report.summary.nativeProvidersWithStructuredBinaryIntegrity, 2);
+  const webrtc = report.nativeProviders.find(provider => provider.id === 'webrtc-node');
+  const dawn = report.nativeProviders.find(provider => provider.id === 'webgpu-dawn');
+  const canvas = report.nativeProviders.find(provider => provider.id === 'node-canvas');
+  assert.ok(webrtc && dawn && canvas);
+  assert.equal(webrtc.optional, true);
+  assert.equal(webrtc.category, 'impossible-in-js-host-capability');
+  assert.equal(webrtc.version, '1.1.0');
+  assert.equal(webrtc.upstreamCommit, 'ddb7a263b5e480dcc7f86f2aacb2689f0c37c535');
+  assert.equal(webrtc.license, 'MPL-2.0');
+  assert.equal(webrtc.abi, 'Node-API v8');
+  assert.ok(webrtc.metadataGaps.includes('platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'));
+  assert.equal(webrtc.assets.length, 8);
+  assert.ok(webrtc.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)));
+  assert.match(webrtc.unavailableBehavior, /returns null/);
+  assert.equal(dawn.optional, true);
+  assert.equal(dawn.category, 'impossible-in-js-host-capability');
+  assert.equal(dawn.version, '0.6.2');
+  assert.equal(dawn.license, 'MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)');
+  assert.equal(dawn.packageLicense, 'MIT');
+  assert.equal(dawn.binaryLicense, 'BSD-3-Clause');
+  assert.match(dawn.licenseNote, /no standalone (?:MIT )?LICENSE file/);
+  assert.equal(dawn.upstreamCommit, '9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513');
+  assert.equal(dawn.assets.length, 5);
+  assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));
+  assert.ok(!dawn.metadataGaps.includes('license'));
+  assert.ok(dawn.metadataGaps.includes('abi'));
+  assert.equal(canvas.optional, true);
+  assert.equal(canvas.category, 'performance-accelerator');
+  assert.equal(canvas.version, '3.2.5');
+  assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
+  assert.equal(canvas.license, 'MIT');
+  assert.match(canvas.fallback, /SoftwareCanvas/);
+  assert.ok(canvas.systemLibraries.includes('cairo'));
+  assert.ok(canvas.metadataGaps.length > 0);
+  assert.equal(canvas.manifest, 'vendor/manifest.json#node-canvas.nativeProvider');
+  assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
+  assert.equal(canvas.buildCommand, 'npm run build:canvas');
+  assert.equal(canvas.runtimeAdapter, 'src/web/canvas.js');
+  assert.equal(canvas.qualificationStatus, 'unqualified');
+  assert.deepEqual(canvas.targets, []);
+  assert.deepEqual(canvas.assets, []);
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('supported platform matrix')));
+  assert.ok(canvas.metadataGaps.some(gap => gap.includes('exact Node-API/N-API target')));
+  const canvasRecord = JSON.parse(fs.readFileSync(path.join(root, 'vendor/manifest.json'), 'utf8'))
+    .packages.find(record => record.name === 'node-canvas');
+  assert.equal(canvasRecord.nativeProvider.optional, true);
+  assert.deepEqual(canvasRecord.nativeProvider.declaredBuildConditions.nonWindowsRequiredLibraries,
+    ['pixman-1', 'cairo', 'libpng', 'pangocairo', 'freetype2']);
 });
 
 test('TypeScript source files are included in literal vendor-loader scans', () => {

@@ -6,6 +6,16 @@
     "vendor/manifest.json",
     "vendor/package.json",
     "vendor/package-lock.json",
+    "binaries/webrtc/manifest.json",
+    "binaries/webgpu/manifest.json",
+    "src/node/canvas/{binding.gyp,README.md,LICENSE}",
+    "src/web/webrtc.js",
+    "src/web/webgpu.js",
+    "src/web/webgpu/node.mjs",
+    "src/util/webgpu.mjs",
+    "src/web/webgpu/LICENSE.dawn",
+    "src/util/gpu/UPSTREAM.json",
+    "src/util/licenses/gpujs-MIT.txt",
     "src/**/*.{js,mjs,cjs,ts,mts,cts}"
   ],
   "evidence": {
@@ -26,7 +36,10 @@
     "tarballEvidenceRequired": "npm pack --dry-run --json with normal lifecycle scripts, followed by consumer-install smoke tests"
   },
   "summary": {
-    "vendorManifestRecords": 24,
+    "vendorManifestRecords": 25,
+    "nativeProviderCount": 3,
+    "nativeProvidersWithStructuredBinaryIntegrity": 2,
+    "nativeProviderMetadataGaps": 8,
     "vendorRuntimeReferences": 0,
     "unregisteredVendorRuntimeReferences": 0,
     "unregisteredVendorDependencyClosurePackages": 0,
@@ -69,6 +82,199 @@
     "fallbackCallSites": []
   },
   "peerDependencies": [],
+  "nativeProviders": [
+    {
+      "id": "webrtc-node",
+      "category": "impossible-in-js-host-capability",
+      "optional": true,
+      "selection": "Browser-native WebRTC first; bundled Node provider only on Node.js 20+.",
+      "unavailableBehavior": "resolveWebRTC returns null when no provider is available; createPeerConnection throws an explicit unavailable error.",
+      "fallback": "Browser-native WebRTC where present; otherwise explicit unavailability. No pure-JavaScript Node WebRTC backend is claimed.",
+      "source": [
+        "src/web/webrtc.js",
+        "src/web/webrtc/upstream/",
+        "src/web/webrtc/upstream/LICENSE"
+      ],
+      "manifest": "binaries/webrtc/manifest.json",
+      "upstream": "https://github.com/webrtc-node/webrtc",
+      "version": "1.1.0",
+      "upstreamCommit": "ddb7a263b5e480dcc7f86f2aacb2689f0c37c535",
+      "license": "MPL-2.0",
+      "abi": "Node-API v8",
+      "targets": [
+        "darwin-arm64",
+        "darwin-x64",
+        "linux-arm64-glibc",
+        "linux-arm64-musl",
+        "linux-x64-glibc",
+        "linux-x64-musl",
+        "win32-arm64",
+        "win32-x64"
+      ],
+      "assets": [
+        {
+          "target": "darwin-arm64",
+          "filename": "webrtc-node-v1.1.0-napi-v8-darwin-arm64.tar.gz",
+          "size": 3428046,
+          "sha256": "9824d75d7eee0d713586e488ebb8d1016eaf25a5714641b7c94b4aa19af706df"
+        },
+        {
+          "target": "darwin-x64",
+          "filename": "webrtc-node-v1.1.0-napi-v8-darwin-x64.tar.gz",
+          "size": 3176896,
+          "sha256": "528db3b9e63fbc9255687925b402db961d3aea5c2b6ae4cd125f02d748c116d5"
+        },
+        {
+          "target": "linux-arm64-glibc",
+          "filename": "webrtc-node-v1.1.0-napi-v8-linux-arm64-glibc.tar.gz",
+          "size": 4102709,
+          "sha256": "edfc32dbb6df90f01c91fa69b289d0a087d6d85681ff7038982ecdd264cbe837"
+        },
+        {
+          "target": "linux-arm64-musl",
+          "filename": "webrtc-node-v1.1.0-napi-v8-linux-arm64-musl.tar.gz",
+          "size": 4177512,
+          "sha256": "08f680628442f0d96a30ea7ad3367561960dcf230a4e2cf51d6584a95dafdf4a"
+        },
+        {
+          "target": "linux-x64-glibc",
+          "filename": "webrtc-node-v1.1.0-napi-v8-linux-x64-glibc.tar.gz",
+          "size": 3811564,
+          "sha256": "cf2fe4f437502477712423122688584b371b0bcaac0b2f4ce495c27b88595819"
+        },
+        {
+          "target": "linux-x64-musl",
+          "filename": "webrtc-node-v1.1.0-napi-v8-linux-x64-musl.tar.gz",
+          "size": 3923622,
+          "sha256": "7a719051a2ccf399477ab2f0b4564f62004d9cb591f317702c4a6e8e475a4ab3"
+        },
+        {
+          "target": "win32-arm64",
+          "filename": "webrtc-node-v1.1.0-napi-v8-win32-arm64.tar.gz",
+          "size": 3079670,
+          "sha256": "416b706dc1f2961fb0c8435cac9f030750585f175a8ac885d5695a559357dcf0"
+        },
+        {
+          "target": "win32-x64",
+          "filename": "webrtc-node-v1.1.0-napi-v8-win32-x64.tar.gz",
+          "size": 2850754,
+          "sha256": "006d2713dec530763cca3d93175768731129a7540b2d552cfb8365ac009bc2f2"
+        }
+      ],
+      "metadataGaps": [
+        "platform runtime requirements and transitive shared-library closure are not structured in the binary manifest"
+      ],
+      "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon."
+    },
+    {
+      "id": "webgpu-dawn",
+      "category": "impossible-in-js-host-capability",
+      "optional": true,
+      "selection": "Browser navigator.gpu first; local Dawn addon is an optional Node provider.",
+      "unavailableBehavior": "tryLoadDawn returns an unavailable result; installDawnGpu returns installed=false; resolveWebGpu reports WebGPU unavailable.",
+      "fallback": "Browser-native WebGPU where present; no pure-JavaScript WebGPU polyfill is claimed.",
+      "source": [
+        "src/web/webgpu.js",
+        "src/web/webgpu/node.mjs",
+        "src/util/webgpu.mjs"
+      ],
+      "manifest": "binaries/webgpu/manifest.json",
+      "upstream": "https://github.com/dawn-gpu/node-webgpu",
+      "version": "0.6.2",
+      "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
+      "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
+      "packageLicense": "MIT",
+      "binaryLicense": "BSD-3-Clause",
+      "licenseNote": "The upstream node-webgpu v0.6.2 package.json declares MIT, but the tagged source tree contains no standalone MIT LICENSE file (no standalone upstream LICENSE file is present); the bundled Dawn component's BSD-3-Clause notice is retained separately. Dawn source revision is not independently pinned.",
+      "abi": null,
+      "targets": [
+        "darwin-universal",
+        "linux-arm64",
+        "linux-x64",
+        "win32-arm64",
+        "win32-x64"
+      ],
+      "assets": [
+        {
+          "target": "darwin-universal",
+          "filename": "darwin-universal.dawn.node",
+          "size": 21881112,
+          "sha256": "f5b278f3dc65276bf1f8a667f91650d32585431d5b2d148ca729f67924c574a3"
+        },
+        {
+          "target": "linux-arm64",
+          "filename": "linux-arm64.dawn.node",
+          "size": 19643120,
+          "sha256": "474a272ac9be570b04fa3791576d32e56f574818e60190c6788a83be90233980"
+        },
+        {
+          "target": "linux-x64",
+          "filename": "linux-x64.dawn.node",
+          "size": 21526416,
+          "sha256": "ab18a659f8325e874ea45c80347b64336d7f748601102753d2bc669fdecfd710"
+        },
+        {
+          "target": "win32-arm64",
+          "filename": "win32-arm64.dawn.node",
+          "size": 13224960,
+          "sha256": "d0ef6fe1551cd08fb0fee2a8281d38008434697e5d9a6f3bfdcbb9ab00755672"
+        },
+        {
+          "target": "win32-x64",
+          "filename": "win32-x64.dawn.node",
+          "size": 12177408,
+          "sha256": "75fff5db8a7541ad7a2d22c468e6f8bc3614b87c3b649c8ce712f7f5148ef338"
+        }
+      ],
+      "metadataGaps": [
+        "abi",
+        "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
+        "platform runtime and driver requirements are documented outside the binary manifest"
+      ],
+      "integrity": "Native binary size/SHA-256 verified before atomic placement."
+    },
+    {
+      "id": "node-canvas",
+      "category": "performance-accelerator",
+      "optional": true,
+      "selection": "Explicit native build; JavaScript adapter loads addon when present.",
+      "unavailableBehavior": "Native addon load failure is caught; SoftwareCanvas remains available.",
+      "fallback": "src/web/canvas-2d.js:SoftwareCanvas",
+      "source": [
+        "src/node/canvas/src/",
+        "src/node/canvas/binding.gyp",
+        "src/node/canvas/README.md"
+      ],
+      "manifest": "vendor/manifest.json#node-canvas.nativeProvider",
+      "upstream": "https://github.com/Automattic/node-canvas",
+      "version": "3.2.5",
+      "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
+      "license": "MIT",
+      "abi": "node-addon-api; exact N-API target is not declared",
+      "targets": [],
+      "assets": [],
+      "systemLibraries": [
+        "pixman-1",
+        "cairo",
+        "libpng",
+        "pangocairo",
+        "freetype2",
+        "libjpeg",
+        "gif",
+        "librsvg-2.0"
+      ],
+      "buildCommand": "npm run build:canvas",
+      "runtimeAdapter": "src/web/canvas.js",
+      "qualificationStatus": "unqualified",
+      "metadataGaps": [
+        "supported platform matrix is not qualified",
+        "no prebuilt binary assets; provider is source-built against host libraries",
+        "system-library minimum versions and runtime linkage closure are not structured",
+        "exact Node-API/N-API target and native build/runtime qualification evidence remain open"
+      ],
+      "integrity": "Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest."
+    }
+  ],
   "vendorPackages": [
     {
       "name": "undici",
@@ -85,15 +291,15 @@
       "name": "webgpu",
       "packageName": null,
       "version": "0.6.2",
-      "license": "BSD-3-Clause",
+      "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
       "upstream": "https://github.com/dawn-gpu/node-webgpu",
-      "upstreamCommit": null,
+      "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
       "status": "wrapper-internalized; native-binaries-packaged",
       "usedBy": [
         "src/web/webgpu/node.mjs",
         "src/web/webgpu.js"
       ],
-      "notes": "The Dawn JavaScript wrapper and GPUDevice buffer-unmapping patch now live in src/web/webgpu/node.mjs. The adapter resolves only CrossJS's local binaries/webgpu artifacts; native artifacts are fetched and hash-verified during packaging/CI, never installation or runtime."
+      "notes": "node-webgpu v0.6.2 release is pinned to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Its package.json declares MIT; the release tree has no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn. Binary assets are size/SHA-256 pinned in binaries/webgpu/manifest.json; Dawn source revision is not independently pinned."
     },
     {
       "name": "gpu.js",
@@ -101,13 +307,13 @@
       "version": "2.24.2",
       "license": "MIT",
       "upstream": "https://github.com/gpujs/gpu.js",
-      "upstreamCommit": null,
+      "upstreamCommit": "f432419abe138b0900aad3631e1a59a89092adce",
       "status": "internalized",
       "usedBy": [
         "src/util/gpu.cjs",
         "src/util/gpu/vendor.js"
       ],
-      "notes": "GPU.js 2.24.2 is bundled under src/util/gpu and loaded lazily from the local source; no consumer-installed package is required."
+      "notes": "GPU.js 2.24.2 is byte-identical to gpujs/gpu.js dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce (Git blob 6955be49395a0720acc50e0b4f487ea511303346). Full upstream MIT notice is retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json. Loaded lazily from local source; no consumer-installed package required."
     },
     {
       "name": "indexeddb",
@@ -370,6 +576,20 @@
       "status": "vendored-npm-staged",
       "usedBy": [],
       "notes": "Pinned in vendor/package.json for source/API investigation. Ellipsoidal geodesic direct/inverse calculations and accurate distance/azimuth. Not integrated into CrossJS runtime; internalize selected code only after API, license, dependency-closure and portability review."
+    },
+    {
+      "name": "node-canvas",
+      "packageName": null,
+      "version": "3.2.5",
+      "license": "MIT",
+      "upstream": "https://github.com/Automattic/node-canvas",
+      "upstreamCommit": "6a78c3b3b21393cb3c03e9e2350138908a12424b",
+      "status": "source-internalized; optional-system-linked-native-provider",
+      "usedBy": [
+        "src/node/canvas/**",
+        "src/web/canvas.js"
+      ],
+      "notes": "Native node-canvas source is retained under src/node/canvas. The host addon is optional; the shared Canvas adapter falls back to SoftwareCanvas when native loading fails. This is a source-built system-linked provider, not a downloaded prebuilt binary."
     }
   ],
   "structuralErrors": []

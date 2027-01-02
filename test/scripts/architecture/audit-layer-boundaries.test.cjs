@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {isRuntimeSource,classifyPath,auditArchitecture,renderMarkdown}=require('../../../scripts/architecture/audit-layer-boundaries.cjs');
+const {isRuntimeSource,classifyPath,classifyWithInventory,auditArchitecture,renderMarkdown}=require('../../../scripts/architecture/audit-layer-boundaries.cjs');
 const config=require('../../../conformance/module-architecture.json');
 const architecture=require('../../../conformance/core-architecture.json');
 
@@ -50,6 +50,40 @@ test('layer ordering comes from normative architecture registry',()=>{
  const graph={files:[{path:'src/compat/a.mjs'},{path:'src/domain/b.mjs'}],edges:[{from:'src/compat/a.mjs',to:'src/domain/b.mjs',kind:'import-statement'}],cycles:[],unresolved:[]};
  const r=auditArchitecture({graph,allPaths:graph.files.map(f=>f.path),config,architecture:altered,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});
  assert.equal(r.upwardDependencies.length,0);
+});
+
+test('module-level ownership inventory overrides provisional path rules and preserves split edges',()=>{
+ const inventory={
+  runtimeModules:[
+   {path:'src/util/dtype.cjs',targetLayers:['foundation'],targetOwnerDecision:'foundation',ownershipStatus:'reviewed-provisional-sample',evidenceStatus:'reviewed',confidence:'High'},
+   {path:'src/util/io/portable.cjs',targetLayers:['shared','interoperability'],targetOwnerDecision:'split',ownershipStatus:'reviewed-provisional-sample',evidenceStatus:'reviewed',confidence:'Medium'},
+   {path:'src/util/legacy.mjs',targetLayers:[],targetLayer:null,targetOwnerDecision:'unresolved fixture',ownershipStatus:'unresolved',evidenceStatus:'reviewed',confidence:'Medium'},
+   {path:'src/util/composition-root.mjs',targetLayers:[],targetLayer:'layerless-composition-root',targetOwnerDecision:'layerless composition root',ownershipStatus:'reviewed-provisional-sample',evidenceStatus:'reviewed',confidence:'High'}
+  ],
+  supportingArtifacts:[{path:'src/node/canvas/build.cjs',artifactRole:'native-build-configuration',confidence:'High'}]
+ };
+ assert.equal(classifyWithInventory('src/util/dtype.cjs',config,inventory).layer,'foundation');
+ assert.deepEqual(classifyWithInventory('src/util/io/portable.cjs',config,inventory).layers,['shared','interoperability']);
+ assert.equal(classifyWithInventory('src/node/canvas/build.cjs',config,inventory).classification,'supporting');
+ const paths=inventory.runtimeModules.map(x=>x.path).concat('src/node/canvas/build.cjs','src/compat/facade.mjs','src/foundation/storage.mjs');
+ const graph={files:paths.map(path=>({path})),edges:[
+  {from:'src/compat/facade.mjs',to:'src/util/dtype.cjs',kind:'import-statement'},
+  {from:'src/util/io/portable.cjs',to:'src/util/dtype.cjs',kind:'import-statement'},
+  {from:'src/util/dtype.cjs',to:'src/util/legacy.mjs',kind:'import-statement'},
+  {from:'src/util/composition-root.mjs',to:'src/util/dtype.cjs',kind:'import-statement'},
+  {from:'src/compat/facade.mjs',to:'src/util/composition-root.mjs',kind:'import-statement'}
+ ],cycles:[],unresolved:[]};
+ const r=auditArchitecture({graph,allPaths:paths,config,architecture,packageJson:{files:['src/']},moduleInventory:inventory});
+ assert.equal(r.upwardDependencies.length,1);
+ assert.equal(r.ambiguousOwnershipEdges.length,1);
+ assert.equal(r.ambiguousOwnershipEdges[0].potentialSharedViolation,true);
+ assert.equal(r.unclassifiedDependencyEdges.length,1);
+ assert.equal(r.compositionRootEdges.length,1);
+ assert.equal(r.layerlessTargetEdges.length,1);
+ assert.equal(r.summary.multiOwnerFiles,1);
+ assert.equal(r.summary.layerlessRuntimeFiles,1);
+ assert.equal(r.summary.supportingFiles,1);
+ assert.match(renderMarkdown(r),/Ambiguous ownership edges/);
 });
 test('report-only markdown does not claim compliance or authorize moves',()=>{
  const r=auditArchitecture({graph:{files:[],edges:[],cycles:[],unresolved:[]},allPaths:[],config,architecture,packageJson:{dependencies:{},optionalDependencies:{},peerDependencies:{}}});

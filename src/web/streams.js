@@ -18,9 +18,9 @@ import { concatUint8Arrays, toUint8Array } from "../util/bytes.mjs";
 function requireStreams(target = globalThis) {
   if (typeof target.ReadableStream !== "function") {
     throw new Error(
-      "ReadableStream is unavailable. Load a Streams polyfill " +
-        "(e.g. web-streams-polyfill) or run on a platform with native streams " +
-        "(modern browsers, Node 18+, Deno)."
+      "ReadableStream is unavailable. Use a runtime with native Web Streams or " +
+        "opt in to CrossJS installMinimalStreams() for its documented subset; " +
+        "full WHATWG Streams parity is not provided by that fallback."
     );
   }
 }
@@ -33,7 +33,7 @@ export function getReadableStream(target = globalThis) {
 export function getWritableStream(target = globalThis) {
   if (typeof target.WritableStream !== "function") {
     throw new Error(
-      "WritableStream is unavailable. Load a Streams polyfill or use a modern runtime."
+      "WritableStream is unavailable. Use native Web Streams or opt in to CrossJS installMinimalStreams() for its documented subset."
     );
   }
   return target.WritableStream;
@@ -42,7 +42,7 @@ export function getWritableStream(target = globalThis) {
 export function getTransformStream(target = globalThis) {
   if (typeof target.TransformStream !== "function") {
     throw new Error(
-      "TransformStream is unavailable. Load a Streams polyfill or use a modern runtime."
+      "TransformStream is unavailable. Use native Web Streams or opt in to CrossJS installMinimalStreams() for its documented subset."
     );
   }
   return target.TransformStream;

@@ -1,0 +1,14 @@
+{
+  "name": "gpu.js",
+  "version": "2.24.2",
+  "upstream": "https://github.com/gpujs/gpu.js",
+  "tag": "2.24.2",
+  "commit": "f432419abe138b0900aad3631e1a59a89092adce",
+  "sourceFile": "dist/gpu-browser.min.js",
+  "sourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
+  "internalizedFile": "src/util/gpu/vendor.js",
+  "internalizedBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
+  "license": "MIT",
+  "licenseFile": "src/util/licenses/gpujs-MIT.txt",
+  "internalization": "The internalized vendor bundle is byte-identical to upstream dist/gpu-browser.min.js at tag 2.24.2 / commit f432419abe138b0900aad3631e1a59a89092adce."
+}

@@ -339,3 +339,49 @@ The review also confirms the boundary of the current implementation: ComputeRegi
 ### Qualification disposition
 
 The current CPU/storage/tabular/Tensor compositions have mapped source-level test coverage. The remaining milestone gate is execution of those suites and the relevant full CI checks against the final exact PR head, followed by recording actual outcomes. If exact-head tests expose a concrete composition gap, add a focused regression test before closing MID-001; otherwise retain the explicit future-provider non-goals and do not manufacture a runtime implementation to satisfy a design-only matrix row.
+
+
+## MID-001 resumption and exact-head source requalification — 2027-01-02
+
+MID-001 was resumed at the repository owner's explicit request on the shared development branch `dev/architecture-audit-quality`, PR #207. This is a continuation of the existing design/qualification scope, not authorization for unrelated implementation or source migration.
+
+### Exact-head source snapshot
+
+The source files below were fetched from the shared branch at head `30b847bb350d1ca79685cc73c016dec6c39d9591`. Their blob hashes match the source evidence already recorded above, so the prior source-level contract observations remain tied to the same source versions:
+
+| Contract area | Source | Blob SHA |
+|---|---|---|
+| Logical dtype | `src/util/dtype.cjs` | `573624443b7d51d4018971c1dd51621ca7a4c638` |
+| Storage and ownership | `src/util/storage.cjs` | `0ed118add72157f7008ffeacedabb2b70f754e0e` |
+| Array layout and views | `src/util/nd-array.cjs` | `dbf61ae0302113687efe3367056d5b5bcd961062` |
+| Column/value validity | `src/util/column.cjs` | `85a38973ec4259d002732331a28fe9ef70406b5f` |
+| Table and index | `src/util/table.cjs` | `19d32af918d26789f5221ed0694cebc73eed8c59` |
+| Series alignment | `src/util/series.cjs` | `35f7c832d0bbca5f3d038e9b16c811021c3f6490` |
+| Tensor facade/interchange | `src/util/ml/tensor.cjs` | `19a4f498d7d750290f51d3d3b8a057ab3f0f9e17` |
+| Compute registry | `src/util/ml/compute.cjs` | `2c75cb93422cde7a4069470ca6ccb2f4a7cbf2b5` |
+
+### Current composition-test sources
+
+The following current test files were fetched from that same head and their test declarations reviewed against MID-C01–MID-C12:
+
+| Test area | Current test file | Blob SHA | Requalification observation |
+|---|---|---|---|
+| Storage, columns, tables, dtype and Arrow buffers | `test/util/storage-column.test.mjs` | `6350d03fbcbc0ec0daccd271fb085b37c8a302fa` | Includes storage ownership/domain metadata, alias/copy, read-only views, null/missing/NaN, TableIndex duplicate labels, Date snapshots, Arrow borrowing/materialization and ESM/CJS cases. |
+| NDArray layout | `test/util/nd-array.test.mjs` | `f4a833b5ee4dcf3871c04f05fb5f44220f9eed11` | Includes strided/transposed/reversed/broadcast views, reachable-storage validation, zero-sized shapes, alias-vs-copy and logical iteration. |
+| Series | `test/util/series.test.mjs` | `db985611911e26559fc5a87050012f7d68243294` | Includes labelled selection, duplicate labels, equal/unequal index arithmetic, null/missing precedence, JSON round-trip and independent pandas fixtures. |
+| ComputeRegistry | `test/util/ml-compute.test.mjs` | `86484136d378cc7e8363098df6864321b92da1f7` | Includes deterministic capability selection, explicit handler execution, registration/removal and error propagation without hidden fallback. |
+| Tensor and CPU interchange | `test/util/ml-tensor.test.mjs` | `cd7dbed222231dfcb758f8b4ca83dd9b65a485ca` | Includes NDArray no-copy wrapping, strided views, transfer/interchange descriptors, layout validation, shared-memory semantics and Transformers.js CPU adapter boundaries. |
+| Worker interchange | `test/util/ml-tensor-worker.test.mjs` | `816e5d5e833bf2647f8aea00a15c7c7d4ad9544e` | Includes independent ESM/CJS worker composition, copy isolation, shared-memory visibility, non-contiguous layouts and non-zero byte offsets. |
+
+This requalification found no source-level reason to add duplicate tests for the existing CPU/storage/tabular/Tensor compositions. It does not qualify execution: the focused suites have not been run in this resumption, and the current exact head has no visible `push` or `pull_request` workflow runs. The registry therefore retains the test/CI execution gate as open. Do not treat source presence or prior runs on older heads as current-head test evidence.
+
+### Current boundary and next qualification step
+
+The observed implementation remains CPU-backed for Tensor, with ComputeRegistry standalone and without a public OperationSpec, provider layout/resource matching, device synchronization or persistent device-resource lifecycle. Those are future-provider contract questions, not missing implementations to invent in MID-001. The next qualification step is to obtain focused test execution and exact-head CI/API-accuracy evidence. Any source change must be driven by a concrete failing composition assertion and separately reviewed; otherwise MID-001 should close as a reconciled design with its explicit future-provider non-goals intact.
+
+
+### Follow-up workflow check — 2027-01-02
+
+After the evidence update, the latest observed branch head advanced to `7026593b7a5bf097a6c5f0712482d14c9d43c13a`. Its only returned push workflow is **Development lane policy** (run `53230251421`, completed successfully). No `pull_request` workflow run was returned for that head. This policy result does not execute or qualify the MID-001 composition suites.
+
+The repository CI workflow declares `workflow_dispatch`, but the connected GitHub integration available in this session exposes workflow-run reads and reruns, not workflow dispatch or arbitrary Actions execution. Therefore no focused test or full CI run is claimed here. The remaining verification requires a CI run on this branch/head (or a later head containing it) and inspection of its focused utility, Node and API-accuracy results.

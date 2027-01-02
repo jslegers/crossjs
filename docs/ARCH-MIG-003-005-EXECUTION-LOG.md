@@ -1,0 +1,261 @@
+# ARCH-MIG-003–005 execution log
+
+Last inspected: 2027-01-02 02:04 UTC
+Repository: jslegers/crossjs
+Branch: dev/architecture-audit-quality
+PR: #207
+Inspected head: b8f3f21a057fadfef705b08dfc521a3805790019
+
+This is an evidence log, not a declaration that these milestones are complete. Preserve prior entries when appending later execution results.
+
+## Executive disposition
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| ARCH-MIG-003 | Open; exact-head qualification pending | Production vendor boundary audit is structurally clean; native provider records and packaging checks exist; exact-head full CI, native Canvas conformance, lifecycle-aware npm pack and clean consumer install have not yet passed. Eight provider metadata gaps remain. |
+| ARCH-MIG-004 | Open; source move gate not met | Ownership map is provisional. Dependency audit reports 3 shared violations, 16 potential upward edges across split owners, 81 ambiguous ownership edges, 4 layerless-root targets, 98 unresolved loaders (23 in src), and 29 unclassified external imports from src. Contract, consumer, export and rollback evidence is incomplete. |
+| ARCH-MIG-005 | Not started; correctly gated | The module map prohibits physical moves before ARCH-MIG-004. Do not create target-layer roots or relocate implementation files until ownership, edge, contract and rollback gates close. |
+
+## ARCH-MIG-003 — provider and packaging evidence
+
+### Production JavaScript boundary
+
+The current generated provenance report conformance/dependency-provenance.json reports:
+- 25 vendor manifest records; 3 structured native providers; 8 explicit native-provider metadata gaps.
+- 0 direct vendor runtime references; 0 unregistered vendor runtime references; 0 unregistered vendor dependency-closure packages; 0 broken vendor loader targets; 0 vendor runtime policy findings.
+- 0 external peer dependencies; 0 top-level vendor/ package allowlist inclusion.
+
+RealDOM, observer and util source closure is internalized under src/web/vendor/@webqit/, with upstream metadata, licenses and patch records. Top-level vendor staging is excluded from the package allowlist and the tarball verifier rejects staging-tree leakage.
+
+The previous Undici fallback was removed rather than retaining a missing vendored target or introducing an external JavaScript runtime dependency. HTTP and WebSocket provider resolution is host-native-only; deprecated aliases return explicit unavailable results. This is a deliberate compatibility/capability trade-off and must remain visible in docs and tests, particularly for Node 18/20 consumers.
+
+GPU.js and IndexedDB peer declarations were removed after source review established that production paths use the internalized GPU bundle and local IndexedDB backend. Focused tests assert local loader paths and reject external package loader calls.
+
+### Native provider records
+
+**WebRTC**
+- Optional native provider, category impossible-in-JS host capability.
+- Version 1.1.0; immutable upstream commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535; MPL-2.0; Node-API v8.
+- Eight platform archive targets with recorded sizes and SHA-256 values.
+- Browser-native-first behavior; Node provider is not claimed on unsupported/absent targets.
+- Open metadata gap: runtime platform requirements and transitive shared-library closure are not structured in the binary manifest.
+- Packaging and integrity checks exist; platform execution coverage must not be inferred from archive presence.
+
+**Dawn/WebGPU**
+- Optional native provider, category impossible-in-JS host capability.
+- node-webgpu 0.6.2; upstream tag v0.6.2 resolved to commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513.
+- Five target binary assets have recorded sizes and SHA-256 values.
+- Browser-native-first; no pure-JavaScript GPU implementation is claimed.
+- Package metadata says MIT while the retained release LICENSE.md gives BSD-3-Clause; discrepancy is explicitly recorded. The bundled Dawn component retains its BSD-3-Clause notice.
+- Open gaps: native ABI is not declared; platform runtime/driver requirements are documented outside the binary manifest; Dawn's own source revision is not separately pinned.
+
+**node-canvas**
+- Optional source-built performance accelerator, MIT, upstream commit 6a78c3b3b21393cb3c03e9e2350138908a12424b.
+- Build command npm run build:canvas; adapter src/web/canvas.js; native loader ./canvas/node/index.js.
+- Software fallback src/web/canvas-2d.js:SoftwareCanvas; native load failure is caught and software Canvas remains available.
+- Declared non-Windows build libraries: pixman-1, cairo, libpng, pangocairo, freetype2. JPEG, GIF and librsvg are optional. Windows uses a GTK all-in-one bundle with optional JPEG/GIF/RSVG branches.
+- No prebuilt Canvas binary assets; source build is against host libraries.
+- Current record explicitly has no qualified platforms and no exact Node-API target. Do not infer the ABI from the use of node-addon-api.
+- Open gaps: supported platform matrix; minimum system-library versions and runtime linkage closure; exact Node-API/N-API target; qualification evidence.
+
+### Packaging and consumer checks already wired
+
+The Node 18/20/22/24 CI matrix:
+- runs package build and generated prerequisites;
+- fetches the host Dawn binary and supported WebRTC binary;
+- uses npm pack --dry-run --json --ignore-scripts on noncanonical matrix hosts;
+- on Node 22, runs the actual prepack lifecycle with npm pack --json, verifies tarball contents and provider hashes, then installs that tarball into a clean consumer directory and requires crossjs;
+- performs API and full test suites after packaging.
+
+The independent Ubuntu 24.04 vendor-provenance job installs native Canvas prerequisites, runs npm run build:canvas, runs npm run test:canvas-native (Cairo compared with software Canvas), builds generated glTF prerequisites and runs focused provenance tests. Its 30-minute timeout is deliberate.
+
+### Exact-head evidence at inspection
+
+On head b8f3f21a057fadfef705b08dfc521a3805790019:
+- Architecture layer audit run 53233170066: success.
+- Documentation architecture integrity run 53233170123: success.
+- Development lane policy run 53233170208: success.
+- Project history documentation run 53233170121: success.
+- Full CI run 53233170037: pending, with no jobs exposed yet.
+- API accuracy run 53233170054: in progress (test-api and browser parity jobs running).
+- Therefore there is no exact-head success claim yet for the full CI matrix, native Canvas build/conformance, lifecycle-aware pack verification or clean consumer install. These remain evidence gates, not assumed passes.
+
+### ARCH-MIG-003 closeout checklist
+
+1. Obtain successful exact-head full CI including all Node packaging matrix entries.
+2. Obtain successful independent native Canvas build and Cairo/software conformance on Ubuntu 24.04; qualify only that observed host.
+3. Inspect successful Node 22 npm pack and clean consumer-install job logs, not merely workflow definitions.
+4. Reconcile all eight metadata gaps: add evidence-backed runtime closure/platform data where available; otherwise preserve explicit bounded unknowns with owners and non-claims.
+5. Confirm absent-path behavior for WebRTC, Dawn and Canvas and ensure base JS works without optional native providers.
+6. Re-run dependency graph on the exact final source head and preserve its artifact/hash. Earlier graph audit source head is 39f97f83f12ad544348745b2ddd5a12c761ae972; compare source paths before reusing its numbers.
+7. Update provenance snapshot and docs only through generators; focused tests must prove snapshot freshness.
+
+## ARCH-MIG-004 — dependency, contract and rollback reconciliation
+
+### Existing ownership baseline
+
+The module map docs/ARCHITECTURE-MODULE-MAP.md is an explicit reconciliation draft, not normative completion. Its inventory snapshot records 991 runtime modules: 944 JS/TS and 47 native source/header files, plus 238 supporting artifacts. It records 937 single-layer modules, 40 multi-layer modules and 14 layerless composition roots. Eight top-down/bottom-up conflicts are reconciled. Current overlapping memberships are shared 244, env 229, compat 239, foundation 20, domain 37, interoperability 251 and ecosystems 0; these are memberships, not additive totals.
+
+Semantic ownership proposed by the map:
+- foundation: dtype taxonomy/promotion/casting, numeric storage ownership/lifetime/transfer, domain-neutral types and capabilities;
+- domain: shape/strides/views/broadcasting, NDArray, nullable Column/Table/Series semantics, Tensor and numerical/spatial meaning;
+- interoperability: Arrow, glTF, protobuf, codecs, external protocols and translation/lossiness;
+- env: runtime/OS/CPU/GPU/native providers, host bindings and lifecycle;
+- compat: ECMAScript/Node/Web observable behavior and facades;
+- shared: host- and layer-independent generic primitives only;
+- ecosystems: no current runtime owner; reserved for real approved versioned profiles.
+
+### Dependency graph blockers
+
+The historical exact-source audit is preserved at conformance/architecture-dependency-audit-2027-01-02.json. Its source head is 39f97f83f12ad544348745b2ddd5a12c761ae972; it was run against source inventory head d106b42edf569dcc7730456e7225cc456a924eb9, with no intervening source-path change reported at the time.
+
+Findings:
+- 0 upward dependencies between unambiguous single-owner modules; this is not sufficient to clear split-owner edges.
+- 3 actual shared-to-env violations: src/util/bigeasy/packages/memento/memento.js imports amalgamate/amalgamate.js, amalgamate/rotator.js and journalist/journalist.js, all filesystem/journal implementation.
+- 16 potential upward edges across split-owner modules.
+- 81 ambiguous ownership edges.
+- 4 dependencies into layerless composition roots.
+- 98 unresolved loader sites: src 23, test 32, scripts 22, vendor 12, browser-tests 4, conformance 3, binaries 1, sandbox 1.
+- 9 vendor-internal cycles (three in source-internalized closures; six in staging). These are not cross-layer cycles, but require provenance/exception boundaries.
+- 29 undeclared/unclassified external package imports in src/util/bigeasy/packages. Thirteen are runtime candidates in b-tree efcb and 16 are test/build/CLI/README files. Since src/ is package-allowlisted, prove which are excluded from the tarball or internalize/reclassify reachable runtime dependencies.
+- 120 external package import edges total: 29 published-source candidates and 91 development imports. The graph's production vendor-boundary count is zero; that does not erase the 29 source package import review.
+
+The 23 source unresolved loader sites include six unresolved relative imports in src/util/audio.js, src/util/random.js importing missing ../env.js, computed zlib/feature-loader/WebGPU/Canvas/RealDOM/IndexedDB/Fetch/WebRTC/WebGL/Wasmtime loader sites and a computed Node fs require. Each must become a resolved static edge, bounded dynamic-loader manifest record or evidence-backed dead-code exclusion.
+
+### Contracts requiring explicit reconciliation
+
+The move gate must validate the following semantics with existing data/DF/ML audits and actual consumers:
+- dtype aliases, promotion, cast overflow/rounding and typed-array recognition;
+- NumericStorage host/shared memory domain, copy versus borrow, transfer ownership, detach/lifetime and view-relative versus storage-relative offsets;
+- null versus missing versus NaN and table/series alignment/index behavior;
+- Tensor shape/dtype/operation meaning versus execution provider labels (CPU/WebGPU); provider labels must not become domain semantics;
+- geometry/CRS and spatial units/coordinate-order semantics;
+- lossy CSV/JSON/Arrow/protobuf/glTF conversion, schema/version and error behavior;
+- host lifecycle, capability absence, optional provider load failure and deterministic software fallback;
+- timing, scheduling, errors, side effects and conditional export identity across CJS/ESM/Node/browser/worker entrypoints.
+
+The decision log contains accepted DEC-ARCH-001 for the six-layer architecture and accepted DEC-INTEROP-001 for interoperability classification vocabulary. Several data decisions remain trial/proposed (including storage view offsets and memory-domain versus execution-placement labels). Do not promote those to accepted merely to unblock moves.
+
+### Required per-move contract record
+
+Before any move, record:
+1. canonical semantic owner and why;
+2. exact importers/consumers and runtime conditions;
+3. dependency edges to be retained, inverted or split;
+4. generated source and generated companion relationships;
+5. public export and declaration paths;
+6. observable behavior and conformance assertions;
+7. old-path facade shape and identity/side-effect guarantees;
+8. one-commit rollback procedure and revert target;
+9. focused test command, API/type checks and exact-head CI evidence;
+10. reviewer/maintainer disposition for any normative contract or exception.
+
+The proposed first move in the map is src/util/dtype.cjs to src/foundation/dtype.cjs with the old util path retained as facade. It is not authorized until exact dependency and public-contract validation is complete. A candidate is not permission to move.
+
+### ARCH-MIG-004 closeout checklist
+
+1. Regenerate dependency graph against exact final source head and reconcile every finding above.
+2. Split the three shared memento/persistence violations or obtain an evidence-backed owner change that leaves shared host-neutral.
+3. Resolve all 81 ambiguous edges, including each of the 16 potential upward cases; no blanket exception.
+4. Replace four layerless-root dependencies with direct lower-layer imports or document narrowly scoped composition exceptions with tests/removal triggers.
+5. Triage all 98 loader sites by reachability and runtime condition; close all 23 source sites.
+6. Reconcile the 29 source external imports with tarball membership and runtime reachability.
+7. Record provenance/closure/exception policy for nine vendor cycles.
+8. Validate semantic contracts and current consumers; distinguish accepted architecture from trial/proposed data contracts.
+9. Publish a per-module move ledger with facades and rollback commits.
+10. Obtain maintainer review/disposition. Only then mark ARCH-MIG-004 complete.
+
+## ARCH-MIG-005 — env establishment plan (blocked until ARCH-MIG-004)
+
+### Target responsibilities
+
+env owns host/runtime detection, OS and architecture details, native binary selection, host bindings, CPU/GPU/CUDA/WebGPU providers, lifecycle and resource ownership, provider capability probing, optionality, load errors and failure/absence behavior. It must not own domain meanings or compatibility API contracts.
+
+### First safe extraction candidate
+
+Start with a narrow, already env-owned Node built-in pass-through/provider module, not a large mixed Web facade. Candidate selection must be confirmed from current inventory and consumer graph. src/node/async_hooks.cjs and src/node/async_hooks.mjs are env-owned native passthroughs; a paired move can preserve src/node/async_hooks.* as facades to a new src/env/node/async-hooks.* provider. Before doing so, verify package exports, ESM/CJS identity, supported Node range, generated/type surfaces and every importer. If no direct source consumer is found, the package export itself remains a consumer and must be tested.
+
+Do not use multi-owner src/web/platform.js, src/web/fetch-http.js, src/web/webgpu.js or src/web/wasm.js as the first move. Their compat/provider/interop splits need separate extractions after simple env seams are proven.
+
+### Provider contract template
+
+For every provider, record:
+- provider ID, host/runtime/OS/architecture/ABI and capability requirements;
+- optional versus required status and policy category (impossible-in-JS or performance accelerator);
+- discovery and selection order, browser-native-first behavior where relevant;
+- lifecycle (initialization, use, close/dispose, worker/process teardown);
+- failure modes and stable error/unavailable representation;
+- fallback path and behavioral limits of fallback;
+- binary/source acquisition, integrity, upstream revision and licenses;
+- runtime shared-library/driver requirements;
+- absent-path and unsupported-platform tests;
+- qualified platform matrix, explicitly limited to observed CI hosts.
+
+### env exit criteria
+
+- Base JS loads and operates without optional providers.
+- No provider owns Canvas/WebRTC/WebGPU/domain semantics; providers expose capabilities/mechanics only.
+- Provider discovery, lifecycle, errors, fallback and teardown are explicit.
+- Platform/ABI/binary manifests are testable and provenance-complete.
+- Old Node/Web/ECMAScript entrypoints remain compatibility facades with unchanged public export conditions and declarations.
+- Each move has focused tests, API/type checks, dependency-graph validation and a one-commit rollback.
+- No unsupported platform qualification is inferred from manifest entries or source compilation alone.
+
+## Work discipline and next action
+
+No source file was moved in this session. That is intentional: the module map itself says no physical move before ARCH-MIG-004. Continue with outstanding ARCH-MIG-003 exact-head evidence, then close ARCH-MIG-004 graph/contract/rollback gates. Only after those are demonstrably complete should the first small env extraction begin. Do not mark a milestone complete from a document or workflow definition; require passing evidence on the exact head.
+
+
+## Verification addendum — 2027-01-02 02:06 UTC
+
+### Documentation inventory correction
+
+The documentation architecture integrity check at head 472740f300e123e8e0db2860cde42846665a8b5b failed because the new execution log's generated inventory owner was DOC-ARCH-001 while the registry source path was assigned to DOC-ARCHMIG-001. Corrected the inventory record and regenerated docs/DOCUMENTATION-INVENTORY.md using the same generator ordering/count rules. This was a registry ownership mismatch, not a missing artifact or source/runtime defect.
+
+At head 3029f63df3c77de0ba96a92a0dcc01311ccd9d47:
+- Documentation architecture integrity run 53233546365: success.
+- Architecture layer audit run 53233546374: success.
+- The architecture audit artifact 18438568009 is 1,394,313 bytes and SHA-256 f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5, byte-identical to the earlier raw artifact. All graph counts therefore remain unchanged: 3 shared violations, 16 potential upward edges across split ownership, 81 ambiguous ownership edges, 4 layerless targets, 98 unresolved loaders, 29 published-source package imports, and 9 vendor-only cycles. This is a fresh successful audit of the docs-only head; it does not resolve the graph blockers.
+
+The full CI run 53233546342 was pending at the time of this addendum. API accuracy run 53233546409 was still running browser API parity and test-api jobs. Neither is represented as passing. ARCH-MIG-003 remains open until the package lifecycle, native Canvas conformance, and clean consumer-install evidence is obtained from completed jobs.
+
+
+## ARCH-MIG-005 candidate move ledger — Node async_hooks (prepared, not executed)
+
+Inventory and package-export inspection on the current source head confirms that the two native Node passthrough modules are already provisionally assigned to env, while their browser-specific unavailable counterparts are assigned to compat.
+
+### Canonical source and compatibility mapping
+
+| Current path | Proposed canonical path | Post-move current-path behavior |
+|---|---|---|
+| src/node/async_hooks.cjs | src/env/node/async_hooks.cjs | CommonJS facade requiring the new env provider |
+| src/node/async_hooks.mjs | src/env/node/async_hooks.mjs | ESM facade re-exporting named exports and the default native API |
+| src/node/async_hooks-browser.cjs | unchanged | compat-owned browser unavailable implementation |
+| src/node/async_hooks-browser.mjs | unchanged | compat-owned browser unavailable implementation |
+
+The current CJS provider is a one-line pass-through to node:async_hooks. The current ESM provider exports all native named exports and the native module as default. The new provider files must preserve those exact shapes. A facade must not wrap, proxy or clone the native object.
+
+### Consumers and routing
+
+- package.json has a single explicit public subpath ./node/async_hooks.
+- Node/default require resolves to src/node/async_hooks.cjs; Node/default import resolves to src/node/async_hooks.mjs.
+- The package browser condition separately resolves to async_hooks-browser.cjs / async_hooks-browser.mjs. Those paths must not be redirected into env or changed to simulate async context.
+- test/node/exports.test.mjs imports/requires every concrete public export and is the existing focused export smoke test.
+- The module inventory notes the public subpath as a consumer and the root feature facade's runtime registry composition as a consumer context; it does not assert additional direct production importers.
+- types/node-async_hooks.d.ts and types/node-async_hooks-browser.d.ts remain at their existing paths unless a separate declaration move is approved. package.json export type conditions must remain byte-for-byte unchanged for this extraction.
+
+### Required assertions before and after the move
+
+1. CJS package subpath is strictly identical to require('node:async_hooks') (same exported object).
+2. ESM default export is strictly identical to the native Node module default; named exports match the native module's enumerable named export surface.
+3. Browser CJS/ESM export paths and ERR_FEATURE_UNAVAILABLE_ON_PLATFORM behavior are unchanged.
+4. package.json export conditions, declaration targets, and all public export names are unchanged.
+5. The existing all-exports test passes, plus explicit identity assertions for CJS and ESM.
+6. The supported Node range is unchanged; do not broaden availability claims from the mere passthrough.
+7. Dependency graph shows src/node facade → src/env provider and no env → compat edge.
+
+### Rollback
+
+Perform the paired CJS/ESM extraction as one atomic commit. Keep a single commit containing new env providers and old-path facades. Roll back by reverting that commit; no export-map edits or declaration moves should be mixed into it. If package-export changes become unavoidable, split them into a separately reviewable preparatory commit with before/after export snapshots and a distinct rollback. Do not start until ARCH-MIG-004 accepts the owner/edge/contract ledger and ARCH-MIG-003 has exact-head qualification.
+
+This candidate is the smallest viable env seam identified so far. It remains a plan only; no source files or exports were changed.

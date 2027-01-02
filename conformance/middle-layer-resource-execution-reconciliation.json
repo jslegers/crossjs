@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "id": "MID-002",
+  "title": "Reconcile resource lifetime, storage location and execution target across numeric storage, arrays, tensors and compute providers",
+  "status": "recommended-post-migration-design-proposal",
+  "authority": "human-reviewed-design-required",
+  "prerequisites": [
+    "ARCH-MIG-004",
+    "MID-001"
+  ],
+  "architectural_position": {
+    "layer_count": 6,
+    "add_layer": false,
+    "responsibilities": {
+      "foundation": "Generic resource identity, ownership/lifetime, storage-location descriptors, cancellation and capability vocabulary.",
+      "domain": "Array/tensor logical layout and operation semantics; no provider-specific execution policy.",
+      "env": "Provider-specific allocation, execution, synchronization, import/export and release mechanics.",
+      "interoperability": "External resource and data interchange mappings with explicit ownership/conversion semantics.",
+      "ecosystems": "Versioned upstream API/workflow compatibility profiles."
+    }
+  },
+  "current_contracts": [
+    {
+      "name": "NumericStorage",
+      "established": [
+        "host/shared typed storage",
+        "dtype",
+        "ownership relationship",
+        "readonly metadata",
+        "views/cloning/transfer descriptors"
+      ],
+      "not_established": [
+        "generic device/remote allocation",
+        "producer release lease",
+        "synchronization",
+        "execution placement"
+      ]
+    },
+    {
+      "name": "NDArray",
+      "established": [
+        "shape",
+        "element strides",
+        "offset",
+        "views",
+        "negative strides",
+        "broadcasting",
+        "materialization"
+      ],
+      "not_established": [
+        "general allocator",
+        "chunk-store identity",
+        "async remote reads",
+        "device-resident storage"
+      ]
+    },
+    {
+      "name": "Tensor and transfer descriptors",
+      "established": [
+        "CPU Tensor facade over NDArray",
+        "dtype/shape/strides/offset/readonly",
+        "host/shared interchange metadata"
+      ],
+      "not_established": [
+        "opaque device handles",
+        "device lifetime/release",
+        "queue/stream dependencies",
+        "completion fences",
+        "DLPack/device parity"
+      ]
+    },
+    {
+      "name": "ComputeRegistry",
+      "established": [
+        "explicit handler registration",
+        "deterministic provider selection",
+        "operation/dtype/current memory-domain matching",
+        "async handler completion",
+        "explicit failure propagation"
+      ],
+      "not_established": [
+        "independent storage and execution dimensions",
+        "layout/resource matching",
+        "transfer planning",
+        "synchronization",
+        "resource lifetime",
+        "automatic Tensor integration"
+      ]
+    }
+  ],
+  "dimensions": [
+    "storage-location",
+    "execution-target",
+    "resource-identity",
+    "ownership-and-lifetime",
+    "logical-layout",
+    "semantic-operation"
+  ],
+  "proposals": [
+    {
+      "id": "MID2-C01",
+      "topic": "Resource identity and lifecycle",
+      "owner": "foundation",
+      "requirements": [
+        "opaque resource identity",
+        "owned/borrowed/shared/transferred semantics",
+        "lease validity",
+        "release responsibility",
+        "retain/borrow rules",
+        "async release where required",
+        "partial-failure cleanup"
+      ]
+    },
+    {
+      "id": "MID2-C02",
+      "topic": "Storage location and logical layout",
+      "owner": "foundation+domain",
+      "requirements": [
+        "separate physical resource from logical view",
+        "host/shared/device/remote locations only when evidenced",
+        "shape/strides/offset remain domain view semantics",
+        "view lifetime tied to resource lease",
+        "explicit materialization and packing"
+      ]
+    },
+    {
+      "id": "MID2-C03",
+      "topic": "Execution target and provider capabilities",
+      "owner": "env+foundation",
+      "requirements": [
+        "execution target separate from storage location",
+        "accepted resource kinds and layouts",
+        "dtype/operation constraints",
+        "sync/cancel/streaming capabilities",
+        "platform/version evidence"
+      ]
+    },
+    {
+      "id": "MID2-C04",
+      "topic": "Operation requirements and execution lifecycle",
+      "owner": "domain+env",
+      "requirements": [
+        "domain-owned operation semantics",
+        "preflight capability match",
+        "explicit transfer plan",
+        "completion/cancellation/synchronization",
+        "output ownership",
+        "no hidden fallback"
+      ]
+    },
+    {
+      "id": "MID2-C05",
+      "topic": "Interchange and conversion accounting",
+      "owner": "interoperability",
+      "requirements": [
+        "zero-copy preconditions",
+        "borrowed-resource lifetime",
+        "copy/transfer/materialization diagnostics",
+        "precision/metadata loss policy"
+      ]
+    }
+  ],
+  "scenarios": [
+    "strided host view offered to contiguous-only provider",
+    "borrowed Arrow-like buffer with producer lease",
+    "host-to-opaque-device transfer and synchronization",
+    "provider failure/cancellation and cleanup without fallback",
+    "remote chunk materialization into NDArray with explicit cost",
+    "cross-provider result handoff through compatible resource or explicit transfer"
+  ],
+  "acceptance": [
+    "source/declaration/test trace for all four existing contract families",
+    "independent storage location and execution target vocabulary",
+    "explicit lifetime/release/synchronization/cancellation and partial-failure semantics",
+    "backward compatibility for host/shared descriptors and CPU Tensor",
+    "preflight incompatibility distinct from runtime failure",
+    "six composition scenarios tested",
+    "exact-head existing regression suites pass",
+    "human review before public/runtime changes"
+  ],
+  "non_goals": [
+    "new architectural layer",
+    "immediate runtime or public API changes",
+    "device allocation implementation or performance claims",
+    "automatic planner, implicit transfer or fallback",
+    "universal zero-copy guarantee",
+    "ecosystem-specific concepts in foundation"
+  ],
+  "sequencing": [
+    "finish ARCH-MIG-003 and ARCH-MIG-004",
+    "qualify and close MID-001",
+    "refresh source/declaration/test baseline",
+    "reconcile draft contracts and decisions",
+    "add only missing focused tests",
+    "human review before implementation",
+    "implement incrementally after approval"
+  ],
+  "references": [
+    "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
+    "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md",
+    "drafts/ecosystem-contract-refinement/contracts.d.ts"
+  ]
+}

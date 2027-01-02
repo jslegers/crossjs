@@ -179,9 +179,22 @@ jobs:
       - name: Verify native provider and internalized source package contents
         env:
           CROSSJS_NODE_VERSION: ${{ matrix.node }}
+          CROSSJS_FULL_PACKAGE_QUALIFICATION: ${{ matrix.node == '22' && '1' || '0' }}
         run: |
-          npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
-          node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+          if [ "${{ matrix.node }}" = "22" ]; then
+            # Run the real prepack lifecycle once on the canonical packaging host.
+            npm pack --json > /tmp/crossjs-pack.json
+            TARBALL="$(node -e "const fs=require('node:fs'); const parse=require('$GITHUB_WORKSPACE/scripts/lib/parse-npm-pack-output.cjs'); process.stdout.write(parse(fs.readFileSync('/tmp/crossjs-pack.json', 'utf8'))[0].filename)")"
+            node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+            mkdir -p /tmp/crossjs-consumer
+            cd /tmp/crossjs-consumer
+            npm init -y
+            npm install --no-audit --no-fund "$GITHUB_WORKSPACE/$TARBALL"
+            node -e "const value = require('crossjs'); if (value == null) process.exit(1); console.log('Clean consumer CommonJS install loaded:', typeof value)"
+          else
+            npm pack --dry-run --json --ignore-scripts > /tmp/crossjs-pack.json
+            node scripts/verify-provider-packaging.cjs /tmp/crossjs-pack.json
+          fi
       - run: npm run test:api
       - run: rm -rf reports/coverage/node-${{ matrix.node }}
       - run: npm run test:bundle
@@ -268,17 +281,25 @@ jobs:
           process.exitCode = result.status === null ? 1 : result.status;
           NODE
   vendor-provenance:
-    name: Vendor dependency provenance (Node 22)
-    # Keep ARCH-MIG-003's deterministic provenance checks independent of docs/API docs.
+    name: Vendor and native-provider provenance (Node 22)
+    # Keep ARCH-MIG-003's deterministic provenance and optional-provider checks independent of docs/API docs.
     needs: impact-plan
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
+      - name: Install optional native Canvas build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libpixman-1-dev libcairo2-dev libpango1.0-dev libpng-dev libjpeg-dev libgif-dev librsvg2-dev
       - run: npm ci
+      - name: Build optional node-canvas provider
+        run: npm run build:canvas
+      - name: Compare native Cairo output with the software Canvas baseline
+        run: npm run test:canvas-native
       - name: Build generated prerequisites used by vendor tests
         run: npm run build:gltf
       - name: Run dependency provenance audit tests

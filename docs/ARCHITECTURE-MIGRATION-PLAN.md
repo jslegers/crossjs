@@ -1,6 +1,6 @@
 # CrossJS layered architecture migration plan
 
-**Status:** Active incremental plan. See the [core architecture](CORE-ARCHITECTURE.md), [human–AI delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) and [machine-readable milestones](../conformance/architecture-migration-plan.json).
+**Status:** Active incremental plan. See the [core architecture](CORE-ARCHITECTURE.md), [human–AI delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) and [machine-readable milestones](../conformance/architecture-migration-plan.json). The reconciled per-module target ownership and facade sequence are maintained in the [architecture module map](ARCHITECTURE-MODULE-MAP.md).
 
 ## Baseline
 
@@ -176,3 +176,46 @@ The current findings to carry forward include:
 - **Validation independence:** ensure focused vendor/provenance tests run independently of unrelated documentation jobs; regenerate snapshots and retain exact-head evidence.
 
 No source relocation, vendor deletion or behavior change is authorized by this milestone's creation. Each remediation requires an ARCH-MIG-004 ownership decision, a scoped change, regression evidence, and a facade/rollback plan where public behavior is affected. The milestone is a prerequisite for architecture enforcement and production closeout where its findings affect those gates.
+
+
+## Owner-directed priority: finish the existing-codebase migration first
+
+**Priority decision (2027-01-02):** The immediate engineering objective is to complete the migration of the existing CrossJS codebase into the approved six-layer architecture, not to expand new ecosystem/platform capabilities or pursue unrelated quality work. The integration lane remains the single shared branch `dev/architecture-audit-quality` and its sole open PR (#205).
+
+### Work sequence
+
+1. **ARCH-MIG-002 — finish evidence-backed ownership reconciliation.** Revalidate the per-file inventory against the current source tree; resolve every split, layerless composition root, generated sibling, native source/header and remaining low-confidence ownership record; ensure consumers, public exposure, host/platform, generation and provenance/license evidence are current. Explicit unresolved decisions are acceptable only when reasoned, owned and linked to follow-up work.
+2. **ARCH-MIG-003 — finish the production dependency/provider boundary audit.** Reconcile JavaScript internalization and vendor staging, native-provider provenance and optionality, computed loaders, package imports and actual package publication/consumer evidence. Keep findings source-backed and distinguish verified behavior from static-scan limitations.
+3. **ARCH-MIG-004 — reconcile the target module map and migration order.** Resolve one semantic owner per contract, legal dependency direction, facade/rollback strategy and move order. No physical source moves before this reconciliation is accepted.
+4. **ARCH-MIG-005–012 — migrate incrementally through env, compat, shared, foundation, domain, interoperability and ecosystems**, updating facades, package exports and declarations continuously. Move small coherent slices with tests and reversible compatibility surfaces; do not perform wholesale directory moves.
+5. **ARCH-MIG-013–014 — ratchet verified architecture rules and complete production qualification.** Enforcement and closeout follow actual migration evidence, not provisional path classification.
+
+### Scope control while migration is the priority
+
+- Pause new ecosystem research, speculative API expansion, broad performance work and unrelated architecture redesign unless a concrete migration dependency requires it.
+- Keep ENG-CI-001 changes limited to correctness/reliability needed to obtain trustworthy migration validation. Do not spend the migration window on reusable-workflow extraction, generalized caching or unrelated CI features.
+- Park MID-001 follow-on contract redesign once its current source/test reconciliation is preserved; reopen only where ARCH-MIG-004 demonstrates a concrete ownership conflict.
+- Preserve the existing package API and behavior. No public breaking change, wholesale move, merge or release is implied by this priority decision.
+- The current ownership inventory is not yet a completion certificate: its recorded source head is older than the current shared branch, but a commit comparison through the priority-decision head found no changes under `src/`, so the recorded source tree remains current. Per-file owner assignments remain provisional, and multi-layer/null target-layer rows require explicit reconciliation.
+
+This priority decision supersedes the general sequencing in the engineering backlog until ARCH-MIG-014 is accepted or the owner changes direction.
+
+
+### ARCH-MIG-002 evidence reconciliation — 2027-01-02
+
+A commit comparison from the inventory's recorded `sourceHead` (`12463ad88770f554a336f72fbdff72610a8ce52d`) to shared-branch head `0662ef6af253b3c04efb59cef78491d070ecf10f` covered 47 commits and found **no changed paths under `src/`**. The inventory's source baseline therefore remains current for the present source tree; its age alone is not a reason to regenerate it. Subsequent commits in this priority update are documentation/registry-only.
+
+The comparison exposed a stale summary in `conformance/module-architecture.json` and `docs/IMPLEMENTATION-INVENTORY.md`: the canonical `conformance/module-ownership-inventory.json` contains 1,229 tracked `src/` files, **991 runtime modules** (944 JS/TS and 47 native source/header files), and **238 supporting artifacts**. The summary had reported 993/946/47/232. Corrected the architecture registry and implementation-inventory documentation to match the actual arrays.
+
+All 991 runtime rows have non-empty values for the five deeper evidence fields (consumers, public exposure, host/platform, provenance/license and generated-output relationship). The architecture registry's old 854/139 split was stale and has been corrected to 991/0 for field presence, explicitly not as a claim of equal evidence strength or finalized semantic ownership. All 991 runtime module ownership decisions remain provisional pending ARCH-MIG-004.
+
+There are 41 rows with `targetLayer: null`; these are not 41 unowned modules. Their `targetOwnerDecision`/ `targetLayers` records describe multi-layer facade/provider splits, generated outputs or supporting/build metadata. Three additional rows are explicitly marked split or layerless composition roots. Reconciliation must inspect those semantic owner decisions and dependency edges rather than force every file into one layer. The root composition entry remains a cross-layer facade, not a semantic owner. No source move is authorized by this count correction.
+
+### Source-baseline refresh — 2027-01-02
+
+The ownership inventory is pinned to source commit `d106b42edf569dcc7730456e7225cc456a924eb9` / root tree `0f994ab2ba74c556d13cfef860a52b7711f0a886`. The current recursive `src/` tree contains 1,229 tracked files: 991 runtime modules (944 JS/TS and 47 native source/header files) plus 238 supporting artifacts. The API manifest was reclassified as build/test metadata after confirming its documentation/conformance consumers; 14 runtime files are now explicit layerless composition roots and 40 retain multi-layer ownership. The 991 runtime ownership decisions remain provisional until ARCH-MIG-004.
+
+
+## Historical source-tree audit baseline
+
+The exhaustive 2027-01-02 source-tree placement audit and immutable 991-module inventory snapshot are preserved in [ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md](ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md), [architecture-migration-dashboard.json](../conformance/architecture-migration-dashboard.json) and [the archived full inventory](../conformance/history/architecture-migration-inventory-2027-01-02.json). Future audits must add dated successor snapshots and must not overwrite this baseline.

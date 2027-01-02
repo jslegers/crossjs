@@ -1,0 +1,123 @@
+# CrossJS reconciled architecture module map
+
+**Status:** ARCH-MIG-004 reconciliation draft; ownership is evidence-backed but remains provisional until exact dependency-edge validation and maintainer review.  
+**Authority:** [Core architecture](CORE-ARCHITECTURE.md), [architecture migration plan](ARCHITECTURE-MIGRATION-PLAN.md), and the canonical [module ownership inventory](../conformance/module-ownership-inventory.json).  
+**Purpose:** reconcile top-down layer contracts with bottom-up module ownership, define the dependency rules and sequence, and provide a reversible facade plan for the first source move.
+
+## 1. Evidence baseline
+
+The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46afe0112c361a` (root tree `4fbc858df380a5df947fd852048ba548bea101ad`).
+
+- 1,229 tracked files under `src/`.
+- 991 runtime modules: 944 JS/TS and 47 native source/header files.
+- 238 supporting artifacts.
+- 937 runtime modules have one target layer; 40 have explicit multi-layer ownership; 14 are explicit layerless composition roots.
+- 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
+- Eight top-down/bottom-up conflicts are reconciled in the canonical inventory.
+- The layer-membership counts below overlap because multi-layer modules are counted in each applicable layer. They are not additive module totals.
+
+| Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
+|---|---:|---|---|
+| `shared` | 244 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
+| `env` (L0) | 229 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
+| `compat` (L1) | 239 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
+| `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
+| `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
+| `interoperability` (L4) | 251 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
+| `ecosystems` (L5) | 0 | Versioned compatibility profiles over CrossJS contracts | Reserved target root; no current runtime module is assigned to this layer |
+
+These figures are ownership memberships, not a declaration that all dependencies have been proven legal. The report-only architecture audit remains the source of static dependency-edge evidence. No upward/shared violation is silently waived by this map.
+
+## 2. Semantic ownership decisions
+
+| Contract | Authoritative owner | Implementation boundary and non-owner responsibilities |
+|---|---|---|
+| Logical dtype taxonomy, typed-array recognition, promotion and casting | `foundation` | `src/util/dtype.cjs` is the current implementation and candidate first move. Storage/array/domain modules consume it; they do not redefine dtype meaning. |
+| Numeric buffer storage, copy/borrow, ownership, lifetime and transfer descriptors | `foundation` | `src/util/storage.cjs` composes dtype metadata. Host transfer primitives remain in `env`; storage semantics remain in foundation. |
+| Shape, strides, offsets, views, indexing and broadcasting | `domain` | `src/util/nd-array.cjs` owns array semantics over foundation storage/dtype contracts. |
+| Nullable columns, table/index behavior, Series alignment and missing/null/NaN semantics | `domain` | `Column`, `Table`/ `TableIndex`, and `Series` compose canonical domain contracts; CSV/Arrow translation is interoperability. |
+| Tensor shape/dtype/operation facade and numerical metrics | `domain` | Current Tensor is a CPU NDArray facade. Compute operation meaning belongs to domain; capability and provider selection belong to foundation/env. GPU execution is not inferred from the current registry. |
+| Native host capabilities and accelerated execution providers | `env` | Node-API/native Canvas, WebRTC and Dawn mechanics are optional providers. They do not own Canvas, WebRTC or WebGPU API semantics. |
+| ECMAScript, Node and Web observable API behavior | `compat` | Compatibility facades call env providers where available; provider absence and browser/Node differences remain explicit. |
+| Protocols, file formats, codecs and external-system bridges | `interoperability` | Adapters translate to/from CrossJS domain contracts. Lossy conversion must be explicit; formats do not own domain semantics. |
+| Generic helpers | `shared` | Must import no layer and assume no host, domain, or ecosystem. Any candidate that violates this is reassigned rather than grandfathered. |
+| Ecosystem-facing APIs | `ecosystems` | No current runtime implementation is assigned; future adapters must map onto domain/interoperability contracts rather than own them. |
+
+### 2.1 Explicit multi-owner and layerless cases
+
+Forty modules have multiple target layers because their current files combine facade, host, shared, foundation, domain or interoperability responsibilities. Keep these records explicit until each move can separate the responsibilities without changing behavior. Examples include:
+
+- Node API facade plus host provider: `src/node/{cluster,console,constants,dgram,http,net,stream,wasi}.cjs`.
+- Shared byte/text primitives plus format translation: `src/util/io/portable.cjs`.
+- Foundation capability contract plus env loader: `src/util/runtime/feature-loader.cjs`.
+- Foundation/provider/domain compute registry responsibilities: `src/util/ml/compute.cjs`.
+- Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.
+- Shared deterministic random behavior plus env secure entropy: `src/util/random.cjs` and generated ESM companion.
+
+Fourteen runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js` and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 991 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
+
+The root composition file stays layerless and coordinates public installation/composition only. Generated outputs inherit the semantic owner of their source and are not separate implementations. Build/test metadata is supporting orchestration, not a runtime layer.
+
+## 3. Dependency contract and exceptions
+
+The normative allowed direction is:
+
+```text
+ecosystems -> interoperability -> domain -> foundation -> compat -> env
+      \             \             \            \         \ 
+       +-------------+-------------+------------+----------+--> shared
+```
+
+- A layer may depend on lower layers and on acyclic peers in the same layer.
+- No layer may depend upward.
+- `shared` has no layer dependencies at all.
+- Compat facades may call env providers; env must not import compat or domain semantics.
+- Domain owns meanings such as dtype, array, table, tensor and geometry semantics; interoperability and ecosystem adapters translate to those meanings.
+- Cross-layer files are transitional ownership splits, not permanent dependency exceptions. Each physical split must retain a facade at the old import path until all consumers and declarations have migrated.
+- No blanket exception is granted for `src/util/`, `src/node/` or `src/web/` legacy prefixes. Module-level inventory decisions override those provisional directory hints.
+
+**Validation status:** the architecture auditor is report-only. Static graph findings, computed loaders, generated imports and package-import aliases must be reviewed on the exact PR head before declaring every dependency legal. Any retained edge exception must identify source, target, reason, owner, test and removal trigger in the decision record. Unknown edges remain open.
+
+## 4. Migration order and facade/rollback policy
+
+1. **ARCH-MIG-003:** complete provider/package evidence and lifecycle-aware consumer validation.
+2. **ARCH-MIG-004:** reconcile this map with exact static dependency edges, public exports/declarations, generated relationships and data/DF/ML contracts; record explicit edge exceptions and per-move rollback.
+3. **ARCH-MIG-005 — env:** extract a narrow host-provider seam first; keep Node/Web compatibility entrypoints as facades.
+4. **ARCH-MIG-006 — compat:** separate language/platform behavior from host mechanics without changing API names, conditional exports or observable fallbacks.
+5. **ARCH-MIG-007 — shared:** move only demonstrably layer-independent helpers; reject any helper with a layer/host dependency.
+6. **ARCH-MIG-008 — foundation:** move domain-neutral dtype/storage/types/lifecycle contracts after env/shared roots are established.
+7. **ARCH-MIG-009 — domain:** migrate arrays, columns, tables, series, tensors and spatial semantics over foundation contracts.
+8. **ARCH-MIG-010 — interoperability:** move codecs and external protocol bridges over canonical domain contracts.
+9. **ARCH-MIG-011 — ecosystems:** introduce only evidence-backed ecosystem facades over the preceding contracts.
+10. **ARCH-MIG-012–014:** continuously verify CJS/ESM/browser/Node/worker/types, then ratchet architecture enforcement and qualify production.
+
+Every move must:
+- Move one coherent module or a tightly coupled pair, never a whole directory.
+- Preserve the old path as a thin facade/re-export until consumer and declaration migration is complete.
+- Preserve export names, export conditions, default/named export identity where observable, errors, null/missing behavior, memory ownership, timing and fallback semantics.
+- Update generated-source mappings and regenerate outputs instead of hand-editing generated companions.
+- Add direct new-path, old-path facade and public-consumer tests; run dependency-graph, type/API and exact-head CI checks.
+- Include a one-commit revert/rollback path. Do not delete the facade until a separately reviewed compatibility change authorizes it.
+
+## 5. First small migration candidate
+
+**Candidate:** move the implementation of `src/util/dtype.cjs` to `src/foundation/dtype.cjs`, retaining `src/util/dtype.cjs` as a compatibility facade.
+
+Why this is the first low-risk foundation move:
+- The inventory assigns dtype metadata/promotion to foundation.
+- The current implementation has no sibling or external imports, so its dependency boundary is self-contained.
+- Storage, NDArray and other existing consumers already import the legacy `src/util/dtype.cjs` path; the facade can preserve those paths while the implementation is relocated.
+- The existing ESM companion is generated from the CJS source. Add the foundation generator mapping, regenerate the foundation and legacy ESM wrappers, and verify CJS/ESM parity rather than maintaining two copies.
+- Public package exports and declarations remain pointed at the existing `util/dtype` surface during this first move.
+
+This is a candidate plan, not authorization to skip ARCH-MIG-004 acceptance. Execute it only after the static edge review and facade/rollback record are complete.
+
+## 6. Open reconciliation gates
+
+- Confirm exact-head static edge legality and classify all upward/shared/cyclic edges; report-only findings are not passes.
+- Trace public package exports and type declarations for each candidate move, including CJS/ESM and browser/Node conditions.
+- Reconcile generated-source relationships and computed loader/import aliases.
+- Record the final per-module owner, move group, old-path facade and rollback target for every physical move.
+- Carry unresolved Transformers.js/TensorFlow.js upstream revision provenance and native provider qualification gaps into their actual owners; do not let these findings block unrelated pure-JS moves once they are explicitly assigned.
+
+**No physical source file is moved by this reconciliation document.**

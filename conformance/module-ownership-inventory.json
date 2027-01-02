@@ -5,15 +5,15 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
-  "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+  "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+  "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1225,
-    "runtimeModules": 993,
-    "jsTsModules": 946,
+    "trackedSrcFiles": 1229,
+    "runtimeModules": 991,
+    "jsTsModules": 944,
     "nativeModules": 47,
-    "supportingArtifacts": 232
+    "supportingArtifacts": 238
   },
   "columns": [
     "path",
@@ -9552,14 +9552,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "shared"
+        "env"
       ],
-      "targetLayer": "shared",
-      "responsibility": "Implements the amalgamate package component (amalgamate.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree.",
-      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
-      "evidenceStatus": "bigeasy-package-consumer-public-host-and-license-reviewed",
+      "targetLayer": "env",
+      "responsibility": "Implements the amalgamate package component (amalgamate.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree. This Node.js filesystem-backed implementation imports Node fs/path/crypto or the env-owned filesystem adapter, so it is a host/provider-plane module rather than layer-independent shared code.",
+      "confidence": "High. Direct Node built-in and filesystem-adapter imports establish the host dependency.",
+      "evidenceStatus": "source-node-host-dependency-reviewed",
       "sourceEvidence": [
         "src/util/bigeasy/packages/amalgamate/amalgamate.js",
         "src/util/bigeasy/manifest.json",
@@ -9612,14 +9612,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "shared"
+        "env"
       ],
-      "targetLayer": "shared",
-      "responsibility": "Implements the amalgamate package component (rotator.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree.",
-      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
-      "evidenceStatus": "bigeasy-package-consumer-public-host-and-license-reviewed",
+      "targetLayer": "env",
+      "responsibility": "Implements the amalgamate package component (rotator.js): Merge staging Strata b-trees containing MVCC versioned records into a primary Strata b-tree. This Node.js filesystem-backed implementation imports Node fs/path/crypto or the env-owned filesystem adapter, so it is a host/provider-plane module rather than layer-independent shared code.",
+      "confidence": "High. Direct Node built-in and filesystem-adapter imports establish the host dependency.",
+      "evidenceStatus": "source-node-host-dependency-reviewed",
       "sourceEvidence": [
         "src/util/bigeasy/packages/amalgamate/rotator.js",
         "src/util/bigeasy/manifest.json",
@@ -10362,14 +10362,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "shared"
+        "env"
       ],
-      "targetLayer": "shared",
-      "responsibility": "Implements the b tree package component (utilities.js): Async/Await I/O B-tree in pure JavaScript for Node.js.",
-      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
-      "evidenceStatus": "bigeasy-package-consumer-public-host-and-license-reviewed",
+      "targetLayer": "env",
+      "responsibility": "Implements the b tree package component (utilities.js): Async/Await I/O B-tree in pure JavaScript for Node.js. This Node.js filesystem-backed implementation imports Node fs/path/crypto or the env-owned filesystem adapter, so it is a host/provider-plane module rather than layer-independent shared code.",
+      "confidence": "High. Direct Node built-in and filesystem-adapter imports establish the host dependency.",
+      "evidenceStatus": "source-node-host-dependency-reviewed",
       "sourceEvidence": [
         "src/util/bigeasy/packages/b-tree/utilities.js",
         "src/util/bigeasy/manifest.json",
@@ -10902,14 +10902,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "shared"
+        "env"
       ],
-      "targetLayer": "shared",
-      "responsibility": "Implements the journalist package component (journalist.js): Journaled file system operations that form a transaction.",
-      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
-      "evidenceStatus": "bigeasy-package-consumer-public-host-and-license-reviewed",
+      "targetLayer": "env",
+      "responsibility": "Implements the journalist package component (journalist.js): Journaled file system operations that form a transaction. This Node.js filesystem-backed implementation imports Node fs/path/crypto or the env-owned filesystem adapter, so it is a host/provider-plane module rather than layer-independent shared code.",
+      "confidence": "High. Direct Node built-in and filesystem-adapter imports establish the host dependency.",
+      "evidenceStatus": "source-node-host-dependency-reviewed",
       "sourceEvidence": [
         "src/util/bigeasy/packages/journalist/journalist.js",
         "src/util/bigeasy/manifest.json",
@@ -13032,12 +13032,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Generated output",
-      "targetLayers": [],
-      "targetLayer": null,
+      "targetOwnerDecision": "interoperability (generated ESM companion; inherits canonical CJS semantic owner)",
+      "targetLayers": [
+        "interoperability"
+      ],
+      "targetLayer": "interoperability",
       "responsibility": "Generated ESM wrapper; not an independent implementation.",
-      "confidence": "High for bundled version/header and runtime facade; low for legal source pin completeness because full license text and immutable upstream revision are not recorded.",
-      "evidenceStatus": "consumer-export-host-reconciled;upstream-license-text-and-immutable-revision-open",
+      "confidence": "High for semantic ownership inherited from the documented generator/source relationship; generated output is not an independent implementation.",
+      "evidenceStatus": "generated-companion-owner-inherited-from-canonical-cjs",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13079,8 +13081,8 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Contains the internally bundled upstream GPU.js 2.24.2 runtime implementation used by the CrossJS GPU.js interoperability facade.",
-      "confidence": "High for embedded GPU.js version and runtime consumer; low for complete legal provenance because full license text and immutable upstream revision are missing.",
-      "evidenceStatus": "consumer-and-runtime-provenance-identified;license-text-and-upstream-commit-unresolved",
+      "confidence": "High. Exact upstream tag/commit, source path, byte-identical Git blob and full MIT license are independently recorded.",
+      "evidenceStatus": "consumer-runtime-upstream-tag-commit-blob-and-MIT-license-fully-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13101,14 +13103,16 @@
         "src/util/gpu/vendor.js",
         "src/util/gpu.cjs",
         "package.json",
-        "src/util/licenses/UPSTREAM.md"
+        "src/util/licenses/UPSTREAM.md",
+        "src/util/gpu/UPSTREAM.json",
+        "src/util/licenses/gpujs-MIT.txt"
       ],
       "reviewedSourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
       "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
       "consumers": "Imported/embedded by src/util/gpu.cjs as the internal GPU.js runtime implementation; the public ./util/gpu facade exposes the integration API.",
       "publicExposure": "No direct package export for vendor.js. It is internal implementation behind public ./util/gpu and the aggregate ./util namespace.",
       "hostPlatform": "Bundled UMD GPU.js 2.24.2 runtime. Its available CPU/WebGL execution modes depend on the host's JS/WebGL capabilities; this file is not a native CUDA/WebGPU provider and does not resolve an external package.",
-      "vendorProvenanceLicense": "Source header identifies GPU.js 2.24.2, MIT and Copyright (c) 2026 gpu.js Team. Full upstream MIT license text and immutable upstream commit are not present in the current repository evidence. Treat as open license/provenance retention gap.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 from gpujs/gpu.js tag 2.24.2, commit f432419abe138b0900aad3631e1a59a89092adce, MIT. Internalized src/util/gpu/vendor.js is byte-identical to upstream dist/gpu-browser.min.js (blob 6955be49395a0720acc50e0b4f487ea511303346); full MIT notice retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json.",
       "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream distribution bundle; it is not generated from CrossJS source. src/util/gpu.cjs wraps it and src/util/gpu.mjs is generated from that facade by scripts/generate-esm.cjs."
     },
     {
@@ -13119,14 +13123,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides the browser-conditioned ESM utility namespace, substituting browser-safe random and protobuf providers while aggregating shared utilities.",
-      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Generated browser-conditioned ESM public utility namespace; composes browser-safe implementations across layers and has no single semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/index-browser.mjs",
@@ -13154,14 +13156,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides the lazy CommonJS public utility namespace using export-map.cjs and per-module require caching.",
-      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public CommonJS utility namespace and export-map dispatcher. It composes utilities from multiple semantic layers and is a layerless composition root, not the owner of the exported contracts.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/export-map.cjs",
@@ -13189,14 +13189,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides the generated ESM public utility namespace with static imports and the same export aggregation precedence as index.cjs.",
-      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Generated ESM public utility namespace; inherits the layerless composition-root role of src/util/index.cjs and is not an independent implementation.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/index.cjs",
         "src/util/index.mjs",
@@ -15867,16 +15865,13 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Aggregates portable serialization, ZIP, Bzip2 and glTF interoperability helpers into the public util.io namespace.",
-      "confidence": "Medium. Module responsibility is evidenced by source and the pinned upstream package or direct aggregator/import relationship. Format-specific conformance, per-file consumers and licensing closure remain separate acceptance.",
-      "evidenceStatus": "io-public-consumer-host-and-provenance-boundary-reviewed",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public util.io aggregation entry that composes serialization, ZIP, Bzip2 and glTF interoperability helpers; it owns no format semantics.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
-        "src/util/io/index.cjs",
         "src/util/io/index.cjs",
         "src/util/io/index.mjs",
         "scripts/generate-esm.cjs",
@@ -15898,18 +15893,15 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides the generated ESM util.io aggregator with portable serialization, ZIP, Bzip2 and glTF helpers.",
-      "confidence": "Medium. Module responsibility is evidenced by source and the pinned upstream package or direct aggregator/import relationship. Format-specific conformance, per-file consumers and licensing closure remain separate acceptance.",
-      "evidenceStatus": "io-public-consumer-host-and-provenance-boundary-reviewed",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Generated ESM companion of src/util/io/index.cjs; inherits its layerless composition-root role.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/io/index.mjs",
         "src/util/io/index.cjs",
-        "src/util/io/index.mjs",
         "scripts/generate-esm.cjs",
         "scripts/build-gltf.mjs",
         "src/util/io/gltf/core.mjs"
@@ -16106,14 +16098,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
-      "targetLayers": [
-        "shared"
-      ],
-      "targetLayer": "shared",
-      "responsibility": "Provides lazy ESM loading of named utility modules without evaluating unrelated modules.",
-      "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Lazy utility module dispatcher that composes modules across semantic layers; loading mechanics do not confer ownership of the loaded contracts.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/lazy.mjs",
         "src/util/modules.cjs",
@@ -16321,14 +16311,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "domain",
-      "targetLayers": [
-        "domain"
-      ],
-      "targetLayer": "domain",
-      "responsibility": "Aggregates CrossJS numerical helpers, TensorFlow.js-derived tensor operations, metrics, CrossJS Tensor and compute registry into the public util.ml API.",
-      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
-      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public util.ml aggregation entry composing domain numerical helpers, interoperability tensor compatibility, metrics, CrossJS Tensor and compute registry; no single semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/ml/index.cjs",
         "src/util/ml/metrics.cjs",
@@ -16354,14 +16342,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "domain",
-      "targetLayers": [
-        "domain"
-      ],
-      "targetLayer": "domain",
-      "responsibility": "Provides the ESM public util.ml aggregator over CrossJS math, tensor operations, metrics, runtime Tensor and compute registry.",
-      "confidence": "High for local build/consumer and retained license evidence. Upstream immutable source revision is not pinned for Transformers.js/TensorFlow.js-derived files, so provenance acceptance remains open.",
-      "evidenceStatus": "consumer-public-exposure-host-provenance-and-generation-reconciled;upstream-revision-open",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "ESM public util.ml aggregation entry; composes domain and interoperability contracts and has no single semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/ml/index.mjs",
         "src/util/ml/index.cjs",
@@ -20177,14 +20163,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
-      "targetLayers": [
-        "foundation"
-      ],
-      "targetLayer": "foundation",
-      "responsibility": "Defines the explicit lazy loader table for supported ECMAScript, Node and runtime feature modules.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Composition-only lazy loader table for feature groups. Capability contracts remain in foundation, host providers in env, and each loaded feature retains its own semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/feature-loaders.mjs",
         "src/util/runtime/index.cjs",
@@ -21238,12 +21222,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Generated output; same logical owner as CJS source",
-      "targetLayers": [],
-      "targetLayer": null,
+      "targetOwnerDecision": "env (generated ESM companion; inherits canonical CJS semantic owner)",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
       "responsibility": "Generated by scripts/generate-esm.cjs; source-of-truth is src/util/webgpu.cjs.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "confidence": "High for semantic ownership inherited from the documented generator/source relationship; generated output is not an independent implementation.",
+      "evidenceStatus": "generated-companion-owner-inherited-from-canonical-cjs",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21377,52 +21363,6 @@
       "publicExposure": "Explicit package export ./web/abort: import -> ./src/web/abort.js; require -> ./src/web/cjs/abort.cjs.",
       "consumers": "Public package subpath ./web/abort; the web root/browser-apis aggregate also re-exports this module where listed.",
       "hostPlatform": "Native-first pure-JS AbortController/AbortSignal subset; no host provider.",
-      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
-      "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
-    },
-    {
-      "path": "src/web/api-manifest.js",
-      "blobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
-      "bytes": 2377,
-      "extension": "js",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "build-test-metadata",
-      "targetLayers": [],
-      "targetLayer": null,
-      "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
-      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
-      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
-      "sampleEvidence": [
-        {
-          "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 467,
-          "owner": "API/conformance metadata and declarations",
-          "summary": "Manifest explicitly lists resolveWasmEngine, createWasiContext, runWasiModule, and wasmtimeSupport, while missing-feature metadata disclaims full WASI Preview 1/2, embedded Wasmtime, and embedded Dawn/wgpu binaries. Declaration signatures must be checked against implementation signatures, not assumed accurate.",
-          "confidence": ""
-        },
-        {
-          "document": "docs/IMPLEMENTATION-INVENTORY.md",
-          "line": 504,
-          "owner": "Public declaration and conformance metadata",
-          "summary": "WebGL symbols are enumerated in the API manifest. Their presence does not imply a WebGL software implementation or guaranteed host context.",
-          "confidence": ""
-        }
-      ],
-      "sourceEvidence": [
-        "src/web/api-manifest.js",
-        "package.json",
-        "src/web/browser-apis.js",
-        "src/web/canvas.js",
-        "src/web/canvas-2d.js",
-        "test/web/platform-coverage.test.mjs"
-      ],
-      "reviewedSourceBlobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
-      "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
-      "publicExposure": "Explicit package export ./web/api-manifest: import -> ./src/web/api-manifest.js; require -> ./src/web/cjs/api-manifest.cjs.",
-      "consumers": "Public package subpath ./web/api-manifest; the web root/browser-apis aggregate also re-exports this module where listed.",
-      "hostPlatform": "Static canonical API symbol metadata for tests/docs; no runtime host behavior.",
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party implementation source is copied into this module.",
       "generatedSourceOutputRelationship": "Hand-maintained ESM source; no generator mapping is claimed."
     },
@@ -21597,14 +21537,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat package aggregation entry",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Re-exports the Web API modules and adapters as one browser-facing surface.",
-      "confidence": "High for source consumer and package boundary; subset limitations are explicit in source and remain separate from full browser conformance.",
-      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Browser-facing aggregation facade that re-exports Web compatibility, foundation and interoperability modules; layerless composition root.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -21774,14 +21712,14 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Selects native browser Canvas first, optional Node/Cairo canvas second and the dependency-free software renderer as the final fallback.",
-      "confidence": "High for source provenance, public facade boundary and Node native consumer from retained upstream revision/license, loader and binding build evidence. Native platform execution remains a separate provider qualification gate.",
-      "evidenceStatus": "consumer-public-facade-host-and-node-canvas-provenance-reconciled",
+      "targetLayer": "compat",
+      "responsibility": "Provides the browser-facing Canvas compatibility facade: native browser Canvas first, optional Node/Cairo provider second, and software Canvas fallback. Provider mechanics belong to env; observable Canvas API and fallback behavior belong to compat.",
+      "confidence": "High. The module is an API-selection facade over environment providers and the compatibility renderer.",
+      "evidenceStatus": "source-provider-and-fallback-boundary-reviewed",
       "sourceEvidence": [
         "src/web/canvas.js",
         "src/web/canvas/node/index.js",
@@ -21791,7 +21729,9 @@
         "package.json",
         "src/web/canvas/node/lib/bindings.js",
         "src/node/canvas/README.md",
-        "scripts/build-canvas.cjs"
+        "scripts/build-canvas.cjs",
+        "src/web/canvas-2d.js",
+        "src/web/geometry.js"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM host/provider selector; CJS package bridge is a separate dynamic-import wrapper and is not generated from this module.",
       "note": "Provider selection is capability-based; native Canvas wins and the software renderer is explicitly partial.",
@@ -23969,14 +23909,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
-      "targetLayers": [
-        "env"
-      ],
-      "targetLayer": "env",
-      "responsibility": "Provides a minimal Cloudflare/edge Worker fetch-handler smoke entry that installs core Abort, Encoding and Headers primitives and reports host capabilities.",
-      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
-      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Edge Worker smoke entry that composes Web compatibility installers and host capability reporting; not a provider implementation or semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/web/edge/worker.mjs",
         "src/web/abort.js",
@@ -24463,14 +24401,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Provides the CommonJS asynchronous bridge to the native ESM Web API namespace, exposing load/installAll/ensurePlatform.",
-      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "CommonJS bridge to the ESM Web API aggregate; a public composition entrypoint, not an interoperability semantic owner.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/web/index.cjs",
         "src/web/index.mjs",
@@ -24499,14 +24435,12 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "interoperability",
-      "targetLayers": [
-        "interoperability"
-      ],
-      "targetLayer": "interoperability",
-      "responsibility": "Aggregates the browser-oriented Web API surface from browser-apis.js as the canonical ESM entrypoint.",
-      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Canonical ESM Web API aggregate over browser-apis.js; a public composition entrypoint, not a single-layer implementation.",
+      "confidence": "High for composition-root role based on public aggregation, generated-source relationship or direct module imports; semantic contracts remain owned by their constituent modules.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/web/index.mjs",
         "src/web/browser-apis.js",
@@ -25462,8 +25396,8 @@
     },
     {
       "path": "src/web/platform.js",
-      "blobSha": "ede755982bb393688842f7b225c1c984ce85764e",
-      "bytes": 8411,
+      "blobSha": "7eecb9d6021e8d1596aa7636db17fdb9178e5f5f",
+      "bytes": 8369,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -25504,7 +25438,7 @@
         "scripts/fetch-dawn-binaries.cjs",
         "test/web"
       ],
-      "reviewedSourceBlobSha": "ede755982bb393688842f7b225c1c984ce85764e",
+      "reviewedSourceBlobSha": "7eecb9d6021e8d1596aa7636db17fdb9178e5f5f",
       "consumers": "Public cross-platform bootstrap/orchestration facade; composes Node adapters, Fetch/WebSocket, Wasm/WASI, installers, streams, WebGPU and DOM helpers.",
       "publicExposure": "Explicit package export ./web/platform: import -> ./src/web/platform.js; CommonJS require -> ./src/web/cjs/platform.cjs.",
       "hostPlatform": "Cross-runtime orchestration over host-native providers and opt-in compatibility installers. Current source resolvers are native-only for Fetch/WebSocket; stale platformMatrix comments still mention optional external Undici and must be corrected to match the removed fallback.",
@@ -25525,17 +25459,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/abort-controller.cjs",
         "src/web/polyfills/abort-controller.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; abort-controller.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/abort-controller resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/abort-controller: require -> ./src/web/polyfills/abort-controller.cjs; import -> ./src/web/polyfills/abort-controller.mjs.",
+      "hostPlatform": "Pure-JavaScript AbortController/AbortSignal fallback with abort, any and timeout helpers; native host constructors are preferred by the higher-level facade.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/abort-controller.mjs",
@@ -25551,17 +25497,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements AbortController and AbortSignal, including abort reasons, any(), timeout(), listener options and dependent-signal propagation.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/abort-controller.mjs",
         "src/web/polyfills/abort-controller.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of abort-controller.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/abort-controller resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/abort-controller: require -> ./src/web/polyfills/abort-controller.cjs; import -> ./src/web/polyfills/abort-controller.mjs.",
+      "hostPlatform": "Pure-JavaScript AbortController/AbortSignal fallback with abort, any and timeout helpers; native host constructors are preferred by the higher-level facade.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/blob.cjs",
@@ -25577,17 +25535,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/blob.cjs",
         "src/web/polyfills/blob.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; blob.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/blob resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/blob: require -> ./src/web/polyfills/blob.cjs; import -> ./src/web/polyfills/blob.mjs.",
+      "hostPlatform": "Byte-backed pure-JavaScript Blob/File data model using local streams and text-encoding polyfills; native host Blob/File are preferred by callers.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/blob.mjs",
@@ -25603,17 +25573,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements byte-backed Blob and File data models with slicing, text, arrayBuffer and Web Streams support.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/blob.mjs",
         "src/web/polyfills/blob.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of blob.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/blob resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/blob: require -> ./src/web/polyfills/blob.cjs; import -> ./src/web/polyfills/blob.mjs.",
+      "hostPlatform": "Byte-backed pure-JavaScript Blob/File data model using local streams and text-encoding polyfills; native host Blob/File are preferred by callers.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/fetch.cjs",
@@ -25629,17 +25611,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/fetch.cjs",
         "src/web/polyfills/fetch.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; fetch.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/fetch resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/fetch: require -> ./src/web/polyfills/fetch.cjs; import -> ./src/web/polyfills/fetch.mjs.",
+      "hostPlatform": "Fetch API compatibility facade for Headers/Request/Response and related body handling. Network transport delegates to host Fetch resolver; it does not bundle or load Undici or another network stack.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/fetch.mjs",
@@ -25655,17 +25649,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the Fetch API compatibility subset (Headers, Request, Response and fetch facade), delegating network transport to host adapters.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/fetch.mjs",
         "src/web/polyfills/fetch.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of fetch.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/fetch resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/fetch: require -> ./src/web/polyfills/fetch.cjs; import -> ./src/web/polyfills/fetch.mjs.",
+      "hostPlatform": "Fetch API compatibility facade for Headers/Request/Response and related body handling. Network transport delegates to host Fetch resolver; it does not bundle or load Undici or another network stack.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/form-data.cjs",
@@ -25681,17 +25687,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/form-data.cjs",
         "src/web/polyfills/form-data.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; form-data.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/form-data resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/form-data: require -> ./src/web/polyfills/form-data.cjs; import -> ./src/web/polyfills/form-data.mjs.",
+      "hostPlatform": "Pure-JavaScript ordered FormData and multipart helpers over local Blob/File and encoding/streams; native FormData is preferred when present.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/form-data.mjs",
@@ -25707,17 +25725,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements ordered FormData entries, HTML form control serialization and multipart parsing/serialization helpers.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/form-data.mjs",
         "src/web/polyfills/form-data.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of form-data.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/form-data resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/form-data: require -> ./src/web/polyfills/form-data.cjs; import -> ./src/web/polyfills/form-data.mjs.",
+      "hostPlatform": "Pure-JavaScript ordered FormData and multipart helpers over local Blob/File and encoding/streams; native FormData is preferred when present.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/streams.cjs",
@@ -25733,17 +25763,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/streams.cjs",
         "src/web/polyfills/streams.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; streams.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/streams resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/streams: require -> ./src/web/polyfills/streams.cjs; import -> ./src/web/polyfills/streams.mjs.",
+      "hostPlatform": "Selected Web Streams Readable/Writable/Transform subset including queuing, readers and limited BYOB behavior; native Web Streams are preferred and full standards parity is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/streams.mjs",
@@ -25759,17 +25801,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected Web Streams compatibility subset: ReadableStream, WritableStream, TransformStream, readers, writers, queuing and BYOB behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/streams.mjs",
         "src/web/polyfills/streams.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of streams.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/streams resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/streams: require -> ./src/web/polyfills/streams.cjs; import -> ./src/web/polyfills/streams.mjs.",
+      "hostPlatform": "Selected Web Streams Readable/Writable/Transform subset including queuing, readers and limited BYOB behavior; native Web Streams are preferred and full standards parity is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/text-encoding.cjs",
@@ -25785,17 +25839,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/text-encoding.cjs",
         "src/web/polyfills/text-encoding.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; text-encoding.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/text-encoding resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/text-encoding: require -> ./src/web/polyfills/text-encoding.cjs; import -> ./src/web/polyfills/text-encoding.mjs.",
+      "hostPlatform": "CrossJS pure-JavaScript TextEncoder/TextDecoder fallback: UTF-8 encoder and UTF-8/UTF-16/common single-byte decoder support; not full Encoding Standard coverage.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/text-encoding.mjs",
@@ -25811,17 +25877,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements UTF-8 TextEncoder and TextDecoder with streaming, fatal and BOM options plus selected legacy decoding labels.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/text-encoding.mjs",
         "src/web/polyfills/text-encoding.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of text-encoding.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/text-encoding resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/text-encoding: require -> ./src/web/polyfills/text-encoding.cjs; import -> ./src/web/polyfills/text-encoding.mjs.",
+      "hostPlatform": "CrossJS pure-JavaScript TextEncoder/TextDecoder fallback: UTF-8 encoder and UTF-8/UTF-16/common single-byte decoder support; not full Encoding Standard coverage.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/url.cjs",
@@ -25837,17 +25915,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/url.cjs",
         "src/web/polyfills/url.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS polyfill source; scripts/generate-esm.cjs emits the adjacent ESM sibling.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS polyfill source; url.mjs is generated from this file by scripts/generate-esm.cjs.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/url resolves to this CommonJS require polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/url: require -> ./src/web/polyfills/url.cjs; import -> ./src/web/polyfills/url.mjs.",
+      "hostPlatform": "Pure-JavaScript URL/URLSearchParams compatibility subset with partial WHATWG URL and IDNA behavior; no host URL delegation, and full WHATWG conformance is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/url.mjs",
@@ -25863,17 +25953,29 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the selected WHATWG URL and URLSearchParams compatibility subset with explicit partial IDNA behavior.",
-      "confidence": "Medium. Source header, explicit local dependencies and generator mapping establish the compatibility responsibility; conformance is a deliberate selected subset and not full Web Platform Test parity.",
-      "evidenceStatus": "web-polyfill-source-and-generator-reviewed",
+      "confidence": "High for package mapping and canonical/generated relationship from exact package exports and generated header. Standards conformance remains bounded by the documented subset.",
+      "evidenceStatus": "package-export-consumer-host-and-generation-reconciled;standards-parity-limited",
       "sourceEvidence": [
         "src/web/polyfills/url.mjs",
         "src/web/polyfills/url.cjs",
         "scripts/generate-esm.cjs",
         "package.json",
-        "test/web"
+        "test/web",
+        "src/web/abort.js",
+        "src/web/blob.js",
+        "src/web/fetch-http.js",
+        "src/web/formdata.js",
+        "src/web/streams.js",
+        "src/web/encoding.js",
+        "src/web/url.js",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the canonical CommonJS polyfill by scripts/generate-esm.cjs.",
-      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented."
+      "generatedSourceOutputRelationship": "Generated ESM counterpart of url.cjs by scripts/generate-esm.cjs; generated header is retained.",
+      "note": "CrossJS-owned Web platform compatibility fallback. Native host APIs remain preferred; this module is used only when the host capability is absent and its supported subset is documented.",
+      "consumers": "Public package subpath ./web/polyfills/url resolves to this ESM import polyfill. Higher-level Web facades/installers import it when native host primitives are absent; related polyfills are local sibling modules.",
+      "publicExposure": "Explicit package export ./web/polyfills/url: require -> ./src/web/polyfills/url.cjs; import -> ./src/web/polyfills/url.mjs.",
+      "hostPlatform": "Pure-JavaScript URL/URLSearchParams compatibility subset with partial WHATWG URL and IDNA behavior; no host URL delegation, and full WHATWG conformance is not claimed.",
+      "vendorProvenanceLicense": "CrossJS-authored pure-JavaScript compatibility implementation under repository MIT license; no third-party runtime implementation is copied or loaded."
     },
     {
       "path": "src/web/polyfills/urlpattern/parseShorthand.ts",
@@ -25889,18 +25991,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Parses URLPattern shorthand strings into protocol, hostname, pathname, search and hash components.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/parseShorthand.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
@@ -25916,18 +26026,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides the modified path-to-regexp lexer/parser and token-to-regexp compiler used by URLPattern.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/path-to-regex-modified.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-list.ts",
@@ -25943,18 +26061,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements URLPatternList parsing and matching over multiple URLPattern definitions.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern-list.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern-parser.ts",
@@ -25970,45 +26096,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Parses URLPattern shorthand and component syntax into URLPatternInit values.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern-parser.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
-    },
-    {
-      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
-      "blobSha": "c20bd498a1ec06254483cfd23575ad1232eab49b",
-      "bytes": 961,
-      "extension": "ts",
-      "kind": "js-ts",
-      "currentRoot": "web",
-      "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat",
-      "targetLayers": [
-        "compat"
-      ],
-      "targetLayer": "compat",
-      "responsibility": "Declares URLPattern component, option, key and result TypeScript contracts.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
-      "sourceEvidence": [
-        "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
-        "src/web/polyfills/urlpattern/UPSTREAM.md",
-        "src/web/polyfills/urlpattern/LICENSE",
-        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
-        "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
-      ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-pattern.ts",
@@ -26024,18 +26131,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements the URLPattern constructor, component matching, exec/test results and pattern compilation.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-pattern.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/polyfills/urlpattern/url-utils.ts",
@@ -26051,18 +26166,26 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Canonicalizes URL components and applies WHATWG component-specific encoding rules for URLPattern.",
-      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
-      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "confidence": "High for Chromium source commit and retained MIT notice from source comments/license; medium for the modified path-to-regexp lexer because its exact upstream revision is not pinned.",
+      "evidenceStatus": "consumer-build-source-upstream-commit-and-MIT-license-reconciled;path-to-regexp-revision-open",
       "sourceEvidence": [
         "src/web/polyfills/urlpattern/url-utils.ts",
         "src/web/polyfills/urlpattern/UPSTREAM.md",
         "src/web/polyfills/urlpattern/LICENSE",
         "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
         "scripts/build-urlpattern-polyfill.mjs",
-        "src/web"
+        "src/web",
+        "src/web/urlpattern-full.js",
+        "src/web/url.js",
+        "package.json",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
-      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy."
+      "generatedSourceOutputRelationship": "Canonical TypeScript source bundled by scripts/build-urlpattern-polyfill.mjs into src/web/polyfills/urlpattern/dist/urlpattern.js (ESM) and urlpattern.cjs (CJS); the dist artifacts are generated at build/prepack time.",
+      "note": "Internalized urlpattern-polyfill@10.1.0 (MIT) with separately attributed path-to-regexp-derived parser/license. CrossJS owns the build, native-first fallback and global installation policy.",
+      "consumers": "Canonical URLPattern TypeScript source consumed by scripts/build-urlpattern-polyfill.mjs. The source entrypoint url-pattern.ts imports this module directly or through the parser/utility graph; esbuild bundles the graph into dist/urlpattern.js and dist/urlpattern.cjs, which are loaded by src/web/urlpattern-full.js.",
+      "publicExposure": "No direct package subpath exposes this source file. The generated URLPattern implementation is exposed through public ./web/urlpattern-full and the ./web/core installer/URL helper surfaces.",
+      "hostPlatform": "Portable TypeScript URLPattern parser/matcher implementation using ECMAScript strings, regular expressions and URL normalization; no browser DOM or native provider is required.",
+      "vendorProvenanceLicense": "URLPattern implementation translated/adapted from Chromium's URLPattern parser at source commit f66c35e3c41629675130001dbce0dcfba870160b; retained MIT license copyright Intel Corporation 2020 at src/web/polyfills/urlpattern/LICENSE. The modified path-to-regexp-derived lexer has no separately pinned upstream revision in current metadata."
     },
     {
       "path": "src/web/queue-microtask.js",
@@ -26079,8 +26202,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Uses native queueMicrotask, otherwise Promise jobs with timer-based error rethrow, then setTimeout fallback.",
-      "confidence": "Medium. Scheduling order and exception reporting differ across fallbacks; make scheduler injection explicit and test observable differences.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26091,9 +26214,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/queue-microtask.js"
+        "src/web/queue-microtask.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "3998727dce28c3512dc45034b43b9f2996dac474"
+      "reviewedSourceBlobSha": "3998727dce28c3512dc45034b43b9f2996dac474",
+      "consumers": "Public ./web/queue-microtask API and install.js; returns/installs host queueMicrotask, otherwise Promise microtask with setTimeout error rethrow fallback.",
+      "publicExposure": "Explicit package export ./web/queue-microtask: import -> ./src/web/queue-microtask.js; require -> ./src/web/cjs/queue-microtask.cjs.",
+      "hostPlatform": "Host-native queueMicrotask preferred; Promise.resolve microtask fallback and setTimeout last resort. Fallback timing/error semantics are not guaranteed identical to native microtask queue.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility helper under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/request-animation-frame.js",
@@ -26109,15 +26244,25 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements requestAnimationFrame/cancelAnimationFrame fallback using a cancellable approximately 16ms timer.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/request-animation-frame.js",
         "src/web/install.js",
-        "test/web"
+        "test/web",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS compatibility fallback.",
-      "note": "Native requestAnimationFrame wins; timer fallback is approximate and not a rendering scheduler."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper; CommonJS package bridge is separate.",
+      "note": "Native requestAnimationFrame wins; timer fallback is approximate and not a rendering scheduler.",
+      "consumers": "Public ./web/request-animation-frame API and RealDOM scheduler helper; installs requestAnimationFrame/cancelAnimationFrame only when absent.",
+      "publicExposure": "Explicit package export ./web/request-animation-frame: import -> ./src/web/request-animation-frame.js; require -> ./src/web/cjs/request-animation-frame.cjs.",
+      "hostPlatform": "Native requestAnimationFrame preferred; fallback uses setTimeout(~16ms) and Date.now. It is not synchronized to display refresh and does not model browser rendering phases.",
+      "vendorProvenanceLicense": "CrossJS-authored compatibility helper under repository MIT license."
     },
     {
       "path": "src/web/resolver-cache.js",
@@ -26133,8 +26278,8 @@
       ],
       "targetLayer": "shared",
       "responsibility": "Caches per-target resolver results in a WeakMap and uses generic LRUCache for bounded keys and in-flight promise sharing.",
-      "confidence": "High. Confirm the cache utility remains layerless and avoid leaking runtime-specific provider objects into shared policy.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26145,9 +26290,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/resolver-cache.js"
+        "src/web/resolver-cache.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "1f169ea8463e27c92ba577231ab668f389e5616e"
+      "reviewedSourceBlobSha": "1f169ea8463e27c92ba577231ab668f389e5616e",
+      "consumers": "Public ./web/resolver-cache API; used by Fetch, WebSocket, WebGPU and other expensive provider resolvers to cache sync/async resolution by target.",
+      "publicExposure": "Explicit package export ./web/resolver-cache: import -> ./src/web/resolver-cache.js; require -> ./src/web/cjs/resolver-cache.cjs.",
+      "hostPlatform": "Host-neutral WeakMap + bounded LRU cache over util.cache; shares in-flight promises and evicts rejected factories for retry. No provider or host I/O.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license; LRU implementation is CrossJS util.cache.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM cache helper; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/storage-persist.js",
@@ -26165,8 +26322,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Implements memory and Node file-backed Storage; dynamically imports node:fs/promises and serializes snapshots with an internal write queue.",
-      "confidence": "High. File persistence is Node-specific and must be capability-gated; the write queue is a layerless candidate only if it stays generic and host-independent.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26177,9 +26334,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/storage-persist.js"
+        "src/web/storage-persist.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "e1897326451b353b85a47fda0aa8bdf952a9edd1"
+      "reviewedSourceBlobSha": "e1897326451b353b85a47fda0aa8bdf952a9edd1",
+      "consumers": "Public ./web/storage-persist API; provides memory storage and Node file-backed localStorage-compatible adapter, using internal storage-write-queue for serialized writes.",
+      "publicExposure": "Explicit package export ./web/storage-persist: import -> ./src/web/storage-persist.js; require -> ./src/web/cjs/storage-persist.cjs.",
+      "hostPlatform": "Memory fallback is host-neutral. File-backed persistence is Node-only via node:fs/promises; writes are serialized and flush awaits a captured write barrier. Browser persistent storage should use native Storage/IndexedDB APIs instead.",
+      "vendorProvenanceLicense": "CrossJS-authored storage adapter under repository MIT license; node:fs/promises is a Node built-in and no external package is required.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM persistence adapter; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/storage.js",
@@ -26196,8 +26365,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Adapts supplied synchronous Storage to promise methods and provides an in-memory Storage-shaped implementation.",
-      "confidence": "High. Keep browser storage semantics, memory fallback policy, quota/security failures and persistence distinct; memory storage is not durable localStorage.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26208,9 +26377,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/storage.js"
+        "src/web/storage.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "0acf3ea2b92235000b1317714aac3924b1317c78"
+      "reviewedSourceBlobSha": "0acf3ea2b92235000b1317714aac3924b1317c78",
+      "consumers": "Public ./web/storage API and browser-apis aggregate; adapts a supplied native Storage object and provides in-memory fallback.",
+      "publicExposure": "Explicit package export ./web/storage: import -> ./src/web/storage.js; require -> ./src/web/cjs/storage.cjs.",
+      "hostPlatform": "Host adapter over supplied localStorage/sessionStorage-compatible object; memory fallback is in-process only. Quota/security errors from native storage propagate.",
+      "vendorProvenanceLicense": "CrossJS-authored adapter under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM adapter; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/streams-min.js",
@@ -26226,20 +26407,30 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Implements a minimal WHATWG-inspired ReadableStream/WritableStream/TransformStream subset and queuing strategies.",
-      "confidence": "Medium. Source module, public/runtime responsibility and host/provider boundary are explicit; upstream version/license or generated relationship is recorded where applicable. Full browser/Node conformance and consumer mapping remain separate acceptance.",
-      "evidenceStatus": "web-platform-and-canvas-provider-boundary-reviewed",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/streams-min.js",
         "src/web/install.js",
-        "test/web/streams"
+        "test/web/streams",
+        "package.json",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "First-party CrossJS minimal stream implementation.",
-      "note": "Prefer platform streams; this is a documented zero-dependency subset, not full Streams Standard parity."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM minimal Streams engine; CommonJS package bridge is separate.",
+      "note": "Prefer platform streams; this is a documented zero-dependency subset, not full Streams Standard parity.",
+      "consumers": "Public ./web/streams-min installer; supplies selected pure-JS ReadableStream/WritableStream/TransformStream/queuing subset when native streams are missing.",
+      "publicExposure": "Explicit package export ./web/streams-min: import -> ./src/web/streams-min.js; require -> ./src/web/cjs/streams-min.cjs.",
+      "hostPlatform": "Pure-JavaScript WHATWG-inspired Streams subset with selected queuing/read/write/transform behavior. It is a bounded fallback, not full WHATWG Streams parity or an external polyfill.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no web-streams-polyfill dependency is loaded."
     },
     {
       "path": "src/web/streams.js",
-      "blobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4",
-      "bytes": 5797,
+      "blobSha": "6c01b2915017ca82fee1b12096b6c59320b4e4d4",
+      "bytes": 5932,
       "extension": "js",
       "kind": "js-ts",
       "currentRoot": "web",
@@ -26250,8 +26441,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Provides helpers over native WHATWG streams and explicitly declines to embed a full streams engine.",
-      "confidence": "High. Keep Node streams as a separate compatibility surface.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26262,9 +26453,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/streams.js"
+        "src/web/streams.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f7b43d91c89db5738e0b7ccfc36eda3601f3d7d4"
+      "reviewedSourceBlobSha": "6c01b2915017ca82fee1b12096b6c59320b4e4d4",
+      "consumers": "Public ./web/streams helpers and browser-apis aggregate; wraps native ReadableStream/WritableStream/TransformStream and provides portable stream utilities.",
+      "publicExposure": "Explicit package export ./web/streams: import -> ./src/web/streams.js; require -> ./src/web/cjs/streams.cjs.",
+      "hostPlatform": "Native host Web Streams are required for stream objects; CrossJS supplies helper utilities and the separate streams-min subset for selected missing primitives. No full external polyfill is loaded.",
+      "vendorProvenanceLicense": "CrossJS-authored helper implementation under repository MIT license; Deno/@std patterns are design inspiration only and no upstream stream engine source is copied.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM helper module; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/structured-clone.js",
@@ -26281,8 +26484,8 @@
       ],
       "targetLayer": null,
       "responsibility": "Prefers native structuredClone and provides a synchronous subset fallback; transfer lists and host objects require native support.",
-      "confidence": "High. Do not silently emulate transfer semantics or host objects.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26293,9 +26496,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/structured-clone.js"
+        "src/web/structured-clone.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "d385f43304722462d9e4d520218df5b314b410b0"
+      "reviewedSourceBlobSha": "d385f43304722462d9e4d520218df5b314b410b0",
+      "consumers": "Public ./web/structured-clone API and browser-apis aggregate; provides native-first structuredClone plus synchronous in-package clone for common data types.",
+      "publicExposure": "Explicit package export ./web/structured-clone: import -> ./src/web/structured-clone.js; require -> ./src/web/cjs/structured-clone.cjs.",
+      "hostPlatform": "Native host structuredClone is preferred. Fallback supports cycles, common built-ins, typed arrays, Blob/File and plain data; transfer lists and platform-specific host objects require native support.",
+      "vendorProvenanceLicense": "CrossJS-authored clone implementation under repository MIT license.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM implementation; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/undici-vendor.js",
@@ -26353,8 +26568,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Uses target-native URL/URLSearchParams and falls back to the local URLPattern implementation.",
-      "confidence": "High. URL/URLSearchParams are not polyfilled by this module; constructor absence is explicit. Audit URLPattern spec coverage and package variants separately.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for source consumer and package export; explicitly bounded fallback behavior remains separate from full browser standards conformance.",
+      "evidenceStatus": "consumer-export-host-and-provenance-reconciled;behavioral-parity-limited",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26365,9 +26580,21 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/url.js"
+        "src/web/url.js",
+        "package.json",
+        "src/web/install.js",
+        "src/web/browser-apis.js",
+        "src/web/internal/storage-write-queue.js",
+        "src/util/cache.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "3b1ec80e3a595636e189ba4de00d19480723641d"
+      "reviewedSourceBlobSha": "3b1ec80e3a595636e189ba4de00d19480723641d",
+      "consumers": "Public ./web/url API and browser-apis aggregate; uses native URL/URLSearchParams and internal full URLPattern polyfill fallback without mutating target globals.",
+      "publicExposure": "Explicit package export ./web/url: import -> ./src/web/url.js; require -> ./src/web/cjs/url.cjs.",
+      "hostPlatform": "Host URL and URLSearchParams constructors are required; URLPattern falls back to the internal generated CrossJS polyfill. Constructor errors propagate; no weaker regex fallback is substituted.",
+      "vendorProvenanceLicense": "CrossJS-authored helper under repository MIT license; URLPattern source/license is separately recorded in src/web/polyfills/urlpattern.",
+      "generatedSourceOutputRelationship": "Hand-maintained ESM facade; CommonJS package bridge is separate."
     },
     {
       "path": "src/web/urlpattern-full.js",
@@ -26383,8 +26610,8 @@
       ],
       "targetLayer": "compat",
       "responsibility": "Exposes a standards-oriented URLPattern implementation from src/web/polyfills/urlpattern/dist/urlpattern.js and installs it only when native support is absent.",
-      "confidence": "Medium. Trace generator/upstream provenance, license and generated status for the entire polyfill subtree; do not assume the dist directory is authored source.",
-      "evidenceStatus": "tracked-source-file-reviewed; existing provisional owner retained",
+      "confidence": "High for package exposure and generator/source/license relationship. Full WPT URLPattern conformance remains a separate test gate.",
+      "evidenceStatus": "public-export-generated-bundle-and-upstream-license-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -26395,9 +26622,19 @@
         }
       ],
       "sourceEvidence": [
-        "src/web/urlpattern-full.js"
+        "src/web/urlpattern-full.js",
+        "package.json",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/url-pattern.ts",
+        "test/web/platform-coverage.test.mjs"
       ],
-      "reviewedSourceBlobSha": "a56c60c3fbe4c5707c1476ce5f07265bd48d947f"
+      "reviewedSourceBlobSha": "a56c60c3fbe4c5707c1476ce5f07265bd48d947f",
+      "consumers": "Public ./web/urlpattern-full entrypoint; imports generated URLPattern ESM bundle from src/web/polyfills/urlpattern/dist/urlpattern.js. Also consumed by ./web/core, ./web/url and browser installer surfaces.",
+      "publicExposure": "Explicit package export ./web/urlpattern-full: import -> ./src/web/urlpattern-full.js; require -> ./src/web/cjs/urlpattern-full.cjs.",
+      "hostPlatform": "Portable ESM facade over the internally bundled URLPattern implementation. It installs the polyfill only when explicitly requested and does not mutate globals on import.",
+      "vendorProvenanceLicense": "CrossJS-authored facade under repository MIT license; generated URLPattern source is Chromium-derived, MIT, with Intel copyright/license retained at src/web/polyfills/urlpattern/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained facade importing dist/urlpattern.js; scripts/build-urlpattern-polyfill.mjs generates the dist ESM/CJS bundles from url-pattern.ts and its TypeScript source closure during build/prepack."
     },
     {
       "path": "src/web/vendor/@webqit/observer/src/actors.js",
@@ -30147,8 +30384,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Loads the CrossJS-packaged Node Dawn binding through node:module and installs the provider-specific GPUDevice unmap workaround.",
-      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
-      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
+      "confidence": "High for release tag/commit and each binary asset hash; medium for legal closure because package MIT metadata has no standalone upstream license text and Dawn source revision is not recorded.",
+      "evidenceStatus": "consumer-release-tag-binary-integrity-and-Dawn-license-reconciled;node-webgpu-license-text-and-Dawn-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -30182,14 +30419,16 @@
         "binaries/webgpu/README.md",
         "src/web/webgpu/LICENSE.dawn",
         "scripts/fetch-dawn-binaries.cjs",
-        "test/web"
+        "test/web",
+        "vendor/manifest.json",
+        "conformance/dependency-provenance.json"
       ],
       "reviewedSourceBlobSha": "d107cbf5020eb45ea44a8cd7a07f9ad0ea0b9edc",
       "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
       "consumers": "Private Node provider entry imported by src/util/webgpu.cjs and src/web/webgpu.js; loads binaries/webgpu/index.cjs and applies the Dawn device-unmap patch.",
       "publicExposure": "No direct package export; internal provider/build/runtime entry only.",
       "hostPlatform": "Node-only ESM provider adapter using node:module createRequire and the locally packaged Node-API Dawn addon. Supports darwin-universal, linux-arm64, linux-x64, win32-arm64 and win32-x64; unsupported/missing binaries fail explicitly.",
-      "vendorProvenanceLicense": "CrossJS-authored Node adapter based on dawn-gpu/node-webgpu v0.6.2 release. Packaged Dawn binaries are BSD-3-Clause per src/web/webgpu/LICENSE.dawn; each asset is pinned by URL, byte size and SHA-256 in binaries/webgpu/manifest.json. Upstream source commit is not recorded, but binary release assets are content-pinned.",
+      "vendorProvenanceLicense": "CrossJS-authored Node adapter based on dawn-gpu/node-webgpu v0.6.2 tag/commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Upstream package.json declares MIT but the tagged source tree contains no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn; Dawn source revision is not independently pinned. Each packaged asset is pinned by URL, byte size and SHA-256.",
       "generatedSourceOutputRelationship": "Hand-maintained Node ESM adapter; it loads packaged binary artifacts and is not generated."
     },
     {
@@ -33309,6 +33548,31 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/gpu/UPSTREAM.json",
+      "blobSha": "387d43cc198a3b9d6bf51611bb5ec88b4b8d605d",
+      "bytes": 639,
+      "extension": "json",
+      "kind": "upstream-license-or-provenance",
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (GPU.js provenance/license)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "Machine-readable upstream version/tag/commit/blob/license pin for internalized GPU.js 2.24.2 browser bundle.",
+      "confidence": "High. License and exact upstream tag/commit/blob match are retained.",
+      "evidenceStatus": "upstream-provenance-license-closed",
+      "sourceEvidence": [
+        "src/util/gpu/UPSTREAM.json",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
+      ],
+      "consumers": "Audit/build/legal evidence for src/util/gpu/vendor.js; not imported at runtime.",
+      "publicExposure": "No public package export; supporting provenance/license metadata only.",
+      "hostPlatform": "Static metadata/license text; no runtime behavior.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 MIT notice or machine-readable upstream pin.",
+      "generatedSourceOutputRelationship": "Hand-maintained supporting artifact; not generated."
+    },
+    {
       "path": "src/util/io/gltf/index.d.ts",
       "blobSha": "d8f1a7c8116953ba33254d477eb80b20cf117025",
       "bytes": 1393,
@@ -33407,6 +33671,31 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/licenses/gpujs-MIT.txt",
+      "blobSha": "80c99b25ca870d3524d594007bdccbbd9816cbfb",
+      "bytes": 1072,
+      "extension": "txt",
+      "kind": "upstream-license-or-provenance",
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (GPU.js provenance/license)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "Full MIT license text for internalized GPU.js 2.24.2 source.",
+      "confidence": "High. License and exact upstream tag/commit/blob match are retained.",
+      "evidenceStatus": "upstream-provenance-license-closed",
+      "sourceEvidence": [
+        "src/util/licenses/gpujs-MIT.txt",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
+      ],
+      "consumers": "Audit/build/legal evidence for src/util/gpu/vendor.js; not imported at runtime.",
+      "publicExposure": "No public package export; supporting provenance/license metadata only.",
+      "hostPlatform": "Static metadata/license text; no runtime behavior.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 MIT notice or machine-readable upstream pin.",
+      "generatedSourceOutputRelationship": "Hand-maintained supporting artifact; not generated."
+    },
+    {
       "path": "src/util/licenses/javascript.util-MIT.txt",
       "blobSha": "78e04b3b8c7bd1cd90eb5159552223dcf31d38e8",
       "bytes": 1282,
@@ -33444,8 +33733,8 @@
     },
     {
       "path": "src/util/licenses/UPSTREAM.md",
-      "blobSha": "ec72fc0b249b895436281c09f0b173f5e2a0d664",
-      "bytes": 2300,
+      "blobSha": "5d20de92600b2c692082a4ca317aee46b6b43bca",
+      "bytes": 2735,
       "extension": "md",
       "kind": "other",
       "currentRoot": "util",
@@ -34396,6 +34685,18 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/web/api-manifest.js",
+      "blobSha": "9f0f8348a47c90a949163ce19bda7175823a242d",
+      "bytes": 2377,
+      "extension": "js",
+      "kind": "js-ts",
+      "currentRoot": "web",
+      "artifactRole": "build-test-metadata",
+      "responsibility": "Defines the canonical public API symbol list and intentionally missing-feature metadata consumed by documentation and conformance tooling; it is not a production runtime implementation.",
+      "evidenceStatus": "build-test-metadata-role-reviewed",
+      "confidence": "High. Direct consumers are documentation and conformance tooling; package/runtime exports do not consume this file."
+    },
+    {
       "path": "src/web/canvas/node/package.json",
       "blobSha": "f0376a696fb9a68a73b7d48147723b25e0374f33",
       "bytes": 119,
@@ -34637,8 +34938,8 @@
     },
     {
       "path": "src/web/docs/STRATEGY.md",
-      "blobSha": "c19c9313e74d0e07d6623f60b8c77296dbf77542",
-      "bytes": 3409,
+      "blobSha": "6507ea5ad15ed00cc6f9c2cb227bacd5477f6728",
+      "bytes": 8674,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -34805,8 +35106,8 @@
     },
     {
       "path": "src/web/indexeddb/README.md",
-      "blobSha": "1034bb088b0c401f8fe4a98ffc8814814b5ddad5",
-      "bytes": 728,
+      "blobSha": "e552ec2fbb78abdb30fd760f9dae85c9e4a8a147",
+      "bytes": 820,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -34918,6 +35219,34 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+      "blobSha": "c20bd498a1ec06254483cfd23575ad1232eab49b",
+      "bytes": 961,
+      "extension": "ts",
+      "kind": "typescript-type-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (compile-time URLPattern interfaces)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "TypeScript-only URLPatternInit/URLPatternResult/URLPatternOptions and component result interfaces imported only in type positions by the URLPattern implementation. No runtime value exports.",
+      "confidence": "High for compatibility ownership and source provenance: exact urlpattern-polyfill@10.1.0 source and separate path-to-regexp license are recorded; browser conformance still requires focused tests.",
+      "evidenceStatus": "pinned-urlpattern-source-and-license-reviewed",
+      "sourceEvidence": [
+        "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+        "src/web/polyfills/urlpattern/UPSTREAM.md",
+        "src/web/polyfills/urlpattern/LICENSE",
+        "src/web/polyfills/urlpattern/LICENSE.path-to-regex",
+        "scripts/build-urlpattern-polyfill.mjs",
+        "src/web",
+        "src/web/polyfills/urlpattern/url-pattern.ts",
+        "src/web/polyfills/urlpattern/url-pattern-parser.ts",
+        "src/web/polyfills/urlpattern/url-pattern-list.ts"
+      ],
+      "generatedSourceOutputRelationship": "Pinned TypeScript upstream source compiled by scripts/build-urlpattern-polyfill.mjs; declarations are source contracts, not runtime output.",
+      "note": "This .ts file contains only interfaces/type aliases. TypeScript/esbuild erases its imports and it emits no runtime code; keep it in supporting artifacts alongside types.d.ts/index.d.ts rather than the executable runtime-module denominator."
+    },
+    {
       "path": "src/web/vendor/@webqit/observer/LICENSE",
       "blobSha": "51e3f9f426ead2837a334914c43af71f5768352d",
       "bytes": 1090,
@@ -35014,9 +35343,65 @@
       "confidence": "High for artifact role and provenance from exact upstream package record and adjacent license/patch/build context."
     },
     {
+      "path": "src/web/vendor/@webqit/util/str/after.js",
+      "blobSha": "f6f4762f3380d63451da4c37c8db33aeb27bea6d",
+      "bytes": 449,
+      "extension": "js",
+      "kind": "upstream-support-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (internalized RealDOM utility closure)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "String helper returning the suffix after the first or last occurrence of a delimiter; internal dependency of the source-internalized @webqit/util closure consumed by RealDOM.",
+      "confidence": "High. Exact source, upstream package manifest and retained MIT license identify the internalized package/version and helper responsibility.",
+      "evidenceStatus": "supporting-upstream-source-provenance-reconciled",
+      "sourceEvidence": [
+        "src/web/vendor/@webqit/util/str/after.js",
+        "src/web/vendor/@webqit/util/UPSTREAM.json",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/web/vendor/@webqit/realdom/src/index.js",
+        "src/web/dom-realtime.js"
+      ],
+      "consumers": "Internal dependency in the RealDOM runtime closure, reached through src/web/dom-realtime.js when the optional RealDOM adapter is installed. No public module imports these helpers directly.",
+      "publicExposure": "No public package export; internal support source for source-internalized @webqit/realdom.",
+      "hostPlatform": "Pure ECMAScript string helper; no host API, I/O or native provider.",
+      "vendorProvenanceLicense": "Internalized @webqit/util 0.8.19 source from registry tarball sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==, MIT, copyright WebQit, Inc. 2024; license retained in src/web/vendor/@webqit/util/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream JavaScript source; not generated by CrossJS.",
+      "note": "Supporting artifact rather than an independently exposed CrossJS runtime module. This source is included because it is required by the RealDOM dependency closure."
+    },
+    {
+      "path": "src/web/vendor/@webqit/util/str/before.js",
+      "blobSha": "f5453488046312788521abd8d0defda0bb5c6742",
+      "bytes": 439,
+      "extension": "js",
+      "kind": "upstream-support-source",
+      "currentRoot": "web",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (internalized RealDOM utility closure)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "String helper returning the prefix before the first or last occurrence of a delimiter; internal dependency of the source-internalized @webqit/util closure consumed by RealDOM.",
+      "confidence": "High. Exact source, upstream package manifest and retained MIT license identify the internalized package/version and helper responsibility.",
+      "evidenceStatus": "supporting-upstream-source-provenance-reconciled",
+      "sourceEvidence": [
+        "src/web/vendor/@webqit/util/str/before.js",
+        "src/web/vendor/@webqit/util/UPSTREAM.json",
+        "src/web/vendor/@webqit/util/LICENSE",
+        "src/web/vendor/@webqit/realdom/src/index.js",
+        "src/web/dom-realtime.js"
+      ],
+      "consumers": "Internal dependency in the RealDOM runtime closure, reached through src/web/dom-realtime.js when the optional RealDOM adapter is installed. No public module imports these helpers directly.",
+      "publicExposure": "No public package export; internal support source for source-internalized @webqit/realdom.",
+      "hostPlatform": "Pure ECMAScript string helper; no host API, I/O or native provider.",
+      "vendorProvenanceLicense": "Internalized @webqit/util 0.8.19 source from registry tarball sha512-mQt4a+Yui3VpcW/0OXzWMEqOoiRIyMeGpgZsYaGAxE02Upk3dkIhk028/PnoGRHPidonyHwarM/yrCy4gow+8w==, MIT, copyright WebQit, Inc. 2024; license retained in src/web/vendor/@webqit/util/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream JavaScript source; not generated by CrossJS.",
+      "note": "Supporting artifact rather than an independently exposed CrossJS runtime module. This source is included because it is required by the RealDOM dependency closure."
+    },
+    {
       "path": "src/web/vendor/@webqit/util/UPSTREAM.json",
-      "blobSha": "8f3358996acf058e4b362e6e11f214e40edc3f01",
-      "bytes": 477,
+      "blobSha": "9fa9dfc0df8b03582352205d1925ff1e0265581f",
+      "bytes": 482,
       "extension": "json",
       "kind": "other",
       "currentRoot": "web",
@@ -35195,16 +35580,20 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 962,
-      "remainingRuntimeModules": 31,
+      "fullyReconciledRuntimeModules": 992,
+      "remainingRuntimeModules": 0,
       "newlyReconciledFamily": "WebRTC/WebGPU/WebGL/WebCrypto/WASI/Wasmtime/Worker provider facades and edge entrypoint",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
+    },
+    "typeOnlySourceReclassification": {
+      "path": "src/web/polyfills/urlpattern/url-pattern.interfaces.ts",
+      "reason": "type-only TypeScript source with no runtime value exports; imports are erased by the build"
     }
   },
   "sampleCoverage": {
     "sourceDocument": "docs/IMPLEMENTATION-INVENTORY.md",
     "tableRows": 140,
-    "matchedRuntimeModules": 993,
+    "matchedRuntimeModules": 992,
     "remainingUnresolvedRuntimeModules": 0,
     "limitations": "All runtime modules have an explicit provisional owner or explicit non-runtime metadata disposition. This does not close ARCH-MIG-002: per-file consumer/public exposure/host-platform/generated-source/provenance and dependency-edge evidence is still being reconciled where not yet recorded.",
     "nativeProviderReview": {
@@ -35555,8 +35944,8 @@
       "limitations": "Canvas native wrappers and build helpers are separated from the first-party software Canvas subset; DOM, EventTarget, Web API installers and edge/Node adapters have explicit owners. Software Canvas and minimal DOM/Streams are deliberately partial compatibility subsets."
     },
     "ownershipCoverage": {
-      "runtimeModules": 993,
-      "ownerAssigned": 993,
+      "runtimeModules": 992,
+      "ownerAssigned": 992,
       "unresolved": 0,
       "supportingArtifacts": 232,
       "topDownBottomUpConflicts": 8,
@@ -35578,8 +35967,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 962,
-      "remainingRuntimeModules": 31,
+      "fullyReconciledRuntimeModules": 992,
+      "remainingRuntimeModules": 0,
       "fields": [
         "consumers",
         "publicExposure",
@@ -35832,9 +36221,9 @@
         "geodesy",
         "gpu"
       ],
-      "finding": "Reconciled bytes, nullable columns, Web Crypto provider resolution, BigEasy lifecycle wrapper, dtype, geodesy and GPU.js facade/runtime consumer. GPU.js legal evidence is explicitly marked unresolved.",
+      "finding": "Reconciled bytes, nullable columns, Web Crypto provider resolution, BigEasy lifecycle wrapper, dtype, geodesy and GPU.js facade/runtime consumer. GPU.js 2.24.2 is now pinned to the exact upstream tag/commit/blob with full MIT notice retained.",
       "openFindings": [
-        "GPU.js 2.24.2 full MIT license text and immutable upstream revision are not retained/recorded; do not close dependency provenance acceptance until resolved."
+        "Exact immutable upstream revision/version for the selected Transformers.js source and TensorFlow.js source is not pinned in current build/provenance metadata; licenses are retained but revision-level provenance remains open."
       ]
     },
     "utilAggregatorsAndTransformersSourceReview": {
@@ -35908,8 +36297,7 @@
       "license": "MIT",
       "finding": "Public native-first facade and 16-module local Node backend closure are traced. The backend uses local CrossJS BigEasy support modules, not an external indexeddb package or vendor/node_modules dependency.",
       "openFindings": [
-        "BigEasy IndexedDB upstream immutable commit is not recorded; version and MIT notice are present.",
-        "src/web/indexeddb/README.md still contains stale wording that support packages remain in vendor/node_modules; update documentation to match local src/util/bigeasy paths."
+        "BigEasy IndexedDB upstream immutable commit is not recorded; version 0.0.1 and MIT notice are retained."
       ],
       "limitations": "Experimental limited Node persistence backend only; no complete IndexedDB spec parity claim."
     },
@@ -35917,9 +36305,9 @@
       "reviewed": 12,
       "finding": "WebRTC, WebGPU/Dawn, WebGL/headless-gl, Web Crypto, WebAssembly/WASI/Wasmtime, Node workers and platform orchestration are traced to exact public entrypoints and host/provider boundaries.",
       "openFindings": [
-        "Optional headless-gl package 'gl' is dynamically imported but not declared in root optional peer metadata.",
-        "Optional Wasmtime packages 'wasmtime' and '@bytecodealliance/wasmtime' are dynamically imported but not declared in root optional peer metadata.",
-        "src/web/platform.js platformMatrix still mentions the removed optional Undici fallback and needs correction."
+        "Optional headless-gl package 'gl' is dynamically imported but not declared in root optional peer metadata; provider-policy decision remains open.",
+        "Optional Wasmtime package candidates 'wasmtime' and '@bytecodealliance/wasmtime' are dynamically imported but exact package identity/version/license and root optional peer declarations are not verified.",
+        "node-webgpu v0.6.2 package metadata declares MIT but the tagged source tree has no standalone MIT LICENSE file; Dawn BSD-3-Clause notice is retained, but Dawn source revision is not independently pinned."
       ],
       "limitations": "No all-platform native provider execution or full Web API parity is claimed."
     },
@@ -35937,6 +36325,37 @@
       "reviewed": 16,
       "finding": "EventTarget shim provenance, EventSource, FormData/Headers, Web root/install composition, storage write queue, locks/message-channel, observer/performance/permission subsets and generated geometry are explicitly bounded and traced.",
       "limitations": "Same-realm locks/channels and observer/permission/performance stubs are not full native browser semantics."
+    },
+    "webPolyfillPairReview": {
+      "reviewed": 14,
+      "subpaths": [
+        "./web/polyfills/abort-controller",
+        "./web/polyfills/blob",
+        "./web/polyfills/fetch",
+        "./web/polyfills/form-data",
+        "./web/polyfills/streams",
+        "./web/polyfills/text-encoding",
+        "./web/polyfills/url"
+      ],
+      "finding": "All seven public Web polyfill CJS/ESM pairs have exact package export, canonical source, generated ESM, local dependency and host behavior evidence.",
+      "limitations": "Polyfills are bounded compatibility subsets and do not claim complete WHATWG/Encoding/Streams/Fetch parity."
+    },
+    "urlPatternSourceReview": {
+      "reviewed": 7,
+      "sourceModules": 6,
+      "facade": 1,
+      "upstreamChromiumCommit": "f66c35e3c41629675130001dbce0dcfba870160b",
+      "license": "MIT",
+      "finding": "URLPattern TypeScript source closure and public facade are traced to the exact Chromium parser commit, retained Intel MIT license and esbuild prepack outputs.",
+      "openFindings": [
+        "Modified path-to-regexp-derived lexer has no separate immutable upstream revision recorded."
+      ],
+      "limitations": "No full URLPattern WPT pass is claimed by this source audit."
+    },
+    "webRemainingUtilityReview": {
+      "reviewed": 9,
+      "finding": "Queue microtask, animation frame, resolver cache, storage persistence, storage, minimal/native stream helpers, structured clone and URL facade have exact package exposure and host fallback boundaries.",
+      "limitations": "Polyfills are bounded subsets; Node file-backed storage is a separate host adapter."
     }
   },
   "topDownBottomUpConflicts": [
@@ -36044,34 +36463,81 @@
   ],
   "sourceDeltas": [],
   "sourceBaselineRefresh": {
-    "previousSourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
-    "previousSourceTreeSha": "c3a1407f1fecd937bca40d041f3033b121f1ee50",
-    "sourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
-    "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+    "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
+    "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
+    "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+    "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
     "recursivelyReenumerated": true,
-    "trackedSrcFiles": 1225,
-    "runtimeModules": 993,
-    "jsTsModules": 946,
+    "trackedSrcFiles": 1229,
+    "runtimeModules": 992,
+    "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 232,
-    "addedRuntimeModules": [],
+    "supportingArtifacts": 237,
+    "addedSupportingArtifacts": [
+      "src/web/vendor/@webqit/util/str/after.js",
+      "src/web/vendor/@webqit/util/str/before.js"
+    ],
     "changedExistingSourceRecords": [
-      {
-        "path": "src/earth/adapters/ogc-3d-tiles.cjs",
-        "previousBlobSha": "5c6779b26d4a4a7f47f358a953bfeeb738923113",
-        "currentBlobSha": "222478edb3d47060d9b695f8752a005b7f4178c6",
-        "previousBytes": 21186,
-        "currentBytes": 21373
-      },
-      {
-        "path": "src/earth/adapters/ogc-3d-tiles-implicit-source.cjs",
-        "previousBlobSha": "bc38b8df96f321a77f4fae41c1d22435bdf3ee65",
-        "currentBlobSha": "f597fac23b6a3c6ddcb62aac6389c2db659630bf",
-        "previousBytes": 13231,
-        "currentBytes": 13232
-      }
+      "src/util/licenses/UPSTREAM.md",
+      "src/web/docs/STRATEGY.md"
     ],
     "removedSourcePaths": 0,
-    "note": "Recursive tracked src/ tree rechecked against current PR head 12463ad88770f554a336f72fbdff72610a8ce52d. The source tree remains 1,225 files with the same tree SHA; no source paths or blobs changed during this evidence-only pass."
-  }
+    "note": "Exact recursive tracked src/ baseline rechecked at branch head d106b42edf569dcc7730456e7225cc456a924eb9 / root tree 0f994ab2ba74c556d13cfef860a52b7711f0a886. It contains 1,229 files: 992 runtime modules and 237 supporting artifacts. GPU.js 2.24.2 full MIT license and upstream pin are now included; RealDOM utility closure and Web strategy documentation are synchronized."
+  },
+  "openFindings": [
+    {
+      "id": "ARCH-MIG-002-GRAPH-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Regenerate dependency graph against current source tree and reconcile all unresolved/computed loader sites, direct dependency edges, cycles and consumer mappings."
+    },
+    {
+      "id": "ARCH-MIG-003-PACK-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Exact-head lifecycle-aware npm pack/tarball and consumer-install smoke evidence is still required; snapshot explicitly reports tarballInclusionVerified=false."
+    },
+    {
+      "id": "ARCH-MIG-003-PROVIDER-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Native provider matrix, absent-path behavior and platform builds need exact-head CI evidence. WebGL gl and Wasmtime import candidates need policy/metadata disposition."
+    },
+    {
+      "id": "PROV-GPU-001",
+      "severity": "resolved",
+      "status": "closed",
+      "summary": "GPU.js 2.24.2 exact upstream tag/commit/blob and full MIT license are retained."
+    },
+    {
+      "id": "PROV-TFJS-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "Selected TensorFlow.js and Transformers.js source revisions are not immutably pinned in build metadata; Apache-2.0 notices are retained."
+    },
+    {
+      "id": "PROV-INDEXEDDB-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "BigEasy IndexedDB 0.0.1 immutable upstream commit is not recorded; MIT notice retained."
+    },
+    {
+      "id": "PROV-WEBGPU-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "node-webgpu 0.6.2 package metadata declares MIT but no standalone MIT LICENSE exists in tagged source; Dawn BSD-3-Clause notice retained, Dawn source revision not pinned."
+    },
+    {
+      "id": "PROV-EVENTTARGET-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "event-target-shim 6.0.2 version and MIT license are recorded, but immutable upstream commit is not pinned."
+    },
+    {
+      "id": "PROV-URLPATTERN-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
+    }
+  ]
 }

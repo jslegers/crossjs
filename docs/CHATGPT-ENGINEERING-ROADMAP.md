@@ -1,7 +1,7 @@
 # CrossJS engineering roadmap — evidence-driven quality and architecture
 
 **Status:** Active working sequence, not a release commitment  
-**Integration lane:** dev/architecture-audit-quality → PR #197 → main
+**Integration lane:** dev/architecture-audit-quality → PR #207 → main
 
 ## Governing architecture
 
@@ -269,3 +269,8 @@ No physical source moves occur before ARCH-MIG-004 reconciles ownership. `src/ut
 
 The Hyparam review found no direct WebXR/rendering implementation. Its potential contribution is complementary infrastructure for large assets and datasets. Keep all candidates optional; require source-level, license, compatibility, security and benchmark evidence before adoption. The detailed research documents are discovery notes, not normative architecture decisions.
 
+
+
+## Owner-directed immediate priority — complete the existing-codebase migration
+
+As of 2027-01-02, the owner has directed that finishing the migration of the existing codebase takes precedence over unrelated architecture/CI enhancements and new ecosystem work. Follow [the layered migration plan](ARCHITECTURE-MIGRATION-PLAN.md#owner-directed-priority-finish-the-existing-codebase-migration-first) in order: ARCH-MIG-002/003 inventory and dependency audit, ARCH-MIG-004 ownership reconciliation, then incremental layer migration ARCH-MIG-005–012, enforcement and closeout ARCH-MIG-013–014. No physical moves before ARCH-MIG-004; no wholesale moves; preserve existing exports, declarations and observable behavior. Keep the one shared branch and sole open PR #207. CI work is in scope only where required for trustworthy migration validation; pause unrelated reusable workflow, cache, provider research and feature expansion.
