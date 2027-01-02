@@ -9,11 +9,11 @@
   "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1227,
+    "trackedSrcFiles": 1229,
     "runtimeModules": 992,
     "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 235
+    "supportingArtifacts": 237
   },
   "columns": [
     "path",
@@ -13079,8 +13079,8 @@
       ],
       "targetLayer": "interoperability",
       "responsibility": "Contains the internally bundled upstream GPU.js 2.24.2 runtime implementation used by the CrossJS GPU.js interoperability facade.",
-      "confidence": "High for embedded GPU.js version and runtime consumer; low for complete legal provenance because full license text and immutable upstream revision are missing.",
-      "evidenceStatus": "consumer-and-runtime-provenance-identified;license-text-and-upstream-commit-unresolved",
+      "confidence": "High. Exact upstream tag/commit, source path, byte-identical Git blob and full MIT license are independently recorded.",
+      "evidenceStatus": "consumer-runtime-upstream-tag-commit-blob-and-MIT-license-fully-reconciled",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -13101,14 +13101,16 @@
         "src/util/gpu/vendor.js",
         "src/util/gpu.cjs",
         "package.json",
-        "src/util/licenses/UPSTREAM.md"
+        "src/util/licenses/UPSTREAM.md",
+        "src/util/gpu/UPSTREAM.json",
+        "src/util/licenses/gpujs-MIT.txt"
       ],
       "reviewedSourceBlobSha": "6955be49395a0720acc50e0b4f487ea511303346",
       "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
       "consumers": "Imported/embedded by src/util/gpu.cjs as the internal GPU.js runtime implementation; the public ./util/gpu facade exposes the integration API.",
       "publicExposure": "No direct package export for vendor.js. It is internal implementation behind public ./util/gpu and the aggregate ./util namespace.",
       "hostPlatform": "Bundled UMD GPU.js 2.24.2 runtime. Its available CPU/WebGL execution modes depend on the host's JS/WebGL capabilities; this file is not a native CUDA/WebGPU provider and does not resolve an external package.",
-      "vendorProvenanceLicense": "Source header identifies GPU.js 2.24.2, MIT and Copyright (c) 2026 gpu.js Team. Full upstream MIT license text and immutable upstream commit are not present in the current repository evidence. Treat as open license/provenance retention gap.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 from gpujs/gpu.js tag 2.24.2, commit f432419abe138b0900aad3631e1a59a89092adce, MIT. Internalized src/util/gpu/vendor.js is byte-identical to upstream dist/gpu-browser.min.js (blob 6955be49395a0720acc50e0b4f487ea511303346); full MIT notice retained at src/util/licenses/gpujs-MIT.txt and machine pin at src/util/gpu/UPSTREAM.json.",
       "generatedSourceOutputRelationship": "Hand-maintained/internalized upstream distribution bundle; it is not generated from CrossJS source. src/util/gpu.cjs wraps it and src/util/gpu.mjs is generated from that facade by scripts/generate-esm.cjs."
     },
     {
@@ -33612,6 +33614,31 @@
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
     },
     {
+      "path": "src/util/gpu/UPSTREAM.json",
+      "blobSha": "387d43cc198a3b9d6bf51611bb5ec88b4b8d605d",
+      "bytes": 639,
+      "extension": "json",
+      "kind": "upstream-license-or-provenance",
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (GPU.js provenance/license)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "Machine-readable upstream version/tag/commit/blob/license pin for internalized GPU.js 2.24.2 browser bundle.",
+      "confidence": "High. License and exact upstream tag/commit/blob match are retained.",
+      "evidenceStatus": "upstream-provenance-license-closed",
+      "sourceEvidence": [
+        "src/util/gpu/UPSTREAM.json",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
+      ],
+      "consumers": "Audit/build/legal evidence for src/util/gpu/vendor.js; not imported at runtime.",
+      "publicExposure": "No public package export; supporting provenance/license metadata only.",
+      "hostPlatform": "Static metadata/license text; no runtime behavior.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 MIT notice or machine-readable upstream pin.",
+      "generatedSourceOutputRelationship": "Hand-maintained supporting artifact; not generated."
+    },
+    {
       "path": "src/util/io/gltf/index.d.ts",
       "blobSha": "d8f1a7c8116953ba33254d477eb80b20cf117025",
       "bytes": 1393,
@@ -33708,6 +33735,31 @@
       "responsibility": "License, notice or upstream attribution evidence associated with an implementation or bundled source.",
       "evidenceStatus": "tracked-path-and-component-context-reviewed",
       "confidence": "Medium. Artifact role is explicit from file type, path and associated component; generated-source/provenance relationships remain subject to the component's build and license audit."
+    },
+    {
+      "path": "src/util/licenses/gpujs-MIT.txt",
+      "blobSha": "80c99b25ca870d3524d594007bdccbbd9816cbfb",
+      "bytes": 1072,
+      "extension": "txt",
+      "kind": "upstream-license-or-provenance",
+      "currentRoot": "util",
+      "ownershipStatus": "reviewed-supporting-artifact",
+      "targetOwnerDecision": "supporting artifact (GPU.js provenance/license)",
+      "targetLayers": [],
+      "targetLayer": "supporting",
+      "responsibility": "Full MIT license text for internalized GPU.js 2.24.2 source.",
+      "confidence": "High. License and exact upstream tag/commit/blob match are retained.",
+      "evidenceStatus": "upstream-provenance-license-closed",
+      "sourceEvidence": [
+        "src/util/licenses/gpujs-MIT.txt",
+        "src/util/gpu/vendor.js",
+        "src/util/licenses/UPSTREAM.md"
+      ],
+      "consumers": "Audit/build/legal evidence for src/util/gpu/vendor.js; not imported at runtime.",
+      "publicExposure": "No public package export; supporting provenance/license metadata only.",
+      "hostPlatform": "Static metadata/license text; no runtime behavior.",
+      "vendorProvenanceLicense": "GPU.js 2.24.2 MIT notice or machine-readable upstream pin.",
+      "generatedSourceOutputRelationship": "Hand-maintained supporting artifact; not generated."
     },
     {
       "path": "src/util/licenses/javascript.util-MIT.txt",
@@ -36223,9 +36275,9 @@
         "geodesy",
         "gpu"
       ],
-      "finding": "Reconciled bytes, nullable columns, Web Crypto provider resolution, BigEasy lifecycle wrapper, dtype, geodesy and GPU.js facade/runtime consumer. GPU.js legal evidence is explicitly marked unresolved.",
+      "finding": "Reconciled bytes, nullable columns, Web Crypto provider resolution, BigEasy lifecycle wrapper, dtype, geodesy and GPU.js facade/runtime consumer. GPU.js 2.24.2 is now pinned to the exact upstream tag/commit/blob with full MIT notice retained.",
       "openFindings": [
-        "GPU.js 2.24.2 full MIT license text and immutable upstream revision are not retained/recorded; do not close dependency provenance acceptance until resolved."
+        "Exact immutable upstream revision/version for the selected Transformers.js source and TensorFlow.js source is not pinned in current build/provenance metadata; licenses are retained but revision-level provenance remains open."
       ]
     },
     "utilAggregatorsAndTransformersSourceReview": {
