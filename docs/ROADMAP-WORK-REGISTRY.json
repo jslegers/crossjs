@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:40:00Z",
+  "updated_at": "2027-01-02T06:40:49.787Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2296,7 +2296,7 @@
         "ARCH-MIG-001",
         "GRAPH-001"
       ],
-      "scope": "Apply reusable workflow composition, final required-job gate, dependency closure, exact-SHA artifact provenance/reuse, bounded retries, compiler caching, immutable pins and least-privilege security. Narrow release-metadata addendum: package.json may be updated only to synchronize generated crossjs.release counts when this work item's registry claim state changes and exact-head documentation governance otherwise fails; do not alter manifest, dependency, export or runtime fields.",
+      "scope": "Apply reusable workflow composition, final required-job gate, dependency closure, exact-SHA artifact provenance/reuse, bounded retries, compiler caching, immutable pins and least-privilege security. Narrow release-metadata addendum: package.json may be updated only to synchronize generated crossjs.release counts when this work item's registry claim state changes and exact-head documentation governance otherwise fails; do not alter manifest, dependency, export or runtime fields. Additional bounded CI-repair allowance: regenerate only conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md when the documentation architecture integrity workflow proves those generated artifacts stale; do not alter documentation ownership/registry entries or architecture content.",
       "file_scope": [
         "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
@@ -2306,7 +2306,9 @@
         "conformance/ci/**",
         "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
         "scripts/verify-provider-packaging.cjs",
-        "package.json"
+        "package.json",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md"
       ],
       "acceptance": [
         "Research evidence and constraints are documented before implementation.",
@@ -2370,7 +2372,7 @@
         ],
         "verification": "Validated .github/ai-development-policy.json and conformance/ci/failure-queue.json with JSON.parse. Extracted the complete 166-line github-script body from the workflow and passed JavaScript syntax compilation. Static inspection confirms no github.rest.issues APIs or PR-comment handoff, least-privilege permissions (contents:write, actions:read), same-repository and configured-branch guards, correct base-tree SHA, non-force ref updates with bounded retries, and suppression of the workflow's own bookkeeping-triggered failure event. No local npm tests or exact-head CI run has yet validated this change; do not mark ENG-CI-001 done until PR #224's applicable checks pass."
       },
-      "updated_at": "2027-01-02T06:36:47.431Z",
+      "updated_at": "2027-01-02T06:40:49.787Z",
       "next_steps": [
         "Wait for exact-head PR #224 CI and workflow validation",
         "Fix any failure-queue workflow or policy validation defects with evidence",
