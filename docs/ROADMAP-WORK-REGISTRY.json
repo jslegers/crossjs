@@ -1724,7 +1724,7 @@
       "id": "ARCH-MIG-007",
       "title": "Establish layerless shared root",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "ARCH-MIG-004"
       ],
@@ -1740,7 +1740,22 @@
         "No runtime/domain/ecosystem assumptions.",
         "Private helpers not exported.",
         "Moves tested for cycles and behavior."
-      ]
+      ],
+      "owner": "ChatGPT",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "chatgpt-arch-mig-007-shared-20270102",
+        "claimed_at": "2027-01-02T04:54:00Z",
+        "heartbeat_at": "2027-01-02T04:54:00Z",
+        "expires_at": "2027-01-02T06:24:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": null,
+        "takeover": false
+      },
+      "updated_at": "2027-01-02T04:54:00Z",
+      "progress": {
+        "summary": "Claimed on 2027-01-02 after verifying ARCH-MIG-004 is done, dependencies are complete, no active claim overlaps src/shared/**, and the latest shared-branch exact-head CI/API/docs/architecture checks are green. Work will establish the layerless shared root only; no source moves or public API changes without scoped evidence and reversible compatibility."
+      }
     },
     {
       "id": "ARCH-MIG-008",
