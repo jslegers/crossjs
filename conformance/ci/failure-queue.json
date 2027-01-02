@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:34:54.079Z",
+  "updated_at": "2027-01-02T07:35:46.468Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2237,7 +2237,7 @@
     },
     {
       "id": "CI-FAIL-53264974158",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53264974158,
@@ -2261,11 +2261,18 @@
       ],
       "recorded_at": "2027-01-02T07:15:54.269Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass. Resolved with successful affected workflow evidence on exact resulting shared development head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation integrity passed (run 53266830847/job 164958124971); API accuracy and Chromium/Firefox/WebKit parity all passed (run 53266830905/jobs 164958195735, 164958195919, 164958195982, 164958196084). Architecture audit also passed on that head (run 53266830838/job 164958109426: 0 unclassified, 0 upward edges). Subsequent branch commits are failure-queue bookkeeping only; no release or API/documentation inputs changed.",
+      "resolved_at": "2027-01-02T07:35:46.468Z",
+      "resolution_evidence": {
+        "run_id": 53266830847,
+        "job_id": 164958124971,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830847"
+      }
     },
     {
       "id": "CI-FAIL-53264974191",
-      "status": "open",
+      "status": "resolved",
       "workflow": "API accuracy",
       "conclusion": "failure",
       "run_id": 53264974191,
@@ -2289,11 +2296,23 @@
       ],
       "recorded_at": "2027-01-02T07:16:31.080Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass. Resolved with successful affected workflow evidence on exact resulting shared development head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation integrity passed (run 53266830847/job 164958124971); API accuracy and Chromium/Firefox/WebKit parity all passed (run 53266830905/jobs 164958195735, 164958195919, 164958195982, 164958196084). Architecture audit also passed on that head (run 53266830838/job 164958109426: 0 unclassified, 0 upward edges). Subsequent branch commits are failure-queue bookkeeping only; no release or API/documentation inputs changed.",
+      "resolved_at": "2027-01-02T07:35:46.468Z",
+      "resolution_evidence": {
+        "run_id": 53266830905,
+        "jobs": [
+          164958195735,
+          164958195919,
+          164958195982,
+          164958196084
+        ],
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830905"
+      }
     },
     {
       "id": "CI-FAIL-53265126217",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53265126217,
@@ -2317,7 +2336,14 @@
       ],
       "recorded_at": "2027-01-02T07:17:22.415Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Diagnosed on exact job logs: release metadata check reported only package.json stale; regenerated roadmap-derived release block and committed 55423b9784204629b3ea11ebfff337d5e6ad512e. API accuracy docs verification reported only src/util/docs/API.md with three extra blank lines at concatUint8Arrays/decodeBase64, toUint8Array/util.bytes and util.bytes/LRUCache boundaries; synchronized generated output in 4773f0eea224c445100ebb37fe125e5c5e781a8d. Repairs are not yet resolved: exact-head PR #232 validation is running (documentation architecture 53265211349, CI 53265211335, architecture audit 53265211352, API accuracy 53265211499). Keep status open until those exact-head checks pass. Resolved with successful affected workflow evidence on exact resulting shared development head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation integrity passed (run 53266830847/job 164958124971); API accuracy and Chromium/Firefox/WebKit parity all passed (run 53266830905/jobs 164958195735, 164958195919, 164958195982, 164958196084). Architecture audit also passed on that head (run 53266830838/job 164958109426: 0 unclassified, 0 upward edges). Subsequent branch commits are failure-queue bookkeeping only; no release or API/documentation inputs changed.",
+      "resolved_at": "2027-01-02T07:35:46.468Z",
+      "resolution_evidence": {
+        "run_id": 53266830847,
+        "job_id": 164958124971,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830847"
+      }
     },
     {
       "id": "CI-FAIL-53265126154",
@@ -2402,7 +2428,7 @@
     },
     {
       "id": "CI-FAIL-53265270672",
-      "status": "open",
+      "status": "resolved",
       "workflow": "API accuracy",
       "conclusion": "failure",
       "run_id": 53265270672,
@@ -2426,7 +2452,19 @@
       ],
       "recorded_at": "2027-01-02T07:19:35.193Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Exact log diagnosis from job 164953187973: TypeScript contract fixture conformance/typescript-contracts/util.mts had inaccurate object-helper expectations: mapValues/pick/omit/mapKeys/mapEntries/invert return types did not reflect own-enumerable/dynamic output behavior, and set() returned TObject | TValue even for a known existing key. Corrected types/util.d.ts with conservative Partial result types and a known-key set overload; corrected mapValues fixture expectation. Commits: 666c9cf07bfd578ed01ee052cb4e962d0ccf10ce, 43bcf018c84d293e019d90903e466ca1ec643a86, 9c8b70e2626a92601cb2789204bdc5f2acf91e40, and fixture updates 4f21a93190d4e11d1923c219218e9ca34d15c8f and b88aa71a32c2e4711302f762016d8e9953ee20d9. Not resolved: requires successful exact-head API accuracy and full CI. Additional migration handoff completed: declarations for promiseProps/sleep/retry/mapLimit/flowAsync/debounceAsync and strict positive fixtures were added in commits 8a68916f8aa33dcf3544b900b0efaa2c8468c5d3, 2fe92139c460af07e62750eb7bfbd79eeeca4b87 and dd6ac22c4ad4ca73166f0263090837da7a2f742a. Current exact-head PR workflow run 53266243877 (API accuracy) ended `action_required` with no jobs; this is not validation evidence. Keep open."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Exact log diagnosis from job 164953187973: TypeScript contract fixture conformance/typescript-contracts/util.mts had inaccurate object-helper expectations: mapValues/pick/omit/mapKeys/mapEntries/invert return types did not reflect own-enumerable/dynamic output behavior, and set() returned TObject | TValue even for a known existing key. Corrected types/util.d.ts with conservative Partial result types and a known-key set overload; corrected mapValues fixture expectation. Commits: 666c9cf07bfd578ed01ee052cb4e962d0ccf10ce, 43bcf018c84d293e019d90903e466ca1ec643a86, 9c8b70e2626a92601cb2789204bdc5f2acf91e40, and fixture updates 4f21a93190d4e11d1923c219218e9ca34d15c8f and b88aa71a32c2e4711302f762016d8e9953ee20d9. Not resolved: requires successful exact-head API accuracy and full CI. Additional migration handoff completed: declarations for promiseProps/sleep/retry/mapLimit/flowAsync/debounceAsync and strict positive fixtures were added in commits 8a68916f8aa33dcf3544b900b0efaa2c8468c5d3, 2fe92139c460af07e62750eb7bfbd79eeeca4b87 and dd6ac22c4ad4ca73166f0263090837da7a2f742a. Current exact-head PR workflow run 53266243877 (API accuracy) ended `action_required` with no jobs; this is not validation evidence. Keep open. Resolved with successful affected workflow evidence on exact resulting shared development head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation integrity passed (run 53266830847/job 164958124971); API accuracy and Chromium/Firefox/WebKit parity all passed (run 53266830905/jobs 164958195735, 164958195919, 164958195982, 164958196084). Architecture audit also passed on that head (run 53266830838/job 164958109426: 0 unclassified, 0 upward edges). Subsequent branch commits are failure-queue bookkeeping only; no release or API/documentation inputs changed.",
+      "resolved_at": "2027-01-02T07:35:46.468Z",
+      "resolution_evidence": {
+        "run_id": 53266830905,
+        "jobs": [
+          164958195735,
+          164958195919,
+          164958195982,
+          164958196084
+        ],
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830905"
+      }
     },
     {
       "id": "CI-FAIL-53265270802",
@@ -3372,7 +3410,7 @@
     },
     {
       "id": "CI-FAIL-53266604990",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53266604990,
@@ -3396,7 +3434,14 @@
       ],
       "recorded_at": "2027-01-02T07:33:39.325Z",
       "lease": null,
-      "notes": "Exact job log: `npm run release:status:check` invoked scripts/update-release-status.cjs --check and reported package.json stale. The canonical generator derives the roadmap counts after ENG-CI-001 transitioned from claimed to available: total 74, done 37, incomplete 37, byStatus available 28 / claimed 3 / blocked 6 / done 37. Earlier manual package update still reflected claimed 4 / available 27. Re-ran the canonical generator's derivation and regenerated all five outputs: package.json 652120c411614823ca2209f50d795b9773801e1a; package-lock.json eaf14d7711242b63274fe165703e3b0dcd2fb749; README.md e5edc458fb52cbdbbdb7a7b8604b93134e43c1c1; src/index.cjs 677d80cc7d891b9346f784a485a1c631580b36b6; index.mjs d83f6320f8b4408df39e9deebd484685f64716cf. Keep open until exact-head `release:status:check` and Documentation architecture integrity pass."
+      "notes": "Exact job log: `npm run release:status:check` invoked scripts/update-release-status.cjs --check and reported package.json stale. The canonical generator derives the roadmap counts after ENG-CI-001 transitioned from claimed to available: total 74, done 37, incomplete 37, byStatus available 28 / claimed 3 / blocked 6 / done 37. Earlier manual package update still reflected claimed 4 / available 27. Re-ran the canonical generator's derivation and regenerated all five outputs: package.json 652120c411614823ca2209f50d795b9773801e1a; package-lock.json eaf14d7711242b63274fe165703e3b0dcd2fb749; README.md e5edc458fb52cbdbbdb7a7b8604b93134e43c1c1; src/index.cjs 677d80cc7d891b9346f784a485a1c631580b36b6; index.mjs d83f6320f8b4408df39e9deebd484685f64716cf. Keep open until exact-head `release:status:check` and Documentation architecture integrity pass. Resolved with successful affected workflow evidence on exact resulting shared development head 7839abcc0b1bd94c7f67940c5012847941725c13. Documentation integrity passed (run 53266830847/job 164958124971); API accuracy and Chromium/Firefox/WebKit parity all passed (run 53266830905/jobs 164958195735, 164958195919, 164958195982, 164958196084). Architecture audit also passed on that head (run 53266830838/job 164958109426: 0 unclassified, 0 upward edges). Subsequent branch commits are failure-queue bookkeeping only; no release or API/documentation inputs changed.",
+      "resolved_at": "2027-01-02T07:35:46.468Z",
+      "resolution_evidence": {
+        "run_id": 53266830847,
+        "job_id": 164958124971,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53266830847"
+      }
     },
     {
       "id": "CI-FAIL-53266721216",
