@@ -290,3 +290,14 @@ Human-readable companion to DECISION-LOG.json. Stable IDs are shared across reco
 - Consequences: P0/P1 incomplete means experimental; P0/P1 complete permits alpha; P0/P1/P2 complete permits beta. RC requires explicit approval and a non-empty completed milestone scope; stable requires explicit approval and a non-empty completed stable milestone scope after RC. Patch/minor/major increments are explicit release actions, never task counters.
 - Evidence: maintainer direction and `docs/ROADMAP-WORK-REGISTRY.json`.
 - Revisit when: roadmap priority taxonomy or versioning convention changes.
+
+
+## DEC-ARCH-002 — Adjudicate dependencies from multi-owner files per edge
+
+**Status:** trial
+
+For files that combine multiple responsibilities, dependency ownership is assigned per exact edge (`from`, `to`, `kind`) rather than treating every possible owner pair as active. Each override must select source and target layers declared by the module inventory and must pass the same dependency-order checks as ordinary edges. Shared-to-nonshared and lower-to-higher dependencies remain violations; multi-owner status is not a blanket exception.
+
+**Evidence:** exact-head architecture audit run 53234941208 on `d0c04e124ef7f2dfc5e55b743f343e92aa72715a`; source review of the 81 ambiguous edges; exact `src/` tree hash match between inventory source head `d106b42edf569dcc7730456e7225cc456a924eb9` and main baseline `ea16f9c6043ff48ef4dac3dd659a987bce256f6e`.
+
+**Consequences:** ownership overrides are explicit and mechanically checked; they do not authorize source moves, public export changes or semantic changes. When a later migration splits a mixed file, the corresponding override should be removed and the new single-owner edge re-audited.

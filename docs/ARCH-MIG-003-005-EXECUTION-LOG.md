@@ -281,3 +281,49 @@ The node-canvas manifest now records only `linux-x64-glibc` as qualified, tied t
 - Canvas: qualification is limited to the single observed Linux x64 glibc Ubuntu 24.04 host; system-library minimum versions/runtime linkage and exact Node-API target remain unknown.
 
 These are not silently treated as supported-platform guarantees. The providers remain optional, with browser-native or explicit-unavailable behavior and software Canvas fallback. No qualification is inferred beyond the observed host.
+
+
+## ARCH-MIG-004 exact-head edge reconciliation — 2027-01-02
+
+### Baseline provenance and audit
+
+The source inventory remains exact for the current main baseline: inventory source commit `d106b42edf569dcc7730456e7225cc456a924eb9` has `src/` tree SHA `02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b`, identical to the `src/` tree on main commit `ea16f9c6043ff48ef4dac3dd659a987bce256f6e`. Thus the 991-module ownership inventory is not stale relative to main source.
+
+The report-only architecture audit at PR #209 head `d0c04e124ef7f2dfc5e55b743f343e92aa72715a` passed (run **53234941208**, artifact **18440115955**). The documentation-integrity/dependency-graph workflow passed (run **53234941206**, artifact **18439583748**). The generated audit reproduces 1,036 runtime/native source files, 991 inventoried runtime modules, 40 multi-owner files before reconciliation, 14 layerless roots, 0 ordinary unambiguous upward edges, 3 shared-to-env edges, 81 ambiguous split-owner edges, 16 potential upward combinations, 3 potential shared combinations, 98 unresolved/computed loaders, 9 vendor-only cycles, 120 external package import edges and **0 runtime external-package edges**.
+
+### Corrected semantic owners
+
+1. `src/util/bigeasy/packages/memento/memento.js` was marked `shared`, but source imports `node:fs/promises`, `node:path`, and `node:assert`, and composes filesystem-backed `Strata`, `Amalgamate`, and `Journalist`. Its three edges to env-owned `amalgamate.js`, `rotator.js`, and `journalist.js` are therefore **env → env**, not shared → env. The module's canonical owner is corrected to env. This resolves all three direct shared-root violations without an exception.
+
+2. `src/web/install.js` combines compatibility installers, interoperability capability reporting (WASI/Wasmtime) and environment observations. It is explicitly recorded as a three-owner transitional split: compat, interoperability, env.
+
+3. `src/web/platform.js` combines compatibility bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution. It is explicitly recorded as a three-owner transitional split: compat, interoperability, env. Neither orchestrator is moved or behaviorally changed.
+
+### Per-edge ownership adjudication
+
+All 81 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
+- requires each selected source/target owner to be declared by the corresponding module inventory record;
+- applies the same shared-root and layer-order checks as for single-owner edges;
+- reports valid selections as `adjudicatedDependencyEdges`, not as unexamined ambiguities;
+- reports invalid owner selections as unclassified dependency edges, and illegal owner pairs as ordinary upward/shared violations.
+
+The 16 potential-upward combinations resolve to the source responsibility actually issuing each import: foundation feature-registry linkage; compat Fetch/EventSource/XHR paths; interoperability WASI/Wasmtime paths; and the compat/interoperability/env portions of the two Web bootstrap orchestrators. The three potential shared violations resolve to env-owned secure entropy calls in `random.cjs`/`.mjs` and the env-owned Node persistence adapter call in `storage-persist.js`; the shared write queue remains shared. Generated Web CJS bridges are interoperability-owned and target the relevant lower compat/provider segment. Shared byte/error helpers are selected as shared; format codecs remain interoperability-owned.
+
+### Remaining loader and cycle dispositions
+
+The 98 loader findings are not 98 broken production imports. They include 16 unresolved relative sites, 78 computed loaders, test/benchmark/sandbox/browser harnesses, generated binary/provider resolution, and known runtime capability resolvers. The 23 `src/` sites are itemized in the historical dependency audit and must remain visible:
+- Six unresolved relative imports in `src/util/audio.js` are orphaned/unresolved module references; do not infer a supported audio API.
+- `src/util/random.js` references missing `../env.js`; this is an unresolved alternate source entry, distinct from the tracked CJS/ESM package path and must be fixed or explicitly classified before that file is moved.
+- Computed loaders for zlib, runtime feature files, WebGPU, Canvas, RealDOM, IndexedDB, Fetch/TLS, Wasmtime, WebGL and WebRTC require conditional/runtime-specific treatment and cannot be statically expanded into guessed edges.
+- The Canvas binding's computed `fs` require is Node native build/runtime glue.
+- Vendor-only cycles remain inside retained upstream closures; the audit reports zero non-vendor, mixed-vendor or CrossJS-owned cycles.
+
+### BigEasy external-package review
+
+The graph has 120 external-package import edges, but 0 runtime external-package edges. The 13 apparent published-source candidates in the BigEasy B-tree `efcb` and CLI subtree are not reachable from the exported B-tree entry: `src/util/bigeasy/index.cjs` requires the package main, and `src/util/bigeasy/packages/b-tree/package.json` sets `main` to `strata.js`; the `efcb` subtree has zero inbound static import edges from outside itself. The remaining 16 BigEasy candidates are test/build/CLI/README files. These are retained source/provenance content, not consumer runtime dependency declarations. No external package dependency is introduced.
+
+### Per-move contract and rollback gate
+
+The first environment move remains the paired Node `async_hooks` CJS/ESM passthrough. Before move, its exact export conditions and type targets are unchanged; browser branches remain separate compat implementations. Move providers to `src/env/node/async_hooks.{cjs,mjs}`, retain old files as identity-preserving facades, add explicit strict-identity and named-export parity assertions, and do not alter `package.json` export maps or declarations in the same commit. Rollback is a one-commit revert of the paired move; no partial CJS-only/ESM-only state is permitted.
+
+ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact branch head and the generated report shows zero unadjudicated ambiguous edges, zero upward/shared violations and zero invalid overrides. Unresolved loaders and vendor-only cycles remain separately tracked exceptions with owners and non-claims; they are not silently waived.

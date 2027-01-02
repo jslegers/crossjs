@@ -10992,14 +10992,14 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "shared",
+      "targetOwnerDecision": "env",
       "targetLayers": [
-        "shared"
+        "env"
       ],
-      "targetLayer": "shared",
+      "targetLayer": "env",
       "responsibility": "Implements the memento package component (memento.js): A Paxos-backed replicated state-machine key-value store.",
-      "confidence": "Medium. Package description/version/license/upstream and source-module path are explicit in the internalized manifest and package metadata; per-file consumer and host I/O edges still require deeper reconciliation.",
-      "evidenceStatus": "bigeasy-package-consumer-public-host-and-license-reviewed",
+      "confidence": "High. The implementation directly imports node:fs/promises, node:path and node:assert and composes filesystem-backed Strata, Amalgamate and Journalist components; it is a Node-only host service, not a layer-independent shared primitive.",
+      "evidenceStatus": "source-consumer-public-host-and-filesystem-provider-reviewed",
       "sourceEvidence": [
         "src/util/bigeasy/packages/memento/memento.js",
         "src/util/bigeasy/manifest.json",
@@ -11008,7 +11008,7 @@
         "src/util/bigeasy/LICENSE"
       ],
       "generatedSourceOutputRelationship": "Source-internalized upstream component distributed in the recorded package source layout; no CrossJS generator mapping is recorded for this module. Any upstream dist/build artifacts retain the upstream package's own build provenance.",
-      "note": "Pinned internalized BigEasy package 0.1.51 (MIT). This module supplies a shared utility/data-structure behavior. Preserve the package's upstream URL and MIT notice in src/util/bigeasy/manifest.json.",
+      "note": "Node-only durable replicated-state-machine store. The three imports into env-owned Amalgamate/Journalist implementations are legal env-to-env edges; the prior shared owner was incorrect.",
       "consumers": "Bigeasy namespace aggregation in src/util/bigeasy/index.cjs (and ESM facade index.mjs), plus internal package-relative imports. The package manifest's source prefix identifies the upstream component; exact internal import edges remain in the dependency graph.",
       "publicExposure": "Public member of crossjs/util/bigeasy under namespace export memento; the implementation file itself is private and is reached through the namespace aggregator.",
       "hostPlatform": "Node.js-only namespace and execution boundary, as declared by src/util/bigeasy/manifest.json. This source is not exposed through browser/worker package conditions.",
@@ -25053,13 +25053,15 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "compat",
+      "targetOwnerDecision": "Split: compat API installers, interoperability capability adapters, and env runtime observations",
       "targetLayers": [
-        "compat"
+        "compat",
+        "interoperability",
+        "env"
       ],
-      "targetLayer": "compat",
+      "targetLayer": null,
       "responsibility": "Implements opt-in native-first Web API installers and feature reporting for DOM, Canvas, Streams, URLPattern, storage, messaging and observers.",
-      "confidence": "High for source consumer and package boundary; deliberate subset/stub limitations are explicit and not full standards parity.",
+      "confidence": "High. Source review shows installer/API behavior, Wasmtime/WASI capability reporting, and host runtime reporting in one composition module; per-edge overrides bind each import to its actual responsibility.",
       "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/install.js",
@@ -25077,7 +25079,7 @@
         "test/web/platform-coverage.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
-      "note": "Importing is side-effect-free; only explicit install calls may mutate the target realm.",
+      "note": "Mixed installer/capability composition module. Keep as a three-owner transitional split; its imports are adjudicated per source responsibility, not blanket upward exceptions.",
       "publicExposure": "Explicit package export ./web/install maps to ./src/web/install.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
       "consumers": "Public package subpath ./web/install; re-exported by ./web and/or browser-apis aggregate where applicable.",
       "hostPlatform": "Public opt-in installer aggregator for Abort, EventTarget, encoding, Headers, clone, FormData, Blob, Canvas, URLPattern, streams, DOM, BroadcastChannel, locks and XHR.",
@@ -25402,14 +25404,15 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env bootstrap/orchestration candidate with compat facade dependencies",
+      "targetOwnerDecision": "Split: compat bootstrap facade, interoperability WASI/Wasmtime orchestration, and env provider capability resolution",
       "targetLayers": [
         "compat",
+        "interoperability",
         "env"
       ],
       "targetLayer": null,
       "responsibility": "Coordinates runtime detection, HTTP, WebSocket, WASI, streams, WebGPU, DOM helpers and global installation.",
-      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
+      "confidence": "High. Source review shows compatibility installers, WASI/Wasmtime interoperability and host provider selection in one bootstrap orchestrator; per-edge overrides bind imports to their responsible segment.",
       "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
       "sampleEvidence": [
         {
@@ -25443,7 +25446,8 @@
       "publicExposure": "Explicit package export ./web/platform: import -> ./src/web/platform.js; CommonJS require -> ./src/web/cjs/platform.cjs.",
       "hostPlatform": "Cross-runtime orchestration over host-native providers and opt-in compatibility installers. Current source resolvers are native-only for Fetch/WebSocket; stale platformMatrix comments still mention optional external Undici and must be corrected to match the removed fallback.",
       "vendorProvenanceLicense": "CrossJS-authored platform orchestrator under repository MIT license; it composes separately owned adapters and does not bundle external provider code.",
-      "generatedSourceOutputRelationship": "Hand-maintained ESM orchestration module; CJS package entry is a Promise-based bridge."
+      "generatedSourceOutputRelationship": "Hand-maintained ESM orchestration module; CJS package entry is a Promise-based bridge.",
+      "note": "Three-owner bootstrap orchestrator. Its imports are not a blanket exception: compat, interoperability and env portions are selected explicitly for each dependency edge."
     },
     {
       "path": "src/web/polyfills/abort-controller.cjs",
