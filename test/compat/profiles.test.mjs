@@ -44,8 +44,10 @@ test('ECMAScript profile separates language syntax from polyfillable built-ins',
 test('Node profile reports minimum and tested major versions without host detection', () => {
   assert.equal(profiles.node.minimumVersion, '18.0.0');
   assert.deepEqual(profiles.node.testedMajorVersions, [18, 20, 22, 24]);
+  assert.deepEqual(profiles.node.testedVersions, ['18.20.8', '20.20.2', '22.23.5', '24.22.3']);
+  assert.deepEqual(profiles.ecmascript.testedNodeVersions, profiles.node.testedVersions);
 
-  for (const version of ['18.20.8', '20.19.0', '22.14.0', '24.0.0']) {
+  for (const version of ['18.20.8', '20.20.2', '22.23.5', '24.22.3']) {
     assert.equal(assessNodeVersion(version).status, 'verified');
     assert.equal(commonjs.assessNodeVersion(version).status, 'verified');
   }
