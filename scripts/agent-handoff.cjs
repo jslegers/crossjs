@@ -64,6 +64,22 @@ function rejectSymlinkComponents(base, relativePath) {
   }
 }
 
+
+function ensureSafeDirectoryTree(root, relativeDirectory) {
+  let cursor = root;
+  for (const part of relativeDirectory.split(path.sep).filter(Boolean)) {
+    cursor = path.join(cursor, part);
+    try {
+      const stat = fs.lstatSync(cursor);
+      if (stat.isSymbolicLink()) fail('Symlink directory components are not supported: ' + relativeDirectory);
+      if (!stat.isDirectory()) fail('Handoff directory component is not a directory: ' + relativeDirectory);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      fs.mkdirSync(cursor);
+    }
+  }
+}
+
 function resolveArtifactSource(root, relativePath) {
   if (typeof relativePath !== 'string' || !relativePath || path.isAbsolute(relativePath)) {
     fail('Artifact path must be a non-empty repository-relative path');
@@ -204,11 +220,13 @@ function createHandoff(options) {
   const handoffId = safeId(options.handoffId || generatedId, 'handoffId');
   const relativeDirectory = path.join(RECORDS_ROOT, taskId, handoffId);
   const destination = path.resolve(root, relativeDirectory);
-  if (!isInside(root, destination) || fs.existsSync(destination)) {
+  if (!isInside(root, destination)) {
+    fail('Handoff destination is unsafe: ' + relativeDirectory);
+  }
+  ensureSafeDirectoryTree(root, path.dirname(relativeDirectory));
+  if (fs.existsSync(destination)) {
     fail('Handoff destination already exists or is unsafe: ' + relativeDirectory);
   }
-
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
   const temporary = destination + '.tmp-' + process.pid;
   if (fs.existsSync(temporary)) fail('Temporary handoff path already exists');
   fs.mkdirSync(temporary);
