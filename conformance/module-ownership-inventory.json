@@ -1547,15 +1547,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares native rendering backend interfaces used by the Node Canvas provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/bmp/BMPParser.cc",
@@ -1571,15 +1585,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements BMP image parsing for the native Canvas provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, with the upstream MIT license and attribution retained in src/node/canvas/LICENSE; BMPParser files have a separate src/node/canvas/src/bmp/LICENSE.md Unlicense dedication, which is the applicable notice for this parser pair.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/bmp/BMPParser.h",
@@ -1595,15 +1623,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements BMP image parsing for the native Canvas provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, with the upstream MIT license and attribution retained in src/node/canvas/LICENSE; BMPParser files have a separate src/node/canvas/src/bmp/LICENSE.md Unlicense dedication, which is the applicable notice for this parser pair.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Canvas.cc",
@@ -1619,15 +1661,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the native Node-API Canvas object and Cairo-backed surface lifecycle, serialization and font registration.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Canvas.h",
@@ -1643,15 +1699,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the native Node-API Canvas object and Cairo-backed surface lifecycle, serialization and font registration.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasError.h",
@@ -1667,15 +1737,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares native Canvas error types and error-boundary support.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasGradient.cc",
@@ -1691,15 +1775,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native CanvasGradient state and gradient rendering bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasGradient.h",
@@ -1715,15 +1813,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native CanvasGradient state and gradient rendering bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasPattern.cc",
@@ -1739,15 +1851,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native CanvasPattern state and pattern rendering bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasPattern.h",
@@ -1763,15 +1889,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native CanvasPattern state and pattern rendering bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasRenderingContext2d.cc",
@@ -1787,15 +1927,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the native Node-API 2D rendering context over Cairo/Pango and image primitives.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CanvasRenderingContext2d.h",
@@ -1811,15 +1965,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the native Node-API 2D rendering context over Cairo/Pango and image primitives.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/CharData.h",
@@ -1835,15 +2003,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares shared character-data structures used by the native Canvas implementation.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/closure.cc",
@@ -1859,15 +2041,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native callback/closure lifetime handling for Canvas bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/closure.h",
@@ -1883,15 +2079,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native callback/closure lifetime handling for Canvas bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/color.cc",
@@ -1907,15 +2117,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native color parsing and conversion for Canvas.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/color.h",
@@ -1931,15 +2155,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native color parsing and conversion for Canvas.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/dll_visibility.h",
@@ -1955,15 +2193,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Defines platform-specific native symbol visibility for Canvas builds.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/FontParser.cc",
@@ -1979,15 +2231,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native font-string parsing and font-description conversion.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/FontParser.h",
@@ -2003,15 +2269,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native font-string parsing and font-description conversion.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Image.cc",
@@ -2027,15 +2307,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native image loading, decoding and pixel/surface access for Canvas.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Image.h",
@@ -2051,15 +2345,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native image loading, decoding and pixel/surface access for Canvas.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/ImageData.cc",
@@ -2075,15 +2383,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native ImageData storage and pixel-buffer access.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/ImageData.h",
@@ -2099,15 +2421,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native ImageData storage and pixel-buffer access.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/init.cc",
@@ -2123,15 +2459,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Registers the Canvas Node-API addon and exposes native Canvas, image and rendering-context constructors.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/InstanceData.h",
@@ -2147,15 +2497,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Stores per-Node-environment native Canvas constructor and callback state.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/JPEGStream.h",
@@ -2171,15 +2535,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides native JPEG stream encoding support when the optional JPEG library is available.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/PNG.h",
@@ -2195,15 +2573,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides native PNG encoding/decoding support for Canvas image surfaces.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Point.h",
@@ -2219,15 +2611,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares geometry helper types used by the native Canvas renderer.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/register_font.cc",
@@ -2243,15 +2649,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native font registration and deregistration against the Cairo/Pango provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Compiled directly as a target source. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/register_font.h",
@@ -2267,15 +2687,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native font registration and deregistration against the Cairo/Pango provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/canvas/src/Util.h",
@@ -2291,15 +2725,29 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides native Canvas utility helpers and host binding conversions.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for native target, runtime loader, host dependencies, upstream revision and license from binding.gyp, build helper, native adapter and retained notices. Per-file inclusion follows the target source list/header closure; actual platform build success remains a separate CI gate.",
+      "evidenceStatus": "native-build-consumer-export-boundary-and-upstream-license-reconciled",
       "sourceEvidence": [
         "src/node/canvas/binding.gyp",
         "src/node/canvas/src/init.cc",
         "src/node/canvas/src/Canvas.cc",
-        "src/node/canvas/src/CanvasRenderingContext2d.cc"
+        "src/node/canvas/src/CanvasRenderingContext2d.cc",
+        "src/node/canvas/README.md",
+        "src/node/canvas/LICENSE",
+        "src/node/canvas/src/bmp/LICENSE.md",
+        "src/node/canvas/build.cjs",
+        "src/web/canvas.js",
+        "src/web/canvas/node/lib/bindings.js",
+        "src/web/canvas/node/index.js",
+        "package.json",
+        "test/native/canvas-cairo.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Build input to the native Node-API addon target 'canvas' declared in src/node/canvas/binding.gyp. Included by the compiled C++ translation units as a header dependency. The resulting canvas.node is loaded by src/web/canvas/node/lib/bindings.js and exposed internally through src/web/canvas/node/index.js.",
+      "publicExposure": "No direct package subpath exposes this native source file or addon. It is an internal optional provider behind the public ./web/canvas export (src/web/canvas.js); the Node path dynamically loads src/web/canvas/node/index.js. The browser/native host API and software fallback are owned by the Web Canvas facade, not by these C++ files.",
+      "hostPlatform": "Node-API C++ native addon source. Requires a compatible Node-API build toolchain and platform-native graphics libraries: Cairo, Pango, FreeType, Pixman, libpng, with JPEG/GIF/RSVG optional according to build detection; Windows uses GTK library paths. This provider is Node-only and is not required for browser or software Canvas.",
+      "vendorProvenanceLicense": "Upstream node-canvas 3.2.5 source at commit 6a78c3b3b21393cb3c03e9e2350138908a12424b, licensed MIT; attribution and license retained in src/node/canvas/LICENSE.",
+      "generatedSourceOutputRelationship": "Hand-maintained upstream C++ source/header, not generated from JavaScript or TypeScript. binding.gyp compiles translation units and includes headers into the generated native build artifact build/Release/canvas.node; the addon binary is a build output, not a source generator output."
     },
     {
       "path": "src/node/child_process-browser.cjs",
@@ -27406,15 +27854,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Registers the Node-API WebRTC native addon and exposes certificate, peer-connection and data-channel provider operations.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Compiled by the upstream CMake Node-API addon target. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/binding.ts",
@@ -27457,15 +27922,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements the native pool of pre-generated WebRTC certificate material.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/certificate.cc",
@@ -27481,15 +27963,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native WebRTC certificate/key generation and certificate material handling through OpenSSL.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Compiled by the upstream CMake Node-API addon target. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/certificate.hpp",
@@ -27505,15 +28004,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native WebRTC certificate/key generation and certificate material handling through OpenSSL.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/channel_backlog.hpp",
@@ -27529,15 +28045,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares native data-channel backlog and buffered-message coordination state.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/channel_binding.hpp",
@@ -27553,15 +28086,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements Node-API bindings for WebRTC data-channel operations and lifecycle.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/environment.hpp",
@@ -27577,15 +28127,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares per-environment state and native WebRTC worker/certificate resources.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/event_dispatcher.hpp",
@@ -27601,15 +28168,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native event dispatch and callback coordination for WebRTC bindings.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/ice_udp_mux.hpp",
@@ -27625,15 +28209,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native ICE/UDP multiplexing support for the WebRTC provider.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/load.ts",
@@ -27676,15 +28277,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Manages native module lifetime pinning while asynchronous WebRTC work is active.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/peer_binding.hpp",
@@ -27700,15 +28318,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements Node-API peer-connection bindings over the native libdatachannel WebRTC engine.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/peer_teardown.hpp",
@@ -27724,15 +28359,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements safe native peer-connection teardown and asynchronous resource cleanup.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/send_queue.hpp",
@@ -27748,15 +28400,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Implements native outbound data-channel send queue handling.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/target.ts",
@@ -27799,15 +28468,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Declares/implements deferred native teardown tasks for WebRTC resources.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Included by the native addon and its CMake/libdatachannel build sources. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/native/win_delay_load.cc",
@@ -27823,15 +28509,32 @@
       ],
       "targetLayer": "env",
       "responsibility": "Provides Windows delay-load handling for native WebRTC dependencies.",
-      "confidence": "Medium. Native provider ownership is supported by Node-API binding and platform-library build evidence; packaging and optional-provider behavior remain to be verified.",
-      "evidenceStatus": "native-source-and-build-manifest-reviewed",
+      "confidence": "High for upstream revision/license, native target, provider loader and platform matrix from pinned README/package/CMake, NOTICE and binary manifest. Runtime binary presence/integrity and per-platform execution remain separate provider qualification gates.",
+      "evidenceStatus": "pinned-native-provider-build-consumer-export-and-MPL-provenance-reconciled",
       "sourceEvidence": [
         "src/web/webrtc/upstream/package.json",
         "src/web/webrtc/upstream/src/native/addon.cc",
         "src/web/webrtc/upstream/src/native/certificate.cc",
-        "src/web/webrtc/upstream/src/native/peer_binding.hpp"
+        "src/web/webrtc/upstream/src/native/peer_binding.hpp",
+        "src/web/webrtc/upstream/README.md",
+        "src/web/webrtc/upstream/LICENSE",
+        "src/web/webrtc/upstream/CMakeLists.txt",
+        "src/web/webrtc/upstream/src/native/load.ts",
+        "src/web/webrtc/upstream/src/native/target.ts",
+        "src/web/webrtc/NOTICE.md",
+        "binaries/webrtc/manifest.json",
+        "binaries/webrtc/README.md",
+        "scripts/build-webrtc.cjs",
+        "src/web/webrtc.js",
+        "package.json",
+        "test/web/webrtc-native.test.mjs"
       ],
-      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation."
+      "note": "Provisional env ownership: optional native host/provider implementation, not a host-independent semantic layer. Preserve upstream license/provenance and verify build/package/absence behavior before relocation.",
+      "consumers": "Native C++ source/header within the pinned @webrtc-node/webrtc v1.1.0 source tree. Compiled by the upstream CMake Node-API addon target. The addon is selected by upstream src/native/load.ts and loaded through the bundled WebRTC backend imported by src/web/webrtc.js.",
+      "publicExposure": "No direct package subpath exposes this native source file. Its implementation is reachable only through the public ./web/webrtc facade (src/web/webrtc.js), which prefers host-native browser WebRTC and selects the bundled Node provider on Node 20+ when no host RTCPeerConnection exists.",
+      "hostPlatform": "Node-API v8 C++ native provider, built with CMake/C++17 and pinned libdatachannel/OpenSSL dependencies. Runtime selection is limited to eight declared OS/architecture/libc targets; unsupported targets and missing binaries fail explicitly. Browser runtimes use host WebRTC instead of this addon.",
+      "vendorProvenanceLicense": "Pinned upstream webrtc-node/webrtc v1.1.0 at commit ddb7a263b5e480dcc7f86f2aacb2689f0c37c535, licensed MPL-2.0; upstream LICENSE, README and CrossJS NOTICE are retained. The source is not MIT and must retain MPL-2.0 file-level obligations. Native release binaries are separately SHA-256 verified by binaries/webrtc/manifest.json.",
+      "generatedSourceOutputRelationship": "Hand-maintained/pinned upstream C++ source/header; not generated from TypeScript. CMake compiles the source into the Node-API v8 webrtc_node.node native artifact. The native binary is a build/release artifact, not a generated source module."
     },
     {
       "path": "src/web/webrtc/upstream/src/nonstandard.ts",
@@ -31416,9 +32119,9 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 566,
-      "remainingRuntimeModules": 427,
-      "newlyReconciledFamily": "src/es, Earth OGC 3D Tiles adapters, Web CJS bridges/helpers, package/Earth entrypoints, and 42 browser-conditional Node API facade pairs",
+      "fullyReconciledRuntimeModules": 613,
+      "remainingRuntimeModules": 380,
+      "newlyReconciledFamily": "all 47 native Canvas/WebRTC source modules, in addition to the previously reviewed JS/TS families",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
   },
@@ -31799,8 +32502,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 566,
-      "remainingRuntimeModules": 427,
+      "fullyReconciledRuntimeModules": 613,
+      "remainingRuntimeModules": 380,
       "fields": [
         "consumers",
         "publicExposure",
@@ -31890,6 +32593,13 @@
       ],
       "finding": "All 42 browser-specific Node API entrypoint pairs map through exact package.json browser conditions. The set includes explicit unavailable surfaces and bounded compatibility implementations (path, stream, worker_threads, URL, OS metadata, console and Web Streams). These are not Node parity claims; each browser facade is independently owned and must retain explicit subset/unavailable semantics.",
       "limitations": "This review reconciles package routing, source host behavior and provenance. It does not replace API-by-API behavioral conformance or browser runtime matrix tests."
+    },
+    "nativeProviderDeepReview": {
+      "reviewed": 47,
+      "canvas": 32,
+      "webrtc": 15,
+      "finding": "All native source modules are build/consumer/license reconciled. Canvas is a Node-API provider based on node-canvas 3.2.5 (MIT), with BMPParser separately Unlicensed; WebRTC is a Node-API v8 provider from webrtc-node/webrtc v1.1.0 (MPL-2.0) with eight target binaries and explicit runtime selection.",
+      "limitations": "This is provenance/build/ownership evidence, not proof that all platform builds, native artifacts, runtime fallback paths or full API conformance pass."
     }
   },
   "topDownBottomUpConflicts": [
