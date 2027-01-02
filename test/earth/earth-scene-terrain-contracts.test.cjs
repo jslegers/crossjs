@@ -46,3 +46,18 @@ test('Earth tile transform and implicit tiling extensions are separate strict co
   assert.match(implicit, /tileAvailability/);
   assert.match(implicit, /childSubtreeAvailability/);
 });
+
+test('Earth scene tile contracts include world transforms and viewer request volumes', () => {
+  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/scene-terrain-contracts.d.ts'), 'utf8');
+  assert.match(declaration, /readonly worldTransform: EarthSceneTileMatrix4/);
+  assert.match(declaration, /readonly viewerRequestVolume\?: EarthSpatialVolume/);
+  assert.match(declaration, /interface EarthMetadataEntity/);
+  assert.match(declaration, /interface EarthFeatureIdentity/);
+});
+
+test('Earth implicit source contract exposes availability-driven child traversal', () => {
+  const declaration = fs.readFileSync(path.join(__dirname, '../../conformance/earth/implicit-tiling-contracts.d.ts'), 'utf8');
+  assert.match(declaration, /getChildren\(address: EarthImplicitTileAddress/);
+  assert.match(declaration, /propertyTables\?: readonly unknown\[\]/);
+  assert.match(declaration, /contentMetadata\?: readonly \(number \| null\)\[\]/);
+});
