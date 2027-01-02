@@ -230,3 +230,12 @@ The root package defines `build:canvas` and `test:canvas-native`, but neither `.
 Updated the independent `vendor-provenance` job in `.github/workflows/ci.yml` to install the documented Ubuntu 24.04 native build prerequisites, run `npm run build:canvas`, then run `npm run test:canvas-native` before the dependency-provenance test. Increased that job's timeout from 15 to 30 minutes to cover package installation and native compilation. This is a single Linux x64 CI qualification path, not a declaration of support for other OS/architecture combinations. The existing browser/software fallback tests remain in the regular web test suite.
 
 The workflow change is committed on the shared branch, but the latest-head workflow result has not yet been observed. Treat the native provider as unqualified until the dedicated job completes successfully; a build or conformance failure must be diagnosed rather than waived.
+
+
+## Package publication boundary qualification — 2027-01-02
+
+The source/provenance audit currently finds zero literal runtime references into top-level vendor/node_modules. The RealDOM runtime loader resolves to source-internalized code under src/web/vendor/@webqit/realdom; this source closure is intentionally shipped as part of src/, while the top-level vendor/ tree remains development staging and must not enter the published package.
+
+The package files allowlist alone is not tarball evidence. ARCH-MIG-015 now adds a dedicated package-boundary verifier and a Node 22 vendor-provenance test that runs only in the existing vendor-provenance job (GITHUB_JOB=vendor-provenance), avoiding repeated npm pack/prepack work in the four-version Node matrix. It executes npm pack --json with the normal prepack lifecycle, asserts that no top-level vendor files are packed and that the source-internalized RealDOM entry is present, installs the resulting tarball into a clean consumer with install lifecycle scripts disabled, and smoke-tests both CommonJS and ESM root/util-string subpath imports. The verifier emits the tarball filename, size, SHA-256, file count and consumer results as machine-readable JSON.
+
+Until that dedicated job passes and its output is committed as conformance/package-boundary-evidence.json, conformance/dependency-provenance.json correctly remains at tarballInclusionVerified=false. No top-level vendor files or production dependencies are modified by this qualification task.
