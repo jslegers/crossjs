@@ -119,17 +119,17 @@ function buildNativeProviderInventory(root, vendorPackages) {
       fallback: 'Browser-native WebRTC where present; otherwise explicit unavailability. No pure-JavaScript Node WebRTC backend is claimed.',
       source: ['src/web/webrtc.js', 'src/web/webrtc/upstream/', 'src/web/webrtc/upstream/LICENSE'],
       manifest: 'binaries/webrtc/manifest.json',
-      upstream: 'https://github.com/webrtc-node/webrtc',
+      upstream: webrtc.upstream || 'https://github.com/webrtc-node/webrtc',
       version: webrtc.version,
       upstreamCommit: webrtc.upstreamCommit || null,
-      license: webrtcRecord?.license || null,
-      abi: 'Node-API v8 (encoded in each asset filename)',
+      license: webrtc.license || webrtcRecord?.license || null,
+      abi: webrtc.abi || 'Node-API v8 (encoded in each asset filename)',
       targets: webrtc.assets.map(asset => asset.target),
       assets: webrtc.assets.map(asset => ({ target: asset.target, filename: asset.filename, size: asset.size, sha256: asset.sha256 })),
       metadataGaps: [
         ...(!webrtc.upstreamCommit ? ['upstreamCommit'] : []),
         ...(!webrtcRecord?.license ? ['license'] : []),
-        'abi and license are not fields in the binary manifest itself'
+        'platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'
       ],
       integrity: 'Compressed release archive size/SHA-256 verified before extracting the native addon.'
     },
