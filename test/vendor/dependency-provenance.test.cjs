@@ -7,8 +7,28 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
 const { buildReport, checkReport, findVendorRuntimeReferences } = require('../../scripts/dependencies/audit-provenance.cjs');
+const { verifyPackageBoundary } = require('../../scripts/dependencies/verify-package-boundary.cjs');
 
 const root = path.resolve(__dirname, '../..');
+
+test('npm pack excludes top-level vendor staging and installs as a CommonJS/ESM consumer', {
+  skip: process.env.GITHUB_JOB !== 'vendor-provenance',
+  timeout: 600000
+}, () => {
+  const evidence = verifyPackageBoundary(root);
+  assert.equal(evidence.verified, true);
+  assert.equal(evidence.packageName, 'crossjs');
+  assert.equal(evidence.topLevelVendorIncluded, false);
+  assert.equal(evidence.topLevelVendorFileCount, 0);
+  assert.equal(evidence.internalizedRealDomIncluded, true);
+  assert.equal(evidence.consumerInstall.succeeded, true);
+  assert.equal(evidence.consumerInstall.cjsRoot, true);
+  assert.equal(evidence.consumerInstall.cjsUtilSubpath, true);
+  assert.equal(evidence.consumerInstall.esmRoot, true);
+  assert.equal(evidence.consumerInstall.esmUtilSubpath, true);
+  process.stdout.write('CrossJS npm package boundary evidence:\\n' +
+    JSON.stringify(evidence, null, 2) + '\\n');
+});
 
 test('dependency provenance audit confirms top-level vendor staging is excluded from publication', () => {
   const report = buildReport(root);
