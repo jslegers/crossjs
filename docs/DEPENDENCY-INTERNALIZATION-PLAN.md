@@ -275,3 +275,12 @@ The binary manifests now distinguish artifact integrity from executable runtime 
 **Node Canvas** remains separately described by vendor/manifest.json#node-canvas.nativeProvider. It records the declared build conditions, observed Linux system-library versions and a Linux x64 glibc qualification result. Minimum runtime library versions, complete linkage closure and the exact Node-API target remain unresolved. Its manifest ownership is retained by the vendor-staging reconciliation work item; this change does not edit that file.
 
 The generated conformance/dependency-provenance.json now carries these structured runtime requirements and keeps the remaining seven metadata gaps visible. No platform is promoted from artifact-integrity-only to runtime-qualified without direct execution evidence.
+
+### Optional external native-provider imports — 2027-01-02
+
+The dependency audit now classifies the two remaining external native-provider loader families rather than treating them as implicit base-package dependencies:
+
+- **WebGL / headless-gl**: `src/web/webgl.js#loadHeadlessGL` dynamically imports `gl` only when a host-native canvas context is unavailable and the caller has not selected the native-only backend. A missing package returns `null`; `resolveWebGL` then reports an explicit unavailable error if no host context exists. The loader is optional, not bundled and not declared in root dependencies. The source comment claims BSD-2-Clause, but the upstream license text, immutable version/revision and platform qualification remain unverified.
+- **Wasmtime bindings**: `src/web/wasmtime-bridge.js#tryLoadWasmtime` explicitly probes `wasmtime` and `@bytecodealliance/wasmtime`. The normal `runWasiModule` path uses host WebAssembly plus CrossJS's bounded WASI imports and does not call this loader. Missing bindings produce an explicit `module: null` result. Neither package is bundled or declared in root dependencies; version, license, ABI and platform qualification remain unestablished.
+
+Both are consumer-provided optional native providers, not dependencies required by the default CrossJS package path. Their classifications are machine-readable in `conformance/dependency-provenance.json` under `optionalExternalProviderCandidates`. They must not be silently promoted to required dependencies or described as bundled/qualified without separate evidence.
