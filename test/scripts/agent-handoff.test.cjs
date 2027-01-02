@@ -440,15 +440,34 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
   assert.equal(manifests.length, 11);
   assert.equal(rejectedPushes, 9);
   assert.equal(duplicateIdentities.length, 1);
+
+  const recoveryTarget = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-handoff-pilot-recovery-'));
+  git(recoveryTarget, ['init']);
+  const recoveryStarted = Date.now();
+  for (const id of fs.readdirSync(recordRoot)) {
+    recoverHandoff({
+      capsuleRepo: first.clone,
+      capsulePath: path.posix.join('.agent/handoffs/records/PILOT-001', id),
+      targetRepo: recoveryTarget
+    });
+  }
+  const recoveryMs = Date.now() - recoveryStarted;
+  assert.equal(git(recoveryTarget, ['for-each-ref', '--format=%(refname)', 'refs/heads']), '');
+  assert.equal(git(recoveryTarget, ['status', '--porcelain']), '');
+  assert.equal(
+    git(recoveryTarget, ['for-each-ref', '--format=%(refname)', 'refs/crossjs/handoffs']).split(/\\r?\\n/).filter(Boolean).length,
+    11
+  );
   t.diagnostic(
     '10-contributor pilot: 10 publishers, ' + rejectedPushes +
-    ' stale-push retries, 11 capsules retained, 1 duplicate task/head identity detected; elapsed=' +
-    (Date.now() - started) + 'ms.'
+    ' stale-push retries, 11 capsules retained, 1 duplicate task/head identity detected; publication elapsed=' +
+    (Date.now() - started) + 'ms; 11 clean-clone recoveries elapsed=' + recoveryMs + 'ms.'
   );
 
   t.after(() => {
     fs.rmSync(source.root, { recursive: true, force: true });
     fs.rmSync(remote, { recursive: true, force: true });
+    fs.rmSync(recoveryTarget, { recursive: true, force: true });
     for (const directory of contributors) {
       fs.rmSync(directory, { recursive: true, force: true });
     }
