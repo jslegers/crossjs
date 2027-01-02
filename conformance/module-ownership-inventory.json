@@ -10119,6 +10119,66 @@
       "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
     },
     {
+      "path": "src/shared/random.cjs",
+      "blobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
+      "bytes": 1353,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Host-neutral random identifier primitives: default alphabet and injected-byte rejection-sampling algorithm.",
+      "confidence": "High: source imports no provider or layer and uses only ECMAScript built-ins; secure entropy remains outside this module.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sourceEvidence": [
+        "src/shared/random.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/random.cjs",
+        "src/util/random-browser.mjs",
+        "test/util/random.test.mjs"
+      ],
+      "reviewedSourceBlobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
+      "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS implementation.",
+      "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
+      "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
+      "hostPlatform": "Host-independent ECMAScript built-ins only; receives random bytes through an injected function and never acquires entropy itself.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
+    },
+    {
+      "path": "src/shared/random.mjs",
+      "blobSha": "a3c6e7c9ab5265cfeb2150e091ba9782a6cc43df",
+      "bytes": 1608,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "shared",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "shared",
+      "targetLayers": [
+        "shared"
+      ],
+      "targetLayer": "shared",
+      "responsibility": "Host-neutral random identifier primitives: default alphabet and injected-byte rejection-sampling algorithm.",
+      "confidence": "High: source imports no provider or layer and uses only ECMAScript built-ins; secure entropy remains outside this module.",
+      "evidenceStatus": "shared-root-migration-recorded;exact-head-validation-pending",
+      "sourceEvidence": [
+        "src/shared/random.cjs",
+        "scripts/generate-esm.cjs",
+        "src/util/random.cjs",
+        "src/util/random-browser.mjs",
+        "test/util/random.test.mjs"
+      ],
+      "reviewedSourceBlobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
+      "generatedSourceOutputRelationship": "Generated from src/shared/random.cjs by scripts/generate-esm.cjs; do not edit directly.",
+      "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
+      "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
+      "hostPlatform": "Host-independent ECMAScript built-ins only; receives random bytes through an injected function and never acquires entropy itself.",
+      "vendorProvenanceLicense": "CrossJS-authored implementation under repository MIT license; no third-party source reuse."
+    },
+    {
       "path": "src/util/array.cjs",
       "blobSha": "0e20330894450d36edb436b13c2cbfcfef813be2",
       "bytes": 27991,
@@ -20570,56 +20630,53 @@
     },
     {
       "path": "src/util/random-browser.mjs",
-      "blobSha": "fe249082b4bd98c810740eb764754d9b3061b46e",
-      "bytes": 1647,
+      "blobSha": "8f4fa445f0d5789bf65f44fde912745c8b5a9aed",
+      "bytes": 756,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "env facade composing shared random primitives",
       "targetLayers": [
-        "env"
+        "env",
+        "shared"
       ],
-      "targetLayer": "env",
-      "responsibility": "Provides browser/edge random utilities backed by secure Web Crypto random bytes from util.crypto.",
+      "targetLayer": null,
+      "responsibility": "Browser/edge random facade using host Web Crypto for entropy and shared host-neutral identifier shaping.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sourceEvidence": [
         "src/util/random-browser.mjs",
+        "src/shared/random.mjs",
         "src/util/crypto.mjs",
         "src/util/index-browser.mjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
-        "scripts/generate-esm.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Hand-maintained browser-specific implementation; not generated from the Node random module because its secure entropy provider boundary differs.",
+      "generatedSourceOutputRelationship": "Hand-maintained browser facade; imports shared random algorithm and util.crypto provider, with no Node crypto dependency.",
       "note": "Provisional env ownership from explicit source responsibility and package aggregation/build boundaries.",
-      "consumers": "Public ./util/random browser/default ESM condition and the browser utility aggregate src/util/index-browser.mjs; delegates secure entropy to util.crypto.",
+      "consumers": "Public ./util/random browser/default ESM condition and browser utility aggregate.",
       "publicExposure": "Explicit package export ./util/random: browser/default import -> ./src/util/random-browser.mjs; Node require/import select separate targets.",
-      "hostPlatform": "Browser/edge ECMAScript environment using secure Web Crypto through util.crypto. No node:crypto fallback or insecure PRNG is used.",
+      "hostPlatform": "Browser/edge ECMAScript environment using secure Web Crypto through util.crypto; no node:crypto fallback or insecure PRNG.",
       "vendorProvenanceLicense": "CrossJS-authored browser provider facade under repository MIT license; cryptographic primitives are delegated to host Web Crypto."
     },
     {
       "path": "src/util/random.cjs",
-      "blobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66",
-      "bytes": 1613,
+      "blobSha": "e07c9b080ec26398cd9916700766012fdd5580c5",
+      "bytes": 856,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: shared deterministic helpers, env secure entropy",
+      "targetOwnerDecision": "Layerless util compatibility facade composing shared identifier shaping and env secure entropy",
       "targetLayers": [
         "shared",
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "responsibility": "Preserves the public util random API while delegating identifier shaping to shared and secure entropy to host providers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -20631,21 +20688,18 @@
       ],
       "sourceEvidence": [
         "src/util/random.cjs",
+        "src/shared/random.cjs",
+        "src/util/crypto.cjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
         "scripts/generate-esm.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/index-browser.mjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "reviewedSourceBlobSha": "0b2e07c592e6c0149a473d698c9b17291a7dde66",
-      "consumers": "Public ./util/random Node/default require target and aggregate util namespace; resolves secure entropy through util.crypto and Node crypto fallback.",
+      "reviewedSourceBlobSha": "e07c9b080ec26398cd9916700766012fdd5580c5",
+      "consumers": "Public ./util/random Node/default require target and aggregate util namespace; composes shared random primitives with util.crypto and Node crypto fallback.",
       "publicExposure": "Explicit package export ./util/random: require -> ./src/util/random.cjs; browser and ESM conditions select random-browser.mjs or random.mjs according to the package condition map.",
-      "hostPlatform": "Split host behavior: prefers target/global Web Crypto secure random; Node CJS may use node:crypto.randomBytes fallback. Secure entropy is provider-owned, while alphabet/ID shaping is portable logic.",
+      "hostPlatform": "Compatibility facade; secureBytes prefers Web Crypto and falls back to Node crypto, while customRandom is imported from the host-neutral shared module.",
       "vendorProvenanceLicense": "CrossJS-authored random-ID helper under repository MIT license; cryptographic bytes come from host Web Crypto or Node crypto, not bundled third-party code.",
-      "generatedSourceOutputRelationship": "Canonical CommonJS secure random/nanoid helper; scripts/generate-esm.cjs emits random.mjs. Browser implementation is separately maintained in random-browser.mjs."
+      "generatedSourceOutputRelationship": "Canonical CommonJS compatibility facade; scripts/generate-esm.cjs emits random.mjs."
     },
     {
       "path": "src/util/random.js",
@@ -20685,37 +20739,36 @@
     },
     {
       "path": "src/util/random.mjs",
-      "blobSha": "343edeec0204f46235779672b7bdf9d5cd1eb075",
-      "bytes": 1945,
+      "blobSha": "0fd983d823dd6e94f8738045fd5fb48889fe5475",
+      "bytes": 1227,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
-      "targetOwnerDecision": "Split: shared deterministic helpers, env secure entropy",
+      "targetOwnerDecision": "Layerless generated util compatibility facade composing shared and env",
       "targetLayers": [
         "shared",
         "env"
       ],
       "targetLayer": null,
-      "responsibility": "Provides random helpers and resolves secure bytes from Web Crypto or Node crypto.",
+      "responsibility": "Generated Node ESM compatibility facade for host-bound secure random identifier helpers.",
       "confidence": "High for current package routing, source/build consumers and provenance from exact source/package/generator evidence. Target layer ownership remains provisional where the inventory labels a split or candidate.",
       "ownershipStatus": "reviewed-provisional-sample",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "evidenceStatus": "shared-provider-split-extracted;exact-head-validation-pending",
       "sourceEvidence": [
+        "src/util/random.cjs",
+        "src/shared/random.cjs",
         "scripts/generate-esm.cjs",
+        "src/util/crypto.mjs",
         "package.json",
-        "scripts/build-util-vendor.cjs",
-        "scripts/generate-util-export-map.cjs",
-        "src/util/licenses/transformers-apache-2.0.txt",
-        "src/util/index.cjs",
-        "src/util/index-browser.mjs",
-        "src/util/modules.cjs"
+        "test/util/random.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from random.cjs by scripts/generate-esm.cjs.",
+      "generatedSourceOutputRelationship": "Generated from src/util/random.cjs by scripts/generate-esm.cjs; do not edit directly.",
       "note": "Ownership is inherited from the individually reviewed CJS implementation through the explicit generator mapping; do not infer behavior parity beyond the generated source relationship.",
-      "consumers": "Public ./util/random Node ESM condition target; generated counterpart of random.cjs. Browser default import uses random-browser.mjs instead.",
+      "consumers": "Public ./util/random Node ESM condition and util aggregate; generated counterpart of random.cjs.",
       "publicExposure": "Explicit package export ./util/random: node.import -> ./src/util/random.mjs; default browser import -> ./src/util/random-browser.mjs.",
-      "hostPlatform": "Node ESM facade generated from CJS and statically references node:crypto as secure fallback; not browser portable. Browser/edge provider resolution is isolated in random-browser.mjs.",
-      "vendorProvenanceLicense": "Generated from CrossJS-authored random.cjs under repository MIT license; delegates entropy to host node:crypto or Web Crypto."
+      "hostPlatform": "Node ESM facade imports shared identifier shaping and env crypto; statically references node:crypto as secure fallback.",
+      "vendorProvenanceLicense": "Generated from CrossJS-authored random.cjs under repository MIT license; delegates entropy to host node:crypto or Web Crypto.",
+      "reviewedSourceBlobSha": "e07c9b080ec26398cd9916700766012fdd5580c5"
     },
     {
       "path": "src/util/rtree.cjs",
@@ -37496,6 +37549,22 @@
       "severity": "nonblocking",
       "status": "open",
       "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
+    }
+  ],
+  "incrementalReconciliations": [
+    {
+      "milestone": "ARCH-MIG-021",
+      "branch": "dev/architecture-audit-quality",
+      "baseline_head": "0fc87c129224678bdf76169708bc92c27ee2e5a6",
+      "change": "Extracted host-neutral random identifier shaping to src/shared/random; retained secure entropy acquisition in util/provider facades.",
+      "paths": [
+        "src/shared/random.cjs",
+        "src/shared/random.mjs",
+        "src/util/random.cjs",
+        "src/util/random.mjs",
+        "src/util/random-browser.mjs"
+      ],
+      "validation": "Pending exact-head generator, random regression and architecture dependency checks."
     }
   ]
 }
