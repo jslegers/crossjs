@@ -25,7 +25,8 @@
       "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
       "tag": "v0.6.2",
       "packageLicense": "MIT",
-      "binaryLicense": "BSD-3-Clause (Dawn)"
+      "binaryLicense": "BSD-3-Clause (Dawn)",
+      "licenseNote": "The upstream node-webgpu v0.6.2 package.json declares MIT but the tagged source tree contains no standalone MIT LICENSE file; the bundled Dawn component's BSD-3-Clause notice is retained separately. Dawn source revision is not independently pinned."
     },
     {
       "name": "gpu.js",
