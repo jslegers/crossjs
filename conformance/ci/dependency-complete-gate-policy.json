@@ -2,15 +2,18 @@
   "schema_version": 1,
   "id": "ENG-CI-001-dependency-complete-gate",
   "title": "Dependency-complete CI gate policy",
-  "status": "first-draft",
+  "status": "approved-for-implementation",
   "workflow": ".github/workflows/ci.yml",
   "gate_job": "test-ledger",
+  "planner_job": "impact-plan",
+  "planner_output": "execution_jobs",
   "principles": [
     "The impact planner selects applicable jobs; the gate decides whether every required applicable check completed acceptably.",
-    "The gate must depend on every mandatory job so GitHub Actions will not skip the gate when a required ancestor fails to schedule.",
-    "Fail closed on required failure, cancellation, or unexplained skip; do not treat skipped optional jobs as success.",
-    "No external JavaScript production dependency is introduced by this gate.",
-    "First draft is not production-ready approval; human review follows."
+    "Every required job is a direct dependency of the gate so failures and skips remain observable.",
+    "A skipped job is acceptable only when it was not selected by the planner and is not always-required.",
+    "Unknown job names, malformed planner output and unknown result statuses fail closed.",
+    "The node/focused-node pair is mutually exclusive; focused-node replaces node only on the planner's narrow focused-test path.",
+    "No external JavaScript production dependency is introduced by this gate."
   ],
   "required_jobs": [
     "impact-plan",
@@ -26,13 +29,46 @@
     "cloudflare-worker",
     "report"
   ],
-  "acceptable_results": ["success", "skipped"],
-  "failure_results": ["failure", "cancelled", "timed_out"],
+  "always_required_jobs": [
+    "impact-plan",
+    "documentation",
+    "vendor-provenance"
+  ],
+  "planner_known_jobs": [
+    "documentation",
+    "apache-arrow-runtime",
+    "pyarrow-runtime",
+    "node",
+    "browsers",
+    "transformersjs-runtime",
+    "runtimes",
+    "cloudflare-worker",
+    "report",
+    "test-ledger",
+    "focused-node"
+  ],
+  "acceptable_results": [
+    "success",
+    "skipped"
+  ],
+  "failure_results": [
+    "failure",
+    "cancelled",
+    "timed_out"
+  ],
+  "replacement_job_groups": [
+    [
+      "node",
+      "focused-node"
+    ]
+  ],
   "skip_policy": {
-    "description": "A skipped job is acceptable only when the impact planner intentionally excluded it or when a hard workflow if-condition explains the skip. Unexplained skips fail the gate.",
+    "description": "A skipped job is acceptable only when absent from impact-plan.outputs.execution_jobs and not listed in always_required_jobs.",
+    "planner_job": "impact-plan",
+    "planner_output": "execution_jobs",
     "intentional_skip_sources": [
       "impact-plan execution_jobs output",
-      "job-level if conditions that evaluate false after a successful impact-plan"
+      "focused-node replaces node only when selected by the planner"
     ],
     "always_required_when_selected": true
   },
