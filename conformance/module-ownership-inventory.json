@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Architecture layer audit passed with 0 unclassified runtime files, 0 upward edges, 0 shared dependency violations, 0 ambiguous ownership edges and 0 stale edge overrides. Documentation integrity passed after the browser ESM binding fix. Generated API docs were refreshed to match the accurate host-bound random facade summary. Exact-head API and full CI qualification pending."
+      "validation": "Architecture layer audit passed on source-equivalent head a0790b0c589d3fe6c631c0f2e86733599d25f285: 1,064 runtime source files, 0 unclassified, 0 upward dependencies, 0 shared-layer violations, 0 ambiguous ownership edges and 0 stale edge overrides. Documentation architecture integrity and API accuracy passed, including Node API tests and Chromium/Firefox/WebKit browser-conditioned export probes. Full CI remains pending: the CI run was cancelled by a subsequent workflow-bot failure-queue commit, whose replacement workflow checks require action. A fresh repository-authored commit should trigger full CI."
     }
   ]
 }
