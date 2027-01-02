@@ -297,7 +297,7 @@ function createOgc3DTilesAdapter(options = {}) {
   async function getContent(tileId, contentId, requestOptions = {}) {
     const descriptor = tileContentIndex.get(contentKey(tileId, contentId));
     if (!descriptor) return undefined;
-    if (/\\{(?:level|x|y|z)\\}/.test(descriptor.uri)) {
+    if (/[{](?:level|x|y|z)[}]/.test(descriptor.uri)) {
       fail('EARTH_3DTILES_IMPLICIT_CONTENT_ADDRESS_REQUIRED', 'Implicit content URI templates require an explicit implicit-tile address.', { tileId, contentId });
     }
     if (typeof options.fetch !== 'function') {
