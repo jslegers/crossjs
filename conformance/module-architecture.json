@@ -200,8 +200,8 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "8004c0c4a989917792042dc1d0aca909305174d4",
-    "sourceTreeSha": "dff339a8b7c94adc6e50e7ed1805ab65771981ac",
+    "sourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292",
+    "sourceTreeSha": "60fd5caeae0ab8f53281fc49d5910f46f6db1762",
     "counts": {
       "trackedSrcFiles": 1245,
       "runtimeModules": 1007,
@@ -260,7 +260,7 @@
       "artifactId": 18441346766,
       "status": "Previous exact-head report predates ARCH-MIG-007 bytes/object extraction; rerun required before treating edge counts as current.",
       "previousVerifiedAuditHead": "97bcac524ec8973ab43e4261adc5cf45271cbb72",
-      "pendingSourceHead": "8004c0c4a989917792042dc1d0aca909305174d4"
+      "pendingSourceHead": "d0b410c5cdfaa355e68bba435912ffb0f29ea292"
     }
   },
   "dependencyEdgeOverrides": [
