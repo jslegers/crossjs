@@ -5,6 +5,8 @@
 - License: MIT; see ./LICENSE.
 - Status: staged for review; not a public CrossJS API.
 - Dependencies: none installed by CrossJS for this snapshot.
+- Provenance: tag `v0.7.2` resolves to commit `7a3212f17eebb9eac6ccaa42a7cb7b88c4538ac0`; staged source files and LICENSE match upstream Git blob IDs.
+- README status: this is a curated CrossJS staging note; the upstream README is not included.
 
 The source is retained here as an upstream reference. Do not edit these files to implement CrossJS-specific behavior; create adapted modules under `src/util/` and retain the upstream snapshot for provenance.
 
