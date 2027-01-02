@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:57:00Z",
+  "updated_at": "2027-01-02T06:17:20Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 218,
+    "pull_request": 220,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -3505,35 +3505,45 @@
     },
     {
       "id": "GOV-001",
-      "title": "Install and verify mandatory protection for main",
+      "title": "Establish portable repository-native governance and promotion enforcement",
       "priority": "P0",
       "status": "blocked",
       "depends_on": [],
-      "scope": "Complete GitHub-enforced protection for main and prove the controls reject unsafe promotion paths. Written policy and CI checks are not substitutes for active repository ruleset enforcement.",
+      "scope": "Define and implement repository-native, host-independent governance for the single shared development branch, promotion to main, branch freshness, policy validation, fresh-history reconstruction and non-destructive reconciliation. All enforcement logic must be version-controlled and runnable without remote APIs, installed hooks, commit history, external repositories or external packages. GitHub workflows may be optional adapters only.",
       "file_scope": [
+        ".github/ai-development-policy.json",
+        ".github/workflows/development-lane.yml",
         "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md",
+        "docs/AGENT-OPERATING-LOOP.md",
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+        "scripts/governance/**",
+        "test/governance/**",
         "docs/ROADMAP-WORK-REGISTRY.json"
       ],
       "acceptance": [
-        "An active GitHub ruleset targets main and requires pull requests; direct pushes are rejected.",
-        "The ruleset requires the complete named release-critical status checks, including CI, strict TypeScript, documentation/inventory, architecture, provenance and API accuracy; missing, skipped, pending, cancelled, stale or unrecognized checks fail closed.",
-        "The PR branch must be up to date with main before merge.",
-        "At least one authorized human reviewer is required; stale approvals are dismissed after new commits.",
-        "The bypass list is empty; no administrator, app, bot, deploy key or automation bypass can write or merge to main.",
-        "Force pushes and branch deletion are prohibited.",
-        "AI agents and GitHub Actions cannot write to or merge main.",
-        "Read-back evidence records ruleset ID, target, active enforcement, full rule configuration, required checks and bypass list.",
-        "Enforcement tests demonstrate rejection of failing checks, an out-of-date branch, absent human approval, direct pushes and force pushes.",
-        "Governance documentation and this registry contain timestamped exact evidence; the item remains open until all acceptance criteria pass."
+        "One canonical machine-readable governance policy defines the production branch, the single shared development branch, promotion conditions, required local checks, ownership and recovery semantics; other files consume or validate it rather than duplicating branch identities and policy values.",
+        "A repository-owned policy validator runs locally from a fresh checkout and fails closed on missing, malformed, contradictory or unknown policy values.",
+        "A repository-owned promotion evaluator verifies exact source and target refs, development freshness, required test evidence, absence of unresolved blocking failures and explicit human authorization; it does not call GitHub or another remote API.",
+        "A fresh-history conformance test exports the complete repository tree without .git, initializes a new repository with no prior commits or tags, and successfully runs governance validation and promotion-policy tests.",
+        "Governance tests run without installing Git hooks; disabling or bypassing hooks does not bypass the explicit validator/evaluator commands.",
+        "No external repository or package dependency is introduced. Existing runtime dependencies are not added for governance.",
+        "The development-lane GitHub workflow becomes a thin optional adapter over the same repository-owned checks; GitHub-specific PR creation/inventory operations are isolated and can be omitted on forks without disabling local enforcement.",
+        "A non-destructive reconciliation procedure detects main/development divergence, preserves commits from both sides, never force-pushes or silently resets the shared branch, and stops with actionable conflict instructions when automatic reconciliation is unsafe.",
+        "Policy and documentation explicitly state the technical boundary: repository contents can enforce the repository-owned promotion procedure and detect violations, but cannot prevent an unrestricted remote writer from bypassing it outside that procedure.",
+        "Evidence records PR #218's human merge attribution and the current branch/PR state without treating historical ruleset or branch-protection configuration as an acceptance requirement.",
+        "All governance changes pass fresh-history tests, local policy tests, exact-head CI and API/documentation integrity checks on the shared development branch."
       ],
       "lease": null,
-      "owner": "repository administrator",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Partially installed but not qualified. Ruleset 31077728 is active and has an empty bypass list, but requires zero named status checks and does not dismiss stale approvals on push. Enforcement rejection tests have not been demonstrated. An authorized repository administrator must complete the configuration and provide read-back/test evidence.",
-        "changed_paths": [],
-        "verification": "Read-only ruleset inspection recorded in GitHub issue #219 comment 8300478135 on 2027-01-02. Current evidence is insufficient; GOV-001 remains blocked."
-      }
+        "summary": "Reframed from host-specific main protection to portable repository-native governance. The read-only audit found contradictory ruleset/branch-protection requirements in .github/ai-development-policy.json, docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md and docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md; branch identity is duplicated across policy/docs/workflow; current workflow embeds GitHub API policy logic; local hooks are optional. Findings are recorded in issue #219 comment 8300626356 and PR #220 comment 8300646079. The canonical portability audit document is still assigned to DOC-RESEARCH-AUDIT-001 and must be corrected by that owner before implementation. No host-specific protection is an acceptance criterion.",
+        "changed_paths": [
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "PR #218 was merged by human account jslegers at 2027-01-02T06:10:10Z, merge commit 57b8b977a96f430800187683e9b903bf632390af. Current main is 57b8b977a96f430800187683e9b903bf632390af; shared dev is a351a6e8839d986a6d7fb22f26799aed705662a2; PR #220 is open, 9 commits ahead and 0 behind. No ruleset or branch-protection evidence is required. GOV-001 remains blocked pending canonical audit-document reconciliation and the migration-first sequence."
+      },
+      "dependencies": []
     },
     {
       "id": "VENDOR-STAGING-AUDIT-001",
@@ -3617,7 +3627,7 @@
     }
   ],
   "priority_decision": {
-    "date": "2027-01-02T07:30:00Z",
+    "date": "2027-01-02T06:17:20Z",
     "owner_direction": "Existing-codebase migration is the absolute highest-priority workstream. When any blocking dependency is resolved, the next available agent must immediately pick up the next unblocked migration item; do not leave available migration capacity idle. No unrelated work may take precedence. Record all material progress, blockers, decisions, evidence and handoffs durably in this repository. Use only the existing shared development branch and single development PR; preserve single-owner file boundaries. Do not introduce external repository or package dependencies for coordination.",
     "primary_work_items": [
       "ARCH-MIG-002",
@@ -3635,7 +3645,7 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 218,
+    "sole_open_pr": 220,
     "guardrails": [
       "Migration work takes precedence over unrelated architecture, CI enhancement, ecosystem research, documentation-only initiatives and feature expansion.",
       "Immediately assign the next unblocked migration item to available capacity when a blocker is resolved; no idle gap where work can proceed.",
@@ -3644,7 +3654,8 @@
       "Document requirements and decisions before implementation; record evidence and handoffs durably in CrossJS.",
       "No external repository or package dependency may be introduced for agent coordination.",
       "Do not modify vendor/staging content or dependency policy before the read-only vendor/staging audit is complete and recorded.",
-      "No direct writes to main; promotion only after exact-head quality gates and authorized human review."
+      "No AI agent may write directly to main; promotion uses the repository-owned procedure, exact-head quality evidence and authorized human approval.",
+      "Governance enforcement must be repository-native and portable across forks and fresh-history installations; no rulesets, branch-protection settings, external services or host-specific configuration may be required."
     ]
   }
 }
