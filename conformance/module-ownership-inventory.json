@@ -10120,8 +10120,8 @@
     },
     {
       "path": "src/shared/random.cjs",
-      "blobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
-      "bytes": 1353,
+      "blobSha": "c20db4e091af30117f9975116a3132642c2f60de",
+      "bytes": 1339,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "shared",
@@ -10141,7 +10141,7 @@
         "src/util/random-browser.mjs",
         "test/util/random.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
+      "reviewedSourceBlobSha": "c20db4e091af30117f9975116a3132642c2f60de",
       "generatedSourceOutputRelationship": "Canonical hand-maintained CommonJS implementation.",
       "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
       "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
@@ -10150,8 +10150,8 @@
     },
     {
       "path": "src/shared/random.mjs",
-      "blobSha": "a3c6e7c9ab5265cfeb2150e091ba9782a6cc43df",
-      "bytes": 1608,
+      "blobSha": "054234a93ea1ac096e426be532098bdad60f3cfe",
+      "bytes": 1594,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "shared",
@@ -10171,7 +10171,7 @@
         "src/util/random-browser.mjs",
         "test/util/random.test.mjs"
       ],
-      "reviewedSourceBlobSha": "f12c8f13fe44e8f74e9262b6e51bd9dd0a487af1",
+      "reviewedSourceBlobSha": "c20db4e091af30117f9975116a3132642c2f60de",
       "generatedSourceOutputRelationship": "Generated from src/shared/random.cjs by scripts/generate-esm.cjs; do not edit directly.",
       "consumers": "Consumed by Node and browser ./util/random facades; not a direct public package subpath.",
       "publicExposure": "No direct package export. Existing ./util/random package conditions remain public through the util facades.",
@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Pending exact-head generator, random regression and architecture dependency checks."
+      "validation": "Pending exact-head generator, random regression and architecture dependency checks; internal shared modules intentionally have no @publicApi tag or direct package export."
     }
   ]
 }
