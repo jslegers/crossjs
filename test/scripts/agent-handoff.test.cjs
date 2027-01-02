@@ -11,7 +11,8 @@ const {
   createHandoff,
   validateHandoff,
   recoverHandoff,
-  validateManifestShape
+  validateManifestShape,
+  parseArguments
 } = require('../../scripts/agent-handoff.cjs');
 
 function git(cwd, args) {
@@ -138,5 +139,33 @@ test('rejects a base commit that is not an ancestor of the submitted head', t =>
     head: source.base
   }), /ancestor/);
 
+  t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
+});
+
+test('parses explicit handoff IDs and repeated artifact options', () => {
+  const parsed = parseArguments([
+    '--task-id', 'TASK-1',
+    '--id', 'handoff-2',
+    '--artifact', 'docs/a.md',
+    '--artifact', 'docs/b.md'
+  ]);
+  assert.equal(parsed.values.taskId, 'TASK-1');
+  assert.equal(parsed.values.handoffId, 'handoff-2');
+  assert.deepEqual(parsed.values.artifacts, ['docs/a.md', 'docs/b.md']);
+});
+
+test('rejects symlink evidence files', t => {
+  const source = createRepository();
+  const link = path.join(source.root, 'research-link.md');
+  fs.symlinkSync(path.join(source.root, 'research.md'), link);
+  assert.throws(() => createHandoff({
+    repoRoot: source.root,
+    taskId: 'TEST-004',
+    handoffId: 'checkpoint-004',
+    contributor: 'agent-a',
+    base: source.base,
+    head: source.head,
+    artifacts: ['research-link.md']
+  }), /Symlink artifacts are not supported/);
   t.after(() => fs.rmSync(source.root, { recursive: true, force: true }));
 });
