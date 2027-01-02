@@ -1,5 +1,5 @@
 import {
-  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry,
+  NDArray, NDArrayNestedArray, TableIndex, Table, Series, TreeMap, TreeSet, when, mapLimit, retry, mapValues, mapKeys, mapEntries, invert,
   parseCSV, readBytes,
   Option, Result, Variant, ByteSpan, BitSet, Range, Slice, Interval,
   checkedAdd, enumerate, zipIterables
@@ -91,6 +91,25 @@ declare const customThenable: PromiseLike<string>;
 const awaitedThenableMap: Promise<string[]> = mapLimit([1, 2], 2, () => customThenable);
 const retriedThenable: Promise<string> = retry(() => customThenable);
 void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredWhen, recoveredWhen, rejectOnlyWhen, awaitedLimitedMap, awaitedThenableMap, retriedThenable];
+
+const mappedValues = mapValues({ a: 1 }, value => String(value));
+const maybeMappedValue: string | undefined = mappedValues.a;
+// @ts-expect-error mapValues only guarantees enumerable source keys when present
+const definiteMappedValue: string = mappedValues.a;
+const mappedKeys = mapKeys({ a: 1 }, (_value, key) => `key-${String(key)}`);
+const maybeMappedKeyValue: number | undefined = mappedKeys['key-a'];
+// @ts-expect-error generated mapKeys entries are not guaranteed for arbitrary keys
+const definiteMappedKeyValue: number = mappedKeys['missing'];
+const mappedEntries = mapEntries({ a: 1 }, ([key, value]) => [key, value] as const);
+const maybeMappedEntry: number | undefined = mappedEntries.a;
+// @ts-expect-error mapEntries only creates keys returned by the callback
+const definiteMappedEntry: number = mappedEntries.missing;
+const inverted = invert({ a: 'alpha' });
+const maybeInverted: string | undefined = inverted.alpha;
+// @ts-expect-error invert only creates keys from input values
+const definiteInverted: string = inverted.missing;
+void [mappedValues, maybeMappedValue, definiteMappedValue, mappedKeys, maybeMappedKeyValue, definiteMappedKeyValue, mappedEntries, maybeMappedEntry, definiteMappedEntry, inverted, maybeInverted, definiteInverted];
+
 
 
 import { zip as zipArrays, zipToObject, indexOf as arrayIndexOf, lastIndexOf as arrayLastIndexOf, contains as arrayContains, forEach as arrayForEach, Arrays as ArrayUtilities } from '../../types/util-array';
