@@ -342,3 +342,8 @@ The exact-head audit identified four layered-to-layerless target edges. Source i
 - `src/web/cjs/browser-apis.cjs` is the CommonJS Promise bridge to the layerless public Web ESM aggregate, not a standalone interoperability implementation.
 
 The layerless root count is now **18**; single-owner modules are **932** and multi-owner modules **41** (991 total). The refreshed exact-head architecture audit run **53235868413**, artifact **18440915225**, reports **0** layerless-target edges, **0** unadjudicated ambiguous edges, **0** upward edges, **0** shared violations, **0** invalid owner overrides and **100** valid adjudicated split-owner edges. There are 191 composition-root outgoing edges. This is a static ownership/dependency reconciliation, not runtime conformance or authorization for source moves.
+
+
+### Runtime namespace root reconciliation
+
+The refreshed audit found five remaining layered-to-layerless edges, all from the public runtime namespace aggregators into the compression and feature-loader facades. Source inspection confirms `src/util/runtime/index.cjs` and its generated ESM companion `src/util/runtime/index.mjs` are cross-layer public aggregators, not foundation implementations. Both are now explicitly layerless composition roots. This resolves the five incoming edges without granting a dependency exception. The layerless root count becomes **20**, single-owner modules **930**, multi-owner modules **41**; total runtime inventory remains 991. The next exact-head architecture audit must confirm zero layerless-target edges.

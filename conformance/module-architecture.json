@@ -220,9 +220,9 @@
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules.",
-      "singleOwnerModules": 932,
+      "singleOwnerModules": 930,
       "multiOwnerModules": 41,
-      "layerlessCompositionRoots": 18
+      "layerlessCompositionRoots": 20
     },
     "deepEvidenceReconciliation": {
       "fields": [
@@ -245,10 +245,10 @@
       "invalidOverrides": 0,
       "layerlessTargetEdges": 0,
       "sourceTreeSha": "02b7dddcfc0378e6e7f744ba22119b9e5fc14f2b",
-      "auditHead": "bd97ea739d77353cbd37e92e82731b92670d9bf6",
-      "workflowRun": 53235868413,
-      "artifactId": 18440915225,
-      "status": "verified-report-only"
+      "auditHead": "9b82a63a5643ba201d2b59e18952932eb012d2f9",
+      "workflowRun": 53236083244,
+      "artifactId": 18439614015,
+      "status": "verified-report-only; runtime index roots pending exact-head rerun"
     }
   },
   "dependencyEdgeOverrides": [

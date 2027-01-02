@@ -20278,14 +20278,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
-      "targetLayers": [
-        "foundation"
-      ],
-      "targetLayer": "foundation",
-      "responsibility": "Aggregates VirtualFS, workers, crypto, compression, sandbox, package installer, persistent filesystem and feature runtime APIs.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Public CommonJS runtime namespace aggregator composing feature loading, compression and runtime utility entrypoints.",
+      "confidence": "High. Exact source, generated relationship and package exports show a public aggregate/dispatcher with no independent foundation semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/index.cjs",
         "src/util/runtime/index.mjs",
@@ -20302,7 +20300,7 @@
         "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CommonJS runtime aggregator; ESM aggregate is separately maintained.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "note": "Layerless public runtime namespace root; individual feature, provider and codec implementations retain their canonical layer owners.",
       "consumers": "Public ./util/runtime CommonJS package subpath; aggregates VirtualFS, workers, crypto, compression, sandbox, PackageInstaller, PersistentVirtualFS and feature runtime APIs.",
       "publicExposure": "Explicit package export ./util/runtime: require -> ./src/util/runtime/index.cjs.",
       "hostPlatform": "CommonJS runtime API composition facade over foundation abstractions and environment adapters; it does not itself implement all host providers.",
@@ -20316,14 +20314,12 @@
       "kind": "js-ts",
       "currentRoot": "util",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "foundation",
-      "targetLayers": [
-        "foundation"
-      ],
-      "targetLayer": "foundation",
-      "responsibility": "Provides the ESM aggregate for the CrossJS runtime foundation modules.",
-      "confidence": "High for current source, package exposure and dependency boundary. Split layer ownership remains provisional where explicitly marked; runtime/platform behavior requires its own tests.",
-      "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;layer-semantics-provisional",
+      "targetOwnerDecision": "Layerless composition root / cross-layer facade; semantic owner intentionally not assigned",
+      "targetLayers": [],
+      "targetLayer": "layerless-composition-root",
+      "responsibility": "Generated ESM companion of the public runtime namespace aggregator; composes runtime feature loading and utility facades.",
+      "confidence": "High. Exact source, generated relationship and package exports show a public aggregate/dispatcher with no independent foundation semantics.",
+      "evidenceStatus": "cross-layer-composition-root-reviewed",
       "sourceEvidence": [
         "src/util/runtime/index.mjs",
         "src/util/runtime/index.cjs",
@@ -20340,7 +20336,7 @@
         "test/util/webgpu.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM runtime aggregate; no generated source mapping.",
-      "note": "Provisional foundation ownership. Capability-gated providers remain separate from host-independent runtime foundation semantics.",
+      "note": "Layerless public runtime namespace root; individual feature, provider and codec implementations retain their canonical layer owners.",
       "consumers": "Public ./util/runtime ESM package subpath; aggregates matching runtime foundation and provider adapter modules.",
       "publicExposure": "Explicit package export ./util/runtime: import -> ./src/util/runtime/index.mjs.",
       "hostPlatform": "ESM runtime API composition facade; it exposes host-neutral VirtualFS/package installation alongside environment-dependent Worker, WebCrypto and iframe sandbox adapters.",
