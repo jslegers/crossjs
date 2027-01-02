@@ -183,6 +183,9 @@
       "version": "0.6.2",
       "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
       "license": "MIT (node-webgpu package metadata); BSD-3-Clause (Dawn native component)",
+      "packageLicense": "MIT",
+      "binaryLicense": "BSD-3-Clause",
+      "licenseNote": "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately.",
       "abi": null,
       "targets": [
         "darwin-universal",
@@ -228,10 +231,7 @@
         "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
         "platform runtime and driver requirements are documented outside the binary manifest"
       ],
-      "integrity": "Native binary size/SHA-256 verified before atomic placement.",
-      "packageLicense": "MIT",
-      "binaryLicense": "BSD-3-Clause",
-      "licenseNote": "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately."
+      "integrity": "Native binary size/SHA-256 verified before atomic placement."
     },
     {
       "id": "node-canvas",
