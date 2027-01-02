@@ -11,9 +11,9 @@ const outputs = [
   ['src/foundation/feature-registry.cjs', cjs],
   ['src/foundation/feature-registry.mjs', esm],
   // Legacy util JSON is a generated mirror; foundation JSON is the sole source of truth.
-  ['src/util/runtime/feature-registry.json', JSON.stringify(registry, null, 2)+'\\n'],
-  ['src/util/runtime/feature-registry.cjs', "'use strict';\\n// GENERATED compatibility facade. Canonical registry: src/foundation/feature-registry.json.\\nmodule.exports = require('../../foundation/feature-registry.cjs');\\n"],
-  ['src/util/runtime/feature-registry.mjs', "// GENERATED compatibility facade. Canonical registry: src/foundation/feature-registry.json.\\nimport registry from '../../foundation/feature-registry.mjs';\\nexport { registry };\\nexport default registry;\\n"],
+  ['src/util/runtime/feature-registry.json', JSON.stringify(registry, null, 2)+'\n'],
+  ['src/util/runtime/feature-registry.cjs', "'use strict';\n// GENERATED compatibility facade. Canonical registry: src/foundation/feature-registry.json.\nmodule.exports = require('../../foundation/feature-registry.cjs');\n"],
+  ['src/util/runtime/feature-registry.mjs', "// GENERATED compatibility facade. Canonical registry: src/foundation/feature-registry.json.\nimport registry from '../../foundation/feature-registry.mjs';\nexport { registry };\nexport default registry;\n"],
   ['src/util/runtime/feature-loaders.mjs', loaders]
 ];
 let stale = [];
