@@ -168,7 +168,8 @@ async function parseOgcSubtree(input, options = {}) {
     const byteOffset = view.byteOffset === undefined ? 0 : view.byteOffset;
     positiveInteger(byteOffset, 'bufferView.byteOffset');
     positiveInteger(view.byteLength, 'bufferView.byteLength');
-    if (byteOffset % 8 !== 0 || byteOffset + view.byteLength > buffers[view.buffer].byteLength) {
+    const viewEnd = byteOffset + view.byteLength;
+    if (!Number.isSafeInteger(viewEnd) || byteOffset % 8 !== 0 || viewEnd > buffers[view.buffer].byteLength) {
       fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER_VIEW', 'bufferView must be 8-byte aligned and within its buffer.', { bufferViewIndex: i });
     }
     view.byteOffset = byteOffset;
@@ -194,11 +195,28 @@ async function parseOgcSubtree(input, options = {}) {
   }
   const address = options.address;
   if (!address) fail('EARTH_3DTILES_SUBTREE_ADDRESS_REQUIRED', 'Subtree address is required.');
+  const propertyTables = json.propertyTables === undefined ? [] : json.propertyTables;
+  if (!Array.isArray(propertyTables)) fail('EARTH_3DTILES_INVALID_PROPERTY_TABLES', 'propertyTables must be an array.');
+  const validateTableIndex = (index, label) => {
+    if (!Number.isSafeInteger(index) || index < 0 || index >= propertyTables.length) {
+      fail('EARTH_3DTILES_INVALID_PROPERTY_TABLE_INDEX', label + ' must reference an existing property table.');
+    }
+  };
+  if (json.tileMetadata !== undefined) validateTableIndex(json.tileMetadata, 'tileMetadata');
+  if (json.contentMetadata !== undefined) {
+    if (!Array.isArray(json.contentMetadata) || json.contentMetadata.length !== contentCount) {
+      fail('EARTH_3DTILES_INVALID_CONTENT_METADATA', 'contentMetadata must contain one entry per content template.');
+    }
+    for (let i = 0; i < json.contentMetadata.length; i++) {
+      if (json.contentMetadata[i] !== null) validateTableIndex(json.contentMetadata[i], 'contentMetadata[' + i + ']');
+    }
+  }
   return {
     address,
     tileAvailability,
     contentAvailability,
     childSubtreeAvailability,
+    ...(propertyTables.length ? { propertyTables } : {}),
     ...(json.tileMetadata !== undefined ? { tileMetadata: json.tileMetadata } : {}),
     ...(json.contentMetadata !== undefined ? { contentMetadata: json.contentMetadata } : {}),
     ...(json.subtreeMetadata !== undefined ? { subtreeMetadata: json.subtreeMetadata } : {})
