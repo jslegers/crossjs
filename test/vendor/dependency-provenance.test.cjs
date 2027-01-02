@@ -88,9 +88,9 @@ test('internalized GPU.js and IndexedDB implementations do not remain external p
   assert.equal(report.summary.externalPeerDependencies, 0);
   assert.equal(report.summary.internalizedPeerCandidates, 0);
   assert.match(gpu, /import\(['"]\.\/gpu\/vendor\.js['"]\)/);
-  assert.doesNotMatch(gpu, /import\(['"]gpu\.js['"]\)/);
-  assert.match(indexeddb, /\.\/indexeddb\/indexeddb\.js/);
-  assert.doesNotMatch(indexeddb, /importer\(['"]indexeddb['"]\)/);
+  assert.doesNotMatch(gpu, /(?:import|require)\s*\(\s*['"]gpu\.js['"]\s*\)/);
+  assert.match(indexeddb, /const indexedDBPackage = ['"]\.\/indexeddb\/indexeddb\.js['"]/);
+  assert.doesNotMatch(indexeddb, /(?:importer|import|require)\s*\(\s*['"]indexeddb['"]\s*\)/);
 });
 
 test('vendor provenance records retain source revisions and auditable metadata', () => {
