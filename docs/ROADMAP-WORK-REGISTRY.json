@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:37:58.595Z",
+  "updated_at": "2027-01-02T03:40:31.408Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1169,7 +1169,7 @@
           "docs/DOCUMENTATION-ARCHITECTURE.md",
           "src/util/object.cjs"
         ],
-        "verification": "Exact-head API accuracy run 53242984727 passed on 4b787c6664155883843e3fa081c46abf76b124a2. npm run test:traceability and npm run test:types passed: 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth strict contract suites; object utility optional-key and dynamic-value fixtures passed. Full CI run 53242984775 is in progress.",
+        "verification": "Exact-head API accuracy run 53242984727 passed on 4b787c6664155883843e3fa081c46abf76b124a2, including npm run test:traceability and npm run test:types: 128 scoped exports, 146 declaration targets, Earth Core/Geodesy and all Earth strict contract suites; all 20 source-backed signature corrections passed. Full CI run 53242611118 passed on 77701534e15de3504e1bfd527fbb2a674080d2de (Node 18/20/22/24, Chromium, Firefox, WebKit, Edge, Cloudflare Worker and provider runtimes). Latest full CI run 53242984775 on 4b787c6664155883843e3fa081c46abf76b124a2 remains in progress; it contains the final object-utility declaration changes.",
         "remaining": [
           "Record the final result of full CI run 53242984775; no further declaration change is needed unless that run identifies a regression."
         ],
@@ -3069,8 +3069,9 @@
         "commit_sha": "ba52c79ec99718219809de3808a2d804c2bc4790",
         "verified_on": "ba52c79ec99718219809de3808a2d804c2bc4790",
         "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53242184863",
-        "ci_run": "pending: https://github.com/jslegers/crossjs/actions/runs/53242184825",
-        "result": "Design-only Core and Geodesy contract refinement complete. Strict TypeScript and focused Earth contract suites passed on the exact head; no runtime behavior or package exports changed. Full CI remains pending."
+        "ci_run": "https://github.com/jslegers/crossjs/actions/runs/53242611118",
+        "result": "Design-only Core and Geodesy contract refinement complete. Strict TypeScript and focused Earth contract suites passed on ba52c79ec99718219809de3808a2d804c2bc4790; full CI run 53242611118 passed on the subsequent head 77701534e15de3504e1bfd527fbb2a674080d2de. No runtime behavior or package exports changed.",
+        "ci_run_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
       },
       "owner": "ChatGPT",
       "progress": {
