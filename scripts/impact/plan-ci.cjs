@@ -507,7 +507,13 @@ function buildPlan(changedFiles, options = {}) {
     ? selectedJobs
     : safeToRunFocusedNodeTests
       ? focusedExecutionJobs
-      : JOBS.slice();
+      : [
+          ...JOBS,
+          // Focused utility tests are additive for mixed/unknown changes. They
+          // never replace the full matrix unless every changed path is an
+          // isolated, supported test/util file.
+          ...(focusedNodeTests.length ? ['focused-node'] : [])
+        ];
   return {
     schemaVersion: 1,
     planner: 'crossjs-impact-planner',
