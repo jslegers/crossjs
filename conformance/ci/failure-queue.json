@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T07:23:01.398Z",
+  "updated_at": "2027-01-02T07:23:41.988Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -95,7 +95,7 @@
     },
     {
       "id": "CI-FAIL-53258217476",
-      "status": "claimed",
+      "status": "open",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53258217476,
@@ -118,13 +118,8 @@
         "https://github.com/jslegers/crossjs/actions/runs/53258217476/job/164933015712"
       ],
       "summary": "Node matrix failures are the selected Test262 subset failures; Publish test-run ledger also failed. Full project npm test passed on Node 18/20/22/24, while Test262 failed on all four. Case-level diagnosis is tracked by ECMA-TEST262-001.",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "ecma-test262-001-20270102",
-        "claimed_at": "2027-01-02T06:29:05Z",
-        "expires_at": "2027-01-02T08:01:10Z"
-      },
-      "notes": "This failure event is covered by the active ECMA-TEST262-001 claim. Do not duplicate its case-level investigation; resolve only after exact-head Test262 and ledger evidence is available.",
+      "lease": null,
+      "notes": "The earlier Test262 harness failure portion is repaired: exact merged-head run 53260876983 executed `npm run test:test262` on Node 18/20/22/24 and reported ESM/CJS 264/264 pass on Node 20/22/24 and 262/264 with two documented unsupported Resizable ArrayBuffer skips on Node 18. Native host-baseline failures remain diagnostic-only by conformance/test262/status.cjs and are not polyfill failures. However the same full CI run 53260876983 still failed the four Node jobs because `test/scripts/documentation-inventory.test.cjs` found conformance/documentation-inventory.json stale (actual 275 candidates/260 owned; expected snapshot 277/262), and the documentation job also failed. Therefore this CI incident remains open for generated inventory and full-matrix revalidation; do not mark resolved based on Test262 alone. Relevant exact logs: Node jobs 164940304728, 164940304734, 164940304759, 164940304785; ledger job 164940909409.",
       "related_runs": [
         {
           "run_id": 53260664971,
