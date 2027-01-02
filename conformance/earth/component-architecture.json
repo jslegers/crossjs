@@ -251,8 +251,9 @@
             "implicit-tiling root scheme, levels and URI-template preservation",
             "pure parent-world multiplied by child-local column-major transform composition",
             "implicit quadtree/octree URI template expansion",
+            "implicit quadtree/octree URI template expansion",
             "Morton and level-offset availability indexing",
-            "LSB-first constant/bitstream availability reads"
+            "bounded LSB-first constant/bitstream availability reads"
           ],
           "explicitUnsupported": [
             "automatic ancestor-chain transform propagation through hierarchy traversal",
