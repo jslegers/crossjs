@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "TS-022-runtime-signature-audit",
   "status": "in-progress",
-  "updated_at": "2027-01-02T03:27:00Z",
+  "updated_at": "2027-01-02T03:26:18.096Z",
   "scope": {
     "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
     "declaration_surfaces": [
@@ -22,7 +22,10 @@
       "runtime_source": "src/util/nd-array.cjs#NDArray.reverse",
       "behavior": "Returns a reversed view along the selected axis; default axis is zero and negative strides share backing storage.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "dbf61ae0302113687efe3367056d5b5bcd961062",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-026",
@@ -30,7 +33,10 @@
       "runtime_source": "src/util/packed-rtree.cjs#PackedRTree.kNearest",
       "behavior": "Returns up to k entries ordered by point-to-bounds distance, respecting optional maxDistance.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "a952f9f49e7ee96ba178d29588dd0963d696482d",
+      "declaration_blob_sha": "f2ad9904716245b45d81a77c95b1d4729ab7a6d4",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-027",
@@ -38,7 +44,10 @@
       "runtime_source": "src/util/nd-array.cjs#NDArray.toArray",
       "behavior": "Rank-zero arrays return a scalar; higher-rank arrays return recursively nested arrays.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "dbf61ae0302113687efe3367056d5b5bcd961062",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-028",
@@ -46,7 +55,10 @@
       "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
       "behavior": "Each public pipeline step exposes its name and callable forward/inverse operations.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "d6b919216d9b6b28bc1a2826bad12b12e255d867",
+      "declaration_blob_sha": "254465929fd31cae7e80253b7772c5a88e27bb99",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-029",
@@ -54,7 +66,10 @@
       "runtime_source": "src/util/array.cjs#zip",
       "behavior": "Each output row preserves the positional element type from each input iterable.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-030",
@@ -62,7 +77,10 @@
       "runtime_source": "src/util/array.cjs#zipToObject",
       "behavior": "Keys must be JavaScript property keys; array values are positional and may be short; scalar values and callback values are separate runtime forms.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-031",
@@ -70,7 +88,10 @@
       "runtime_source": "src/util/array.cjs#array-like utilities",
       "behavior": "Utilities materialize array-like inputs through Array.from; callbacks receive the original source object.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-032",
@@ -78,7 +99,10 @@
       "runtime_source": "src/util/array.cjs#Arrays.sort",
       "behavior": "Accepts comparator as second argument, comparator as third argument after fromIndex, or comparator as fourth argument after fromIndex/toIndex.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-034",
@@ -86,7 +110,10 @@
       "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
       "behavior": "Rejects empty step lists and steps without forward/project and inverse/unproject operations.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "d6b919216d9b6b28bc1a2826bad12b12e255d867",
+      "declaration_blob_sha": "254465929fd31cae7e80253b7772c5a88e27bb99",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-035",
@@ -94,7 +121,10 @@
       "runtime_source": "src/util/array.cjs#sortXY",
       "behavior": "Normalizes iterable x/y values into materialized arrays while preserving their element types.",
       "disposition": "corrected",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "0e20330894450d36edb436b13c2cbfcfef813be2",
+      "declaration_blob_sha": "f805b910294c4bcdc594950d2ca6d6651ab46cb3",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-036",
@@ -103,7 +133,10 @@
       "behavior": "Built-in comparison handles homogeneous primitive/Date domains and nullish values; unsupported object keys and incompatible types throw unless a comparator is supplied.",
       "disposition": "corrected",
       "correction": "TreeComparableKey and a conditional constructor tuple require an explicit comparator for non-comparable key types.",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-037",
@@ -112,7 +145,10 @@
       "behavior": "Uses the same built-in comparator and throws for unsupported object values unless a comparator is supplied.",
       "disposition": "corrected",
       "correction": "Matching conditional constructor tuple requires an explicit comparator for non-comparable value types.",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-038",
@@ -121,7 +157,10 @@
       "behavior": "Returns Promise.resolve(value), or its then-chain when handlers are supplied; handler return values become the promise result.",
       "disposition": "corrected",
       "correction": "Overloads preserve Awaited input and fulfillment/rejection handler result types.",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "2e999a9c824b7df67a8d0b52332373a143cd4ffb",
+      "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-039",
@@ -130,7 +169,10 @@
       "behavior": "Awaits mapper return values and preserves source order in the result array.",
       "disposition": "corrected",
       "correction": "Accepts PromiseLike mapper results and returns Promise<Awaited<U>[]>.",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+      "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     },
     {
       "id": "F-ARCH-040",
@@ -139,7 +181,10 @@
       "behavior": "Awaits callback results, including thenables, and returns the resolved value.",
       "disposition": "corrected",
       "correction": "Accepts PromiseLike callback results and returns Promise<Awaited<T>>.",
-      "fixture": "conformance/typescript-contracts/util.mts"
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+      "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
     }
   ],
   "deferred": [
