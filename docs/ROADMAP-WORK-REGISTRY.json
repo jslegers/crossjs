@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:11:44.388Z",
+  "updated_at": "2027-01-02T10:14:57.425Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2103,7 +2103,10 @@
         "src/util/storage.mjs",
         "test/util/storage-column.test.mjs",
         "conformance/module-ownership-inventory.json",
-        "conformance/module-architecture.json"
+        "conformance/module-architecture.json",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/SOURCE-LAYOUT.md"
       ],
       "acceptance": [
         "Domain-neutral primitives have one owner.",
@@ -2122,9 +2125,9 @@
         "pr": 234,
         "takeover": false
       },
-      "updated_at": "2027-01-02T10:11:44.388Z",
+      "updated_at": "2027-01-02T10:14:57.425Z",
       "progress": {
-        "summary": " \n\n2027-01-02T10:02Z: Claimed as the first executable disjoint migration layer while ARCH-MIG-006 and ARCH-MIG-015 remain under unexpired leases. ARCH-MIG-006 is dependency-ready but skipped because its active owner has an unexpired lease through 10:15Z; ARCH-MIG-015 is likewise actively leased through 10:11Z. ARCH-MIG-008 depends only on completed ARCH-MIG-004, ARCH-MIG-005 and ARCH-MIG-007 and its foundation source/test/type/docs scope is disjoint. Begin with a read-only source ownership audit; preserve public compatibility facades and existing layer contracts.\n\nScope refinement: the first foundational candidate is the existing host-neutral algebraic/data primitives module (`src/util/primitives/index.cjs`), already classified as foundation in the source ownership inventory but physically under the legacy util root. To establish a single foundation owner without breaking existing public paths, this slice will move the implementation to `src/foundation/primitives/index.cjs`, retain the old util path as a CJS/ESM compatibility facade, update the CJS→ESM generator mapping, and add an identity regression to the existing utility test suite. The existing public `./util/primitives` export and declaration surface remain unchanged. No package export changes or domain/storage changes in this first atomic slice.\n\nScope refinement: extend the same atomic foundation ownership transfer to numeric dtype metadata and NumericStorage, which are already classified as foundation but still live under `src/util`. Move the implementations to `src/foundation/dtype.cjs` and `src/foundation/storage.cjs`, keep the existing util paths as identity-preserving CJS/ESM facades, and add facade/provider identity assertions to the existing storage/column suite. The storage contract remains host/shared memory storage; execution-target/device allocation remains a separate provider concern. No package exports change.\n\nScope refinement: the source ownership inventory must be updated atomically with the new foundation module paths and legacy compatibility facades. Added `conformance/module-ownership-inventory.json` and `conformance/module-architecture.json` to the authorized scope; this does not overlap the active ARCH-MIG-006 or ARCH-MIG-015 leases."
+        "summary": " \n\n2027-01-02T10:02Z: Claimed as the first executable disjoint migration layer while ARCH-MIG-006 and ARCH-MIG-015 remain under unexpired leases. ARCH-MIG-006 is dependency-ready but skipped because its active owner has an unexpired lease through 10:15Z; ARCH-MIG-015 is likewise actively leased through 10:11Z. ARCH-MIG-008 depends only on completed ARCH-MIG-004, ARCH-MIG-005 and ARCH-MIG-007 and its foundation source/test/type/docs scope is disjoint. Begin with a read-only source ownership audit; preserve public compatibility facades and existing layer contracts.\n\nScope refinement: the first foundational candidate is the existing host-neutral algebraic/data primitives module (`src/util/primitives/index.cjs`), already classified as foundation in the source ownership inventory but physically under the legacy util root. To establish a single foundation owner without breaking existing public paths, this slice will move the implementation to `src/foundation/primitives/index.cjs`, retain the old util path as a CJS/ESM compatibility facade, update the CJS→ESM generator mapping, and add an identity regression to the existing utility test suite. The existing public `./util/primitives` export and declaration surface remain unchanged. No package export changes or domain/storage changes in this first atomic slice.\n\nScope refinement: extend the same atomic foundation ownership transfer to numeric dtype metadata and NumericStorage, which are already classified as foundation but still live under `src/util`. Move the implementations to `src/foundation/dtype.cjs` and `src/foundation/storage.cjs`, keep the existing util paths as identity-preserving CJS/ESM facades, and add facade/provider identity assertions to the existing storage/column suite. The storage contract remains host/shared memory storage; execution-target/device allocation remains a separate provider concern. No package exports change.\n\nScope refinement: the source ownership inventory must be updated atomically with the new foundation module paths and legacy compatibility facades. Added `conformance/module-ownership-inventory.json` and `conformance/module-architecture.json` to the authorized scope; this does not overlap the active ARCH-MIG-006 or ARCH-MIG-015 leases.\n\nScope refinement: the existing implementation inventory, module map and source-layout guide contain pre-move paths/counts. Added these three companion documents to this work item so the completed foundation slice and refreshed module ownership baseline are reflected without waiting for the post-migration final ARCH-MIG-018 refresh."
       }
     },
     {
