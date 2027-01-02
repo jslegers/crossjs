@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 271,
-  "owned_count": 269,
+  "candidate_count": 272,
+  "owned_count": 270,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -283,7 +283,8 @@
       "owners": [
         "DOC-ARCH-001",
         "DOC-STANDARDS-001",
-        "DOC-README-001"
+        "DOC-README-001",
+        "DOC-FOUNDATION-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
@@ -656,7 +657,8 @@
       "path": "conformance/module-ownership-inventory.json",
       "owners": [
         "DOC-ARCHMIG-001",
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-FOUNDATION-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
@@ -1281,6 +1283,13 @@
       "path": "docs/EXAMPLES.md",
       "owners": [
         "DOC-REFERENCE-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/FOUNDATION-CONTRACTS.md",
+      "owners": [
+        "DOC-FOUNDATION-CONTRACTS-001"
       ],
       "disposition": "owned"
     },
