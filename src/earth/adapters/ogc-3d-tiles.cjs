@@ -42,6 +42,8 @@ function createOgc3DTilesAdapter(options = {}) {
     return mapped;
   };
 
+  const tileContentIndex = new Map();
+
   function normalizeTile(tile, tileId, inheritedRefinement) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
     if (tile.transform !== undefined) {
@@ -96,7 +98,7 @@ function createOgc3DTilesAdapter(options = {}) {
       return tileId + '/' + index;
     });
 
-    return {
+    const descriptor = {
       id: tileId,
       bounds: mapVolume(tile.boundingVolume, { tileId, scope: 'tile' }),
       geometricError: tile.geometricError,
@@ -104,6 +106,72 @@ function createOgc3DTilesAdapter(options = {}) {
       ...(refinement ? { refinement } : {}),
       ...(childIds.length ? { children: childIds } : {}),
       contents: normalizedContents
+    };
+    for (const content of normalizedContents) {
+      tileContentIndex.set(tileId + '\\u0000' + content.id, content);
+    }
+    return descriptor;
+  }
+
+  async function getContent(tileId, contentId, requestOptions = {}) {
+    if (typeof options.fetch !== 'function') {
+      fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Content retrieval requires an injected fetch implementation.');
+    }
+    const descriptor = tileContentIndex.get(tileId + '\\u0000' + contentId);
+    if (!descriptor) return undefined;
+    if (requestOptions.signal && requestOptions.signal.aborted) {
+      fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
+    }
+    let url;
+    try {
+      if (typeof options.resolveUri === 'function') {
+        url = options.resolveUri(descriptor.uri, { tileId, contentId, baseUrl: options.baseUrl });
+      } else if (options.baseUrl) {
+        url = new URL(descriptor.uri, options.baseUrl).href;
+      } else {
+        url = descriptor.uri;
+      }
+    } catch (error) {
+      fail('EARTH_3DTILES_INVALID_CONTENT_URI', 'Content URI resolution failed.', { tileId, contentId, cause: error.message });
+    }
+    if (typeof url !== 'string' || url.length === 0) {
+      fail('EARTH_3DTILES_INVALID_RESOLVED_URI', 'Resolved content URI must be a non-empty string.', { tileId, contentId });
+    }
+    let response;
+    try {
+      response = await options.fetch(url, { signal: requestOptions.signal });
+    } catch (error) {
+      if (requestOptions.signal && requestOptions.signal.aborted) {
+        fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
+      }
+      fail('EARTH_3DTILES_CONTENT_FETCH_FAILED', 'Fetching tile content failed.', { tileId, contentId, cause: error && error.message });
+    }
+    if (!response || response.ok !== true || typeof response.arrayBuffer !== 'function') {
+      fail('EARTH_3DTILES_CONTENT_HTTP_ERROR', 'Content response was not successful or did not expose arrayBuffer().', {
+        tileId, contentId, status: response && response.status
+      });
+    }
+    let data;
+    try {
+      data = await response.arrayBuffer();
+    } catch (error) {
+      if (requestOptions.signal && requestOptions.signal.aborted) {
+        fail('EARTH_CANCELLED', 'Content retrieval was cancelled.', { tileId, contentId });
+      }
+      fail('EARTH_3DTILES_CONTENT_READ_FAILED', 'Reading tile content failed.', { tileId, contentId, cause: error && error.message });
+    }
+    const headerType = response.headers && typeof response.headers.get === 'function'
+      ? response.headers.get('content-type') : undefined;
+    const mediaType = (headerType || descriptor.mediaType || '').split(';')[0].trim().toLowerCase();
+    if (!mediaType) {
+      fail('EARTH_3DTILES_CONTENT_MEDIA_TYPE_MISSING', 'Content media type was absent from both descriptor and response.', { tileId, contentId });
+    }
+    const etag = response.headers && typeof response.headers.get === 'function'
+      ? response.headers.get('etag') || undefined : undefined;
+    return {
+      tileId, contentId, mediaType, data,
+      ...(descriptor.bounds ? { bounds: descriptor.bounds } : {}),
+      ...(etag ? { etag } : {})
     };
   }
 
@@ -125,7 +193,8 @@ function createOgc3DTilesAdapter(options = {}) {
         fail('EARTH_3DTILES_INVALID_CHILD_INDEX', 'childIndex must be a non-negative integer.');
       }
       return normalizeTile(tile, parentId + '/' + childIndex, inheritedRefinement);
-    }
+    },
+    getContent
   });
 }
 
