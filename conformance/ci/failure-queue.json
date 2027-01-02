@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T16:36:17.886Z",
+  "updated_at": "2027-01-02T16:39:51.886Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -10061,7 +10061,7 @@
     },
     {
       "id": "CI-FAIL-53289241300",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53289241300,
@@ -10075,11 +10075,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:12:19.291Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289241299",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53289241299,
@@ -10093,11 +10096,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:12:22.380Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289241251",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53289241251,
@@ -10111,7 +10117,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:12:21.481Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53288694661",
@@ -10178,7 +10187,7 @@
     },
     {
       "id": "CI-FAIL-53289265523",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53289265523,
@@ -10192,11 +10201,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:13:27.417Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289265471",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53289265471,
@@ -10210,11 +10222,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:13:28.193Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289370041",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53289370041,
@@ -10228,11 +10243,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:14:14.241Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289369962",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53289369962,
@@ -10246,7 +10264,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:14:16.970Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289526892",
@@ -10341,7 +10362,7 @@
     },
     {
       "id": "CI-FAIL-53289582657",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53289582657,
@@ -10355,7 +10376,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:18:27.582Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289582619",
@@ -10429,7 +10453,7 @@
     },
     {
       "id": "CI-FAIL-53289851042",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53289851042,
@@ -10443,7 +10467,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:19:16.835Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289531183",
@@ -10510,7 +10537,7 @@
     },
     {
       "id": "CI-FAIL-53289989459",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53289989459,
@@ -10524,7 +10551,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:21:45.508Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53289851040",
@@ -10717,7 +10747,7 @@
     },
     {
       "id": "CI-FAIL-53290258399",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53290258399,
@@ -10731,7 +10761,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:26:06.904Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53290252910",
@@ -10798,7 +10831,7 @@
     },
     {
       "id": "CI-FAIL-53290727593",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53290727593,
@@ -10812,11 +10845,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:28:12.996Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53290872988",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53290872988,
@@ -10830,7 +10866,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:28:44.653Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53290983739",
@@ -10988,7 +11027,7 @@
     },
     {
       "id": "CI-FAIL-53290987905",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53290987905,
@@ -11002,7 +11041,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:32:08.143Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53290987790",
@@ -11069,7 +11111,7 @@
     },
     {
       "id": "CI-FAIL-53291347088",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53291347088,
@@ -11083,7 +11125,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:33:07.960Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291463099",
@@ -11143,7 +11188,7 @@
     },
     {
       "id": "CI-FAIL-53291659288",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53291659288,
@@ -11157,7 +11202,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:35:49.732Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291709873",
@@ -11189,7 +11237,7 @@
     },
     {
       "id": "CI-FAIL-53291714470",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53291714470,
@@ -11203,11 +11251,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:36:47.283Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291659257",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53291659257,
@@ -11221,7 +11272,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:36:49.284Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291849011",
@@ -11253,7 +11307,7 @@
     },
     {
       "id": "CI-FAIL-53291848951",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53291848951,
@@ -11267,11 +11321,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:37:42.875Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291849019",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53291849019,
@@ -11285,11 +11342,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:37:45.628Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291848999",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53291848999,
@@ -11303,7 +11363,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:37:44.312Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291351562",
@@ -11342,7 +11405,7 @@
     },
     {
       "id": "CI-FAIL-53292075568",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53292075568,
@@ -11356,7 +11419,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:39:42.871Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53291844742",
@@ -11584,7 +11650,7 @@
     },
     {
       "id": "CI-FAIL-53292121539",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53292121539,
@@ -11598,7 +11664,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:48:26.121Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53293057184",
@@ -11728,7 +11797,7 @@
     },
     {
       "id": "CI-FAIL-53293061452",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53293061452,
@@ -11742,7 +11811,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:53:59.614Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53293639405",
@@ -11774,7 +11846,7 @@
     },
     {
       "id": "CI-FAIL-53293639360",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53293639360,
@@ -11788,11 +11860,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:54:56.912Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53293743202",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53293743202,
@@ -11806,7 +11881,10 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T11:56:49.315Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53293892432",
@@ -12098,7 +12176,7 @@
     },
     {
       "id": "CI-FAIL-53269703092",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53269703092,
@@ -12143,7 +12221,10 @@
       ],
       "recorded_at": "2027-01-02T14:05:11.684Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53324513772",
@@ -12255,7 +12336,7 @@
     },
     {
       "id": "CI-FAIL-53324732890",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53324732890,
@@ -12269,11 +12350,14 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T16:29:35.599Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
     },
     {
       "id": "CI-FAIL-53324732884",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "Native canvas",
       "conclusion": "cancelled",
       "run_id": 53324732884,
@@ -12287,7 +12371,38 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T16:29:37.423Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: cancelled run produced no validation result and is not an actionable failure. It is not marked passed or resolved.",
+      "duplicate_reason": "superseded-cancelled-run",
+      "superseded_by_head_sha": "8c3719330174b05e7dcf37d090ca84e7bc1ba0b3",
+      "classified_at": "2027-01-02T16:39:51.886Z"
+    },
+    {
+      "id": "CI-FAIL-53325597091",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "failure",
+      "run_id": 53325597091,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53325597091",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "b0180b5bed897717a80207ea3a46d8de9c4465f4",
+      "failed_jobs": [
+        "test-api"
+      ],
+      "job_results": [
+        {
+          "name": "test-api",
+          "conclusion": "failure",
+          "url": "https://github.com/jslegers/crossjs/actions/runs/53325597091/job/165144261298"
+        }
+      ],
+      "summary": "Generated documentation verification failed because docs/API.md and src/util/docs/API.md still described util.random as 'Standalone random utilities.' after the source JSDoc changed to 'Host-bound secure random identifier helpers.'",
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53325597091/job/165144261298"
+      ],
+      "recorded_at": "2027-01-02T16:39:51.886Z",
+      "lease": null,
+      "notes": "Manually recorded from exact API accuracy job log. Both generated API publications were corrected in commits b7c5777729038021dac478a411af7ba61e290ddb and d35974ccaec101abef56e46a5a7cc056f1de82c5. Keep open until the API accuracy workflow passes on a later exact head."
     }
   ]
 }
