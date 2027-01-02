@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:37:33.487Z",
+  "updated_at": "2027-01-02T10:43:39.277Z",
   "title": "CrossJS documentation authority and generation registry",
   "policy": {
     "objective": "Make machine-readable records and executable source authoritative wherever practical; generate human-readable publications deterministically.",
@@ -1131,6 +1131,68 @@
         "test/runtime-feature-loader.test.mjs"
       ],
       "update_trigger": "Review whenever foundation ownership, dtype semantics, storage memory domains, ownership/copy/transfer behavior, generated ESM mapping, compatibility facades or focused tests change. The feature registry schema, canonical JSON source, generated views, legacy facades or runtime loader boundary change."
+    },
+    {
+      "id": "DOC-ENV-PROVIDERS-001",
+      "title": "Node environment provider contracts",
+      "authority": "human_authored_with_machine_references",
+      "source_paths": [
+        "src/env/node/async_hooks.cjs",
+        "src/env/node/async_hooks.mjs",
+        "src/env/node/os.cjs",
+        "src/env/node/os.mjs",
+        "src/env/node/path.cjs",
+        "src/env/node/path.mjs",
+        "src/env/node/test.cjs",
+        "src/env/node/test.mjs",
+        "src/env/node/util-types.cjs",
+        "src/env/node/util-types.mjs",
+        "src/node/async_hooks.cjs",
+        "src/node/async_hooks.mjs",
+        "src/node/async_hooks-browser.cjs",
+        "src/node/async_hooks-browser.mjs",
+        "src/node/os.cjs",
+        "src/node/os.mjs",
+        "src/node/os-browser.cjs",
+        "src/node/os-browser.mjs",
+        "src/node/path.cjs",
+        "src/node/path.mjs",
+        "src/node/path-browser.cjs",
+        "src/node/path-browser.mjs",
+        "src/node/test.cjs",
+        "src/node/test.mjs",
+        "src/node/test-browser.cjs",
+        "src/node/test-browser.mjs",
+        "src/node/util-types.cjs",
+        "src/node/util-types.mjs",
+        "src/node/util-types-browser.cjs",
+        "src/node/util-types-browser.mjs",
+        "test/node/environment-providers.test.mjs",
+        "package.json",
+        "types/node-async_hooks.d.ts",
+        "types/node-async_hooks-browser.d.ts",
+        "types/node-os.d.ts",
+        "types/node-os-browser.d.ts",
+        "types/node-path.d.ts",
+        "types/node-path-browser.d.ts",
+        "types/node-test.d.ts",
+        "types/node-test-browser.d.ts",
+        "types/node-util-types.d.ts",
+        "types/node-util-types-browser.d.ts"
+      ],
+      "output_paths": [
+        "docs/ENVIRONMENT-PROVIDERS.md"
+      ],
+      "generator": null,
+      "validation": [
+        "node --test test/node/environment-providers.test.mjs",
+        "npm run test:node",
+        "npm run test:node-parity",
+        "npm run test:api",
+        "Documentation architecture and inventory checks"
+      ],
+      "status": "human_authored_summary",
+      "update_trigger": "Review when Node provider facades, native adapters, browser/worker fallbacks, package export conditions, declarations, or provider contract tests change."
     }
   ],
   "known_gaps": [
