@@ -93,3 +93,18 @@ test('Node path facade preserves native CommonJS and ESM identity', async () => 
   assert.equal(browserFacade.default.posix, browserFacade.default);
   assert.equal(browserFacade.default.normalize('/a/../b'), '/b');
 });
+
+
+test('Node util/types facade preserves native CommonJS and ESM identity', async () => {
+  const nativeCjs = require('node:util/types');
+  const facadeCjs = require('../../src/node/util-types.cjs');
+  assert.equal(facadeCjs, nativeCjs);
+  const nativeEsm = await import('node:util/types');
+  const facadeEsm = await import('../../src/node/util-types.mjs');
+  assert.equal(facadeEsm.default, nativeEsm.default);
+  for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `util/types export ${name}`);
+  assert.equal(pkg.exports['./node/util/types'].browser.import, './src/node/util-types-browser.mjs');
+  assert.equal(pkg.exports['./node/util/types'].browser.require, './src/node/util-types-browser.cjs');
+  const browserFacade = await import('../../src/node/util-types-browser.mjs');
+  assert.throws(() => browserFacade.isDate(new Date()), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
+});
