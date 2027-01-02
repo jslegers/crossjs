@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "id": "TS-022-runtime-signature-audit",
+  "status": "in-progress",
+  "updated_at": "2027-01-02T03:27:00Z",
+  "scope": {
+    "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
+    "declaration_surfaces": [
+      "types/util.d.ts",
+      "types/util-foundation.d.ts",
+      "types/util-array.d.ts",
+      "types/util-geodesy.d.ts",
+      "types/util-spatial.d.ts",
+      "types/index.d.ts"
+    ],
+    "method": "Inspect implementation and public export paths; distinguish declaration mismatches from intentional module-format differences and semantic work assigned to TS-023/TS-024/TS-025."
+  },
+  "entries": [
+    {
+      "id": "F-ARCH-025",
+      "declaration": "types/util.d.ts#NDArray.reverse",
+      "runtime_source": "src/util/nd-array.cjs#NDArray.reverse",
+      "behavior": "Returns a reversed view along the selected axis; default axis is zero and negative strides share backing storage.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-026",
+      "declaration": "types/util-spatial.d.ts#PackedRTree.kNearest",
+      "runtime_source": "src/util/packed-rtree.cjs#PackedRTree.kNearest",
+      "behavior": "Returns up to k entries ordered by point-to-bounds distance, respecting optional maxDistance.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-027",
+      "declaration": "types/util.d.ts#NDArray.toArray",
+      "runtime_source": "src/util/nd-array.cjs#NDArray.toArray",
+      "behavior": "Rank-zero arrays return a scalar; higher-rank arrays return recursively nested arrays.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-028",
+      "declaration": "types/util-geodesy.d.ts#TransformPipeline.steps",
+      "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
+      "behavior": "Each public pipeline step exposes its name and callable forward/inverse operations.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-029",
+      "declaration": "types/util-array.d.ts#zip",
+      "runtime_source": "src/util/array.cjs#zip",
+      "behavior": "Each output row preserves the positional element type from each input iterable.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-030",
+      "declaration": "types/util-array.d.ts#zipToObject",
+      "runtime_source": "src/util/array.cjs#zipToObject",
+      "behavior": "Keys must be JavaScript property keys; array values are positional and may be short; scalar values and callback values are separate runtime forms.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-031",
+      "declaration": "types/util-array.d.ts#indexOf,lastIndexOf,contains,forEach",
+      "runtime_source": "src/util/array.cjs#array-like utilities",
+      "behavior": "Utilities materialize array-like inputs through Array.from; callbacks receive the original source object.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-032",
+      "declaration": "types/util.d.ts#Arrays.sort",
+      "runtime_source": "src/util/array.cjs#Arrays.sort",
+      "behavior": "Accepts comparator as second argument, comparator as third argument after fromIndex, or comparator as fourth argument after fromIndex/toIndex.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-034",
+      "declaration": "types/util-geodesy.d.ts#createTransformPipeline",
+      "runtime_source": "src/util/geodesy.cjs#createTransformPipeline",
+      "behavior": "Rejects empty step lists and steps without forward/project and inverse/unproject operations.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-035",
+      "declaration": "types/util-array.d.ts#sortXY",
+      "runtime_source": "src/util/array.cjs#sortXY",
+      "behavior": "Normalizes iterable x/y values into materialized arrays while preserving their element types.",
+      "disposition": "corrected",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-036",
+      "declaration": "types/util.d.ts#TreeMap",
+      "runtime_source": "src/util/collections.cjs#defaultCompare,TreeMap",
+      "behavior": "Built-in comparison handles homogeneous primitive/Date domains and nullish values; unsupported object keys and incompatible types throw unless a comparator is supplied.",
+      "disposition": "corrected",
+      "correction": "TreeComparableKey and a conditional constructor tuple require an explicit comparator for non-comparable key types.",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-037",
+      "declaration": "types/util.d.ts#TreeSet",
+      "runtime_source": "src/util/collections.cjs#defaultCompare,TreeSet",
+      "behavior": "Uses the same built-in comparator and throws for unsupported object values unless a comparator is supplied.",
+      "disposition": "corrected",
+      "correction": "Matching conditional constructor tuple requires an explicit comparator for non-comparable value types.",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-038",
+      "declaration": "types/util.d.ts#when",
+      "runtime_source": "src/util/when.cjs#when",
+      "behavior": "Returns Promise.resolve(value), or its then-chain when handlers are supplied; handler return values become the promise result.",
+      "disposition": "corrected",
+      "correction": "Overloads preserve Awaited input and fulfillment/rejection handler result types.",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-039",
+      "declaration": "types/util-foundation.d.ts#mapLimit",
+      "runtime_source": "src/util/async.cjs#mapLimit",
+      "behavior": "Awaits mapper return values and preserves source order in the result array.",
+      "disposition": "corrected",
+      "correction": "Accepts PromiseLike mapper results and returns Promise<Awaited<U>[]>.",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    },
+    {
+      "id": "F-ARCH-040",
+      "declaration": "types/util-foundation.d.ts#retry",
+      "runtime_source": "src/util/async.cjs#retry",
+      "behavior": "Awaits callback results, including thenables, and returns the resolved value.",
+      "disposition": "corrected",
+      "correction": "Accepts PromiseLike callback results and returns Promise<Awaited<T>>.",
+      "fixture": "conformance/typescript-contracts/util.mts"
+    }
+  ],
+  "deferred": [
+    {
+      "surface": "types/index.d.ts root install/uninstall and CJS-only lazy Web helpers",
+      "owner": "TS-024",
+      "reason": "CommonJS and ESM runtime entrypoints intentionally expose different observable options, helpers and result shapes; requires module-conditional declaration policy."
+    },
+    {
+      "surface": "types/util.d.ts Series arithmetic operands/results",
+      "owner": "TS-025",
+      "reason": "Native JavaScript operator semantics include BigInt and string cases; operand/result matrix must be established before changing the declarations."
+    },
+    {
+      "surface": "types/web.d.ts broad dynamic interoperability signatures",
+      "owner": "TS-023",
+      "reason": "Targeted safety review is separate; broad any must not be mechanically replaced without a runtime-supported narrowing contract."
+    }
+  ],
+  "verification": {
+    "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
+    "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
+    "exact_head_ci": "pending",
+    "exact_head_api_accuracy": "pending",
+    "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close."
+  }
+}
