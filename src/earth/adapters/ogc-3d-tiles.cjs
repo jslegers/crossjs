@@ -110,10 +110,14 @@ function createOgc3DTilesAdapter(options = {}) {
   const tileContentIndex = new Map();
   const contentKey = (tileId, contentId) => JSON.stringify([tileId, contentId]);
 
-  function normalizeTile(tile, tileId, inheritedRefinement) {
+  function normalizeTile(tile, tileId, inheritedRefinement, transformRelativeTo) {
     if (!isRecord(tile)) fail('EARTH_3DTILES_INVALID_TILE', 'A tile must be an object.');
+    let transform;
     if (tile.transform !== undefined) {
-      fail('EARTH_3DTILES_UNSUPPORTED_TRANSFORM', 'Tile transforms are not represented by the current Earth scene-tile contract.', { tileId });
+      if (!Array.isArray(tile.transform) || tile.transform.length !== 16 || !tile.transform.every(Number.isFinite)) {
+        fail('EARTH_3DTILES_INVALID_TRANSFORM', 'A tile transform must contain sixteen finite column-major values.', { tileId });
+      }
+      transform = { matrix: tile.transform.slice(), layout: 'column-major', relativeTo: transformRelativeTo };
     }
     if (tile.viewerRequestVolume !== undefined) {
       fail('EARTH_3DTILES_UNSUPPORTED_VIEWER_REQUEST_VOLUME', 'Viewer request volumes are not represented by the current Earth scene-tile contract.', { tileId });
@@ -169,6 +173,7 @@ function createOgc3DTilesAdapter(options = {}) {
       bounds: mapVolume(tile.boundingVolume, { tileId, scope: 'tile' }),
       geometricError: tile.geometricError,
       geometricErrorUnit: 'metre',
+      ...(transform ? { transform } : {}),
       ...(refinement ? { refinement } : {}),
       ...(childIds.length ? { children: childIds } : {}),
       contents: normalizedContents
@@ -252,13 +257,13 @@ function createOgc3DTilesAdapter(options = {}) {
       if (tileset.root.implicitTiling !== undefined) {
         fail('EARTH_3DTILES_UNSUPPORTED_IMPLICIT_TILING', 'Implicit tiling and subtree availability are not represented by the current Earth scene-tile contract.');
       }
-      return normalizeTile(tileset.root, 'root', undefined);
+      return normalizeTile(tileset.root, 'root', undefined, 'tileset');
     },
     normalizeChild(tile, parentId, childIndex, inheritedRefinement) {
       if (!Number.isInteger(childIndex) || childIndex < 0) {
         fail('EARTH_3DTILES_INVALID_CHILD_INDEX', 'childIndex must be a non-negative integer.');
       }
-      return normalizeTile(tile, parentId + '/' + childIndex, inheritedRefinement);
+      return normalizeTile(tile, parentId + '/' + childIndex, inheritedRefinement, 'parent');
     },
     getContent
   });
