@@ -1,10 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as p from '../../src/util/primitives/index.mjs';
+import * as foundationPrimitives from '../../src/foundation/primitives/index.mjs';
 import * as util from '../../src/util/index.mjs';
 import * as utilBrowser from '../../src/util/index-browser.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
+test('legacy util primitive facade is the foundation-owned implementation',()=>{
+  const foundationCjs = require('../../src/foundation/primitives/index.cjs');
+  const legacyCjs = require('../../src/util/primitives/index.cjs');
+  assert.strictEqual(p.Option, foundationPrimitives.Option);
+  assert.strictEqual(p.ByteSpan, foundationPrimitives.ByteSpan);
+  assert.strictEqual(legacyCjs, foundationCjs);
+  assert.strictEqual(p.default, foundationPrimitives.default);
+});
 test('Option distinguishes none from some(undefined)',()=>{assert.equal(p.Option.some(undefined).isSome,true);assert.equal(p.Option.none().isSome,false);assert.equal(p.optionMap(p.Option.some(2),x=>x*3).value,6);assert.equal(p.optionFlatMap(p.Option.some(2),x=>p.Option.some(x+1)).value,3);assert.equal(p.optionOrElse(p.Option.none(),9),9);});
 test('Result preserves arbitrary errors and validates chaining',()=>{const e={code:'x'};assert.equal(p.resultMap(p.Result.err(e),x=>x).error,e);assert.equal(p.resultAndThen(p.Result.ok(2),x=>p.Result.ok(x+1)).value,3);assert.throws(()=>p.resultAndThen(p.Result.ok(1),()=>null),TypeError);});
 test('Variant has a tagged immutable value',()=>{const x=p.variant('point',{x:1});assert.equal(p.isVariant(x,'point'),true);assert.equal(p.isVariant(x,'line'),false);});
