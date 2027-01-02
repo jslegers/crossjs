@@ -59,6 +59,12 @@ export type CompatibilityProfile =
   | NodeCompatibilityProfile
   | WebCompatibilityProfile;
 
+export interface CompatibilityProfiles {
+  readonly ecmascript: ECMAScriptCompatibilityProfile;
+  readonly node: NodeCompatibilityProfile;
+  readonly web: WebCompatibilityProfile;
+}
+
 export interface NodeVersionAssessment {
   readonly profileId: 'node';
   readonly version: string;
@@ -69,14 +75,14 @@ export interface NodeVersionAssessment {
 }
 
 export interface CompatibilityRegistry {
-  readonly profiles: Readonly<Record<CompatibilityProfileId, CompatibilityProfile>>;
+  readonly profiles: CompatibilityProfiles;
   getCompatibilityProfile(id: string): CompatibilityProfile | null;
   listCompatibilityProfiles(): readonly CompatibilityProfile[];
   assessNodeVersion(version: string): NodeVersionAssessment;
   supportsNodeSubpath(subpath: string, version: string): boolean | null;
 }
 
-export declare const profiles: CompatibilityRegistry['profiles'];
+export declare const profiles: CompatibilityProfiles;
 export declare function getCompatibilityProfile(id: string): CompatibilityProfile | null;
 export declare function listCompatibilityProfiles(): readonly CompatibilityProfile[];
 export declare function assessNodeVersion(version: string): NodeVersionAssessment;
