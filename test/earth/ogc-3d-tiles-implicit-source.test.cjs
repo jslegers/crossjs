@@ -27,10 +27,13 @@ const subtree = (childAvailability = { constant: 0 }) => ({
 
 test('implicit source connects subtree availability to child traversal and content retrieval', async () => {
   const requests = [];
+  const rootWorldTransform = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 10, 20, 30, 1];
   const source = createOgcImplicitTileSource({
     implicitTiling: tiling,
+    rootWorldTransform,
     baseUrl: 'https://example.test/tileset.json',
-    createTileDescriptor(address) {
+    createTileDescriptor(address, context) {
+      assert.deepEqual(context.worldTransform, rootWorldTransform);
       return {
         id: [address.level, address.x, address.y].join('/'),
         contents: [{ id: [address.level, address.x, address.y].join('/') + '#0', mediaType: 'application/octet-stream' }]
