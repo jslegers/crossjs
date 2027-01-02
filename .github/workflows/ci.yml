@@ -179,6 +179,7 @@ jobs:
       - name: Verify native provider and internalized source package contents
         env:
           CROSSJS_NODE_VERSION: ${{ matrix.node }}
+          CROSSJS_FULL_PACKAGE_QUALIFICATION: ${{ matrix.node == '22' && '1' || '0' }}
         run: |
           if [ "${{ matrix.node }}" = "22" ]; then
             # Run the real prepack lifecycle once on the canonical packaging host.
