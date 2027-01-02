@@ -30456,8 +30456,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Loads the CrossJS-packaged Node Dawn binding through node:module and installs the provider-specific GPUDevice unmap workaround.",
-      "confidence": "High for source provider selection and public package boundary from exact source/package exports and binary manifests. Optional external provider declaration and platform runtime qualification remain open where noted.",
-      "evidenceStatus": "consumer-export-host-provider-and-provenance-reconciled;optional-provider-gaps-recorded",
+      "confidence": "High for release tag/commit and each binary asset hash; medium for legal closure because package MIT metadata has no standalone upstream license text and Dawn source revision is not recorded.",
+      "evidenceStatus": "consumer-release-tag-binary-integrity-and-Dawn-license-reconciled;node-webgpu-license-text-and-Dawn-revision-open",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -30491,14 +30491,16 @@
         "binaries/webgpu/README.md",
         "src/web/webgpu/LICENSE.dawn",
         "scripts/fetch-dawn-binaries.cjs",
-        "test/web"
+        "test/web",
+        "vendor/manifest.json",
+        "conformance/dependency-provenance.json"
       ],
       "reviewedSourceBlobSha": "d107cbf5020eb45ea44a8cd7a07f9ad0ea0b9edc",
       "note": "Conflicting sample-table descriptions were reconciled against the tracked module source; the canonical decision above replaces the previously concatenated alternatives.",
       "consumers": "Private Node provider entry imported by src/util/webgpu.cjs and src/web/webgpu.js; loads binaries/webgpu/index.cjs and applies the Dawn device-unmap patch.",
       "publicExposure": "No direct package export; internal provider/build/runtime entry only.",
       "hostPlatform": "Node-only ESM provider adapter using node:module createRequire and the locally packaged Node-API Dawn addon. Supports darwin-universal, linux-arm64, linux-x64, win32-arm64 and win32-x64; unsupported/missing binaries fail explicitly.",
-      "vendorProvenanceLicense": "CrossJS-authored Node adapter based on dawn-gpu/node-webgpu v0.6.2 release. Packaged Dawn binaries are BSD-3-Clause per src/web/webgpu/LICENSE.dawn; each asset is pinned by URL, byte size and SHA-256 in binaries/webgpu/manifest.json. Upstream source commit is not recorded, but binary release assets are content-pinned.",
+      "vendorProvenanceLicense": "CrossJS-authored Node adapter based on dawn-gpu/node-webgpu v0.6.2 tag/commit 9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513. Upstream package.json declares MIT but the tagged source tree contains no standalone MIT LICENSE file. The packaged Dawn native component has a separate retained BSD-3-Clause notice at src/web/webgpu/LICENSE.dawn; Dawn source revision is not independently pinned. Each packaged asset is pinned by URL, byte size and SHA-256.",
       "generatedSourceOutputRelationship": "Hand-maintained Node ESM adapter; it loads packaged binary artifacts and is not generated."
     },
     {
@@ -36355,8 +36357,7 @@
       "license": "MIT",
       "finding": "Public native-first facade and 16-module local Node backend closure are traced. The backend uses local CrossJS BigEasy support modules, not an external indexeddb package or vendor/node_modules dependency.",
       "openFindings": [
-        "BigEasy IndexedDB upstream immutable commit is not recorded; version and MIT notice are present.",
-        "src/web/indexeddb/README.md still contains stale wording that support packages remain in vendor/node_modules; update documentation to match local src/util/bigeasy paths."
+        "BigEasy IndexedDB upstream immutable commit is not recorded; version 0.0.1 and MIT notice are retained."
       ],
       "limitations": "Experimental limited Node persistence backend only; no complete IndexedDB spec parity claim."
     },
@@ -36364,9 +36365,9 @@
       "reviewed": 12,
       "finding": "WebRTC, WebGPU/Dawn, WebGL/headless-gl, Web Crypto, WebAssembly/WASI/Wasmtime, Node workers and platform orchestration are traced to exact public entrypoints and host/provider boundaries.",
       "openFindings": [
-        "Optional headless-gl package 'gl' is dynamically imported but not declared in root optional peer metadata.",
-        "Optional Wasmtime packages 'wasmtime' and '@bytecodealliance/wasmtime' are dynamically imported but not declared in root optional peer metadata.",
-        "src/web/platform.js platformMatrix still mentions the removed optional Undici fallback and needs correction."
+        "Optional headless-gl package 'gl' is dynamically imported but not declared in root optional peer metadata; provider-policy decision remains open.",
+        "Optional Wasmtime package candidates 'wasmtime' and '@bytecodealliance/wasmtime' are dynamically imported but exact package identity/version/license and root optional peer declarations are not verified.",
+        "node-webgpu v0.6.2 package metadata declares MIT but the tagged source tree has no standalone MIT LICENSE file; Dawn BSD-3-Clause notice is retained, but Dawn source revision is not independently pinned."
       ],
       "limitations": "No all-platform native provider execution or full Web API parity is claimed."
     },
@@ -36545,5 +36546,61 @@
     ],
     "removedSourcePaths": 0,
     "note": "Exact recursive tracked src/ baseline rechecked at branch head 63d841ba971e90cc1317933d6cb2ccd0c7f12047 / root tree c274d584437a354c2c64f1902bf7d7f1af5463c7. The tree contains 1,227 files: 992 runtime modules and 235 supporting artifacts. Two new @webqit/util 0.8.19 RealDOM closure support modules are included; the util upstream manifest blob was refreshed after adding the str directory."
-  }
+  },
+  "openFindings": [
+    {
+      "id": "ARCH-MIG-002-GRAPH-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Regenerate dependency graph against current source tree and reconcile all unresolved/computed loader sites, direct dependency edges, cycles and consumer mappings."
+    },
+    {
+      "id": "ARCH-MIG-003-PACK-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Exact-head lifecycle-aware npm pack/tarball and consumer-install smoke evidence is still required; snapshot explicitly reports tarballInclusionVerified=false."
+    },
+    {
+      "id": "ARCH-MIG-003-PROVIDER-001",
+      "severity": "blocking",
+      "status": "open",
+      "summary": "Native provider matrix, absent-path behavior and platform builds need exact-head CI evidence. WebGL gl and Wasmtime import candidates need policy/metadata disposition."
+    },
+    {
+      "id": "PROV-GPU-001",
+      "severity": "resolved",
+      "status": "closed",
+      "summary": "GPU.js 2.24.2 exact upstream tag/commit/blob and full MIT license are retained."
+    },
+    {
+      "id": "PROV-TFJS-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "Selected TensorFlow.js and Transformers.js source revisions are not immutably pinned in build metadata; Apache-2.0 notices are retained."
+    },
+    {
+      "id": "PROV-INDEXEDDB-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "BigEasy IndexedDB 0.0.1 immutable upstream commit is not recorded; MIT notice retained."
+    },
+    {
+      "id": "PROV-WEBGPU-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "node-webgpu 0.6.2 package metadata declares MIT but no standalone MIT LICENSE exists in tagged source; Dawn BSD-3-Clause notice retained, Dawn source revision not pinned."
+    },
+    {
+      "id": "PROV-EVENTTARGET-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "event-target-shim 6.0.2 version and MIT license are recorded, but immutable upstream commit is not pinned."
+    },
+    {
+      "id": "PROV-URLPATTERN-001",
+      "severity": "nonblocking",
+      "status": "open",
+      "summary": "URLPattern Chromium parser commit and MIT license are recorded; modified path-to-regexp-derived lexer lacks a separate immutable upstream revision."
+    }
+  ]
 }
