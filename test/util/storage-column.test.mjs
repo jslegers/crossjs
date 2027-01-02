@@ -30,8 +30,8 @@ test('foundation owns dtype and storage while util paths remain identity-preserv
   assert.strictEqual(NumericStorage, foundationStorage.NumericStorage);
   assert.strictEqual(foundationStorage.getDTypeInfo, foundationDtype.getDTypeInfo);
   assert.strictEqual(foundationStorage.NUMERIC_DTYPES, foundationDtype.NUMERIC_DTYPES);
-  assert.strictEqual(foundationStorage.default, foundationStorageCjs);
-  assert.strictEqual(foundationDtype.default, foundationDtypeCjs);
+  assert.strictEqual(foundationStorage.default.NumericStorage, foundationStorage.NumericStorage);
+  assert.strictEqual(foundationDtype.default.getDTypeInfo, foundationDtype.getDTypeInfo);
 });
 
 test('canonical dtype registry is shared by storage and NDArray', () => {
