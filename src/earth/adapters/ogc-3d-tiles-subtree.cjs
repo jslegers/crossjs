@@ -211,6 +211,11 @@ async function parseOgcSubtree(input, options = {}) {
       if (json.contentMetadata[i] !== null) validateTableIndex(json.contentMetadata[i], 'contentMetadata[' + i + ']');
     }
   }
+  const subtreeMetadata = json.subtreeMetadata;
+  if (subtreeMetadata !== undefined && (!subtreeMetadata || typeof subtreeMetadata.class !== 'string' ||
+      !subtreeMetadata.properties || typeof subtreeMetadata.properties !== 'object' || Array.isArray(subtreeMetadata.properties))) {
+    fail('EARTH_3DTILES_INVALID_SUBTREE_METADATA', 'subtreeMetadata requires a class identifier and properties object.');
+  }
   return {
     address,
     tileAvailability,
@@ -219,7 +224,7 @@ async function parseOgcSubtree(input, options = {}) {
     ...(propertyTables.length ? { propertyTables } : {}),
     ...(json.tileMetadata !== undefined ? { tileMetadata: json.tileMetadata } : {}),
     ...(json.contentMetadata !== undefined ? { contentMetadata: json.contentMetadata } : {}),
-    ...(json.subtreeMetadata !== undefined ? { subtreeMetadata: json.subtreeMetadata } : {})
+    ...(subtreeMetadata !== undefined ? { subtreeMetadata: { classId: subtreeMetadata.class, properties: JSON.parse(JSON.stringify(subtreeMetadata.properties)), ...(subtreeMetadata.extensions !== undefined ? { extensions: JSON.parse(JSON.stringify(subtreeMetadata.extensions)) } : {}), ...(subtreeMetadata.extras !== undefined ? { extras: JSON.parse(JSON.stringify(subtreeMetadata.extras)) } : {}) } } : {})
   };
 }
 
