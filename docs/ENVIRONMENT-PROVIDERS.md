@@ -56,4 +56,6 @@ The provider contract is exercised by:
 - `npm run test:api` and browser API parity jobs: public export and declaration/runtime checks.
 - `npm run test:generated`: generated export and documentation integrity.
 
+The focused provider contract suite also checks the ESM default and named exports against the native built-ins, CommonJS provider/facade identity, AsyncLocalStorage context propagation, OS platform/architecture and host-function identity, POSIX and Win32 path namespace parity, V8-backed util/types predicates, explicit unavailable errors for browser async_hooks/test/util-types, browser OS sentinels, and POSIX-only browser path behavior. The same test file is included in the standard Node regression runner, so the supported-version matrix executes it rather than relying only on a Node 22 spot check.
+
 The Node-specific provider set contains no optional native binary dependency. Vendor/binary staging and provenance are separate concerns and are validated by the dedicated provider-packaging/provenance checks; they must not be conflated with these built-in adapters.
