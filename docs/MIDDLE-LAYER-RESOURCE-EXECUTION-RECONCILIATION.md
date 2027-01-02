@@ -39,7 +39,7 @@ The design must also preserve the existing distinction between logical semantics
 
 ## 4. Proposed contract seams
 
-These are design responsibilities, not final TypeScript names or signatures. The existing draft in `drafts/ecosystem-contract-refinement/contracts.d.ts` is a proposal input only and must be reconciled, not adopted wholesale.
+These are design responsibilities, not final TypeScript names or signatures. A prior exploratory TypeScript sketch informed this proposal. Its concepts are summarized and reconciled here; this Markdown document and its machine-readable companion are the canonical proposal records. No draft declaration is adopted wholesale.
 
 ### 4.1 Resource identity, ownership and lifetime (L2 foundation)
 
