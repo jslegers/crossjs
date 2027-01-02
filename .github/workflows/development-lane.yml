@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: development-lane-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   enforce-single-branch-inventory:
