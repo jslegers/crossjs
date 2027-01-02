@@ -322,7 +322,22 @@ Added \`test/util/random.test.mjs\`, automatically discovered by \`scripts/run-u
 - \`customAlphabet\` and \`nanoid\` alphabet/size constraints;
 - CommonJS/ESM parity for the default alphabet and deterministic \`customRandom\`.
 
-No runtime source, public declarations, package exports, generator mappings or external dependencies changed in this test-first slice. The public browser condition selects a separately maintained \`src/util/random-browser.mjs\` (blob \`fe249082b4bd98c810740eb764754d9b3061b46e\`) and the browser aggregate imports it through \`src/util/index-browser.mjs\`; it duplicates the \`customRandom\` algorithm while using Web Crypto only. The future source split must include this browser implementation: place the injected-byte algorithm and \`DEFAULT_ALPHABET\` in the layerless shared root, keep secure entropy selection in the environment/provider boundary, and retain \`src/util/random\` as the existing public facade for Node, ESM and browser conditions. Add browser parity tests for deterministic customRandom behavior and preserve the browser no-Node-crypto guarantee. That implementation follow-on must reconcile the module ownership inventory after ARCH-MIG-008 releases its scope and preserve all current CJS/ESM/browser package routes.
+The test-first slice was followed by ARCH-MIG-021, which extracted the injected-byte algorithm and `DEFAULT_ALPHABET` into `src/shared/random.cjs` with a generated `src/shared/random.mjs`. `src/util/random.cjs` and its generated Node ESM companion now retain the public API while delegating identifier shaping to shared and secure entropy acquisition to the host/provider boundary. `src/util/random-browser.mjs` now imports the same shared algorithm and retains Web Crypto-only entropy. Existing `./util/random` Node require/import and browser conditions, aggregate exports and declarations remain unchanged. `test/util/random.test.mjs` now verifies deterministic parity across shared, Node and browser implementations. Exact-head generator, runtime, dependency-graph and full CI qualification remain pending.
+
+## ARCH-MIG-021 — shared random identifier extraction — 2027-01-02
+
+**Disposition:** Staged source extraction preserving the existing public util facade and host-specific entropy behavior.
+
+- Added `src/shared/random.cjs` as the canonical host-neutral owner of `DEFAULT_ALPHABET` and `customRandom`. It accepts an injected byte source and contains no provider, Node, browser or other layer imports.
+- Added the generated `src/shared/random.mjs` mapping to `scripts/generate-esm.cjs`.
+- Updated `src/util/random.cjs` to import the shared primitives while retaining `secureBytes`, `customAlphabet` and `nanoid`; the generated Node ESM companion follows the same split.
+- Updated the browser-specific `src/util/random-browser.mjs` to reuse shared shaping while keeping secure entropy acquisition in the Web Crypto provider path. No Node crypto fallback was introduced in the browser module.
+- Extended `test/util/random.test.mjs` with deterministic shared/Node/browser parity assertions. Existing package export routes and aggregate util API remain unchanged.
+- Reconciled the per-file ownership records for the new shared modules and updated util facade/provider records in `conformance/module-ownership-inventory.json`. The inventory's original source-head baseline is retained; the incremental reconciliation is explicitly recorded pending a full inventory refresh.
+- Updated `docs/ARCHITECTURE-MODULE-MAP.md` and this migration plan. No external dependencies or package exports changed.
+
+**Qualification still required:** run the ESM generator in check mode, focused random regression, util/API/type tests, source dependency-graph and layer-boundary audits, and exact-head CI. Do not mark this milestone done until the generated ESM blob matches the generator output, the shared module has no layer/provider imports, the browser path remains free of Node crypto, and all affected exact-head checks pass.
+
 
 
 ## ARCH-MIG-022 — portable I/O responsibility boundary audit — 2027-01-02
