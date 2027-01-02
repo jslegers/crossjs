@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import random from '../../src/util/random.mjs';
+
+const require = createRequire(import.meta.url);
+const randomCjs = require('../../src/util/random.cjs');
+
+test('customRandom is deterministic with an injected byte source and rejects out-of-range samples', () => {
+  const requests = [];
+  const makeId = random.customRandom((length) => {
+    requests.push(length);
+    return Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]);
+  }, 'abc', 5);
+
+  assert.equal(makeId(), 'abcab');
+  assert.deepEqual(requests, [8]);
+
+  const rejectionSampled = random.customRandom(
+    () => Uint8Array.from([5, 7, 0, 4, 3, 6, 1, 2, 4]),
+    'abcde',
+    4
+  );
+  assert.equal(rejectionSampled(), 'aedb');
+});
+
+test('customRandom validates its provider, alphabet and output size', () => {
+  assert.throws(() => random.customRandom(null), TypeError);
+  assert.throws(() => random.customRandom(() => new Uint8Array(1), 'a'), RangeError);
+  assert.throws(() => random.customRandom(() => new Uint8Array(1), 'aab'), RangeError);
+  assert.throws(() => random.customRandom(() => new Uint8Array(1), 'ab', 0), RangeError);
+  assert.throws(() => random.customRandom(() => null, 'ab', 1)(), TypeError);
+});
+
+test('secureBytes returns the requested number of bytes from a secure host provider', () => {
+  const bytes = random.secureBytes(32);
+  assert.ok(bytes instanceof Uint8Array);
+  assert.equal(bytes.byteLength, 32);
+  for (const byte of bytes) assert.ok(Number.isInteger(byte) && byte >= 0 && byte <= 255);
+});
+
+test('customAlphabet and nanoid return identifiers within their declared alphabets and sizes', () => {
+  const alphabet = 'abcXYZ012';
+  const custom = random.customAlphabet(alphabet, 24)();
+  assert.equal(custom.length, 24);
+  assert.ok([...custom].every(character => alphabet.includes(character)));
+
+  const id = random.nanoid(21);
+  assert.equal(id.length, 21);
+  assert.ok([...id].every(character => random.DEFAULT_ALPHABET.includes(character)));
+});
+
+test('CommonJS and ESM random utility surfaces agree for deterministic generation', () => {
+  assert.equal(random.DEFAULT_ALPHABET, randomCjs.DEFAULT_ALPHABET);
+  const bytes = () => Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(
+    random.customRandom(bytes, 'abc', 5)(),
+    randomCjs.customRandom(bytes, 'abc', 5)()
+  );
+});
