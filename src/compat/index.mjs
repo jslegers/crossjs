@@ -14,6 +14,7 @@ export const profiles = deepFreeze({
     featureRegistry: 'compatibility.json',
     test262Commit: '3bdf15a6e251c469fea90cc613486b84272785a7',
     testedNodeMajorVersions: [18, 20, 22, 24],
+    testedNodeVersions: ['18.20.8', '20.20.2', '22.23.5', '24.22.3'],
     legacyFacade: {
       publicPrefix: './es/',
       sourceRoots: ['src/es/']
@@ -26,6 +27,7 @@ export const profiles = deepFreeze({
     platform: 'Node.js',
     minimumVersion: '18.0.0',
     testedMajorVersions: [18, 20, 22, 24],
+    testedVersions: ['18.20.8', '20.20.2', '22.23.5', '24.22.3'],
     featureRegistry: 'compatibility.json',
     nativeSubpathMinimums: [
       { subpath: 'node:inspector/promises', minimumVersion: '19.0.0' },
