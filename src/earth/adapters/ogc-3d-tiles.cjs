@@ -23,6 +23,71 @@ function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+
+function createOgc3DTilesVolumeMapper(options = {}) {
+  const crs = options.regionCRS;
+  if (!isRecord(crs) || crs.kind !== 'geographic' || !Array.isArray(crs.axes) || crs.axes.length !== 3) {
+    fail('EARTH_3DTILES_INVALID_REGION_CRS', 'regionCRS must be a three-axis geographic CRS.');
+  }
+  const axisIndex = {};
+  for (let i = 0; i < crs.axes.length; i++) {
+    const axis = crs.axes[i];
+    if (!axis || !['east', 'north', 'up'].includes(axis.direction) || axisIndex[axis.direction] !== undefined) {
+      fail('EARTH_3DTILES_UNSUPPORTED_REGION_AXIS', 'regionCRS axes must uniquely identify east, north and up directions.');
+    }
+    axisIndex[axis.direction] = i;
+  }
+  const angular = value => {
+    if (crs.axes[axisIndex.east].unit === 'radian') return value;
+    if (crs.axes[axisIndex.east].unit === 'degree') return value * 180 / Math.PI;
+    fail('EARTH_3DTILES_UNSUPPORTED_ANGULAR_UNIT', 'Geographic horizontal axes must use radians or degrees.');
+  };
+  const linear = (value, unit) => {
+    if (unit === 'metre') return value;
+    if (unit === 'kilometre') return value / 1000;
+    if (unit === 'foot') return value * 3.280839895013123;
+    fail('EARTH_3DTILES_UNSUPPORTED_LINEAR_UNIT', 'Vertical axis must use metre, kilometre or foot.');
+  };
+
+  return (volume, context = {}) => {
+    if (Object.prototype.hasOwnProperty.call(volume, 'region')) {
+      const region = volume.region;
+      if (!Array.isArray(region) || region.length !== 6 || !region.every(Number.isFinite)) {
+        fail('EARTH_3DTILES_INVALID_REGION', 'A region must contain six finite values.', context);
+      }
+      const [west, south, east, north, minHeight, maxHeight] = region;
+      if (south < -Math.PI / 2 || north > Math.PI / 2 || south > north || minHeight > maxHeight) {
+        fail('EARTH_3DTILES_INVALID_REGION', 'Region latitude and height bounds are invalid.', context);
+      }
+      const minimum = new Array(3);
+      const maximum = new Array(3);
+      const eastAxis = axisIndex.east, northAxis = axisIndex.north, upAxis = axisIndex.up;
+      minimum[eastAxis] = angular(west);
+      maximum[eastAxis] = angular(east);
+      minimum[northAxis] = angular(south);
+      maximum[northAxis] = angular(north);
+      minimum[upAxis] = linear(minHeight, crs.axes[upAxis].unit);
+      maximum[upAxis] = linear(maxHeight, crs.axes[upAxis].unit);
+      return {
+        kind: 'bounds',
+        bounds: {
+          minimum, maximum, crs,
+          ...(west > east ? { wrapsAxes: [eastAxis] } : {})
+        }
+      };
+    }
+    if (typeof options.mapCartesianVolume !== 'function') {
+      fail('EARTH_3DTILES_CARTESIAN_VOLUME_MAPPER_REQUIRED',
+        'Sphere and box conversion require an explicit Cartesian volume mapper.', context);
+    }
+    const mapped = options.mapCartesianVolume(volume, context);
+    if (!isRecord(mapped) || !['sphere', 'oriented-box'].includes(mapped.kind)) {
+      fail('EARTH_3DTILES_INVALID_VOLUME_MAPPING', 'Cartesian volume mapper must return sphere or oriented-box.', context);
+    }
+    return mapped;
+  };
+}
+
 function createOgc3DTilesAdapter(options = {}) {
   if (typeof options.mapBoundingVolume !== 'function') {
     fail('EARTH_3DTILES_MISSING_VOLUME_MAPPER',
@@ -198,4 +263,4 @@ function createOgc3DTilesAdapter(options = {}) {
   });
 }
 
-module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter };
+module.exports = { Earth3DTilesAdapterError, createOgc3DTilesAdapter, createOgc3DTilesVolumeMapper };
