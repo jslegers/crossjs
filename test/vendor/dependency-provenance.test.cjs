@@ -190,6 +190,34 @@ test('TypeScript source files are included in literal vendor-loader scans', () =
   }
 });
 
+
+test('a clean disposable vendor install materializes all 47 locked direct dependencies', { timeout: 180000 }, () => {
+  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-vendor-install-'));
+  const vendorDir = path.join(temporaryRoot, 'vendor');
+  try {
+    fs.mkdirSync(vendorDir, { recursive: true });
+    fs.copyFileSync(path.join(root, 'package.json'), path.join(temporaryRoot, 'package.json'));
+    fs.copyFileSync(path.join(root, 'vendor/package.json'), path.join(vendorDir, 'package.json'));
+    fs.copyFileSync(path.join(root, 'vendor/package-lock.json'), path.join(vendorDir, 'package-lock.json'));
+    const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    const install = spawnSync(npm, ['ci', '--prefix', vendorDir, '--ignore-scripts', '--no-audit', '--no-fund'],
+      { cwd: temporaryRoot, encoding: 'utf8', timeout: 150000 });
+    assert.equal(install.status, 0, install.stderr || install.stdout || 'npm ci failed');
+    const staging = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package.json'), 'utf8'));
+    const lock = JSON.parse(fs.readFileSync(path.join(root, 'vendor/package-lock.json'), 'utf8'));
+    const direct = Object.keys(staging.dependencies).filter(name => name !== 'crossjs');
+    assert.equal(direct.length, 47);
+    for (const name of direct) {
+      const installedPath = path.join(vendorDir, 'node_modules', name, 'package.json');
+      assert.ok(fs.existsSync(installedPath), name + ' was not installed');
+      const installed = JSON.parse(fs.readFileSync(installedPath, 'utf8'));
+      assert.equal(installed.version, lock.packages[`node_modules/${name}`].version, name);
+    }
+  } finally {
+    fs.rmSync(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
 test('generated provenance snapshot is current and the CLI check succeeds', () => {
   const expected = JSON.stringify(buildReport(root), null, 2) + '\n';
   const actual = fs.readFileSync(path.join(root, 'conformance/dependency-provenance.json'), 'utf8');
