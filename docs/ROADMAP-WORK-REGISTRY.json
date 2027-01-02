@@ -3538,12 +3538,12 @@
       "lease": null,
       "owner": "Unassigned",
       "progress": {
-        "summary": "The complete GitHub issue #219 body and all five issue comments have been archived in conformance/governance/issue-219.json. The repository record is the portable discussion archive; GOV-001 remains blocked and incomplete. The read-only audit findings, corrections, branch/PR observations and reconciliation evidence are preserved there. No host-specific ruleset or branch-protection requirement is accepted.",
+        "summary": "The complete GitHub issue #219 body and all five issue comments are preserved in conformance/governance/issue-219.json. The portable archive is the discussion record; GOV-001 remains blocked and incomplete.",
         "changed_paths": [
           "docs/ROADMAP-WORK-REGISTRY.json",
           "conformance/governance/issue-219.json"
         ],
-        "verification": "Archived GitHub issue #219 and all 5 comments in machine-readable JSON on the shared development branch. Parsed the committed JSON and verified its issue number, full body and comment count. GitHub issue closure is administrative only; GOV-001 remains blocked in this registry."
+        "verification": "Archived issue #219 and all 5 comments in machine-readable JSON on the shared development branch; parsed and verified the committed record. GitHub issue closure is administrative only; GOV-001 remains blocked in this registry."
       },
       "dependencies": [],
       "updated_at": "2027-01-02T08:02:00Z"
@@ -3661,6 +3661,43 @@
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
         "verification": "Exact CI run 53258217476; case-level classification and remediation pending."
+      }
+    },
+    {
+      "id": "ARCH-ADOPTION-001",
+      "title": "Conduct formal foundational-architecture adoption review",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [],
+      "owner": "Unassigned",
+      "scope": "Review docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md as a coherent platform proposal. Produce an explicit maintainer disposition under docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md; preserve current normative architecture until approval. Assess six-layer and shared-root model, domain independence, foundation contracts, provider resolution, interoperability, ecosystem profiles, contract ownership/dependencies, security/licensing/provenance/performance/conformance, and migration compatibility. Post-approval reconciliation is gated and must not be performed before explicit approval.",
+      "file_scope": [
+        "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+        "docs/CORE-ARCHITECTURE.md",
+        "conformance/core-architecture.json",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "Maintainers review the full proposal and its relationship to the current normative core.",
+        "Bottom-up evidence and conflicts are documented.",
+        "Every material open decision has an explicit disposition: approve, approve with required amendments, defer pending evidence, or reject.",
+        "Authoritative layer ownership and permitted dependency rules are explicitly decided.",
+        "Existing normative constraints are preserved or explicitly amended through the architecture evolution protocol.",
+        "Contract metadata and catalogue requirements include independent maturity, implementation and conformance states.",
+        "Minimum bottom-up evidence needed for implementation against the post-migration repository is identified.",
+        "Formal disposition and rationale are recorded in synchronized human-readable and machine-readable decision records.",
+        "Only after approval, create separately measurable reconciliation work items; do not infer implementation or conformance from design approval."
+      ],
+      "progress": {
+        "summary": "Migrated from GitHub issue #204. The full original review request is preserved in conformance/governance/issue-204.json. The former issue's reference to PR #203 is historical and is not current coordination state. No architecture adoption decision has been made; current normative architecture remains authoritative.",
+        "changed_paths": [
+          "conformance/governance/issue-204.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
+        ],
+        "verification": "Archive JSON parsed successfully; original issue body and zero issue comments preserved. Formal review and maintainer disposition remain outstanding."
       }
     }
   ],
