@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 267,
-  "owned_count": 265,
+  "candidate_count": 268,
+  "owned_count": 266,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -103,6 +103,14 @@
     },
     {
       "path": ".github/workflows/project-history.yml",
+      "owners": [
+        "DOC-TESTEVIDENCE-001",
+        "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": ".github/workflows/typescript-root-contracts.yml",
       "owners": [
         "DOC-TESTEVIDENCE-001",
         "DOC-REPOSITORY-GOV-001"
