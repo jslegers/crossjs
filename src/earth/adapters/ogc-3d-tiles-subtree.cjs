@@ -155,6 +155,17 @@ async function parseOgcSubtree(input, options = {}) {
   if (!Number.isSafeInteger(subtreeLevels) || subtreeLevels < 1 || subtreeLevels > 52) fail('EARTH_3DTILES_INVALID_SUBTREE_LEVELS', 'subtreeLevels must be a positive safe integer.');
   const contentCount = options.contentCount === undefined ? 0 : options.contentCount;
   if (!Number.isSafeInteger(contentCount) || contentCount < 0) fail('EARTH_3DTILES_INVALID_CONTENT_COUNT', 'contentCount must be a non-negative safe integer.');
+  const address = options.address;
+  if (!address || address.subdivisionScheme !== scheme || !Number.isSafeInteger(address.level) || address.level < 0 ||
+      !Number.isSafeInteger(address.x) || address.x < 0 || !Number.isSafeInteger(address.y) || address.y < 0 ||
+      (arity === 3 && (!Number.isSafeInteger(address.z) || address.z < 0)) ||
+      (arity === 2 && address.z !== undefined) || address.level % subtreeLevels !== 0) {
+    fail('EARTH_3DTILES_SUBTREE_ADDRESS_REQUIRED', 'Subtree address must be a valid aligned address in the selected subdivision scheme.');
+  }
+  const addressLimit = 2 ** address.level;
+  if (!Number.isSafeInteger(addressLimit) || address.x >= addressLimit || address.y >= addressLimit || (arity === 3 && address.z >= addressLimit)) {
+    fail('EARTH_3DTILES_SUBTREE_ADDRESS_REQUIRED', 'Subtree address coordinates exceed their level bounds.');
+  }
   const { json, binaryChunk } = parseSubtreeInput(input);
   if (!json || typeof json !== 'object' || Array.isArray(json)) fail('EARTH_3DTILES_INVALID_SUBTREE_JSON', 'Subtree JSON root must be an object.');
   if (!Array.isArray(json.bufferViews) && json.bufferViews !== undefined) fail('EARTH_3DTILES_INVALID_SUBTREE_BUFFER_VIEWS', 'bufferViews must be an array.');
