@@ -341,7 +341,12 @@
       "human-owns-production-merge-agents-own-development-implementation",
       "idle-agents-autonomously-repair-workflow-failures-blocking-assigned-work",
       "no-human-reassignment-for-routine-workflow-diagnosis-repair-and-validation",
-      "respect-active-leases-and-single-owner-file-boundaries-during-blocker-repair"
+      "respect-active-leases-and-single-owner-file-boundaries-during-blocker-repair",
+      "when-blocked-select-next-executable-work-item-in-recommended-order",
+      "repeat-work-selection-until-no-executable-item-remains",
+      "if-no-work-is-executable-perform-a-new-evidence-based-repository-audit",
+      "minimize-human-involvement-and-continue-other-safe-work-while-decisions-are-pending",
+      "persist-all-work-switches-skipped-candidates-and-audit-findings-in-repository-records"
     ],
     "adaptiveReview": {
       "enabled": true,
@@ -398,6 +403,33 @@
         "never-claim-unrun-checks-passed",
         "no-github-issues-or-pr-comments-as-canonical-handoffs"
       ]
+    },
+    "executionOrderLoop": {
+      "enabled": true,
+      "whenBlocked": "Record the exact blocker and continue with the next executable work item in the recommended repository priority order; do not idle while safe work remains.",
+      "selection": "Scan candidates in order; skip and durably record items with incomplete dependencies, overlapping unexpired file-scope leases, unavailable required decisions/permissions, or no safe executable step. Claim exactly one item before editing.",
+      "iteration": [
+        "inspect_registry_and_failure_queue",
+        "select_next_executable_item",
+        "claim_before_edit",
+        "inspect_and_implement",
+        "run_affected_validation",
+        "persist_progress_and_evidence",
+        "repeat_selection"
+      ],
+      "stopCondition": "The recommended execution order contains no currently executable work item.",
+      "noWorkAvailable": "Run a fresh evidence-based repository audit across architecture/migration, dependency and ownership graphs, stale leases, CI/failure queues, documentation/inventory ownership, test/conformance gaps, runtime/vendor provenance and acceptance evidence. Register only non-duplicate, repository-grounded work with dependencies, non-overlapping file scope, acceptance criteria, validation plan, priority and evidence.",
+      "humanInvolvement": "Avoid routine human triage, reassignment, diagnosis, implementation and validation. Escalate only consequential contract/architecture decisions, unavailable permissions/secrets, destructive or irreversible actions, or residual high risk; continue other safe work while awaiting any required decision.",
+      "persistence": [
+        "work-item-claim-and-lease-events",
+        "skipped-candidate-and-blocker-reasons",
+        "work-item-switches",
+        "audit-findings-and-new-work-items",
+        "decisions-and-implementation-commits",
+        "exact-head-validation-evidence"
+      ],
+      "noIdleGap": true,
+      "maxConcurrentWorkItemClaimsPerAgent": 1
     }
   },
   "humanAiIterativeDelivery": {
