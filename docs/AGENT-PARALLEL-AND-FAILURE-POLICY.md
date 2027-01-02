@@ -126,6 +126,14 @@ There is exactly one development PR: `dev/architecture-audit-quality` → `main`
 If an unexpected branch appears, stop work on it, transfer any unique commits to the shared branch without rewriting unrelated history, close its PRs, and remove the redundant branch ref. Never leave a second branch as an alternative integration lane.
 
 
+## No-idle / human-input gate (mandatory)
+
+An agent must not stop, idle, or ask the maintainer for input while any safe, authorized, dependency-ready repository work remains executable. This rule applies even when the current assignment is blocked, validation is pending, a workflow is awaiting an external approval, or another agent owns an overlapping file scope. The agent must preserve the blocker and continue the execution-order loop using a disjoint work item or diagnostic slice.
+
+Human input may be requested only after the agent has inspected the complete recommended execution order, current failure queue, active leases, workflow state, migration/architecture gaps and available repository permissions, and has durably recorded that **no issue can be repaired, no work item can be advanced, and no further evidence-based audit or safe improvement can be performed autonomously**. A human-only gate (for example workflow approval, secret, production promotion, consequential contract decision or repository administration) blocks only that action; it does not justify idling while other safe work exists.
+
+Every switch and skipped candidate must include a concrete reason and be persisted in the canonical repository records. Never represent a queued, action-required, cancelled, skipped or unavailable check as passed. Resume the loop after each new commit or workflow result.
+
 ## Autonomous execution-order continuation (mandatory)
 
 The roadmap registry's recommended priority order is authoritative. A blocked or completed assignment is not a reason to idle while another safe item can proceed.
