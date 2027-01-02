@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "GITHUB-ISSUE-204",
+  "record_type": "portable_issue_archive",
+  "title": "Formal foundational-architecture adoption review: unified CrossJS platform",
+  "captured_at": "2027-01-02",
+  "repository": "jslegers/crossjs",
+  "source": {
+    "platform": "GitHub",
+    "issue_number": 204,
+    "url": "https://github.com/jslegers/crossjs/issues/204",
+    "created_at": "2027-01-02T00:16:09Z",
+    "updated_at": "2027-01-02T00:16:09Z",
+    "original_state": "open",
+    "author": "jslegers",
+    "labels": [
+      "architecture"
+    ],
+    "milestone": null
+  },
+  "authority_and_status": {
+    "canonical_work_item": "ARCH-ADOPTION-001",
+    "work_status": "available",
+    "closure_semantics": "Closing the GitHub issue records migration of its review request into repository-backed work records. It is not an architecture approval, rejection, deferment, or implementation-completion decision.",
+    "normative_authority": "docs/CORE-ARCHITECTURE.md and conformance/core-architecture.json remain authoritative until maintainers approve a change through docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md."
+  },
+  "issue_body": "## Purpose\n\nUse [`docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md`](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md) as the primary and complete design basis for the next formal foundational-architecture adoption review.\n\nThis is a review request, not an adoption decision. Until maintainers explicitly approve the proposal through the architecture evolution protocol, `docs/CORE-ARCHITECTURE.md`, `conformance/core-architecture.json`, and existing approved decisions remain authoritative.\n\n## Review scope\n\nReview the proposal as one coherent platform architecture, including:\n\n1. The six-layer model (`env`, `compat`, `foundation`, `domain`, `interoperability`, `ecosystems`) and layerless `shared` root.\n2. Scientific/data computing (including RAPIDS/cuDF-inspired capabilities) and EARTH/geospatial as peer L3 domains, with no domain-to-domain dependency.\n3. The common foundation contract families: logical types/dtypes, generic units, storage/memory, ownership/lifetime, resource lifecycle, cancellation/concurrency, errors and capability descriptors.\n4. Provider resolution, explicit-provider behavior, fallback, transfer/copy semantics, precision and portable correctness.\n5. Interoperability boundaries, including Arrow/GeoArrow, formats, protocols, external services and model/data exchange.\n6. Generic ecosystem profiles, stable contract references, mapping kinds, compatibility classifications and evidence scope.\n7. Contract ownership, acyclic dependency rules, type-level dependency hygiene and cross-domain composition.\n8. Security, licensing, provenance, performance, benchmarking and conformance governance.\n9. Migration sequencing and compatibility with the current source inventory, public API and package constraints.\n\n## Required review outcomes\n\nThe review should produce explicit maintainer dispositions for:\n\n- **Approve**, **approve with required amendments**, **defer pending evidence**, or **reject**.\n- Each proposed architectural invariant and any unresolved decision listed in the proposal.\n- The authoritative layer ownership and permitted dependency rules.\n- Whether the proposal preserves existing normative constraints, or which existing constraints must be explicitly amended.\n- Contract metadata and catalogue requirements, including independent maturity, implementation and conformance states.\n- The minimum bottom-up evidence needed to make the architecture implementable against the post-migration repository.\n- Any required amendments, owners, acceptance criteria and revisit triggers.\n\nApproval must be recorded under the repository's [architecture evolution protocol](https://github.com/jslegers/crossjs/blob/dev/architecture-audit-quality/docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md), including synchronized human-readable and machine-readable decision records. A discussion or issue closure alone does not make the proposal normative.\n\n## Post-approval reconciliation (gated)\n\nOnly after explicit approval, reconcile the following against the approved architecture:\n\n- Canonical contract catalogue and ownership/dependency metadata.\n- Agent instructions (`docs/CHATGPT-CORE-ARCHITECTURE.md` and other applicable agent guidance).\n- Machine-readable architecture (`conformance/core-architecture.json` and related architecture schemas/validators).\n- Human and machine decision records (`docs/DECISION-LOG.md`, `docs/DECISION-LOG.json`).\n- Architecture migration plan and implementation roadmap, including work-item dependencies and acceptance gates.\n- Documentation authority/registry metadata and generated documentation inventory, where applicable.\n\nReconciliation must preserve approved history, update linked artifacts consistently, add validation for cross-artifact drift, and distinguish design approval from implementation completion. Do not mark modules, providers, domain contracts or compatibility profiles implemented/conformant merely because the architecture is approved.\n\n## Current coordination constraints\n\nThe repository's shared development lane is PR #203 on `dev/architecture-audit-quality`. The current work registry contains active claims that overlap the roadmap registry and EARTH contract/documentation files. Coordinate review and any subsequent edits through that shared lane; do not overwrite active work or edit leased files without first checking and resolving the relevant claim. Keep the adoption review's scope separate from in-flight EARTH contract refinement.\n\n## Acceptance checklist\n\n- [ ] Maintainers have reviewed the full proposal and its relationship to the current normative core.\n- [ ] Bottom-up evidence and conflicts are documented.\n- [ ] All material open decisions have an explicit disposition.\n- [ ] Formal approval/amendments/deferment/rejection are recorded using the architecture evolution protocol.\n- [ ] If approved, post-approval reconciliation work items are created with dependencies and measurable acceptance criteria.\n- [ ] Canonical, agent-facing, machine-readable, decision and roadmap artifacts are reconciled and cross-validated before claiming completion.\n",
+  "comments": [],
+  "linked_context": {
+    "proposal": "docs/CROSSJS-FOUNDATIONAL-ARCHITECTURE.md",
+    "approval_protocol": "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+    "current_work_registry": "docs/ROADMAP-WORK-REGISTRY.json",
+    "historical_coordination_snapshot": "Issue body referred to PR #203 and the shared development lane as they stood on 2027-01-02T00:16:09Z; do not treat that as current branch/PR state."
+  },
+  "portability_note": "The full issue body and all comments returned at capture time are preserved. GitHub issue state is administrative metadata; architecture authority and review outcome are governed only by repository records."
+}
