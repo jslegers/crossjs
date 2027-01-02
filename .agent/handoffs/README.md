@@ -4,9 +4,20 @@ CrossJS handoff capsules preserve contributor commits and research evidence in t
 
 ## Create and verify
 
-Run the repository-owned CLI from a CrossJS clone:
+Run the repository-owned npm aliases from a CrossJS clone (or invoke the CLI directly):
 
 ```sh
+npm run handoff:create -- \
+  --task-id TASK-ID \
+  --contributor AGENT-OR-SESSION-ID \
+  --base BASE-COMMIT-SHA \
+  --head HEAD-COMMIT-SHA \
+  --artifact docs/research-record.md
+
+npm run handoff:verify -- .agent/handoffs/records/TASK-ID/HANDOFF-ID
+npm run handoff:recover -- .agent/handoffs/records/TASK-ID/HANDOFF-ID --into /path/to/clean-crossjs-clone
+
+# Direct CLI equivalents:
 node scripts/agent-handoff.cjs create \
   --task-id TASK-ID \
   --contributor AGENT-OR-SESSION-ID \
