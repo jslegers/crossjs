@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:22:53.913Z",
+  "updated_at": "2027-01-02T08:25:41.754Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1856,7 +1856,12 @@
         "src/compat/**",
         "test/compat/**",
         "types/compat*.d.ts",
-        "docs/COMPATIBILITY-LAYERS.md"
+        "docs/COMPATIBILITY-LAYERS.md",
+        "scripts/run-node-tests.cjs",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json",
+        "docs/DOCUMENTATION-INVENTORY.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md"
       ],
       "acceptance": [
         "Language/platform APIs separated from host mechanics.",
@@ -1874,9 +1879,9 @@
         "pr": 234,
         "takeover": false
       },
-      "updated_at": "2027-01-02T08:22:53.913Z",
+      "updated_at": "2027-01-02T08:25:41.754Z",
       "progress": {
-        "summary": " \n\n2027-01-02: Claimed after ARCH-MIG-005 L0 provider boundaries passed full Node/browser/runtime and architecture/API/docs qualification. Next migration slice: establish explicit language/platform compatibility profiles and facades under src/compat, with tests, declarations and docs; preserve existing src/es, src/node and src/web public exports as compatibility facades. No compat source/test/type directory exists yet, so implementation begins with a source-backed inventory of current compatibility surfaces and profile requirements."
+        "summary": " \n\n2027-01-02: Claimed after ARCH-MIG-005 L0 provider boundaries passed full Node/browser/runtime and architecture/API/docs qualification. Next migration slice: establish explicit language/platform compatibility profiles and facades under src/compat, with tests, declarations and docs; preserve existing src/es, src/node and src/web public exports as compatibility facades. No compat source/test/type directory exists yet, so implementation begins with a source-backed inventory of current compatibility surfaces and profile requirements.\n\nScope refinement before implementation: the new compatibility contract tests must run in the existing supported Node matrix, so `scripts/run-node-tests.cjs` is included to add `test/compat/**` to the regression suite. The new `docs/COMPATIBILITY-LAYERS.md` publication must be registered and the generated architecture/inventory publications regenerated, so the documentation registry and generated inventory outputs are included. No package exports are changed in this layer; public namespace promotion remains gated by ARCH-MIG-012."
       }
     },
     {
