@@ -15,7 +15,7 @@ function secureBytes(n) {
   if (typeof globalThis !== 'undefined' && globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
     return secureRandomBytes(n, globalThis.crypto);
   }
-  if (true) return __node_crypto.randomBytes(n);
+  if (typeof require === 'function') return __node_crypto.randomBytes(n);
   throw new Error('Secure random source unavailable');
 }
 function customAlphabet(alphabet, size = 21) {
