@@ -165,3 +165,8 @@ Reusable `workflow_call` extraction, exact-SHA cross-run artifact retrieval/reus
 ### Verification status
 
 The updated checker tests are wired into CI. The branch's latest PR head and exact-head CI run must be re-queried after the documentation and registry commits below; until the gate test job and the full relevant CI run complete successfully, this implementation is **not** marked verified or complete. No local or exact-head test pass is claimed by this document update.
+
+
+### Integration finding — generated release metadata
+
+The first exact-head run's documentation job exposed an unrelated but real registry integration consequence: changing MID-001 and ENG-CI-001 from `blocked` to `claimed` changed the roadmap status counts, making the generated `package.json` release metadata stale. The documentation verifier correctly failed `release:status:check`; this was not a gate-checker failure. Recomputed the canonical release metadata from the registry and release policy and refreshed `package.json` using the same derivation as `scripts/update-release-status.cjs`. Version and maturity remain `0.1.0-0.dev.0` / `experimental`; only the derived blocker/status counts changed. The next exact-head documentation job must confirm the generated state is current.
