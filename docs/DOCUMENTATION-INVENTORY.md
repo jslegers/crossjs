@@ -52,6 +52,7 @@
 | DOC-SCI-001 | 2 |
 | DOC-STANDARDS-001 | 106 |
 | DOC-TESTEVIDENCE-001 | 10 |
+| DOC-TS-CONTRACT-001 | 1 |
 | DOC-WEBXR-001 | 3 |
 
 ## Explicit exclusions
