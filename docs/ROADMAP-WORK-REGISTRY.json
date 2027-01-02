@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:18:00Z",
+  "updated_at": "2027-01-02T07:30:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 212,
+    "pull_request": 218,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -3478,11 +3478,43 @@
         ],
         "verification": "Focused Agent handoff capability workflow 53257510753 passed at ac0f6615917de5944cb6ce56f480fdbba45c2feb. Exact-head validation of the registry/npm integration is pending."
       }
+    },
+    {
+      "id": "GOV-001",
+      "title": "Install and verify mandatory protection for main",
+      "priority": "P0",
+      "status": "blocked",
+      "depends_on": [],
+      "scope": "Complete GitHub-enforced protection for main and prove the controls reject unsafe promotion paths. Written policy and CI checks are not substitutes for active repository ruleset enforcement.",
+      "file_scope": [
+        "docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md",
+        "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
+        "docs/ROADMAP-WORK-REGISTRY.json"
+      ],
+      "acceptance": [
+        "An active GitHub ruleset targets main and requires pull requests; direct pushes are rejected.",
+        "The ruleset requires the complete named release-critical status checks, including CI, strict TypeScript, documentation/inventory, architecture, provenance and API accuracy; missing, skipped, pending, cancelled, stale or unrecognized checks fail closed.",
+        "The PR branch must be up to date with main before merge.",
+        "At least one authorized human reviewer is required; stale approvals are dismissed after new commits.",
+        "The bypass list is empty; no administrator, app, bot, deploy key or automation bypass can write or merge to main.",
+        "Force pushes and branch deletion are prohibited.",
+        "AI agents and GitHub Actions cannot write to or merge main.",
+        "Read-back evidence records ruleset ID, target, active enforcement, full rule configuration, required checks and bypass list.",
+        "Enforcement tests demonstrate rejection of failing checks, an out-of-date branch, absent human approval, direct pushes and force pushes.",
+        "Governance documentation and this registry contain timestamped exact evidence; the item remains open until all acceptance criteria pass."
+      ],
+      "lease": null,
+      "owner": "repository administrator",
+      "progress": {
+        "summary": "Partially installed but not qualified. Ruleset 31077728 is active and has an empty bypass list, but requires zero named status checks and does not dismiss stale approvals on push. Enforcement rejection tests have not been demonstrated. An authorized repository administrator must complete the configuration and provide read-back/test evidence.",
+        "changed_paths": [],
+        "verification": "Read-only ruleset inspection recorded in GitHub issue #219 comment 8300478135 on 2027-01-02. Current evidence is insufficient; GOV-001 remains blocked."
+      }
     }
   ],
   "priority_decision": {
-    "date": "2027-01-02T03:05:00Z",
-    "owner_direction": "Finish the migration of the existing codebase before unrelated architecture, CI enhancement, ecosystem research or feature expansion.",
+    "date": "2027-01-02T07:30:00Z",
+    "owner_direction": "Existing-codebase migration is the absolute highest-priority workstream. When any blocking dependency is resolved, the next available agent must immediately pick up the next unblocked migration item; do not leave available migration capacity idle. No unrelated work may take precedence. Record all material progress, blockers, decisions, evidence and handoffs durably in this repository. Use only the existing shared development branch and single development PR; preserve single-owner file boundaries. Do not introduce external repository or package dependencies for coordination.",
     "primary_work_items": [
       "ARCH-MIG-002",
       "ARCH-MIG-003",
@@ -3499,19 +3531,16 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 212,
+    "sole_open_pr": 218,
     "guardrails": [
-      "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
-      "No wholesale directory moves; preserve exports, declarations and observable behavior.",
-      "CI changes only when required for trustworthy migration validation.",
-      "One shared branch and one PR; no parallel feature branches or PRs."
-    ],
-    "authorized_exception": {
-      "work_items": [
-        "ENG-DOC-001"
-      ],
-      "authorized_at": "2027-01-02T02:51:00Z",
-      "rationale": "Owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and vendor runtime-use audit. This is a narrow exception; migration-first remains the general priority."
-    }
+      "Migration work takes precedence over unrelated architecture, CI enhancement, ecosystem research, documentation-only initiatives and feature expansion.",
+      "Immediately assign the next unblocked migration item to available capacity when a blocker is resolved; no idle gap where work can proceed.",
+      "All changes remain on the single shared development branch and its single PR; no feature branches or competing PRs.",
+      "Respect explicit single-owner file boundaries and coordinate shared registry/inventory/package metadata writes.",
+      "Document requirements and decisions before implementation; record evidence and handoffs durably in CrossJS.",
+      "No external repository or package dependency may be introduced for agent coordination.",
+      "Do not modify vendor/staging content or dependency policy before the read-only vendor/staging audit is complete and recorded.",
+      "No direct writes to main; promotion only after exact-head quality gates and authorized human review."
+    ]
   }
 }
