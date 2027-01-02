@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T16:46:00.000Z",
+  "updated_at": "2027-01-02T16:48:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -5025,33 +5025,52 @@
         "pr": 234
       },
       "progress": {
-        "summary": "Claimed as the CI-gate defect blocking ARCH-MIG-021 full qualification. Exact CI run 53325798488 failed the dependency-complete gate with 'planner selected mutually exclusive replacement jobs: node, focused-node'. The impact planner intentionally adds focused-node for mixed changes while retaining node, and ENG-CI-002 explicitly requires that additive behavior. The gate policy incorrectly classifies the pair as mutually exclusive. Fix the policy/test contradiction without changing planner behavior.",
+        "summary": "Implemented the gate-policy correction. ENG-CI-002 intentionally makes focused-node additive for mixed changes while retaining the full Node matrix; the gate's old replacement_job_groups entry incorrectly rejected that valid plan. Removed the false mutually-exclusive group, clarified policy semantics, and changed the gate regression test to accept mixed node + focused-node success while preserving isolated focused-node replacement coverage. Exact test and full CI validation pending.",
         "evidence": [
           {
             "kind": "workflow",
             "run_id": 53325798488,
             "job_id": 165146483097,
-            "result": "dependency-complete gate failed due node/focused-node mutually-exclusive policy contradiction."
+            "result": "dependency-complete gate failed specifically because node + focused-node were incorrectly marked mutually exclusive."
           },
           {
             "kind": "planner",
             "path": "scripts/impact/plan-ci.cjs",
+            "sha": "09763ea893c57ed24a0f05d9713090f88a9cdefb",
             "lines": "499-516",
-            "result": "safe isolated utility-only changes replace node with focused-node; mixed changes retain JOBS and append focused-node additively."
+            "result": "isolated util-only replaces node; mixed changes retain full JOBS and append focused-node."
           },
           {
             "kind": "policy",
             "path": "conformance/ci/dependency-complete-gate-policy.json",
-            "result": "replacement_job_groups currently marks node and focused-node mutually exclusive, contradicting ENG-CI-002."
+            "sha": "2638e875f0058129540fb2d12e76042b67787093",
+            "result": "replacement_job_groups is now empty; policy explicitly permits additive mixed execution."
           },
           {
-            "kind": "tests",
-            "path": "test/scripts/impact/plan-ci.test.cjs",
-            "result": "mixed-impact tests intentionally assert both node and focused-node are selected."
+            "kind": "test",
+            "path": "test/ci/check-dependency-complete-gate.test.cjs",
+            "sha": "94517e0acdb2aae115a8baea6d1c1c73485af30e",
+            "result": "mixed node + focused-node success accepted; isolated focused-node replacement test retained."
+          },
+          {
+            "kind": "docs",
+            "path": "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
+            "sha": "d773095443161f24d3d4531a4a812d1adf7637dd",
+            "result": "ENG-CI-003 follow-up documents the corrected semantics and exact qualification requirements."
           }
         ],
-        "changed_paths": [],
-        "verification": "Read-only diagnosis complete; implementation and gate regression tests pending."
+        "changed_paths": [
+          "conformance/ci/dependency-complete-gate-policy.json",
+          "test/ci/check-dependency-complete-gate.test.cjs",
+          "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md"
+        ],
+        "verification": "Implementation complete; run node --test test/ci/check-dependency-complete-gate.test.cjs and full exact-head CI before marking done.",
+        "next_steps": [
+          "Run the dependency-complete gate unit tests and confirm mixed additive selection passes.",
+          "Verify isolated focused-node replacement and all fail-closed cases remain covered.",
+          "Run full CI; resolve only after test-run ledger and dependency-complete gate succeed on the resulting shared head.",
+          "Return to blocked ARCH-MIG-021 after ENG-CI-003 and ARCH-MIG-015 blockers are resolved."
+        ]
       },
       "completion": null
     }
