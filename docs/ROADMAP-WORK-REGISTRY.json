@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:31:10Z",
+  "updated_at": "2027-01-02T06:32:08Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3630,8 +3630,8 @@
         "owner": "ChatGPT",
         "session_id": "ecma-test262-001-20270102",
         "claimed_at": "2027-01-02T06:29:05Z",
-        "heartbeat_at": "2027-01-02T06:31:10Z",
-        "expires_at": "2027-01-02T08:01:10Z",
+        "heartbeat_at": "2027-01-02T06:32:08Z",
+        "expires_at": "2027-01-02T08:02:08Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 222
       },
@@ -3645,7 +3645,8 @@
         "conformance/compatibility*.json",
         "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "package.json"
       ],
       "acceptance": [
         "Record per-runtime and per-module-system counts from a reproducible exact-head CI run.",
@@ -3655,14 +3656,15 @@
         "Add targeted regression tests for fixed cases and rerun exact-head full CI; do not claim complete Test262 conformance unless the complete relevant suite is green."
       ],
       "progress": {
-        "summary": "Retrieved and parsed all four node-quality artifacts from CI run 53259256818. ESM/CJS failed-case maps and reasons are exactly identical per Node version; all 100–102 failures are ReferenceError: require is not defined across es.array.at, es.array.toReversed, es.array.toSorted, es.array.toSpliced and es.array.with. Root cause: runner injected src/util/collections.cjs, a shim requiring ../shared/collections.cjs in a VM wrapper without require. Fixed runner to inject src/shared/collections.cjs directly. Native failures separately classified as host baseline: four replaceAll primitive-Symbol.replace cases on every Node; Promise.withResolvers and Object/Map.groupBy missing on Node 18/20; Promise.try missing/incomplete on Node 18/20/22/24; Node 18 also lacks newer array methods and skips two RAB cases per mode. Added explicit ESM/CJS exit-code helper and four subprocess regression tests; CI runs the regression before Test262. Local regression suite passed 4/4. Exact-head CI after fix pending.",
+        "summary": "Retrieved and parsed all four node-quality artifacts from CI run 53259256818. ESM/CJS failed-case maps and reasons are exactly identical per Node version; all 100–102 failures are ReferenceError: require is not defined across es.array.at, es.array.toReversed, es.array.toSorted, es.array.toSpliced and es.array.with. Root cause: runner injected src/util/collections.cjs, a shim requiring ../shared/collections.cjs in a VM wrapper without require. Fixed runner to inject src/shared/collections.cjs directly. Native failures separately classified as host baseline: four replaceAll primitive-Symbol.replace cases on every Node; Promise.withResolvers and Object/Map.groupBy missing on Node 18/20; Promise.try missing/incomplete on Node 18/20/22/24; Node 18 also lacks newer array methods and skips two RAB cases per mode. Added explicit ESM/CJS exit-code helper and four subprocess regression tests; CI runs the regression before Test262. Local regression suite passed 4/4. Exact-head CI after fix pending. Refreshed generated package.json release metadata after the registry update; the release-status checker failure was a stale generated summary, not a Test262 or runner defect.",
         "changed_paths": [
           "conformance/run-test262.cjs",
           "conformance/test262/status.cjs",
           "test/test262/runner-status.test.cjs",
           ".github/workflows/ci.yml",
           "docs/CHATGPT-ARCHITECTURE-KNOWLEDGE-BASE.md",
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "package.json"
         ],
         "verification": "Source reports from CI run 53259256818: node-quality-18 artifact 18449744123, node-quality-20 artifact 18450696012, node-quality-22 artifact 18450510821, node-quality-24 artifact 18450300915. ESM/CJS failure case+reason maps compared exactly equal per runtime. Regression test executed locally on Node 22.16.0: 4 passed, 0 failed. CI rerun pending."
       }
