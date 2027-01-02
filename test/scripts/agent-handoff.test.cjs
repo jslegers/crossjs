@@ -455,7 +455,7 @@ test('ten-contributor pilot preserves all capsules and identifies duplicate subm
   assert.equal(git(recoveryTarget, ['for-each-ref', '--format=%(refname)', 'refs/heads']), '');
   assert.equal(git(recoveryTarget, ['status', '--porcelain']), '');
   assert.equal(
-    git(recoveryTarget, ['for-each-ref', '--format=%(refname)', 'refs/crossjs/handoffs']).split(/\\r?\\n/).filter(Boolean).length,
+    git(recoveryTarget, ['for-each-ref', '--format=%(refname)', 'refs/crossjs/handoffs']).split('\n').filter(Boolean).length,
     11
   );
   t.diagnostic(
