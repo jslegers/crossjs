@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:14:00.000Z",
+  "updated_at": "2027-01-02T11:15:00.000Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -4780,6 +4780,93 @@
           "Use additive focused utility execution to validate future test/util changes even when broader CI gates are independently blocked."
         ],
         "verification": "Planner test 'focused utility tests are additive for mixed changes and never narrow the full matrix' passed in Node 18 job 165029016873, Node 20 job 165029016855, Node 22 job 165029016914 and Node 24 job 165029016923 (run 53288774231). Focused utility job completed successfully in Node 18 job 165029974918, Node 20 job 165029975044, Node 22 job 165029974910 and Node 24 job 165029974937 (run 53289265487), while documentation and vendor provenance jobs were still running. Full CI remains separately affected by release metadata and package provenance failures; these do not invalidate focused utility job evidence."
+      }
+    },
+    {
+      "id": "ARCH-MIG-021",
+      "title": "Separate host-neutral random generation from secure environment entropy",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-008",
+        "ARCH-MIG-020"
+      ],
+      "scope": "Extract the injectable host-neutral random ID algorithm into the shared layer and retain secure entropy acquisition in the environment-owned provider boundary. Preserve the existing Node CJS, Node ESM and browser public utility routes.",
+      "file_scope": [
+        "src/shared/random.cjs",
+        "src/shared/random.mjs",
+        "src/util/random.cjs",
+        "src/util/random.mjs",
+        "src/util/random-browser.mjs",
+        "scripts/generate-esm.cjs",
+        "test/util/random.test.mjs",
+        "conformance/module-ownership-inventory.json",
+        "conformance/module-architecture.json",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md"
+      ],
+      "acceptance": [
+        "DEFAULT_ALPHABET and customRandom are implemented canonically in the layerless shared root and have no host/provider imports.",
+        "secureBytes remains environment/provider-owned and uses only secure Web Crypto or Node crypto; no Math.random fallback is introduced.",
+        "customAlphabet and nanoid preserve current secure provider selection and output behavior while consuming the shared algorithm.",
+        "Node CommonJS, Node ESM and browser random facades preserve all current exports, package conditions and CJS/ESM/browser behavior.",
+        "Browser implementation imports no Node crypto module; deterministic customRandom behavior is identical across CJS, Node ESM and browser ESM.",
+        "Generated ESM is deterministic and --check passes.",
+        "Ownership inventory and dependency graph record shared/env boundaries and exact edges without blanket exceptions or upward dependencies.",
+        "Exact-head random tests, API accuracy and full CI pass."
+      ],
+      "lease": null,
+      "completion": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Implementation follow-on to ARCH-MIG-020. The test-first public utility contract is covered by test/util/random.test.mjs. Current source inventory records src/util/random.cjs as a shared/env split; src/util/crypto.cjs is already env-owned. The browser package condition selects a separately maintained src/util/random-browser.mjs, which duplicates customRandom and uses Web Crypto only; this must be included in the extraction to avoid three divergent implementations. Work is gated by ARCH-MIG-008 ownership/generator reconciliation.",
+        "evidence": [
+          {
+            "kind": "source",
+            "path": "src/util/random.cjs",
+            "sha": "0b2e07c592e6c0149a473d698c9b17291a7dde66"
+          },
+          {
+            "kind": "generated",
+            "path": "src/util/random.mjs",
+            "sha": "343edeec0204f46235779672b7bdf9d5cd1eb075"
+          },
+          {
+            "kind": "browser",
+            "path": "src/util/random-browser.mjs",
+            "sha": "fe249082b4bd98c810740eb764754d9b3061b46e"
+          },
+          {
+            "kind": "provider",
+            "path": "src/util/crypto.cjs",
+            "sha": "2a002d7c6601451b22380ff9e7b139d7eda39d20"
+          },
+          {
+            "kind": "test",
+            "path": "test/util/random.test.mjs",
+            "sha": "b935279cdeaaed95b96103e476b5fc55e35ed881"
+          },
+          {
+            "kind": "package",
+            "path": "package.json",
+            "publicExport": "./util/random",
+            "conditions": [
+              "node.require",
+              "node.import",
+              "browser",
+              "import",
+              "require"
+            ]
+          }
+        ],
+        "changed_paths": [],
+        "verification": "Design and test-first coverage complete; source extraction not started.",
+        "next_steps": [
+          "Wait for ARCH-MIG-008 to complete and release shared-root/generator/ownership inventory scopes.",
+          "Move DEFAULT_ALPHABET and customRandom to src/shared/random; keep secureBytes environment-owned and use the shared function from Node/browser facades.",
+          "Add browser parity and no-Node-crypto tests; preserve util aggregate and package conditions.",
+          "Run generated-file, dependency graph, API and full CI gates."
+        ]
       }
     }
   ],
