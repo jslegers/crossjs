@@ -117,3 +117,17 @@ test('subtree parser rejects available children without parents and content on u
   }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1, fetch }),
   error => error.code === 'EARTH_3DTILES_INVALID_CONTENT_AVAILABILITY_HIERARCHY');
 });
+
+test('octree subtree availability uses eight child-subtree slots', async () => {
+  const result = await parseOgcSubtree(JSON.stringify({
+    tileAvailability: { constant: 1 },
+    childSubtreeAvailability: { constant: 0 }
+  }), {
+    address: { subdivisionScheme: 'octree', level: 0, x: 0, y: 0, z: 0 },
+    subdivisionScheme: 'octree',
+    subtreeLevels: 1,
+    contentCount: 0
+  });
+  assert.equal(result.tileAvailability.available, true);
+  assert.equal(result.childSubtreeAvailability.available, false);
+});
