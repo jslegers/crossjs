@@ -1,6 +1,6 @@
 # Source layout
 
-CrossJS has one maintained implementation tree: `src/`. The legacy `es`, `node`, `web` and `util` components are being migrated incrementally alongside the layerless `shared` root.
+CrossJS has one maintained implementation tree: `src/`. The legacy `es`, `node`, `web` and `util` components are being migrated incrementally alongside the `shared`, `compat` and `foundation` target roots.
 
 ## Canonical components
 
@@ -9,17 +9,19 @@ CrossJS has one maintained implementation tree: `src/`. The legacy `es`, `node`,
 | `src/es/` | ECMAScript standards and proposals that are not Node- or Web-specific | Array methods, iterator helpers, core-js |
 | `src/node/` | Node.js standards and Node-specific compatibility | Native crypto passthrough, Buffer, EventEmitter, filesystem/stream adapters, process facade, path and timers |
 | `src/web/` | Browser and Web-platform standards | Fetch, Streams, URL, DOM, Canvas, Web Crypto |
-| `src/util/` | Legacy cross-platform component containing modules migrating to several target layers | Typed storage, NDArray, columns/tables, ML/tensor helpers, math, spatial indexes, I/O, runtime and backend contracts |
-| `src/shared/` | Layerless, host-independent primitives available to every layer | Generic collections and other primitives with no layer, host, domain or ecosystem dependencies |
+| `src/util/` | Legacy mixed component; modules migrate according to semantic ownership | Remaining NDArray, columns/tables, ML/tensor helpers, math, spatial indexes, I/O, runtime and backend contracts; old dtype/storage/primitives paths are foundation-owned facades |
+| `src/compat/` | Language/platform compatibility profiles and version gates | ECMAScript, Node.js and Web compatibility profile metadata |
+| `src/foundation/` | Canonical domain-neutral value, dtype and storage contracts | Unit/Option/Result/Variant, ByteSpan, BitSet, logical dtype registry, NumericStorage |
+| `src/shared/` | Layerless, host-independent implementations available to every layer | Generic collections, bytes and object primitives |
 | `src/index.cjs` | Root feature registry, installers and capability APIs | `install()`, `detect()`, `capabilities()` |
 
-There are no separate top-level `io` or `runtime` components. Archive codecs and portable I/O are part of `src/util/io/`; virtual filesystem, package installation, sandbox, worker, crypto and compression helpers are part of `src/util/runtime/`. The `util` component is also the architectural home for canonical data/storage contracts, numerical and geometry kernels, backend-neutral compute planning and ecosystem adapters. Host-specific bindings remain in `web` and `node`; tensor shape/layout and ML math are currently exported through `crossjs/util/ml`. The architecture's layers do not imply additional top-level source components.
+There are no separate top-level `io` or `runtime` components. Archive codecs and portable I/O are part of `src/util/io/`; virtual filesystem, package installation, sandbox, worker, crypto and compression helpers are part of `src/util/runtime/`. The `util` component remains a legacy mixed source root for numerical/domain, I/O, runtime and adapter modules; canonical value/dtype/storage contracts now begin under `src/foundation/`. Host-specific bindings remain in `web` and `node`; tensor shape/layout and ML math are currently exported through `crossjs/util/ml`. The architecture's layers do not imply additional top-level source components.
 
 The shared-data strategy is incremental: evolve the existing `NumericStorage`, `NDArray`, `Column` and `Table` primitives; align tensor operations with those foundations; then introduce provider contracts and move selected kernels behind them. Do not create parallel tensor, dtype, storage or dataframe namespaces to mirror external ecosystems. Keep JavaScript as the portable correctness baseline and make WASM, WebGPU, WebGL and Node-native integrations optional. A provider's availability is not evidence that a particular operation is implemented or accelerated.
 
 ## Transition to the six-layer architecture
 
-The `es`, `node`, `web` and `util` directories describe the **legacy physical organization**; `shared` is the first target-root directory established by the migration. The normative target is the six-layer architecture documented in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md):
+The `es`, `node`, `web` and `util` directories describe the **legacy physical organization**; `shared`, `compat` and `foundation` are target-root directories established incrementally by the migration. The normative target is the six-layer architecture documented in [CORE-ARCHITECTURE.md](CORE-ARCHITECTURE.md):
 
 - L0 `env`: host, OS, runtime and hardware providers.
 - L1 `compat`: language/platform/library compatibility components, including native components implemented in languages other than JavaScript.
@@ -29,7 +31,7 @@ The `es`, `node`, `web` and `util` directories describe the **legacy physical or
 - L5 `ecosystems`: selected public API and workflow compatibility facades.
 - `shared`: a layerless root available to every layer and itself independent of all layers.
 
-These are logical ownership and dependency boundaries, not a requirement to create separate npm packages. The current `src/es`, `src/node`, `src/web` and `src/util` paths must not be mechanically equated with the target layers. `src/shared` is reserved for code that satisfies the stricter layerless-root contract. In particular, `src/util` contains modules that may ultimately belong to several different layers.
+These are logical ownership and dependency boundaries, not a requirement to create separate npm packages. The current `src/es`, `src/node`, `src/web` and `src/util` paths must not be mechanically equated with the target layers. The presence of `src/compat` or `src/foundation` does not mean every candidate has moved; each module still requires ownership and dependency evidence. `src/shared` is reserved for code that satisfies the stricter layerless-root contract. In particular, `src/util` contains modules that may ultimately belong to several different layers.
 
 **Migration rule:** do not relocate source wholesale yet. First reconcile the top-down contracts with the bottom-up module inventory and dependency graph, classify generated/vendor/platform-specific code, and agree module ownership. Then move small, validated slices while preserving existing public exports, package subpaths, declarations and runtime behavior. The report-only architecture and dependency audits are evidence tools; they are not yet enforcement gates.
 
