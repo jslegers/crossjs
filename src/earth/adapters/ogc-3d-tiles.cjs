@@ -37,11 +37,15 @@ function createOgc3DTilesVolumeMapper(options = {}) {
     }
     axisIndex[axis.direction] = i;
   }
-  const angular = value => {
-    if (crs.axes[axisIndex.east].unit === 'radian') return value;
-    if (crs.axes[axisIndex.east].unit === 'degree') return value * 180 / Math.PI;
-    fail('EARTH_3DTILES_UNSUPPORTED_ANGULAR_UNIT', 'Geographic horizontal axes must use radians or degrees.');
-  };
+  for (const direction of ['east', 'north']) {
+    if (!['radian', 'degree'].includes(crs.axes[axisIndex[direction]].unit)) {
+      fail('EARTH_3DTILES_UNSUPPORTED_ANGULAR_UNIT', 'Both geographic horizontal axes must use radians or degrees.');
+    }
+  }
+  if (!['metre', 'kilometre', 'foot'].includes(crs.axes[axisIndex.up].unit)) {
+    fail('EARTH_3DTILES_UNSUPPORTED_LINEAR_UNIT', 'Vertical axis must use metre, kilometre or foot.');
+  }
+  const angular = (value, axis) => crs.axes[axis].unit === 'radian' ? value : value * 180 / Math.PI;
   const linear = (value, unit) => {
     if (unit === 'metre') return value;
     if (unit === 'kilometre') return value / 1000;
@@ -56,16 +60,17 @@ function createOgc3DTilesVolumeMapper(options = {}) {
         fail('EARTH_3DTILES_INVALID_REGION', 'A region must contain six finite values.', context);
       }
       const [west, south, east, north, minHeight, maxHeight] = region;
-      if (south < -Math.PI / 2 || north > Math.PI / 2 || south > north || minHeight > maxHeight) {
+      if (west < -Math.PI || west > Math.PI || east < -Math.PI || east > Math.PI ||
+          south < -Math.PI / 2 || north > Math.PI / 2 || south > north || minHeight > maxHeight) {
         fail('EARTH_3DTILES_INVALID_REGION', 'Region latitude and height bounds are invalid.', context);
       }
       const minimum = new Array(3);
       const maximum = new Array(3);
       const eastAxis = axisIndex.east, northAxis = axisIndex.north, upAxis = axisIndex.up;
-      minimum[eastAxis] = angular(west);
-      maximum[eastAxis] = angular(east);
-      minimum[northAxis] = angular(south);
-      maximum[northAxis] = angular(north);
+      minimum[eastAxis] = angular(west, eastAxis);
+      maximum[eastAxis] = angular(east, eastAxis);
+      minimum[northAxis] = angular(south, northAxis);
+      maximum[northAxis] = angular(north, northAxis);
       minimum[upAxis] = linear(minHeight, crs.axes[upAxis].unit);
       maximum[upAxis] = linear(maxHeight, crs.axes[upAxis].unit);
       return {
@@ -75,6 +80,16 @@ function createOgc3DTilesVolumeMapper(options = {}) {
           ...(west > east ? { wrapsAxes: [eastAxis] } : {})
         }
       };
+    }
+    if (Object.prototype.hasOwnProperty.call(volume, 'sphere')) {
+      const sphere = volume.sphere;
+      if (!Array.isArray(sphere) || sphere.length !== 4 || !sphere.every(Number.isFinite) || sphere[3] < 0) {
+        fail('EARTH_3DTILES_INVALID_SPHERE', 'A sphere must contain a finite centre and non-negative radius.', context);
+      }
+    } else if (Object.prototype.hasOwnProperty.call(volume, 'box')) {
+      if (!Array.isArray(volume.box) || volume.box.length !== 12 || !volume.box.every(Number.isFinite)) {
+        fail('EARTH_3DTILES_INVALID_BOX', 'A box must contain twelve finite centre and half-axis values.', context);
+      }
     }
     if (typeof options.mapCartesianVolume !== 'function') {
       fail('EARTH_3DTILES_CARTESIAN_VOLUME_MAPPER_REQUIRED',
