@@ -806,5 +806,10 @@
     "Model optional GPU/WebGPU/WebGL/RealDOM surfaces with narrow structural interfaces.",
     "Replace remaining polyfill installer return any with per-feature types after source verification.",
     "Replace generic event callback any[] with event maps or generic argument tuples where public semantics are known."
-  ]
+  ],
+  "documentation_registration": {
+    "entry_id": "DOC-TS-POLICY-001",
+    "status": "provisional_pending_ARCH-MIG-007_owner_review",
+    "reason": "The documentation registry was updated before an active ARCH-MIG-007 file-scope lease was detected. TS-023 will not edit conformance/documentation-registry.json again; the owner must retain or remove the entry after reviewing it."
+  }
 }

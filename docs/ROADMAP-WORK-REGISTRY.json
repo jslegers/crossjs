@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:00:23.248Z",
+  "updated_at": "2027-01-02T07:03:06.061Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1182,12 +1182,14 @@
       "depends_on": [
         "TS-022"
       ],
-      "scope": "Define when to use unknown, generics, structural interfaces, conditional types and any; audit current public any usage; distinguish deliberate interoperability escape hatches from accidental loss of type safety. Scope addendum: register the manually authored type-safety policy in conformance/documentation-registry.json; generated documentation inventory files remain under active ENG-CI-001 scope and are not modified by TS-023.",
+      "scope": "Define when to use unknown, generics, structural interfaces, conditional types and any; audit current public any usage; distinguish deliberate interoperability escape hatches from accidental loss of type safety. Scope refined after lease audit: TS-023 writes only the exact root/lazy/runtime declaration files, its conformance fixtures/audit and policy document. Read-only audit may inspect other declarations. It does not own conformance/documentation-registry.json or generated documentation inventory outputs.",
       "file_scope": [
-        "types/**",
+        "types/index.d.ts",
+        "types/lazy.d.ts",
+        "types/util-lazy.d.ts",
+        "types/runtime.d.ts",
         "conformance/typescript-contracts/**",
-        "docs/TYPE-SAFETY-POLICY.md",
-        "conformance/documentation-registry.json"
+        "docs/TYPE-SAFETY-POLICY.md"
       ],
       "acceptance": [
         "Policy includes examples and review rules.",
@@ -1198,17 +1200,17 @@
         "owner": "ChatGPT",
         "session_id": "ts-023-execution-order-resume-20270102-0649",
         "claimed_at": "2027-01-02T06:49:42.076Z",
-        "heartbeat_at": "2027-01-02T07:00:23.248Z",
-        "expires_at": "2027-01-02T08:30:23.248Z",
+        "heartbeat_at": "2027-01-02T07:03:06.061Z",
+        "expires_at": "2027-01-02T08:33:06.061Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 226,
         "takeover": false
       },
       "completion": null,
       "owner": "ChatGPT",
-      "updated_at": "2027-01-02T07:00:23.248Z",
+      "updated_at": "2027-01-02T07:03:06.061Z",
       "progress": {
-        "summary": " Execution-order continuation selected TS-023 after ARCH-MIG-005 was blocked by exact-head documentation inventory and vendor provenance failures owned by active ENG-CI-001 and VENDOR-STAGING-RECONCILE-001 claims. TS-022 is done; TS-023's types/conformance/docs scope does not overlap those active leases or the released ARCH-MIG-005 claim. Initial audit scanned all 150 declaration files under types/: 48 contain actual any type keywords on 232 declaration lines; five additional token-bearing lines are identifier/comment false positives. Categorized the occurrences into realm installers, generic callable inference, Node variadic callbacks, runtime/plugin interop, optional GPU/WebGPU/WebGL providers and legacy Bigeasy modules. Replaced safe dynamic dictionary/module-loader boundaries with unknown and global target boundaries with object; added positive/negative root and util fixtures. Registered the new manual policy document in the documentation authority registry. Documentation inventory regeneration is not performed because its outputs are owned by active ENG-CI-001.",
+        "summary": " Execution-order continuation selected TS-023 after ARCH-MIG-005 was blocked by exact-head documentation inventory and vendor provenance failures owned by active ENG-CI-001 and VENDOR-STAGING-RECONCILE-001 claims. TS-022 is done; TS-023's types/conformance/docs scope does not overlap those active leases or the released ARCH-MIG-005 claim. Initial audit scanned all 150 declaration files under types/: 48 contain actual any type keywords on 232 declaration lines; five additional token-bearing lines are identifier/comment false positives. Categorized the occurrences into realm installers, generic callable inference, Node variadic callbacks, runtime/plugin interop, optional GPU/WebGPU/WebGL providers and legacy Bigeasy modules. Replaced safe dynamic dictionary/module-loader boundaries with unknown and global target boundaries with object; added positive/negative root and util fixtures. Registered the new manual policy document in the documentation authority registry. Documentation inventory regeneration is not performed because its outputs are owned by active ENG-CI-001. Scope-boundary correction: a later registry audit showed ARCH-MIG-007 has an active lease covering conformance/documentation-registry.json and selected shared declaration files. TS-023's actual declaration edits do not touch ARCH-MIG-007's types/util.d.ts or shared declaration paths, but DOC-TS-POLICY-001 was added to the documentation registry before this overlap was detected. No further edits to that registry will be made; the entry is provisional pending ARCH-MIG-007 owner review. Narrowed TS-023's writable file scope to exact declaration files, fixtures/audit and policy document.",
         "changed_paths": [
           "types/index.d.ts",
           "types/lazy.d.ts",
@@ -1221,7 +1223,7 @@
           "docs/TYPE-SAFETY-POLICY.md",
           "docs/ROADMAP-WORK-REGISTRY.json"
         ],
-        "verification": "Source-backed declaration scan pinned to 804cd2a9b59f52238235eae2fd11e326783aca51; compare against 69f65ec75f881580d851439b5ee2aa2fc592de08 found no intervening types/** changes. Added positive/negative fixtures to existing test-typescript-contracts inputs. Local TypeScript compiler has not been run; exact-head API accuracy/test:types evidence is pending. The docs inventory output remains intentionally untouched under ENG-CI-001 ownership. Static review corrected the feature-runtime global target from Record<string, unknown> to object so host globalThis/custom realm objects without an index signature remain assignable; opaque feature values stay unknown."
+        "verification": "Source-backed declaration scan pinned to 804cd2a9b59f52238235eae2fd11e326783aca51; compare against 69f65ec75f881580d851439b5ee2aa2fc592de08 found no intervening types/** changes. Added positive/negative fixtures to existing test-typescript-contracts inputs. Local TypeScript compiler has not been run; exact-head API accuracy/test:types evidence is pending. The docs inventory output remains intentionally untouched under ENG-CI-001 ownership. Static review corrected the feature-runtime global target from Record<string, unknown> to object so host globalThis/custom realm objects without an index signature remain assignable; opaque feature values stay unknown. Scope audit: ARCH-MIG-007 active lease discovered; TS-023 file_scope narrowed to avoid its owned conformance/documentation-registry.json and types/util.d.ts/shared files. Existing DOC-TS-POLICY-001 registry entry is explicitly provisional; no further registry edits by TS-023."
       },
       "next_steps": [
         "Run npm run test:types on the exact shared-development head and repair any fixture/declaration errors",
