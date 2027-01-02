@@ -4,9 +4,9 @@
 
 ## Coverage summary
 
-- Documentation-like artifacts inspected: 277
-- Owned by a registry entry: 262
-- Explicitly excluded by policy: 15
+- Documentation-like artifacts inspected: 266
+- Owned by a registry entry: 264
+- Explicitly excluded by policy: 2
 - Unowned artifacts: 0
 
 ## Registry coverage
@@ -52,13 +52,14 @@
 | DOC-ROADMAP-001 | 3 |
 | DOC-ROADMAP-GUIDANCE-001 | 9 |
 | DOC-SCI-001 | 2 |
-| DOC-STANDARDS-001 | 110 |
+| DOC-STANDARDS-001 | 111 |
 | DOC-TESTEVIDENCE-001 | 11 |
 | DOC-TS-CONTRACT-001 | 2 |
+| DOC-TS-POLICY-001 | 3 |
 | DOC-WEBXR-001 | 3 |
 
 ## Explicit exclusions
 
-- vendor/** (15 artifact(s)): Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation.
+- vendor/** (2 artifact(s)): Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation.
 
 The machine-readable inventory at conformance/documentation-inventory.json records each owned candidate path and its registry owners. Excluded paths are intentionally not enumerated in this publication. CI fails when a new documentation-like artifact is not owned or explicitly excluded.
