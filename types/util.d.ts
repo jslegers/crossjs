@@ -107,6 +107,23 @@ export declare const settle: typeof when.settle;
 export declare const isPromiseLike: typeof when.isPromiseLike;
 export declare const defer: typeof when.defer;
 
+/** Resolve an object's own enumerable string-keyed values while preserving key types. */
+export declare function promiseProps<T extends Record<string, unknown>>(object: T): Promise<Partial<{ [K in keyof T]: Awaited<T[K]> }>>;
+/** Resolve after a delay; rejects on invalid delay or AbortSignal cancellation. */
+export declare function sleep(ms: number, options?: { signal?: AbortSignal }): Promise<void>;
+/** Retry an async operation with exponential delay and optional cancellation/predicate. */
+export declare function retry<T>(fn: (attempt: number) => T | PromiseLike<T>, options?: {
+  retries?: number; delay?: number; factor?: number; signal?: AbortSignal;
+  retryIf?: (error: unknown, attempt: number) => boolean;
+}): Promise<Awaited<T>>;
+/** Map an iterable with bounded concurrency while preserving input order. */
+export declare function mapLimit<T, U>(values: Iterable<T>, limit: number, mapper: (value: T, index: number) => U | PromiseLike<U>): Promise<Awaited<U>[]>;
+/** Compose functions, awaiting intermediate PromiseLike results when necessary. */
+export declare function flowAsync(): <T>(value: T) => T;
+export declare function flowAsync<T extends [(...args: any[]) => any, ...Array<(value: any) => any>]>(...functions: T): (...args: Parameters<T[0]>) => ReturnType<T[number]> | Promise<Awaited<ReturnType<T[number]>>>;
+/** Debounce calls and resolve/reject the calls in a batch with the latest invocation result. */
+export declare function debounceAsync<TArgs extends unknown[], TResult>(fn: (...args: TArgs) => TResult | PromiseLike<TResult>, wait?: number): (...args: TArgs) => Promise<Awaited<TResult>>;
+
 export interface ThrottledFunction<T extends (...args:any[])=>any> { (...args:Parameters<T>):ReturnType<T>|undefined; cancel():void; flush():ReturnType<T>|undefined; pending():boolean; }
 export declare function throttle<T extends (...args:any[])=>any>(fn:T,wait?:number,options?:{leading?:boolean;trailing?:boolean}):ThrottledFunction<T>;
 export declare function withTimeout<T>(value:T|PromiseLike<T>,ms:number,options?:{signal?:AbortSignal;message?:string}):Promise<Awaited<T>>;
