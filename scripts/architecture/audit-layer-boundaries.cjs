@@ -85,7 +85,8 @@ function renderMarkdown(r){
 async function main(){
  const graph=await dependencyGraph.generate(ROOT),allPaths=trackedPaths(ROOT);
  const architecture=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/core-architecture.json'),'utf8'));
- const config=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-architecture.json'),'utf8'));\n const moduleInventory=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-ownership-inventory.json'),'utf8'));
+ const config=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-architecture.json'),'utf8'));
+ const moduleInventory=JSON.parse(fs.readFileSync(path.join(ROOT,'conformance/module-ownership-inventory.json'),'utf8'));
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  const report=auditArchitecture({graph,allPaths,config,architecture,packageJson:pkg,moduleInventory});
  fs.mkdirSync(path.join(ROOT,'reports'),{recursive:true});
