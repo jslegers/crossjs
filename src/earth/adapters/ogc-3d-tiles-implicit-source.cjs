@@ -74,6 +74,12 @@ function createOgcImplicitTileSource(options = {}) {
       !Array.isArray(tiling.contentUriTemplates) || tiling.contentUriTemplates.some(uri => typeof uri !== 'string' || uri.length === 0)) {
     fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'A valid implicit tiling descriptor is required.');
   }
+  const templateProbe = {
+    subdivisionScheme: tiling.subdivisionScheme, level: 0, x: 0, y: 0,
+    ...(tiling.subdivisionScheme === 'octree' ? { z: 0 } : {})
+  };
+  expandOgcImplicitUriTemplate(tiling.subtreeUriTemplate, templateProbe);
+  for (const uri of tiling.contentUriTemplates) expandOgcImplicitUriTemplate(uri, templateProbe);
   if (typeof options.fetch !== 'function') fail('EARTH_3DTILES_FETCH_UNAVAILABLE', 'Implicit tile traversal requires an injected fetch implementation.');
   if (typeof options.createTileDescriptor !== 'function') {
     fail('EARTH_3DTILES_TILE_DESCRIPTOR_FACTORY_REQUIRED', 'Traversal requires an explicit tile descriptor factory for CRS-aware bounds and tile semantics.');
