@@ -155,34 +155,13 @@ These are qualitative feasibility judgements, not benchmark results or promises 
 
 A pure JS fallback should be the semantic reference and always available for performance accelerators. WASM and WebGPU are optional execution providers chosen only when capabilities and measured workloads justify them. Native CUDA must remain optional; CrossJS must not require NVIDIA hardware or CUDA to use the portable feature.
 
-## Recovered Copilot ecosystem-contract draft: review
+## Ecosystem-contract draft reconciliation
 
-The exact path `drafts/session-33a1e866/ecosystem-contract/` is not present in the current PR branch tree, and the repository has no other branch containing it at the time of this review. A related Copilot-generated ecosystem review was recoverable from the user's Library as a pasted Markdown artifact, but it is not proven to be the contents of that exact session folder. Therefore this section records an explicitly provisional review of the recovered material, not a claim that the named folder was audited.
+The eight files formerly held under `drafts/` have now been reviewed and reconciled into the canonical ecosystem-contract roadmap and the MID-002 resource/execution proposal. The file-by-file disposition is recorded in [the adoption roadmap](ECOSYSTEM-CONTRACT-ADOPTION-ROADMAP.md), [the full review](ECOSYSTEM-CONTRACT-FULL-REVIEW.md) and their machine-readable companions.
 
-**Accepted design details**
-- Preserve normative order `env -> compat -> foundation -> domain -> interoperability -> ecosystems` and the layerless `shared` root. Hardware/runtime providers belong in env; formats/protocols/model/service bridges belong in interoperability. Logical layers do not require separate packages.
-- Model geospatial products by workflow and keep server, desktop/native and browser-mapping surfaces distinct from CesiumJS and ArcGIS Maps SDK profiles. Avoid false 1:1 vendor equivalence.
-- Scope SciPy by submodule/workflow (for example spatial, sparse, signal, FFT, interpolation and stats), not blanket parity.
-- Keep PyTorch, TensorFlow/Keras, scikit-learn and JAX distinct; prioritize model/tensor interchange and bounded inference/preprocessing before broad training API parity. TensorFlow.js is distinct from Python TensorFlow.
-- Treat pandas, GeoPandas, Shapely, Rasterio and xarray as distinct data-model/workflow targets. xarray is a valuable labeled multidimensional-array candidate for earth observation and scientific workloads.
-- Prioritize Arrow/Parquet interoperability before claiming Polars/DuckDB lazy query semantics or query-engine parity.
-- Keep OpenLayers, MapLibre GL JS, deck.gl, Turf.js and D3-geo distinct; they cover different rendering, vector-tile, GPU visualization, geometry utility and spherical projection surfaces.
-- Track C++, Julia, Rust, R and Java ecosystems initially as reference implementations, provider technologies or interoperability endpoints; promote only with user/workflow demand and conformance fixtures.
-- For C++ geospatial, GDAL/PROJ/GEOS are especially important reference/provider technologies; for Rust, stable data/layout formats, WASM/native providers and selected tensor/geometry exchange are more portable than mirroring Rust ownership APIs.
+The review retained the six-layer ownership model, compatibility/evidence boundaries, profile and conformance requirements, deterministic Markdown generation, schema validation, resource lifetime, chunked/labeled array, logical-plan and provider-capability concepts. Prototype TypeScript, generator and validator code was not adopted as production implementation. The review records 16 findings; prototype tests and TypeScript compilation were inspected but not executed. The separate MID-002 sketch is represented as design requirements only, not a public declaration.
 
-**Conditions and refinements**
-- These are candidate profiles, not parity commitments, ranking by popularity or implementation approvals.
-- Commercial product scope, access, licensing and test-fixture availability must be established before Fusion/Lightspeed compatibility work.
-- Keep provider implementations in env and translation adapters in interoperability; do not create an `interoperability/providers` bucket that mixes ownership.
-- Use the exact profile identifiers and current target registries; avoid duplicate or differently spelled aliases.
-- Research claims need pinned versions, dated upstream evidence and executable behavior fixtures before promotion from watchlist to committed compatibility target.
-
-**Not accepted without further evidence**
-- Any four-layer architecture that omits env or places compat above ecosystems contrary to current normative architecture.
-- Broad ecosystem/API parity inferred from package names or a shared domain.
-- Treating all GIS visualization products as interchangeable.
-- Treating language-specific ownership/lifetime APIs as directly portable public JS APIs.
-- Treating native libraries as automatically suitable for browser/WASM or production dependency inclusion.
+After this reconciliation, the eight draft files were removed from the shared development branch. Historical review records preserve their former paths as provenance. No runtime behavior or public API was changed by draft cleanup.
 
 ## Limitations and follow-up verification
 

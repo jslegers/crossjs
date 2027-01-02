@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 257,
-  "owned_count": 242,
+  "candidate_count": 261,
+  "owned_count": 246,
   "excluded_count": 15,
   "unowned_count": 0,
   "records": [
@@ -614,6 +614,20 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/native-api/catalog.json",
+      "owners": [
+        "DOC-NATIVE-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "conformance/native-api/sources.json",
+      "owners": [
+        "DOC-NATIVE-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/numeric-casting/reference-fixtures.json",
       "owners": [
         "DOC-STANDARDS-001"
@@ -683,7 +697,8 @@
     {
       "path": "conformance/strategy-records.schema.json",
       "owners": [
-        "DOC-STANDARDS-001"
+        "DOC-STANDARDS-001",
+        "DOC-NATIVE-API-001"
       ],
       "disposition": "owned"
     },
@@ -1255,6 +1270,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/NATIVE-API-CATALOG.md",
+      "owners": [
+        "DOC-NATIVE-API-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/NODE-COMPATIBILITY.md",
       "owners": [
         "DOC-COMPAT-GUIDANCE-001"
@@ -1410,6 +1432,13 @@
       "path": "docs/WEBXR-ECOSYSTEM-RESEARCH.md",
       "owners": [
         "DOC-WEBXR-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
+      "owners": [
+        "DOC-NATIVE-API-001"
       ],
       "disposition": "owned"
     },

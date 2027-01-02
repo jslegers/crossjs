@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:48:00Z",
+  "updated_at": "2027-01-02T02:51:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
-    "pull_request": 207,
+    "pull_request": 211,
     "base": "main",
     "policy": "one shared development branch and one open development PR"
   },
@@ -498,7 +498,7 @@
         "heartbeat_at": "2027-01-02T01:39:00Z",
         "expires_at": "2027-01-02T03:09:00Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 207
+        "pr": 211
       },
       "completion": null,
       "owner": "ChatGPT",
@@ -2261,7 +2261,7 @@
       "id": "ENG-DOC-001",
       "title": "Multi-language documentation extraction and evidence-linked publication",
       "priority": "P1",
-      "status": "available",
+      "status": "claimed",
       "depends_on": [
         "DOC-GOV-001",
         "DOC-GOV-003",
@@ -2284,16 +2284,35 @@
         "Public semantics, failure modes, platform limits, provenance and licensing are explicit.",
         "Human review follows the first draft; first draft is not production-ready approval."
       ],
-      "lease": null,
-      "owner": "Unassigned",
+      "lease": {
+        "owner": "ChatGPT",
+        "session_id": "eng-doc-001-chatgpt-20270102-0251",
+        "claimed_at": "2027-01-02T02:51:00Z",
+        "heartbeat_at": "2027-01-02T02:51:00Z",
+        "expires_at": "2027-01-02T04:21:00Z",
+        "branch": "dev/architecture-audit-quality",
+        "pr": 211
+      },
+      "owner": "ChatGPT",
       "progress": {
-        "summary": "Milestone created from RAPIDS portability research; not yet claimed or implemented.",
+        "summary": "Claimed under the repository owner's explicit instruction after draft reconciliation and vendor-use audit. First implementation slice adds dependency-free JS/TS, C/C++, Rust, WebAssembly, WIT and schema extraction adapters, source hashes/evidence, versioned Markdown and PR preview publication. Rust/WASM remain fixture-tested until real repository inputs and pinned toolchains are available.",
         "changed_paths": [
+          "scripts/docs/native-api-extract.cjs",
+          "test/scripts/native-api-extract.test.cjs",
+          "conformance/native-api/sources.json",
+          "conformance/native-api/catalog.json",
+          "docs/NATIVE-API-CATALOG.md",
+          "docs/api/0.1.0-0.dev.0/NATIVE-API-CATALOG.md",
+          "conformance/documentation-registry.json",
+          "docs/DOCUMENTATION-ARCHITECTURE.md",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          ".github/workflows/documentation-governance.yml",
           "docs/RAPIDS-PORTABILITY-AND-ENGINEERING-RESEARCH.md",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
           "conformance/architecture-migration-plan.json"
         ],
-        "verification": "Documentation-only roadmap entry; implementation evidence pending."
+        "verification": "Isolated extractor suite passed 10/10 tests; catalog --check passed against source snapshots. Repository exact-head CI and generated-documentation integrity are pending."
       }
     },
     {
@@ -3290,8 +3309,7 @@
       "scope": "After existing-codebase migration and MID-001 qualification, reconcile NumericStorage, NDArray, Tensor/interchange descriptors and ComputeRegistry against explicit resource identity/lifetime, storage-location, logical-layout and execution-target contracts. Define provider capability matching, transfer/synchronization/cancellation/release behavior and cross-provider composition without changing current CPU behavior by assumption.",
       "file_scope": [
         "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md",
-        "conformance/middle-layer-resource-execution-reconciliation.json",
-        "drafts/ecosystem-contract-refinement/contracts.d.ts"
+        "conformance/middle-layer-resource-execution-reconciliation.json"
       ],
       "acceptance": [
         "Source/declaration/test trace maps every existing NumericStorage, NDArray, Tensor descriptor and ComputeRegistry field to current guarantees and limitations.",
@@ -3341,12 +3359,19 @@
       "ARCH-MIG-014"
     ],
     "integration_branch": "dev/architecture-audit-quality",
-    "sole_open_pr": 207,
+    "sole_open_pr": 211,
     "guardrails": [
       "No physical source moves before ARCH-MIG-004 ownership reconciliation.",
       "No wholesale directory moves; preserve exports, declarations and observable behavior.",
       "CI changes only when required for trustworthy migration validation.",
       "One shared branch and one PR; no parallel feature branches or PRs."
-    ]
+    ],
+    "authorized_exception": {
+      "work_items": [
+        "ENG-DOC-001"
+      ],
+      "authorized_at": "2027-01-02T02:51:00Z",
+      "rationale": "Owner explicitly directed continuation of ENG-DOC-001 after draft reconciliation and vendor runtime-use audit. This is a narrow exception; migration-first remains the general priority."
+    }
   }
 }
