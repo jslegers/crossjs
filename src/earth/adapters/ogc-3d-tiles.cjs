@@ -241,7 +241,7 @@ function createOgc3DTilesAdapter(options = {}) {
           !Number.isInteger(implicit.availableLevels) || implicit.availableLevels < 1 ||
           !isRecord(implicit.subtrees) ||
           typeof implicit.subtrees.uri !== 'string' || implicit.subtrees.uri.length === 0) {
-        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, availableLevels >= subtreeLevels > 0 and a subtree URI template.', { tileId });
+        fail('EARTH_3DTILES_INVALID_IMPLICIT_TILING', 'Implicit tiling requires a valid subdivision scheme, availableLevels > 0 and subtreeLevels > 0 and a subtree URI template.', { tileId });
       }
       if (Object.prototype.hasOwnProperty.call(tile, 'children') ||
           Object.prototype.hasOwnProperty.call(tile, 'metadata') ||
