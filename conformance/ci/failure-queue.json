@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T06:41:12.178Z",
+  "updated_at": "2027-01-02T06:41:15.402Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -124,7 +124,21 @@
         "claimed_at": "2027-01-02T06:29:05Z",
         "expires_at": "2027-01-02T08:01:10Z"
       },
-      "notes": "This failure event is covered by the active ECMA-TEST262-001 claim. Do not duplicate its case-level investigation; resolve only after exact-head Test262 and ledger evidence is available."
+      "notes": "This failure event is covered by the active ECMA-TEST262-001 claim. Do not duplicate its case-level investigation; resolve only after exact-head Test262 and ledger evidence is available.",
+      "related_runs": [
+        {
+          "run_id": 53260664971,
+          "head_sha": "02858578ac4481b1020d05bc139f64075e18e4e1",
+          "failed_jobs": [
+            "node (18)",
+            "node (20)",
+            "node (22)",
+            "node (24)",
+            "Publish test-run ledger"
+          ],
+          "reason": "Same unresolved selected Test262 and ledger failure family; covered by ECMA-TEST262-001."
+        }
+      ]
     },
     {
       "id": "CI-FAIL-53260867957",
@@ -285,7 +299,7 @@
     },
     {
       "id": "CI-FAIL-53261089669",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261089669,
@@ -299,11 +313,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:38:00.323Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53260664971",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "failure",
       "run_id": 53260664971,
@@ -355,11 +369,11 @@
       ],
       "recorded_at": "2027-01-02T06:38:10.944Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261089638",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261089638,
@@ -404,7 +418,7 @@
       ],
       "recorded_at": "2027-01-02T06:38:14.086Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261089679",
@@ -429,7 +443,7 @@
     },
     {
       "id": "CI-FAIL-53261260478",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261260478,
@@ -443,11 +457,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:38:56.840Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261260490",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261260490,
@@ -461,11 +475,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:38:57.766Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261181303",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261181303,
@@ -510,11 +524,11 @@
       ],
       "recorded_at": "2027-01-02T06:39:02.396Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261282476",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261282476,
@@ -559,11 +573,11 @@
       ],
       "recorded_at": "2027-01-02T06:39:08.327Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261282325",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261282325,
@@ -577,11 +591,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:39:08.384Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261291709",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261291709,
@@ -595,7 +609,7 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:40:25.552Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified as superseded/duplicate: later shared-development commits superseded this run, or its Test262 failures are already tracked by ECMA-TEST262-001 (CI-FAIL-53258217476)."
     },
     {
       "id": "CI-FAIL-53261429065",
@@ -650,6 +664,27 @@
       "recorded_at": "2027-01-02T06:41:12.178Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53261181353",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53261181353,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53261181353",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "484300bf241f20eee7abef9c7216d12ce7d171c7",
+      "failed_jobs": [
+        "verify"
+      ],
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53261181353/job/164940344160"
+      ],
+      "summary": "Generated documentation inventory was stale: the working tree/registry generated 277 candidates and 262 owned records, while conformance/documentation-inventory.json contained 275 candidates and 260 records. The two missing owned records are the historical issue-204.json and issue-219.json archives, covered by DOC-STANDARDS-001. Regenerated the JSON and Markdown inventory outputs in commits 38c0aa4785283d0c1c7516f5ca83e899bcfdb268 and 9e2db7a949083f91f249a6d290792d425f9df2c4; resolve only after a newer exact-head documentation check passes.",
+      "work_item": "ENG-CI-001",
+      "lease": null,
+      "notes": "Repair is covered by the active ENG-CI-001 work-item lease; no separate queue lease is held. Do not edit documentation ownership patterns for this generated-output mismatch."
     }
   ]
 }
