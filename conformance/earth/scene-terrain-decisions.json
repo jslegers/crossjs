@@ -82,6 +82,11 @@
       "id": "EARTH-ECO-018",
       "decision": "Convert OGC region bounds only when a three-axis geographic CRS is supplied; delegate sphere and box conversion to an explicit Cartesian mapper.",
       "rationale": "Region coordinates are WGS 84 longitude/latitude radians and heights in metres, while sphere/box values are Cartesian and may depend on tile transforms. Explicit CRS and mapper boundaries prevent silent coordinate assumptions."
+    },
+    {
+      "id": "EARTH-SCENE-010",
+      "decision": "Compose column-major tile transforms using parent-world multiplied by child-local, while keeping ancestor-chain propagation outside the matrix primitive.",
+      "rationale": "A small pure matrix operation is independently testable and reusable. Separating it from hierarchy traversal keeps transform mathematics deterministic and avoids coupling scene descriptors to a particular traversal/cache implementation."
     }
   ],
   "artifacts": {
