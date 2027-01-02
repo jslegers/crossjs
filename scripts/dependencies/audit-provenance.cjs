@@ -105,10 +105,15 @@ function buildNativeProviderInventory(root, vendorPackages) {
   const canvasBinding = fs.readFileSync(path.join(root, 'src/node/canvas/binding.gyp'), 'utf8');
   const webrtcRecord = vendorPackages.find(item => item.name === '@webrtc-node/webrtc');
   const dawnRecord = vendorPackages.find(item => item.name === 'webgpu');
+  const canvasRecord = vendorPackages.find(item => item.name === 'node-canvas');
+  const canvasProvider = canvasRecord?.nativeProvider || {};
   const canvasVersion = canvasReadme.match(/node-canvas\][^\n]*\n([0-9]+\.[0-9]+\.[0-9]+)/)?.[1] || null;
   const canvasCommit = canvasLicense.match(/commit ([0-9a-f]{40})/i)?.[1] || null;
-  const canvasSystemLibraries = ['cairo', 'pango', 'freetype', 'libpng', 'jpeg', 'gif', 'rsvg']
-    .filter(name => canvasBinding.toLowerCase().includes(name));
+  const declaredBuild = canvasProvider.declaredBuildConditions || {};
+  const canvasSystemLibraries = [...new Set([
+    ...(declaredBuild.nonWindowsRequiredLibraries || []),
+    ...(declaredBuild.optionalLibraries || [])
+  ])];
   return [
     {
       id: 'webrtc-node',
@@ -169,19 +174,27 @@ function buildNativeProviderInventory(root, vendorPackages) {
       unavailableBehavior: 'Native addon absence leaves the software Canvas fallback available.',
       fallback: 'Software Canvas implementation under src/web/canvas.',
       source: ['src/node/canvas/src/', 'src/node/canvas/binding.gyp', 'src/node/canvas/README.md'],
-      manifest: null,
-      upstream: 'https://github.com/Automattic/node-canvas',
-      version: canvasVersion,
-      upstreamCommit: canvasCommit,
-      license: /MIT License/.test(canvasLicense) ? 'MIT' : null,
-      abi: 'Node-API via node-addon-api; exact N-API target is not recorded in binding metadata',
-      targets: [],
-      assets: [],
+      manifest: 'vendor/manifest.json#node-canvas.nativeProvider',
+      upstream: canvasRecord?.upstream || 'https://github.com/Automattic/node-canvas',
+      version: canvasRecord?.version || canvasVersion,
+      upstreamCommit: canvasRecord?.upstreamCommit || canvasCommit,
+      license: canvasRecord?.license || (/MIT License/.test(canvasLicense) ? 'MIT' : null),
+      abi: canvasProvider.abi || 'node-addon-api; exact N-API target is not declared',
+      targets: canvasProvider.qualifiedPlatforms || [],
+      assets: canvasProvider.binaryAssets || [],
       systemLibraries: canvasSystemLibraries,
+      buildCommand: canvasProvider.buildCommand || null,
+      runtimeAdapter: canvasProvider.runtimeAdapter || 'src/web/canvas.js',
+      unavailableBehavior: canvasProvider.unavailableBehavior || 'Native addon is optional; software fallback remains available.',
+      fallback: canvasProvider.fallback || 'Software Canvas implementation under src/web/canvas.',
+      qualificationStatus: canvasProvider.qualificationStatus || 'unqualified',
       metadataGaps: [
-        'no machine-readable provider manifest',
-        'system-library minimum versions and supported platform matrix are not structured',
-        'native build and runtime linkage qualification evidence remains open'
+        ...(!canvasRecord ? ['node-canvas source provenance record is missing'] : []),
+        ...(!canvasProvider.declaredBuildConditions ? ['declared build conditions are missing'] : []),
+        ...(!canvasProvider.qualifiedPlatforms?.length ? ['supported platform matrix is not qualified'] : []),
+        ...(!canvasProvider.binaryAssets?.length ? ['no prebuilt binary assets; provider is source-built against host libraries'] : []),
+        'system-library minimum versions and runtime linkage closure are not structured',
+        'exact Node-API/N-API target and native build/runtime qualification evidence remain open'
       ],
       integrity: 'Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest.'
     }
