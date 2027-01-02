@@ -6,7 +6,7 @@
 
 ## 1. Evidence baseline
 
-The canonical inventory is pinned to source commit `0fc87c129224678bdf76169708bc92c27ee2e5a6` (root tree `0fc87c129224678bdf76169708bc92c27ee2e5a6`).
+The baseline inventory is pinned to source commit `0fc87c129224678bdf76169708bc92c27ee2e5a6` (root tree `0fc87c129224678bdf76169708bc92c27ee2e5a6`). Post-baseline ownership changes are recorded under `incrementalReconciliations` in the inventory; aggregate counts below remain baseline figures until a complete current-head inventory refresh.
 
 - 1,256 tracked files under `src/`.
 - 1,017 runtime modules: 970 JS/TS and 47 native source/header files.
