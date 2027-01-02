@@ -1332,6 +1332,7 @@
         "ARCH-MIG-013",
         "ARCH-MIG-014",
         "ARCH-MIG-015",
+        "ARCH-MIG-017",
         "ARCH-MIG-018",
         "EARTH-002",
         "EARTH-DISC-001",
@@ -1348,12 +1349,12 @@
         "TS-023"
       ],
       "counts": {
-        "total": 74,
+        "total": 75,
         "done": 43,
-        "incomplete": 31,
+        "incomplete": 32,
         "byStatus": {
           "available": 21,
-          "claimed": 2,
+          "claimed": 3,
           "blocked": 8,
           "done": 43
         }
@@ -1372,6 +1373,7 @@
           "ARCH-MIG-013",
           "ARCH-MIG-014",
           "ARCH-MIG-015",
+          "ARCH-MIG-017",
           "ARCH-MIG-018",
           "EARTH-002",
           "EARTH-DISC-001",
