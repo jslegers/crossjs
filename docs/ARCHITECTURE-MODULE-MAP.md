@@ -19,7 +19,7 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 | Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
 |---|---:|---|---|
 | `shared` | 243 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
-| `env` (L0) | 231 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
+| `env` (L0) | 230 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
 | `compat` (L1) | 239 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
@@ -50,7 +50,7 @@ Forty modules have multiple target layers because their current files combine fa
 - Node API facade plus host provider: `src/node/{cluster,console,constants,dgram,http,net,stream,wasi}.cjs`.
 - Shared byte/text primitives plus format translation: `src/util/io/portable.cjs`.
 - Foundation capability contract plus env loader: `src/util/runtime/feature-loader.cjs`.
-- Compat installers, interoperability capability reporting and env runtime observations: `src/web/install.js`.
+- Compat installers and interoperability capability reporting: `src/web/install.js`.
 - Compat bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution: `src/web/platform.js`.
 - Foundation/provider/domain compute registry responsibilities: `src/util/ml/compute.cjs`.
 - Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.

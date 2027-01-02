@@ -25053,15 +25053,14 @@
       "kind": "js-ts",
       "currentRoot": "web",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "Split: compat API installers, interoperability capability adapters, and env runtime observations",
+      "targetOwnerDecision": "Split: compat API installers and interoperability capability reporting",
       "targetLayers": [
         "compat",
-        "interoperability",
-        "env"
+        "interoperability"
       ],
       "targetLayer": null,
       "responsibility": "Implements opt-in native-first Web API installers and feature reporting for DOM, Canvas, Streams, URLPattern, storage, messaging and observers.",
-      "confidence": "High. Source review shows installer/API behavior, Wasmtime/WASI capability reporting, and host runtime reporting in one composition module; per-edge overrides bind each import to its actual responsibility.",
+      "confidence": "High. Source review shows installer/API behavior and WASI/Wasmtime capability reporting in one composition module; per-edge overrides bind imports to their actual responsibility. Runtime observations are calls to env-owned providers, not an env-owned implementation segment.",
       "evidenceStatus": "consumer-export-host-provenance-and-generation-reconciled;behavioral-parity-limited",
       "sourceEvidence": [
         "src/web/install.js",
@@ -25079,7 +25078,7 @@
         "test/web/platform-coverage.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained ESM source; CommonJS package surface is a Promise-based bridge or aggregate.",
-      "note": "Mixed installer/capability composition module. Keep as a three-owner transitional split; its imports are adjudicated per source responsibility, not blanket upward exceptions.",
+      "note": "Two-owner transitional composition module. Compat installer behavior and interoperability capability reporting are selected per import; environment observations call env providers from those layers.",
       "publicExposure": "Explicit package export ./web/install maps to ./src/web/install.js; the CommonJS condition uses the matching src/web/cjs bridge where the source is ESM.",
       "consumers": "Public package subpath ./web/install; re-exported by ./web and/or browser-apis aggregate where applicable.",
       "hostPlatform": "Public opt-in installer aggregator for Abort, EventTarget, encoding, Headers, clone, FormData, Blob, Canvas, URLPattern, streams, DOM, BroadcastChannel, locks and XHR.",

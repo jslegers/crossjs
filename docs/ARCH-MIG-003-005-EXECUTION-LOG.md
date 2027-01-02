@@ -295,13 +295,13 @@ The report-only architecture audit at PR #209 head `d0c04e124ef7f2dfc5e55b743f34
 
 1. `src/util/bigeasy/packages/memento/memento.js` was marked `shared`, but source imports `node:fs/promises`, `node:path`, and `node:assert`, and composes filesystem-backed `Strata`, `Amalgamate`, and `Journalist`. Its three edges to env-owned `amalgamate.js`, `rotator.js`, and `journalist.js` are therefore **env → env**, not shared → env. The module's canonical owner is corrected to env. This resolves all three direct shared-root violations without an exception.
 
-2. `src/web/install.js` combines compatibility installers, interoperability capability reporting (WASI/Wasmtime) and environment observations. It is explicitly recorded as a three-owner transitional split: compat, interoperability, env.
+2. `src/web/install.js` combines compatibility installers, interoperability capability reporting (WASI/Wasmtime) and environment observations. It is explicitly recorded as a two-owner transitional split: compat and interoperability; runtime observations delegate to env-owned providers.
 
 3. `src/web/platform.js` combines compatibility bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution. It is explicitly recorded as a three-owner transitional split: compat, interoperability, env. Neither orchestrator is moved or behaviorally changed.
 
 ### Per-edge ownership adjudication
 
-All 81 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
+All 100 split-owner edges are recorded as exact `from`/`to`/`kind` owner pairs in `conformance/module-architecture.json` under `dependencyEdgeOverrides`. The auditor now:
 - requires each selected source/target owner to be declared by the corresponding module inventory record;
 - applies the same shared-root and layer-order checks as for single-owner edges;
 - reports valid selections as `adjudicatedDependencyEdges`, not as unexamined ambiguities;
@@ -327,3 +327,8 @@ The graph has 120 external-package import edges, but 0 runtime external-package 
 The first environment move remains the paired Node `async_hooks` CJS/ESM passthrough. Before move, its exact export conditions and type targets are unchanged; browser branches remain separate compat implementations. Move providers to `src/env/node/async_hooks.{cjs,mjs}`, retain old files as identity-preserving facades, add explicit strict-identity and named-export parity assertions, and do not alter `package.json` export maps or declarations in the same commit. Rollback is a one-commit revert of the paired move; no partial CJS-only/ESM-only state is permitted.
 
 ARCH-MIG-004 is not complete until the updated auditor/tests pass on this exact branch head and the generated report shows zero unadjudicated ambiguous edges, zero upward/shared violations and zero invalid overrides. Unresolved loaders and vendor-only cycles remain separately tracked exceptions with owners and non-claims; they are not silently waived.
+
+
+### Follow-up audit correction
+
+The first expanded ownership proposal temporarily added an env owner to `src/web/install.js`, which introduced 19 additional cross-product ambiguities. Source review showed that `runtimeReport` and WebSocket capability reads are calls into env-owned providers, not env-owned implementation in `install.js`. The record is therefore narrowed to the two actual source responsibilities: compat installers and interoperability capability reporting. Nineteen additional exact edges are adjudicated (CJS installer bridge, core re-export, 15 compat installer imports, and two interop-to-env capability observations). The final override set is 100 edges; all selections are declared in the inventory and pass the dependency order. This refinement avoids treating an imported env capability as an implementation owned by the caller.

@@ -964,6 +964,177 @@
       "toLayer": "compat",
       "reason": "This import is emitted by the compat responsibility of a multi-owner source and consumes the compat responsibility of its target.",
       "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/cjs/install.cjs",
+      "to": "src/web/install.js",
+      "kind": "dynamic-import",
+      "fromLayer": "interoperability",
+      "toLayer": "interoperability",
+      "reason": "The interoperability responsibility of this transitional source imports the interoperability responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/core.js",
+      "to": "src/web/install.js",
+      "kind": "re-export",
+      "fromLayer": "foundation",
+      "toLayer": "compat",
+      "reason": "The foundation responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/blob.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/canvas.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/custom-elements.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/dom-min.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/dom-parser.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/encoding.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/events.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/formdata.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/headers.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/node-adapters.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "env",
+      "reason": "The interoperability responsibility of this transitional source imports the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/observers.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/request-animation-frame.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/streams-min.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/streams.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/url.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/urlpattern-full.js",
+      "kind": "import-statement",
+      "fromLayer": "compat",
+      "toLayer": "compat",
+      "reason": "The compat responsibility of this transitional source imports the compat responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
+    },
+    {
+      "from": "src/web/install.js",
+      "to": "src/web/websocket.js",
+      "kind": "import-statement",
+      "fromLayer": "interoperability",
+      "toLayer": "env",
+      "reason": "The interoperability responsibility of this transitional source imports the env responsibility of its target.",
+      "evidence": "exact-source-and-import-edge-review-2027-01-02"
     }
   ]
 }
