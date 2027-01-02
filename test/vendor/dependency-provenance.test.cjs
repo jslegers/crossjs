@@ -155,7 +155,16 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.equal(webrtc.upstreamCommit, 'ddb7a263b5e480dcc7f86f2aacb2689f0c37c535');
   assert.equal(webrtc.license, 'MPL-2.0');
   assert.equal(webrtc.abi, 'Node-API v8');
-  assert.ok(webrtc.metadataGaps.includes('platform runtime requirements and transitive shared-library closure are not structured in the binary manifest'));
+  assert.ok(webrtc.metadataGaps.includes('platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited'));
+  assert.equal(webrtc.runtimeRequirements.node.minimumVersion, '20.0.0');
+  assert.deepEqual(webrtc.runtimeRequirements.nativeAbi, {
+    kind: 'Node-API', version: 8,
+    evidence: 'upstream CMakeLists.txt sets WEBRTC_NODE_NAPI_VERSION to 8 unless explicitly overridden; release asset names also encode napi-v8.'
+  });
+  assert.equal(webrtc.runtimeRequirements.platforms.length, 8);
+  assert.equal(webrtc.runtimeRequirements.sharedLibraryClosure.status, 'not-audited');
+  assert.equal(webrtc.runtimeRequirements.nativeBuildDependencies.find(item => item.name === 'libdatachannel').commit,
+    '724d78c5a4675294880025a10e18363c0fb23957');
   assert.equal(webrtc.assets.length, 8);
   assert.ok(webrtc.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)));
   assert.match(webrtc.unavailableBehavior, /returns null/);
@@ -171,6 +180,12 @@ test('native providers have explicit optionality, capability selection, fallback
   assert.ok(!dawn.metadataGaps.includes('upstreamCommit'));
   assert.ok(!dawn.metadataGaps.includes('license'));
   assert.ok(dawn.metadataGaps.includes('abi'));
+  assert.equal(dawn.runtimeRequirements.gpuDriver.required, true);
+  assert.equal(dawn.runtimeRequirements.gpuDriver.bundled, false);
+  assert.equal(dawn.runtimeRequirements.nativeAbi.status, 'not-declared-by-upstream-release-manifest');
+  assert.equal(dawn.runtimeRequirements.platforms.length, 5);
+  assert.equal(dawn.runtimeRequirements.sharedLibraryClosure.status, 'not-audited');
+  assert.ok(dawn.metadataGaps.includes('platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited'));
   assert.equal(canvas.optional, true);
   assert.equal(canvas.category, 'performance-accelerator');
   assert.equal(canvas.version, '3.2.5');
