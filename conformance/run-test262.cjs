@@ -2,6 +2,7 @@
 // Runs pinned Test262 directories against CrossJS implementations, not the engine's natives.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { root, lock, suiteDir, walk, tally, write } = require('./common.cjs');
+const { polyfillExitCode } = require('./test262/status.cjs');
 // compatibility.json is the single source of truth for ECMAScript edition,
 // normative clause, implementation module and Test262 directory/installation target.
 const compatibility = require(path.join(root, 'compatibility.json'));
@@ -29,7 +30,9 @@ function implementation(feature, variant) {
   // Build shared Array utilities inside the test realm so polyfills use that
   // realm's intrinsics, matching the behavior of a real module dependency.
   if (['array-at', 'array-to-reversed', 'array-to-sorted', 'array-to-spliced', 'array-with'].includes(feature.file)) {
-    const collections = fs.readFileSync(path.join(root, 'src/util/collections.cjs'), 'utf8').replace(/^'use strict';\n/, '');
+    // Use the layerless implementation directly. src/util/collections.cjs is a
+    // compatibility shim that calls require(), which is unavailable in this VM.
+    const collections = fs.readFileSync(path.join(root, 'src/shared/collections.cjs'), 'utf8').replace(/^'use strict';\n/, '');
     const array = fs.readFileSync(path.join(root, 'src/util/array.cjs'), 'utf8').replace(/^'use strict';\n/, '');
     dependencies = `
 var __collectionsModule = { exports: {} };
@@ -134,7 +137,7 @@ async function runOne(feature, variant, source, meta, strict) {
   const summary = { native: tally(pick('native')), esm: tally(pick('esm')), cjs: tally(pick('cjs')) };
   const byFeature = {};
   for (const f of FEATURES) byFeature[f.id] = { native: tally(pick('native').filter(r => r.feature === f.id)), esm: tally(pick('esm').filter(r => r.feature === f.id)), cjs: tally(pick('cjs').filter(r => r.feature === f.id)) };
-  const bad = [summary.esm, summary.cjs].some(t => t.failed || !t.total);
+  const bad = polyfillExitCode(summary) !== 0;
   write('test262', { status: bad ? 'failed' : summary.esm.skipped || summary.cjs.skipped ? 'partial' : 'passed', commit: lock.test262.commit, directories: FEATURES.map(f => f.dir), summary, byFeature, results });
   console.log('test262', JSON.stringify(summary));
   if (bad) process.exitCode = 1;
