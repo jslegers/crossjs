@@ -206,5 +206,121 @@
     "reviewRecord": "conformance/ecosystem-contract-full-review.json",
     "humanReadableReport": "docs/ECOSYSTEM-CONTRACT-FULL-REVIEW.md",
     "clarification": "The shared work-registry ECO-CONTRACT-003 documentation-integration task is complete. The broader roadmap milestone ECO-CONTRACT-003 remains proposed until ECO-CONTRACT-001 and ECO-CONTRACT-002 are completed; this source review does not bypass those dependencies."
+  },
+  "earthIntegration": {
+    "status": "design-investigation-complete; integration-proposed-and-blocked-on-architecture-migration",
+    "reviewedBranch": "dev/architecture-audit-quality",
+    "reviewedArtifacts": [
+      "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
+      "docs/EARTH-GEOMETRY-CONTRACTS.md",
+      "docs/EARTH-SPATIAL-CONTRACTS.md",
+      "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
+      "docs/EARTH-TESSELLATION-CONTRACTS.md",
+      "docs/EARTH-SCENE-TERRAIN-CONTRACTS.md",
+      "docs/EARTH-ECOSYSTEM-COMPATIBILITY.md",
+      "docs/EARTH-ECOSYSTEM-ADAPTER-PROFILES.md",
+      "conformance/earth/component-architecture.json",
+      "conformance/earth/ecosystem-compatibility-decisions.json",
+      "conformance/earth/core-geodesy-contracts.d.ts",
+      "conformance/earth/geometry-contracts.d.ts",
+      "conformance/earth/spatial-contracts.d.ts",
+      "conformance/earth/discretization-contracts.d.ts",
+      "conformance/earth/scene-terrain-contracts.d.ts",
+      "conformance/earth/ecosystem-interoperability-contracts.d.ts",
+      "conformance/earth/scene-tile-transform-contracts.d.ts"
+    ],
+    "architectureCrosswalk": {
+      "foundation": "Reusable units, types, errors, memory/ownership and lifecycle primitives only.",
+      "domain": "CRS/geodesy, geometry, spatial, discretization, tessellation, scene/view/terrain semantics.",
+      "interoperability": "Neutral format, protocol, resource and service translation contracts.",
+      "ecosystems": "Version-pinned CesiumJS/Luciad public facade/workflow mappings and adapters.",
+      "env": "Host, graphics, native and hardware providers plus lifecycle/capability dispatch.",
+      "shared": "Layerless generic helpers with no imports from any layer."
+    },
+    "integrationRules": [
+      "Keep generic ecosystem profiles as versioned evidence/traceability records referencing stable EARTH contract IDs; do not duplicate EARTH semantic types per vendor.",
+      "Keep domain semantics vendor-neutral; place format/service translation in interoperability and vendor-facing facade mappings in ecosystems.",
+      "Adapters may depend on neutral lower-layer contracts; core/domain contracts must never depend on adapters or vendor SDKs.",
+      "Keep provider capability and lifecycle separate from domain semantics; preserve portable JavaScript baseline.",
+      "Treat EARTH design-only status separately from implementation and upstream conformance status.",
+      "Use stable contract IDs and ownership metadata; TypeScript symbols are traceability references, not sole identifiers."
+    ],
+    "findings": [
+      {
+        "id": "ECO-EARTH-F01",
+        "severity": "high",
+        "finding": "EARTH interoperability and scene/terrain declarations reference each other, creating a type-level circular dependency.",
+        "recommendation": "Review split into lower-level resource/source contracts or narrowly defined interfaces; verify semantic layer direction."
+      },
+      {
+        "id": "ECO-EARTH-F02",
+        "severity": "high",
+        "finding": "Scene-tile descriptor/payload/source types appear in both ecosystem-interoperability and scene/terrain contract declarations.",
+        "recommendation": "Choose one canonical owner and re-export/reference it; remove parallel structural definitions."
+      },
+      {
+        "id": "ECO-EARTH-F03",
+        "severity": "high",
+        "finding": "EARTH component architecture is marked draft and must not be treated as authoritative layer registry before reconciliation with normative six-layer architecture and module evidence.",
+        "recommendation": "Reconcile component ownership and dependencies after ARCH-MIG-004."
+      },
+      {
+        "id": "ECO-EARTH-F04",
+        "severity": "medium",
+        "finding": "EARTH contracts are design-only; TypeScript checks do not prove runtime implementation or upstream compatibility.",
+        "recommendation": "Represent contract maturity, runtime implementation and upstream verification as independent status dimensions."
+      }
+    ],
+    "proposedMilestones": [
+      {
+        "id": "ECO-EARTH-001",
+        "depends_on": [
+          "ARCH-MIG-004",
+          "ECO-CONTRACT-001"
+        ],
+        "status": "proposed",
+        "title": "Contract and ownership crosswalk"
+      },
+      {
+        "id": "ECO-EARTH-002",
+        "depends_on": [
+          "ECO-EARTH-001",
+          "ECO-CONTRACT-002"
+        ],
+        "status": "proposed",
+        "title": "Machine-readable contract catalogue and schema bridge"
+      },
+      {
+        "id": "ECO-EARTH-003",
+        "depends_on": [
+          "ECO-EARTH-002"
+        ],
+        "status": "proposed",
+        "title": "Conformance and evidence alignment"
+      },
+      {
+        "id": "ECO-EARTH-004",
+        "depends_on": [
+          "ECO-EARTH-003"
+        ],
+        "status": "proposed",
+        "title": "First OGC 3D Tiles vertical slice"
+      },
+      {
+        "id": "ECO-EARTH-005",
+        "depends_on": [
+          "ECO-EARTH-004"
+        ],
+        "status": "proposed",
+        "title": "Adapter implementation and provider qualification"
+      }
+    ],
+    "guardrails": [
+      "Do not merge the EARTH and generic ecosystem schemas into one monolithic schema.",
+      "Do not make RAPIDS/cuDF work depend on Earth; share generic evidence/profile infrastructure only.",
+      "Do not make Earth domain contracts depend on ecosystems or env providers.",
+      "Do not promote draft-only EARTH contracts or documentation-only ecosystem evidence into compatibility claims.",
+      "No source relocation, public export, production dependency or broad compatibility claim is implied."
+    ]
   }
 }
