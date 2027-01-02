@@ -354,7 +354,9 @@
       "integrity": "sha512-AzJjGq+lcN69NYP2Dts6btTc8K/b1pt9FYgHR1okMHfoc/uNOjHdsD3BYJ9CsT62iJODTYL6JnUY1+Irw9v05w==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "MIT",
+      "licenseSource": "https://github.com/webqit/fetch-plus"
     },
     {
       "packageName": "@webqit/observer",
@@ -364,7 +366,9 @@
       "integrity": "sha512-zBifzm0S/4395qEE5RDAOTHrIiQxVvxqec1O1w8D3Zz1E++oHEKtTDs1gVkJLFstQZGyKekxKKY3DCSf4e4IKQ==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "delta-api",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/ConvergentMachines/delta-api"
     },
     {
       "packageName": "@webqit/oohtml",
@@ -374,7 +378,9 @@
       "integrity": "sha512-IRGs/f3qMeKHwf/lJinYc/re7OZf6QOvSXUeqkcUEB1LJtgIHUHCUPN4wlpDsXiOH2LHsOWCH2TBCBRs2lXghQ==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "linked-dom",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/ConvergentMachines/linked-dom"
     },
     {
       "packageName": "@webqit/port-plus",
@@ -384,7 +390,9 @@
       "integrity": "sha512-SPhQmu04JcR9I3QATAJORcADEPfux3kCz5rvliB/1JsPx7Prw8Gb9J7J8lr+ObGRWu7GpOzjcGX5JoCgs9UHAg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "MIT",
+      "licenseSource": "https://www.npmjs.com/package/%40webqit/port-plus"
     },
     {
       "packageName": "@webqit/use-live",
@@ -394,7 +402,9 @@
       "integrity": "sha512-V5gXjDBAs6QgyIMZdOXaPvEGIRNlgIdn/nUXy+NAMFdzNSHXcF7sJ6D8mv5tsU5A7hRFBJGbAAX/B4oxooK44g==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "reflex-js",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/ConvergentMachines/reflex-js"
     },
     {
       "packageName": "d3-array",
@@ -404,7 +414,9 @@
       "integrity": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "d3-array",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "ISC",
+      "licenseSource": "https://github.com/d3/d3-array"
     },
     {
       "packageName": "d3-axis",
@@ -414,7 +426,9 @@
       "integrity": "sha512-E5QCXfaf/uJZEHHiqoWRq+bQEm2PzoVFv2rDC7CZ3wwI0MjfMW3w83J3ubobG4IJj3lShAI5eiPJhOu/8wHofA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-axis/3.0.1"
     },
     {
       "packageName": "d3-brush",
@@ -424,7 +438,9 @@
       "integrity": "sha512-L5Glqa/Gb7LU3ndIOMtA5mDzlJ0aXKp5ELP2X09ctWF23jO7+faIUVDbmaIi+D6k3EemXFWn1F3lkfguExoVhA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-brush/3.0.1"
     },
     {
       "packageName": "d3-chord",
@@ -434,7 +450,9 @@
       "integrity": "sha512-cGmADo5M2PTi3ewJZ2lcE32eURd4JmHtQ5JwRIUcas5L1SXqufG9yPyjWp8fW0gRi7aZi9bgbZPFZO1eyZ+1CQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-chord/3.0.2"
     },
     {
       "packageName": "d3-color",
@@ -444,7 +462,9 @@
       "integrity": "sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-color/3.1.1"
     },
     {
       "packageName": "d3-contour",
@@ -454,7 +474,9 @@
       "integrity": "sha512-5DYURc8KwXPOhSUBblU0P9rVcArsSPxPOxsfO0Eud0s28oU0sB2e80aRHRL9AZW3usT8ikFKyIHpHHLNWLdRVA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-contour/4.0.3"
     },
     {
       "packageName": "d3-delaunay",
@@ -464,7 +486,9 @@
       "integrity": "sha512-DMQIEvSJhZCB6pwedcXaAlQ+MeKU5LlM2XakKtc73b/VM+RBiI1SRXycOEOKg2jsKj4zZ9F0KGYG6nCGwwWu/g==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-delaunay/6.0.6"
     },
     {
       "packageName": "d3-dispatch",
@@ -474,7 +498,9 @@
       "integrity": "sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-dispatch/3.0.2"
     },
     {
       "packageName": "d3-drag",
@@ -484,7 +510,9 @@
       "integrity": "sha512-OWeoayCq8J69hUIjvL+Mb6Q6Oaj/fyHV5XaXByEUAG+JUjIfTGDnk3qGpcXrD3VmQ3BSV96fcbM6fqq7C0tbPA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-drag/3.0.1"
     },
     {
       "packageName": "d3-dsv",
@@ -494,7 +522,9 @@
       "integrity": "sha512-FUnXhX7I4/AXyRCZzwfZTDGSq8PGZ4oR0tiCBqNGOZMsDrQ+6sIWNQnBzcCGhzJKZ6uCvCezTwflUqI209RRiQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-dsv/3.0.2"
     },
     {
       "packageName": "d3-ease",
@@ -504,7 +534,9 @@
       "integrity": "sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "BSD-3-Clause",
+      "licenseSource": "https://licenses.dev/npm/d3-ease/3.0.2"
     },
     {
       "packageName": "d3-fetch",
@@ -514,7 +546,9 @@
       "integrity": "sha512-1wGF62bgjMRbF6mqbD+6rRWBL2hwWVYQjFO2UP3Wm1nIAvJZKaQxXM5caVY7athoCa8wIq9lCf7g44lPWFk50g==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-fetch/3.0.2"
     },
     {
       "packageName": "d3-force",
@@ -524,7 +558,9 @@
       "integrity": "sha512-kAaaHLFebBYwgi5cYBXAI8vKrQFMCD2MEswj2QuPKKbdU1wYLc8WXtS7O8F/b6POCIe3gJjY6hkDstHi1yMETQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-force/3.0.1"
     },
     {
       "packageName": "d3-format",
@@ -534,7 +570,9 @@
       "integrity": "sha512-+F+/49swqmGuQJmSKnVMIDH/QkEFV5li9QRj0xm/KhyAUBv099O5PrvpQFxBp24PYph17Mnvt9mjKQV0ii0nMA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-format/3.1.3"
     },
     {
       "packageName": "d3-geo",
@@ -544,7 +582,9 @@
       "integrity": "sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "d3-geo",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "ISC",
+      "licenseSource": "https://github.com/d3/d3-geo"
     },
     {
       "packageName": "d3-hierarchy",
@@ -554,7 +594,9 @@
       "integrity": "sha512-GRajN5ZcnEwYFWqqdzhG1qJ3+fDg6WWzk47TJg7ePY7yvYAgRfD2r1mUx+wviBOWuCwamCUzjwMSdato43jbGA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-hierarchy/3.1.3"
     },
     {
       "packageName": "d3-interpolate",
@@ -564,7 +606,9 @@
       "integrity": "sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-interpolate/3.0.2"
     },
     {
       "packageName": "d3-path",
@@ -574,7 +618,9 @@
       "integrity": "sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-path/3.1.1"
     },
     {
       "packageName": "d3-polygon",
@@ -584,7 +630,9 @@
       "integrity": "sha512-WAUvPudGU1Dn4mDPfb6+JnnbeVEV53hG/BoT+bxts6AkZsOpTEiV1jHYX+2vtwCICNFG9Wxv8QS+eW1zE/Dwfg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-polygon/3.0.2"
     },
     {
       "packageName": "d3-quadtree",
@@ -594,7 +642,9 @@
       "integrity": "sha512-9Lu9mqJKRbIk0d6mKDjpvPURaPdwHVK5CYbcdd0/4vBgz4ldz/7TIOse3kNERsByGNfld58KEco507AztJWyTQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-quadtree/3.0.2"
     },
     {
       "packageName": "d3-random",
@@ -604,7 +654,9 @@
       "integrity": "sha512-PxJi9LNV+7mulaYO77nd+oGurXGL1fhedXjHnB3pWLUcqDnQtF4VASoqnQGHgoXLByVdv5QJ/2kfwkGn5HTS8g==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-random/3.0.2"
     },
     {
       "packageName": "d3-scale",
@@ -614,7 +666,9 @@
       "integrity": "sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-scale/4.0.3"
     },
     {
       "packageName": "d3-scale-chromatic",
@@ -624,7 +678,9 @@
       "integrity": "sha512-lA5gfN2yMvmChubmptnDiBfeGpHD7Yb1EbvCz0TZE0WHXhyR6W2allPuhKtzV5ILQRqeOdefF0qYtERReLUBDg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-scale-chromatic/3.1.1"
     },
     {
       "packageName": "d3-selection",
@@ -634,7 +690,9 @@
       "integrity": "sha512-ODSf35vqCrlCfp7hrm0eZjvOosSXSYLjqvIlhMBV9q9VOx7EBJG6pc+uXBswEZNJgCGJ+qnKYcWutbZDIxe/Xg==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-selection/3.0.1"
     },
     {
       "packageName": "d3-shape",
@@ -644,7 +702,9 @@
       "integrity": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-shape/3.2.1"
     },
     {
       "packageName": "d3-time",
@@ -654,7 +714,9 @@
       "integrity": "sha512-Ze7rjrhMzdeulh0/hjcfFj7XLAHOfowtEMfsoG6DU866HPynQNW7Wfen6hzXcqKTv8XzxvF6Hzr5XD6bMHr2ug==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-time/3.1.1"
     },
     {
       "packageName": "d3-time-format",
@@ -664,7 +726,9 @@
       "integrity": "sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-time-format/4.1.1"
     },
     {
       "packageName": "d3-timer",
@@ -674,7 +738,9 @@
       "integrity": "sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-timer/3.0.2"
     },
     {
       "packageName": "d3-transition",
@@ -684,7 +750,9 @@
       "integrity": "sha512-RcjCsdFgyFoDB+QXLC5m60ZkTN0k9zH+ovoLlTdJnDS1AbfbcuowiM4pCKSTOclNibS4f4J4cbv2m7O7y8NTOQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-transition/3.0.2"
     },
     {
       "packageName": "d3-zoom",
@@ -694,7 +762,9 @@
       "integrity": "sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/d3-zoom/3.0.1"
     },
     {
       "packageName": "flatbush",
@@ -704,7 +774,9 @@
       "integrity": "sha512-YO9i4RB4mkB+zVtuywtfFtfN192bgllytr0ioHk0b9CrFvBzCF8lA6+VeqtSHnNwNRqq+7Fzi4sCheLVHKeMsQ==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "flatbush",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "ISC",
+      "licenseSource": "https://github.com/mourner/flatbush"
     },
     {
       "packageName": "geographiclib-geodesic",
@@ -714,7 +786,9 @@
       "integrity": "sha512-cIedo9VTYb0DFufodgibDmVfsWe9EASqb/kUByl09xc6PZYvLvlc89BHCThtGTPf2OII/zWJGxsR3Uz6O7QOVw==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "geographiclib-geodesic",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/geographiclib/geographiclib-js"
     },
     {
       "packageName": "martinez-polygon-clipping",
@@ -724,7 +798,9 @@
       "integrity": "sha512-xEL+kIExkUzrLLXf64Pn2l9L4CMEmFRJHpfEVJvElZetwDxANpqzxp9gL/7+5k9cNT323kDTREMTojW7YM2GrQ==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "martinez-polygon-clipping",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/w8r/martinez"
     },
     {
       "packageName": "mkdirp",
@@ -734,7 +810,9 @@
       "integrity": "sha512-SknJC52obPfGQPnjIkXbmA6+5H15E+fR+E4iR2oQ3zzCLbd7/ONua69R/Gw7AgkTLsRG+r5fzksYwWe1AgTyWA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "MIT",
+      "licenseSource": "https://licenses.dev/npm/mkdirp/0.5.1"
     },
     {
       "packageName": "ml-matrix",
@@ -744,7 +822,9 @@
       "integrity": "sha512-DUVxsB+hsXhha9FTp6kQiy6UopxW9F7IXsbWhYVTHRfKdb0UimLYUDYqLQ1WwGPERnp8T5Usbwb47xxkAzSfOg==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "ml-matrix",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/mljs/matrix"
     },
     {
       "packageName": "ncp",
@@ -754,7 +834,9 @@
       "integrity": "sha512-zIdGUrPRFTUELUvr3Gmc7KZ2Sw/h1PiVM0Af/oHB6zgnV1ikqSfRk+TOufi79aHYCW3NiOXmr1BP5nWbzojLaA==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "MIT",
+      "licenseSource": "https://licenses.dev/npm/ncp/2.0.0"
     },
     {
       "packageName": "rbush",
@@ -764,7 +846,9 @@
       "integrity": "sha512-IP0UpfeWQujYC8Jg162rMNc01Rf0gWMMAb2Uxus/Q0qOFw4lCcq6ZnQEZwUoJqWyUGJ9th7JjwI4yIWo+uvoAQ==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "rbush",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "MIT",
+      "licenseSource": "https://github.com/mourner/rbush"
     },
     {
       "packageName": "requirejs",
@@ -774,7 +858,9 @@
       "integrity": "sha512-kuQhb8OsGwN2fCEBBON7CPoM7ywqx0mABRkKDzOZ64BA4WUigWo7BRvv+rgPWdaLuzIwhYzf+XL/BJFxnm4P9Q==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "MIT",
+      "licenseSource": "https://www.npmjs.com/package/requirejs/v/2.3.3"
     },
     {
       "packageName": "rimraf",
@@ -784,7 +870,9 @@
       "integrity": "sha512-5QIcndZ8am2WyseL6lln/utl51SwRBQs/at+zi1UnhsnPyZcAID+g0PZrKdb+kJn2fo/CwgyJweR8sP36Jer5g==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "ISC",
+      "licenseSource": "https://licenses.dev/npm/rimraf/2.6.1"
     },
     {
       "packageName": "robust-predicates",
@@ -794,7 +882,9 @@
       "integrity": "sha512-NS3levdsRIUOmiJ8FZWCP7LG3QpJyrs/TE0Zpf1yvZu8cAJJ6QMW92H1c7kWpdIHo8RvmLxN/o2JXTKHp74lUA==",
       "classification": "covered-by-vendor-manifest-package-record",
       "manifestRecord": "robust-predicates",
-      "licenseStatus": "license-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "inherited-from-existing-vendor-manifest-record",
+      "license": "Unlicense",
+      "licenseSource": "https://github.com/mourner/robust-predicates"
     },
     {
       "packageName": "uglify-js",
@@ -804,7 +894,9 @@
       "integrity": "sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "verified-from-published-package-license-metadata",
+      "license": "BSD-2-Clause",
+      "licenseSource": "https://licenses.dev/npm/uglify-js/3.19.3"
     },
     {
       "packageName": "ycssmin",
@@ -814,7 +906,9 @@
       "integrity": "sha512-nSBxAfGA/RlALXyqijYUnIjMXNXWxYHrQJSYwNqypeULl44J8Z/eN5larw7ZEdYLeUHBgPyilve6hqQtWVVs9g==",
       "classification": "direct-staging-dependency-without-separate-upstream-source-record",
       "manifestRecord": null,
-      "licenseStatus": "license-not-yet-recorded-on-vendor-manifest-package-record"
+      "licenseStatus": "review-required: npm metadata omits license field; independent source reports BSD-2-Clause",
+      "license": "BSD-2-Clause",
+      "licenseSource": "https://security.snyk.io/package/npm/ycssmin"
     }
   ],
   "stagingMaterialization": {

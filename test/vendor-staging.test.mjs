@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -56,6 +53,9 @@ test('vendor manifest records exact provenance for every direct staging dependen
         assert.equal(entry.resolvedVersion, locked.version);
         assert.equal(entry.resolvedTarball, locked.resolved);
         assert.equal(entry.integrity, locked.integrity);
+        assert.ok(entry.license, `missing license for ${entry.packageName}`);
+        assert.ok(entry.licenseSource, `missing license evidence for ${entry.packageName}`);
+        assert.ok(entry.licenseStatus, `missing license review status for ${entry.packageName}`);
     }
 });
 
@@ -72,28 +72,11 @@ test('tracked vendor installation is excluded and js-pytorch provenance is immut
     assert.equal(pytorch.readme.upstreamReadmeIncluded, false);
     assert.match(note, /curated CrossJS staging note/);
     assert.equal(vendorJSON.dependencies['@eduardoleao052/gpu'], undefined);
+    const ycssmin = manifest.stagingDependencyInventory.find((entry) => entry.packageName === 'ycssmin');
+    assert.match(ycssmin.licenseStatus, /review-required/);
 });
 
 
-test('clean disposable vendor install materializes every locked direct dependency', { timeout: 180000 }, () => {
-    const temp = mkdtempSync(join(tmpdir(), 'crossjs-vendor-install-'));
-    const vendorDir = join(temp, 'vendor');
-    try {
-        mkdirSync(vendorDir, { recursive: true });
-        writeFileSync(join(temp, 'package.json'), JSON.stringify({ name: 'crossjs', version: '0.0.0', private: true }));
-        cpSync(root + 'vendor/package.json', join(vendorDir, 'package.json'));
-        cpSync(root + 'vendor/package-lock.json', join(vendorDir, 'package-lock.json'));
-        const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--prefix', vendorDir, '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: temp, encoding: 'utf8', timeout: 150000 });
-        assert.equal(result.status, 0, result.stderr || result.stdout || 'npm ci failed');
-        for (const [name] of Object.entries(vendorJSON.dependencies)) {
-            if (name === 'crossjs') continue;
-            const installed = JSON.parse(readFileSync(join(vendorDir, 'node_modules', name, 'package.json'), 'utf8'));
-            assert.equal(installed.version, lockJSON.packages[`node_modules/${name}`].version, name);
-        }
-    } finally {
-        rmSync(temp, { recursive: true, force: true });
-    }
-});
 
 test('SQL clients, drivers and replication packages stay outside vendor staging', () => {
     const manifest = JSON.parse(readFileSync(root + 'vendor/manifest.json', 'utf8'));
