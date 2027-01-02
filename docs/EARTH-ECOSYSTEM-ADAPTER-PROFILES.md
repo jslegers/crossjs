@@ -73,6 +73,12 @@ A small pure-JavaScript node normalizer now lives at `src/earth/adapters/ogc-3d-
 
 The first focused tests cover root normalization, inherited refinement, multiple contents, volume-mapper invocation and explicit failures for unsupported tile transforms, viewer request volumes and implicit tiling. This is a deliberately partial adapter slice: it does not fetch content, implement subtree availability, map metadata/feature identity, or make view-dependent refinement decisions. The tests are wired into `npm run test:types`, but no execution result is claimed until the latest CI run completes.
 
+### Content retrieval boundary and spatial-volume fixtures
+
+The adapter now exposes `getContent(tileId, contentId, { signal })`. It resolves relative content URIs against an optional tileset base URL (or a caller-supplied resolver), delegates network access to an injected fetch implementation, forwards cancellation, and returns an opaque `ArrayBuffer` payload with normalized media type, optional content bounds and ETag. HTTP, fetch, body-read, cancellation and missing-media-type failures have distinct error codes. Unknown tile/content identities return `undefined`.
+
+Fixture tests now cover relative URI resolution, content bytes and metadata, response-derived media types, cancellation forwarding, unknown content and failed HTTP responses. The first volume mapper converts OGC region tuples from radians/metres into a supplied three-axis geographic CRS, preserving axis order and anti-meridian wrapping. Sphere and box conversion remains delegated to an explicit Cartesian mapper because their coordinate frame depends on tile transforms and the declared Cartesian CRS. Fixtures cover axis-order conversion, wrapped longitude intervals, and sphere/box mapper delegation. These tests are present in the suite but have not yet been observed passing in CI.
+
 **Known contract gaps before a conformant adapter can be claimed:**
 
 1. Tile-local and parent-to-child 4×4 transforms.
