@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 277,
-  "owned_count": 262,
-  "excluded_count": 15,
+  "candidate_count": 266,
+  "owned_count": 264,
+  "excluded_count": 2,
   "unowned_count": 0,
   "records": [
     {
@@ -779,10 +779,19 @@
       "disposition": "owned"
     },
     {
+      "path": "conformance/typescript-contracts/any-usage-audit.json",
+      "owners": [
+        "DOC-STANDARDS-001",
+        "DOC-TS-POLICY-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "conformance/typescript-contracts/runtime-signature-audit.json",
       "owners": [
         "DOC-STANDARDS-001",
-        "DOC-TS-CONTRACT-001"
+        "DOC-TS-CONTRACT-001",
+        "DOC-TS-POLICY-001"
       ],
       "disposition": "owned"
     },
@@ -1494,6 +1503,13 @@
       "disposition": "owned"
     },
     {
+      "path": "docs/TYPE-SAFETY-POLICY.md",
+      "owners": [
+        "DOC-TS-POLICY-001"
+      ],
+      "disposition": "owned"
+    },
+    {
       "path": "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
       "owners": [
         "DOC-TS-CONTRACT-001"
@@ -2115,7 +2131,7 @@
     {
       "path_pattern": "vendor/**",
       "reason": "Vendored staging documentation is retained for provenance and license review, not treated as CrossJS-authored documentation.",
-      "matched_count": 15
+      "matched_count": 2
     }
   ]
 }
