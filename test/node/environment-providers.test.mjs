@@ -13,6 +13,12 @@ import * as nodeTest from '../../src/node/test.mjs';
 import nativeUtilTypes from 'node:util/types';
 import * as utilTypes from '../../src/node/util-types.mjs';
 
+import envAsyncHooksEsm from '../../src/env/node/async_hooks.mjs';
+import envOsEsm from '../../src/env/node/os.mjs';
+import envPathEsm from '../../src/env/node/path.mjs';
+import envTestEsm from '../../src/env/node/test.mjs';
+import envUtilTypesEsm from '../../src/env/node/util-types.mjs';
+
 import * as browserAsyncHooks from '../../src/node/async_hooks-browser.mjs';
 import * as browserOs from '../../src/node/os-browser.mjs';
 import * as browserPath from '../../src/node/path-browser.mjs';
@@ -34,14 +40,15 @@ const envUtilTypes = require('../../src/env/node/util-types.cjs');
 const unavailable = { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' };
 
 test('Node environment providers and CJS/ESM facades preserve native module identity', () => {
-  for (const [provider, cjs, esm, native] of [
-    [envAsyncHooks, cjsAsyncHooks, asyncHooks.default, nativeAsyncHooks],
-    [envOs, cjsOs, os.default, nativeOs],
-    [envPath, cjsPath, path.default, nativePath],
-    [envTest, cjsTest, nodeTest.default, nativeTest],
-    [envUtilTypes, cjsUtilTypes, utilTypes.default, nativeUtilTypes]
+  for (const [provider, providerEsm, cjs, esm, native] of [
+    [envAsyncHooks, envAsyncHooksEsm, cjsAsyncHooks, asyncHooks.default, nativeAsyncHooks],
+    [envOs, envOsEsm, cjsOs, os.default, nativeOs],
+    [envPath, envPathEsm, cjsPath, path.default, nativePath],
+    [envTest, envTestEsm, cjsTest, nodeTest.default, nativeTest],
+    [envUtilTypes, envUtilTypesEsm, cjsUtilTypes, utilTypes.default, nativeUtilTypes]
   ]) {
     assert.strictEqual(provider, native);
+    assert.strictEqual(providerEsm, native);
     assert.strictEqual(cjs, native);
     assert.strictEqual(esm, native);
   }
