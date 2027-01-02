@@ -204,19 +204,19 @@
     "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
     "counts": {
       "trackedSrcFiles": 1225,
-      "runtimeModules": 993,
-      "jsTsModules": 946,
+      "runtimeModules": 992,
+      "jsTsModules": 945,
       "nativeModules": 47,
-      "supportingArtifacts": 232
+      "supportingArtifacts": 233
     },
     "classificationStatus": "complete-module-level-provisional-ownership",
     "rule": "Every runtime module must receive an evidence-backed owner or explicit reasoned unresolved disposition; no directory-only inference is accepted.",
     "ownershipReconciliation": {
       "inventory": "conformance/module-ownership-inventory.json",
-      "runtimeModules": 993,
-      "ownerAssigned": 993,
+      "runtimeModules": 992,
+      "ownerAssigned": 992,
       "unresolved": 0,
-      "supportingArtifacts": 232,
+      "supportingArtifacts": 233,
       "topDownBottomUpConflicts": 8,
       "reconciledConflicts": 8,
       "precedence": "Evidence-backed module-level ownership overrides provisional prefix-level rules; prefix rules remain fallback for future unclassified modules."
@@ -229,10 +229,10 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 854,
-      "remaining": 139,
-      "status": "in-progress",
-      "note": "All 993 runtime modules have provisional owner decisions, but only 854 have all five deeper evidence fields reconciled. The complete src/node and src/util runtime families have been reviewed, along with RealDOM, BigEasy, protobuf.js, I/O/glTF, ECMAScript, OGC 3D Tiles, Web CJS bridge/helper families, package/Earth entrypoints, browser-conditional Node facades and native Canvas/WebRTC sources. Remaining 139 modules are all under src/web. This is not a conformance or dependency-edge completion claim. GPU.js license-text/upstream-revision and TensorFlow.js/Transformers.js immutable upstream revision gaps are explicitly open."
+      "fullyReconciled": 992,
+      "remaining": 0,
+      "status": "field-complete; evidence-strength-and-semantic-reconciliation-open",
+      "note": "All 992 runtime records contain non-empty values for consumers, publicExposure, hostPlatform, vendorProvenanceLicense and generatedSourceOutputRelationship. This is field-presence completeness, not proof that every claim has equally strong source/test evidence or that ownership is finalized. All per-file owners remain provisional pending ARCH-MIG-004. The 41 null targetLayer rows are mostly intentional multi-layer facade/provider splits or supporting/build metadata; review targetLayers and targetOwnerDecision rather than treating null as unowned. Three additional rows are explicitly marked split or layerless composition roots. GPU.js license-text/upstream-revision and TensorFlow.js/Transformers.js immutable upstream revision gaps remain open."
     }
   }
 }
