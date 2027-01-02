@@ -233,7 +233,19 @@ The remaining cases are distinct:
 - `js-pytorch` is source-staged but not integrated; its only recorded path is within its own top-level staging tree.
 - The top-level `vendor/` directory is excluded from the package publication allowlist. The internalized source trees under `src/` remain subject to their own provenance, license and behavior audits.
 
-**Disposition:** no new vendor-internalization migration addendum is required. Dependencies used by library components have already been internalized into source-owned paths; the remaining top-level staging packages are not runtime imports. Existing ARCH-MIG-013/015 gates remain mandatory: production imports must not resolve through staging, and package/consumer evidence must prove staging is excluded. Reopen this audit if a runtime import or `usedBy` edge to a top-level vendor file is introduced.
+## Vendor dependency internalization addendum — ARCH-MIG-015
+
+The manifest confirms that vendor-origin dependencies remain active through source-owned, internalized paths under `src/`. This addendum makes complete internalization an explicit migration acceptance gate; it does not authorize direct imports from the top-level `vendor/` staging directory.
+
+1. Every runtime-used vendor-origin package must resolve to an independently maintained, source-owned implementation or compatibility adapter under `src/`. Manifest `usedBy` edges must point to those internalized paths, never to top-level staging files.
+2. No production runtime import may resolve through the top-level `vendor/` directory or a development-only staging copy. Architecture/import-graph CI must fail on such an edge.
+3. Each internalized component must retain pinned source provenance, file/package license and attribution review, notices, source integrity evidence, observable-behavior tests and documented platform/fallback semantics. Compatibility is behavioral; upstream implementation code is not to be copied wholesale.
+4. Build-time-only dependencies such as `node-addon-api` must remain outside the runtime dependency graph and be explicitly identified in build metadata.
+5. Unintegrated staging packages such as `js-pytorch`, `reflex-js`, `linked-dom` and the staged numerical/geospatial packages remain excluded from package publication and must have no library-component runtime imports. Any future adoption requires a separately reviewed migration item with provenance, licensing, conformance and consumer evidence.
+6. Package lifecycle/tarball and clean consumer-install tests must prove that top-level staging is excluded while all required internalized runtime assets are present.
+
+**Current disposition:** the manifest's active package edges resolve to internalized `src/` paths; `node-addon-api` is build-time-only; `undici` is unused; staged/unintegrated packages remain excluded. No direct top-level vendor runtime import was found. ARCH-MIG-015 remains available to execute the remaining import-graph, license, platform and consumer qualification gates.
+
 
 ## Build-time documentation extraction boundary — ENG-DOC-001
 

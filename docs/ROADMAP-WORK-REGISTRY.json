@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:57:00Z",
+  "updated_at": "2027-01-02T02:58:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -2320,7 +2320,8 @@
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",
           "conformance/architecture-migration-plan.json",
           "conformance/native-api/versions/0.1.0-0.dev.0/catalog.json",
-          "package.json"
+          "package.json",
+          "docs/ROADMAP-WORK-REGISTRY.json"
         ],
         "verification": "Isolated extractor suite passed 11/11 tests; current and immutable versioned catalog generation/check passed. Exact-head repository CI is pending; human review remains required before production approval."
       }
@@ -2902,7 +2903,7 @@
       "depends_on": [
         "ARCH-MIG-004"
       ],
-      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects.",
+      "scope": "After ARCH-MIG-004, disposition and remediate the outstanding technical findings from ARCH-MIG-002/003: Undici and RealDOM production loading, vendor publication/tarball boundaries, computed-loader and package-import reachability, native provider provenance/platform/absence semantics, focused test coverage, and WASI/cross-layer contract defects. Addendum: ensure all vendor-origin runtime dependencies are fully internalized under source-owned src/ paths, staging is excluded from runtime and publication, and provenance/license/platform/consumer qualification is complete.",
       "file_scope": [
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
@@ -2931,12 +2932,15 @@
         "Provider categories distinguish impossible-in-JS host functionality from performance accelerators; pure-JS baseline is retained where required.",
         "WASI/cross-layer defects identified during inventory are fixed or explicitly dispositioned, including secure randomness, memory availability during instantiation, clock semantics, filesystem stubs and declaration/runtime signature parity.",
         "Focused provenance tests run independently of unrelated documentation gates; generated snapshots are current and exact-head CI evidence is recorded.",
-        "Public exports and observable behavior remain stable unless an approved compatibility facade and rollback plan explicitly authorizes change."
+        "Public exports and observable behavior remain stable unless an approved compatibility facade and rollback plan explicitly authorizes change.",
+        "Every runtime-used vendor-origin package resolves to an independently maintained source-owned implementation or compatibility adapter under src/; manifest usedBy edges never point to top-level vendor staging files.",
+        "Build-time-only dependencies are excluded from the runtime graph; unintegrated staging packages have no library-component runtime imports and remain excluded from publication.",
+        "Static import-graph checks and npm pack/clean consumer-install tests prove no top-level vendor runtime path is reachable."
       ],
       "lease": null,
       "owner": "Unassigned",
       "progress": {
-        "summary": "Deferred remediation milestone created from ARCH-MIG-002/003 findings. It intentionally does not block completion of ARCH-MIG-002, ARCH-MIG-003 or ARCH-MIG-004; it must begin only after ownership reconciliation.",
+        "summary": "Vendor dependency internalization addendum recorded. Current manifest edges identify source-internalized runtime packages, build-time-only dependencies and staged/unintegrated packages. Import-graph, license, platform and consumer qualification remain part of this available milestone.",
         "changed_paths": [
           "conformance/architecture-migration-plan.json",
           "docs/ARCHITECTURE-MIGRATION-PLAN.md",

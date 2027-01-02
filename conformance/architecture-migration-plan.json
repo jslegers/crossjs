@@ -695,6 +695,62 @@
       "The remaining staged npm integrations have no library-component runtime use; js-pytorch is not integrated and remains in its staging tree.",
       "Top-level vendor is excluded from package publication."
     ],
-    "disposition": "No additional vendor-internalization addendum required; retain ARCH-MIG-013/015 no-staging-import and package-consumer gates."
+    "disposition": "No direct top-level vendor runtime import found; vendor-origin active dependencies are already mapped to internalized src/ paths. ARCH-MIG-015 addendum now makes complete internalization and staging exclusion explicit; qualification remains outstanding."
+  },
+  "vendorInternalizationAddendum": {
+    "id": "ARCH-MIG-015-VENDOR-INTERNALIZATION",
+    "status": "recorded; qualification-gates-remain",
+    "purpose": "Ensure vendor-origin dependencies are fully internalized in the new architecture and top-level staging cannot become a production runtime dependency.",
+    "active_internalized_dependencies": [
+      "webgpu",
+      "gpu.js",
+      "gpu-mock.js",
+      "indexeddb",
+      "destructible",
+      "b-tree",
+      "bigeasy",
+      "delta-api",
+      "realdom",
+      "util",
+      "@webrtc-node/webrtc",
+      "node-canvas"
+    ],
+    "build_time_only": [
+      "node-addon-api"
+    ],
+    "not_used": [
+      "undici"
+    ],
+    "staged_not_integrated": [
+      "js-pytorch",
+      "reflex-js",
+      "linked-dom",
+      "d3-array",
+      "ml-matrix",
+      "robust-predicates",
+      "d3-geo",
+      "rbush",
+      "flatbush",
+      "martinez-polygon-clipping",
+      "geographiclib-geodesic"
+    ],
+    "requirements": [
+      "Every runtime-used vendor-origin package resolves to an independently maintained source-owned implementation or compatibility adapter under src/.",
+      "Manifest usedBy edges point to internalized source paths, never top-level vendor staging files.",
+      "No production runtime import may resolve through top-level vendor/ or development-only staging copies.",
+      "Internalized components retain pinned provenance, license/attribution review, notices, integrity evidence, behavior tests and platform/fallback semantics.",
+      "Build-time-only dependencies remain outside the runtime dependency graph.",
+      "Unintegrated staged packages remain excluded from publication and library runtime imports.",
+      "Package tarball and clean consumer-install tests prove staging is excluded and internalized runtime assets are present."
+    ],
+    "validation": [
+      "scripts/architecture/**",
+      "conformance/dependency-provenance.json",
+      "vendor/manifest.json",
+      "package.json files allowlist",
+      "test/vendor/**",
+      "clean consumer-install and npm pack smoke tests"
+    ],
+    "owner_work_item": "ARCH-MIG-015"
   }
 }
