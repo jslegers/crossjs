@@ -19,7 +19,7 @@ const invalidEnvironment: 'deno' = report.environment;
 // @ts-expect-error the ESM root does not expose CommonJS-only lazy web loader helpers
 const esmLoadWeb = CrossJS.loadWeb;
 // @ts-expect-error ESM uninstall has no CommonJS options parameter
-uninstall({ global: customGlobal });
+uninstall({ global: {} });
 
 void [reportedVersion, currentVersion, environment, featureFlags, nativeFlags, webReport, typedReport, defaultWeb, defaultInstaller, platformEnsurer, invalidEnvironment, esmLoadWeb];
 
