@@ -1,7 +1,7 @@
 'use strict';
 /**
  * Standalone object utilities.
- * * @module shared.object
+ * @module shared.object
  */
 function pathOf(p){if(Array.isArray(p))return p;if(typeof p==='number'||typeof p==='symbol')return[p];if(typeof p!=='string'||!p)return[];return p.replace(/\[(?:"([^"]*)"|'([^']*)'|(\d+))\]/g,(_,a,b,c)=>'.'+(a??b??c)).split('.').filter(Boolean);}
 function get(o,p,fallback){let v=o;for(const k of pathOf(p)){if(v==null||!Object.prototype.hasOwnProperty.call(Object(v),k))return fallback;v=v[k];}return v===undefined?fallback:v;}
@@ -17,7 +17,7 @@ function isPlainObject(v){if(v===null||Object.prototype.toString.call(v)!=='[obj
 function shallowClone(v){if(Array.isArray(v))return v.slice();if(v instanceof Map)return new Map(v);if(v instanceof Set)return new Set(v);return isPlainObject(v)?Object.assign(Object.create(Object.getPrototypeOf(v)),v):v;}
 /**
  * Create a unary accessor for a property path.
- * * @module util.object
+ * @module shared.object
  * @function prop
  * @param {string|number|symbol|Array} path
  * @returns {Function}
@@ -26,7 +26,7 @@ function prop(path){return value=>get(value,path);}
 /**
  * Check whether an object has all own properties in a shallow pattern.
  * Values are compared with Object.is.
- * * @module util.object
+ * @module shared.object
  * @function matches
  * @param {unknown} value
  * @param {object} pattern

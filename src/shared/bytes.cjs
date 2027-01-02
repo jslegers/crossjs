@@ -20,7 +20,7 @@ function concatUint8Arrays(chunks) {
 
 /**
  * Encode bytes as standard or URL-safe Base64.
- * * @module shared.bytes
+ * @module shared.bytes
  * @function encodeBase64
  * @param {ArrayBuffer|ArrayBufferView} value
  * @param {{urlSafe?:boolean,padding?:boolean}} [options]
@@ -46,7 +46,7 @@ function encodeBase64(value, options = {}) {
 
 /**
  * Decode standard or URL-safe Base64 into bytes. Missing padding is accepted.
- * * @module util.bytes
+ * @module shared.bytes
  * @function decodeBase64
  * @param {string} value
  * @param {{urlSafe?:boolean}} [options]
