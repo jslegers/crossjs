@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "TS-022-runtime-signature-audit",
   "status": "in-progress",
-  "updated_at": "2027-01-02T03:34:26.951Z",
+  "updated_at": "2027-01-02T03:37:58.595Z",
   "scope": {
     "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
     "declaration_surfaces": [
@@ -221,6 +221,70 @@
       "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
       "declaration_blob_sha": "6428c839b63ba71d5025e4f3c49452bde844c424",
       "reviewed_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
+    },
+    {
+      "id": "F-ARCH-042",
+      "declaration": "types/util-foundation.d.ts#get",
+      "runtime_source": "src/util/object.cjs#get",
+      "behavior": "Nested property lookup returns an arbitrary runtime value or the fallback; no schema validates a caller-selected generic result.",
+      "disposition": "corrected",
+      "correction": "Changed the result to unknown so consumers must narrow dynamic property values.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 8,
+        "end": 8
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-043",
+      "declaration": "types/util-foundation.d.ts#set",
+      "runtime_source": "src/util/object.cjs#set",
+      "behavior": "set() shallow-clones and returns a new root, accepts an arbitrary value that can replace an existing property, and returns the assigned value for an empty path.",
+      "disposition": "corrected",
+      "correction": "Added a typed direct-key overload only when the assigned value matches T[K]; dynamic paths or incompatible values return unknown.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 10,
+        "end": 10
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-044",
+      "declaration": "types/util-foundation.d.ts#pick",
+      "runtime_source": "src/util/object.cjs#pick",
+      "behavior": "pick() copies only selected own properties and skips inherited properties even when the key is present in keyof T.",
+      "disposition": "corrected",
+      "correction": "Changed the result to Partial<Pick<T,K>>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 11,
+        "end": 11
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
+    },
+    {
+      "id": "F-ARCH-045",
+      "declaration": "types/util-foundation.d.ts#omit",
+      "runtime_source": "src/util/object.cjs#omit",
+      "behavior": "omit() copies only own enumerable string keys; inherited, symbol and non-enumerable properties are not present in the returned plain object.",
+      "disposition": "corrected",
+      "correction": "Changed the result to Partial<Omit<T,K>>.",
+      "fixture": "conformance/typescript-contracts/util.mts",
+      "source_line_range": {
+        "start": 12,
+        "end": 12
+      },
+      "source_blob_sha": "7f9017d058f2d7d1af4770cde8a609a220d92a7b",
+      "declaration_blob_sha": "d867f3211c211870bd480c63bd5670a08524d4da",
+      "reviewed_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
     }
   ],
   "deferred": [
@@ -243,11 +307,11 @@
   "verification": {
     "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
     "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
-    "exact_head_ci": "pending: run 53242611118",
-    "exact_head_api_accuracy": "passed: run 53242611093 on 77701534e15de3504e1bfd527fbb2a674080d2de",
+    "exact_head_ci": "pending: run 53242984775",
+    "exact_head_api_accuracy": "passed: run 53242984727 on 4b787c6664155883843e3fa081c46abf76b124a2",
     "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close.",
-    "type_check": "passed: npm run test:types within test:traceability; TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, all Earth contract suites passed; new object-mapping optional-key fixtures passed.",
-    "type_check_head_sha": "77701534e15de3504e1bfd527fbb2a674080d2de"
+    "type_check": "passed: npm run test:traceability and npm run test:types; TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, all Earth contract suites passed, and object utility positive/negative fixtures passed.",
+    "type_check_head_sha": "4b787c6664155883843e3fa081c46abf76b124a2"
   },
   "intentionally_dynamic": [
     {
