@@ -9369,7 +9369,7 @@
       ],
       "recorded_at": "2027-01-02T10:50:53.187Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\nAgent diagnosis (2027-01-02): The failed Vendor and native-provider provenance job 165021624240 reports stale package-boundary evidence, not a top-level vendor inclusion regression. `test/vendor/dependency-provenance.test.cjs:26` expected tarball SHA-256 f2e0a1f690a456be8b74e5ddd12c77e084495cbb0d96da54653ddefd735b8d5a (60,389,466 bytes; 1,510 files), but the current npm pack lifecycle produced SHA-256 707ea5496498fc54f2c2d1d7816d46b5850ea26ad17ecef59d486e5dce254d79 (60,381,730 bytes; 1,501 files). `test/vendor/dependency-provenance.test.cjs:304` then failed the generated provenance snapshot freshness assertion. The same stale snapshot failure appears in the Node 18/20/22/24 full unit-suite jobs; the newly added `test/util/async.test.cjs` passed all seven top-level tests and CJS/ESM subtests on all four versions (jobs 165021844834, 165021844776, 165021844822, 165021844803). This failure overlaps the active ARCH-MIG-008 scope (`conformance/package-boundary-evidence.json`, `test/vendor/dependency-provenance.test.cjs`) and should be repaired by that owner after the foundation package contents stabilize. Do not duplicate or overwrite that work; refresh the exact current tarball/consumer evidence and regenerate the provenance snapshot."
     },
     {
       "id": "CI-FAIL-53287040015",
