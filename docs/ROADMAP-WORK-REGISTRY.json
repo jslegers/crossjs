@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:03:00Z",
+  "updated_at": "2027-01-02T07:07:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -3419,6 +3419,50 @@
           "Qualify and close MID-001.",
           "Refresh current source/declaration/test evidence, then reconcile the design and draft TypeScript sketch."
         ]
+      }
+    },
+    {
+      "id": "HANDOFF-001",
+      "title": "Qualify repository-contained agent handoff publication and recovery",
+      "priority": "P2",
+      "status": "available",
+      "depends_on": [
+        "DOC-GOV-003"
+      ],
+      "scope": "Qualify the internal CrossJS handoff capability beyond its executable first draft: publication concurrency/retry on the single shared development branch, clean-clone readback and recovery, retention/integrity, contributor identity boundaries, repository-growth cost, and a multi-contributor pilot. Do not introduce a separate repository, package, external store, agent branch or PR.",
+      "file_scope": [
+        ".agent/handoffs/**",
+        "conformance/agent-handoff.schema.json",
+        "scripts/agent-handoff.cjs",
+        "test/scripts/agent-handoff.test.cjs",
+        ".github/workflows/agent-handoff.yml",
+        "docs/AGENT-HANDOFF-CAPABILITY.md",
+        "docs/DECISION-LOG.md",
+        "docs/DECISION-LOG.json"
+      ],
+      "acceptance": [
+        "Two or more concurrent publishers can safely retry without overwriting or losing capsules on the shared development branch.",
+        "A capsule fetched into a clean clone verifies and recovers its declared commit sequence into the internal handoff ref without checkout or working-tree changes.",
+        "Retention and integrity expectations are explicit and tested; corrections are append-only and do not silently replace published capsules.",
+        "Bundle size and repository growth are measured against representative handoffs and documented.",
+        "A ten-contributor pilot records success/failure, recovery time, duplicate handling, and operator findings.",
+        "All claims are supported by exact-head CI and durable repository evidence; no claim of production-grade immutability or contributor authentication without corresponding controls."
+      ],
+      "lease": null,
+      "owner": "Unassigned",
+      "progress": {
+        "summary": "Executable first draft implemented and documented in the repository: versioned manifest schema, Node/Git CLI create/verify/recover commands, seven disposable-repository tests, focused CI workflow, decision record, and repository-contained protocol. Focused workflow run 53257510753 passed at exact head ac0f6615917de5944cb6ce56f480fdbba45c2feb. Clean-clone remote readback, concurrent publication/retry, retention enforcement, repository-growth measurement and ten-contributor pilot remain unproven; this item tracks that qualification and does not upgrade the capability beyond provisional first-draft status.",
+        "changed_paths": [
+          ".agent/handoffs/README.md",
+          "conformance/agent-handoff.schema.json",
+          "scripts/agent-handoff.cjs",
+          "test/scripts/agent-handoff.test.cjs",
+          ".github/workflows/agent-handoff.yml",
+          "docs/AGENT-HANDOFF-CAPABILITY.md",
+          "docs/DECISION-LOG.md",
+          "docs/DECISION-LOG.json"
+        ],
+        "verification": "Focused Agent handoff capability workflow 53257510753 passed at ac0f6615917de5944cb6ce56f480fdbba45c2feb. Exact-head validation of the registry/npm integration is pending."
       }
     }
   ],
