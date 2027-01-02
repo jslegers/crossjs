@@ -49,6 +49,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify CommonJS and ESM root declarations
         run: node scripts/test-root-declarations.cjs
+      - name: Verify package TypeScript contracts and NodeNext consumer fixtures
+        run: node scripts/test-typescript-contracts.cjs
       - name: Build generated URLPattern runtime required by the root entry
         run: node scripts/build-urlpattern-polyfill.mjs
       - name: Verify CommonJS and ESM root runtime parity
