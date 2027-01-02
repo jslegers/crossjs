@@ -20737,8 +20737,8 @@
     },
     {
       "path": "src/util/random.mjs",
-      "blobSha": "4c126f21a1f955fd263e63b1b689dbe62affd836",
-      "bytes": 1252,
+      "blobSha": "0fd983d823dd6e94f8738045fd5fb48889fe5475",
+      "bytes": 1227,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "util",
@@ -37561,7 +37561,7 @@
         "src/util/random.mjs",
         "src/util/random-browser.mjs"
       ],
-      "validation": "Architecture, documentation integrity and API accuracy passed on source-equivalent heads. CI run 53325798488 exposed stale generated ESM: shared/random.mjs lacked the generator-preserved blank line after the strict directive, and util/random.mjs incorrectly rewrote a spaced typeof-require guard to true. Both generated files have now been corrected to match scripts/generate-esm.cjs; exact-head generator and full CI reruns required."
+      "validation": "The dependency-complete gate correction passed its dedicated CI test step in run 53327123013. That run then exposed a Node 18 focused-utility failure: generated random.mjs had retained a spaced typeof-require guard, so ESM lacked the Node crypto fallback when Web Crypto was absent. Updated scripts/generate-esm.cjs to normalize whitespace in typeof-require checks and regenerated src/util/random.mjs to the resulting true guard. Exact generator check and full CI rerun pending."
     }
   ]
 }
