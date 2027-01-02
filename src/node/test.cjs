@@ -4,4 +4,4 @@
  * @publicApi
  */
 'use strict';
-module.exports = require('node:test');
+module.exports = require('../env/node/test.cjs');
