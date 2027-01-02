@@ -386,7 +386,12 @@
         "src/env/node/**",
         "types/node-*.d.ts",
         "test/node/**",
-        "package.json"
+        "package.json",
+        "types/node-async_hooks*.d.ts",
+        "types/node-os*.d.ts",
+        "types/node-path*.d.ts",
+        "types/node-test*.d.ts",
+        "types/node-util-types*.d.ts"
       ],
       "output_paths": [
         "docs/ALMOSTNODE-COMPATIBILITY.md",
@@ -401,9 +406,12 @@
       "validation": [
         "Documentation ownership review",
         "node scripts/docs/documentation-inventory.cjs --check",
-        "Provider contract tests in test/node/environment-providers.test.mjs"
+        "Provider contract tests in test/node/environment-providers.test.mjs",
+        "npm run test:node",
+        "npm run test:node-parity",
+        "npm run test:api"
       ],
-      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change."
+      "update_trigger": "Review this record whenever any declared source path, output path, ownership assignment, generation procedure, or validation command changes. Include the environment-provider publication whenever Node/browser provider capability, conditional exports, declarations, or fallback semantics change. The Node environment provider/facade/fallback contract or its declarations/tests change."
     },
     {
       "id": "DOC-REFERENCE-001",
