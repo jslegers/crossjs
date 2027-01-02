@@ -641,3 +641,56 @@ This document elaborates the target unified platform architecture and must be re
 - [Human–AI iterative delivery protocol](HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md) — evidence-producing delivery process.
 
 Where this proposal and an existing normative document differ, the existing normative core architecture and approved decision records take precedence until the architecture evolution process formally adopts the change. Domain documents remain authoritative for domain-specific semantics only where they do not violate layer ownership, dependency direction or shared foundation contracts.
+
+## 17. Formal foundational-architecture adoption review
+
+**Adoption status: proposed; not yet approved.** This document is the integrated baseline proposal for the next formal foundational-architecture adoption review. It is not normative merely because other documents link to it. Until an explicit maintainer decision is recorded under the architecture evolution protocol, the existing core architecture, approved decision records and current migration plan remain authoritative wherever they differ.
+
+### 17.1 Review objective and scope
+
+The review must decide whether this proposal is a coherent, governable foundation for the post-migration CrossJS platform, including scientific computing and RAPIDS/cuDF-inspired capabilities, EARTH/geospatial capabilities, physics and future domains. The review concerns architectural invariants, ownership, contract boundaries and migration direction—not a claim that the proposed systems already exist.
+
+Maintainers should explicitly assess:
+
+1. **Six-layer coherence:** whether env, compat, foundation, domain, interoperability and ecosystems, plus the layerless shared root, have non-overlapping responsibilities and enforceable dependency direction.
+2. **Domain independence:** whether scientific computing and EARTH/geospatial are peer L3 domains, with no accidental dependency or semantic subordination, and whether physics and future domains can follow the same admission rules.
+3. **Foundation minimality:** whether types/dtypes, generic units, storage, ownership, lifecycle, errors, cancellation, capabilities and dispatch are truly domain-neutral; domain-specific meanings must remain in their owning domains.
+4. **Provider neutrality:** whether storage location, execution target, provider availability, operation support, transfer, synchronization, fallback and numerical equivalence are separate and sufficiently specified.
+5. **Interoperability boundaries:** whether formats, protocols and service bridges translate to/from CrossJS contracts without becoming canonical domain authorities.
+6. **Ecosystem compatibility governance:** whether versioned facades and profiles reference stable domain contract identities and carry bounded claims, evidence, platform scope and explicit unsupported/different/unverified states.
+7. **Contract governance:** whether stable IDs, versions, owners, dependencies, maturity, implementation status and conformance status are independently represented and traceable.
+8. **Migration feasibility:** whether the architecture can be adopted incrementally against the actual module inventory, dependency graph, exports, runtime conditions, providers and existing contract drafts without a flag-day rewrite.
+9. **Security and supply chain:** whether dependency, licensing, provenance, provider optionality, untrusted input and artifact integrity constraints are adequate.
+10. **Verification:** whether proposed architecture invariants can be tested and enforced progressively without treating unknown classifications or skipped checks as passes.
+
+### 17.2 Required review outcomes
+
+The maintainer decision must be one of:
+
+- **Approved:** the proposal is adopted as the foundational architecture baseline, with the exact approved commit/revision identified.
+- **Approved with conditions:** adoption is authorized only after enumerated amendments or conditions are satisfied; the decision must say whether conditional approval is effective immediately or only after closure evidence is accepted.
+- **Deferred:** no adoption; list the evidence, design questions or owner decisions required to return to review.
+- **Rejected:** no adoption; record the rationale and any replacement direction.
+
+Silence, informal agreement, a merged documentation-only change, successful typechecking or links from other documents do not constitute approval. Unresolved material questions must be listed with owners and disposition. The decision must identify which existing normative rules are preserved, amended or superseded.
+
+### 17.3 Mandatory review record
+
+Record the decision through the architecture evolution protocol in synchronized docs/DECISION-LOG.md and docs/DECISION-LOG.json. The record must include a stable decision ID, status, exact proposal commit and content hash, reviewers/maintainer authority, date, scope, alternatives, rationale, conditions, unresolved questions, affected invariants, consequences, revisit triggers and links to evidence. The decision must state the effective approved revision; later edits to this proposal do not silently inherit approval.
+
+### 17.4 Post-approval reconciliation gate
+
+Only after an effective approval decision may the repository be reconciled against the approved revision. The work must be separately tracked and coordinated through the shared work registry. At minimum it must:
+
+- Reconcile the canonical contract catalogue and contract IDs/versions/owners/dependencies against the approved architecture; retain domain-specific schemas and reference them rather than collapsing them into one universal schema.
+- Reconcile agent instructions so agents receive the approved rules and explicit authority boundaries, not proposal-only language.
+- Reconcile conformance/core-architecture.json and related machine-readable architecture/contract registries with the exact approved revision, including status and traceability metadata.
+- Reconcile human and machine decision records, preserving prior decisions and explicitly superseding or amending them rather than silently rewriting history.
+- Reconcile the architecture migration plan and relevant domain/ecosystem roadmaps, with dependency-ordered milestones, file scopes, owners, acceptance criteria, evidence requirements and rollback/compatibility safeguards.
+- Validate consistency across all artifacts and identify any implementation, public API, dependency, source relocation or compatibility work that requires its own approval.
+
+The reconciliation must not be represented as implementation completion. Each contract, provider, domain and ecosystem capability retains independent maturity, implementation and conformance status. No source relocation, public export, production dependency or compatibility claim is authorized solely by adoption of the architecture document.
+
+### 17.5 Review exit criteria
+
+The adoption review is ready to close only when the maintainers have either made one of the explicit decisions above or recorded a deferral/rejection with actionable reasons; all material findings have dispositions; the exact reviewed proposal revision is pinned; and the decision record is synchronized in Markdown and JSON. Post-approval reconciliation is a subsequent gate with its own acceptance evidence and must not be conflated with the review decision.
