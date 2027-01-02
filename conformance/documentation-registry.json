@@ -161,13 +161,14 @@
         "docs/ARCH-MIG-003-005-EXECUTION-LOG.md"
       ],
       "output_paths": [
+        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
+        "docs/ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md",
         "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
         "docs/DEPENDENCY-INTERNALIZATION-PLAN.md",
         "docs/HUMAN-AI-ITERATIVE-DELIVERY-PROTOCOL.md",
-        "docs/ARCHITECTURE-EVOLUTION-PROTOCOL.md",
-        "docs/internalization/**",
-        "docs/ARCHITECTURE-MODULE-MAP.md",
-        "docs/ARCHITECTURE-MIGRATION-AUDIT-BASELINE.md"
+        "docs/SHARED-COMPONENTS.md",
+        "docs/internalization/**"
       ],
       "generator": null,
       "validation": [

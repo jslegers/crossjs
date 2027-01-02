@@ -2,7 +2,7 @@
 
 > Generated from the aggregate public API reference and component source JSDoc. Do not edit directly.
 
-Public API entries: 169.
+Public API entries: 163.
 
 ### Function: `decompressBzip2`
 
@@ -85,42 +85,6 @@ Create an independent ArrayList from an array or iterable.
 **Source:** `src/util/array.cjs`
 
 Sort an array in place, optionally restricting the sort to [fromIndex, toIndex). A comparator may be either a function or an object with compare(a, b).
-### Class: `ArrayList`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Array-backed list with explicit indexed access and iterable collection semantics.
-### Class: `HashMap`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Map with native JavaScript Map key semantics and familiar collection naming.
-### Class: `HashSet`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Set with native JavaScript Set value semantics and familiar collection naming.
-### Class: `Stack`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-LIFO stack with peek and 1-based search-from-top operations.
-### Class: `TreeMap`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Sorted map. Supply a comparator for custom key types; insertion is O(n), lookup O(log n).
-### Class: `TreeSet`
-
-**Module:** `src/util/collections`
-**Source:** `src/util/collections.cjs`
-
-Sorted set. Supply a comparator for custom value types; insertion is O(n), lookup O(log n).
 ### Function: `createOptionalLoader`
 
 **Module:** `src/util/optional-import`
