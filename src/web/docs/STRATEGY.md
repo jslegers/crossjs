@@ -37,7 +37,7 @@ This deliberately removes the former Node 18/20 external WebSocket fallback. Con
 
 ### WebGPU / Dawn
 
-The browser path uses native `navigator.gpu`. The Node path loads only the locally packaged Dawn addon from `binaries/webgpu`; it never downloads or compiles a binary at runtime. The manifest pins the `dawn-gpu/node-webgpu` v0.6.2 release assets by target, byte size and SHA-256 for five targets: macOS universal, Linux x64/arm64 and Windows x64/arm64. The retained Dawn notice is BSD-3-Clause. Unsupported targets and missing binaries fail explicitly. GPU drivers and the platform graphics stack remain host requirements.
+The browser path uses native `navigator.gpu`. The Node path loads only the locally packaged Dawn addon from `binaries/webgpu`; it never downloads or compiles a binary at runtime. The manifest pins the `dawn-gpu/node-webgpu` v0.6.2 release assets by target, byte size and SHA-256 for five targets: macOS universal, Linux x64/arm64 and Windows x64/arm64. The `node-webgpu` package metadata declares MIT and is pinned to tag `v0.6.2` / commit `9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513`; the tagged tree has no standalone MIT `LICENSE` file. The bundled Dawn component has a separate retained BSD-3-Clause notice at `src/web/webgpu/LICENSE.dawn`. Dawn's own source revision and the wrapper's full license text remain explicit legal-provenance gaps. Unsupported targets and missing binaries fail explicitly. GPU drivers and the platform graphics stack remain host requirements.
 
 ### WebRTC
 
@@ -49,7 +49,7 @@ The WebGL adapter can dynamically import the separately installed BSD-2-Clause `
 
 ### GPU.js
 
-GPU.js 2.24.2 is internalized under `src/util/gpu/vendor.js`; the source header identifies MIT and the gpu.js Team. The full upstream MIT text and an immutable upstream commit are not currently retained in the repository evidence. Keep this as an open license/provenance task; do not treat the version header alone as a complete legal closure.
+GPU.js 2.24.2 is internalized under `src/util/gpu/vendor.js`; the source header identifies MIT and the gpu.js Team. The internalized bundle is byte-identical to upstream `dist/gpu-browser.min.js` at tag `2.24.2` / commit `f432419abe138b0900aad3631e1a59a89092adce` (Git blob `6955be49395a0720acc50e0b4f487ea511303346`). The full upstream MIT notice is retained at `src/util/licenses/gpujs-MIT.txt`, and the pin is recorded in `src/util/gpu/UPSTREAM.json`. This license/provenance item is closed.
 
 ### IndexedDB
 
