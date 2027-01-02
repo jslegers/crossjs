@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:01:00Z",
+  "updated_at": "2027-01-02T03:02:00Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1072,7 +1072,7 @@
       "id": "TS-022",
       "title": "Complete declaration-to-runtime signature audit",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [
         "TS-021"
       ],
@@ -1091,18 +1091,10 @@
         "Positive and negative fixtures cover corrected signatures.",
         "No runtime behavior is changed solely to satisfy declarations."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "chatgpt-ts022-resume-20270101-2116",
-        "claimed_at": "2027-01-01T21:18:08.180Z",
-        "heartbeat_at": "2027-01-01T21:18:08.180Z",
-        "expires_at": "2027-01-01T22:48:08.180Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 197
-      },
+      "lease": null,
       "completion": null,
       "progress": {
-        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.",
+        "summary": "Expanded declaration/runtime audit to array utility and geodesy pipeline contracts. Corrected tuple and property-key typing, array-like support, callback source/return typing, Arrays.sort overloads, and non-empty transform-pipeline step requirements. Added strict TypeScript fixtures and runtime regression coverage. Reclaimed after the previous lease expired; continuing the source-to-declaration mapping and strict positive/negative fixture audit.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "findings": [
           "F-ARCH-022 corrected: version required and ESM-only web report optional/nullable.",
           "F-ARCH-023 corrected: Series arithmetic dtype options now declared.",
@@ -1154,7 +1146,7 @@
         ]
       },
       "note": "Previous lease expired at 2027-01-01T06:50:00Z without renewal; released for safe re-claim under ROADMAP-WORKFLOW.md. No completion is implied.",
-      "owner": "ChatGPT"
+      "owner": "Unassigned"
     },
     {
       "id": "TS-023",
@@ -3021,7 +3013,7 @@
       "id": "EARTH-001",
       "title": "Core and geodesy TypeScript contract refinement",
       "priority": "P1",
-      "status": "claimed",
+      "status": "available",
       "depends_on": [],
       "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
       "file_scope": [
@@ -3041,19 +3033,11 @@
         "Human-readable and machine-readable decisions agree.",
         "Focused type checks and contract tests are run where repository tooling permits."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
           "conformance/earth/core-geodesy-contracts.d.ts",
@@ -3077,7 +3061,7 @@
       "id": "EARTH-002",
       "title": "Geometry TypeScript contract refinement",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "EARTH-001"
       ],
@@ -3097,19 +3081,11 @@
         "Factories cover all declared geometry types or clearly defer unsupported forms.",
         "Human-readable and machine-readable decisions agree."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Refined the design-only geometry declarations and decision record. Geometry contracts now cover CRS/dimension consistency, explicit ring structure, distinct structural/topological validity, measurement-unit distinctions, wrapped bounds, atomic transformations, and factories for every declared geometry type. The strict TypeScript harness now includes the Earth Core/Geodesy and Geometry declaration files.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-GEOMETRY-CONTRACTS.md",
           "conformance/earth/geometry-contracts.d.ts",
@@ -3133,7 +3109,7 @@
       "id": "EARTH-DISC-001",
       "title": "Discretization TypeScript contract draft",
       "priority": "P1",
-      "status": "claimed",
+      "status": "blocked",
       "depends_on": [
         "EARTH-001",
         "EARTH-002"
@@ -3163,19 +3139,11 @@
         "Cancellation and invalid input behaviour are explicit.",
         "TypeScript declarations compile under strict checking."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-architecture-integration-20270102",
-        "claimed_at": "2027-01-02T00:57:00Z",
-        "heartbeat_at": "2027-01-02T00:57:00Z",
-        "expires_at": "2027-01-02T02:27:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 203
-      },
+      "lease": null,
       "completion": null,
-      "owner": "ChatGPT",
+      "owner": "Unassigned",
       "progress": {
-        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.",
+        "summary": "Drafted the Discretization TypeScript contract and decision record. Tolerance now carries value, unit and measurement space; segment length is independent; discontinuity and anti-meridian policies are explicit; outputs report ordered parts, error metadata and limit-reached incompleteness. Registered the docs and added the declarations to the strict Earth contract compiler input. Updated the shared compile-time usage fixture to match the refined CRS-bound geographic-position and discriminated ellipsoid contracts; removed an unnecessary external naming assertion from the Earth smoke test. Updated the repository documentation inventory and roadmap-derived release metadata for the newly registered artifacts and work items.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
         "changed_paths": [
           "docs/EARTH-DISCRETIZATION-CONTRACTS.md",
           "conformance/earth/discretization-contracts.d.ts",
