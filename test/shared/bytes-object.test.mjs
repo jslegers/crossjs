@@ -71,3 +71,18 @@ test('shared object primitives preserve own-property and immutable-update semant
   assert.equal(SharedObject.matches({ a: 1 }, { a: 1 }), true);
   assert.equal(SharedObject.matches({ a: 2 }, { a: 1 }), false);
 });
+
+test('shared object set treats prototype-sensitive path segments as own data properties', () => {
+  const payload = { polluted: true };
+  const changed = SharedObject.set({}, '__proto__', payload);
+  assert.equal(Object.getPrototypeOf(changed), Object.prototype);
+  assert.equal(Object.hasOwn(changed, '__proto__'), true);
+  assert.equal(changed.__proto__, payload);
+  assert.equal({}.polluted, undefined);
+
+  const nested = SharedObject.set({}, '__proto__.polluted', true);
+  assert.equal(Object.getPrototypeOf(nested), Object.prototype);
+  assert.equal(Object.hasOwn(nested, '__proto__'), true);
+  assert.equal(nested.__proto__.polluted, true);
+  assert.equal({}.polluted, undefined);
+});

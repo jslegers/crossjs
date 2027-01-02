@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:06:35.925Z",
+  "updated_at": "2027-01-02T07:18:18.586Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1815,12 +1815,13 @@
       "owner": "ChatGPT",
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "arch-mig-007-resume-20270102-0649",
-        "claimed_at": "2027-01-02T06:49:30Z",
-        "heartbeat_at": "2027-01-02T07:16:50.128Z",
-        "expires_at": "2027-01-02T08:46:50.128Z",
+        "session_id": "arch-mig-007-ci-recovery-20270102",
+        "claimed_at": "2027-01-02T07:17:39.702Z",
+        "heartbeat_at": "2027-01-02T07:17:39.702Z",
+        "expires_at": "2027-01-02T08:47:39.706Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 231
+        "pr": null,
+        "takeover": true
       },
       "updated_at": "2027-01-02T07:16:50.128Z",
       "progress": {
@@ -1948,6 +1949,24 @@
           "new_session_id": "arch-mig-007-resume-20270102-0703",
           "branch": "dev/architecture-audit-quality",
           "pr": 218
+        },
+        {
+          "takeover_actor": "ChatGPT",
+          "takeover_at": "2027-01-02T07:17:39.702Z",
+          "reason": "Repository owner explicitly directed continuation of the in-progress migration as the absolute priority, together with repair of outstanding CI failures. Taking over the active shared-root migration slice to reconcile the generated API documentation failure and complete its exact-head validation; preserve all prior work and scope.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "arch-mig-007-resume-20270102-0649",
+            "claimed_at": "2027-01-02T06:49:30Z",
+            "heartbeat_at": "2027-01-02T07:16:50.128Z",
+            "expires_at": "2027-01-02T08:46:50.128Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 231
+          },
+          "new_owner": "ChatGPT",
+          "new_session_id": "arch-mig-007-ci-recovery-20270102",
+          "branch": "dev/architecture-audit-quality",
+          "pr": null
         }
       ]
     },
@@ -2445,12 +2464,13 @@
       ],
       "lease": {
         "owner": "ChatGPT",
-        "session_id": "eng-ci-001-idle-failure-repair-20270102",
-        "claimed_at": "2027-01-02T06:33:50Z",
-        "heartbeat_at": "2027-01-02T06:36:47.431Z",
-        "expires_at": "2027-01-02T08:06:47.431Z",
+        "session_id": "eng-ci-001-migration-ci-recovery-20270102",
+        "claimed_at": "2027-01-02T07:17:39.702Z",
+        "heartbeat_at": "2027-01-02T07:17:39.702Z",
+        "expires_at": "2027-01-02T08:47:39.706Z",
         "branch": "dev/architecture-audit-quality",
-        "pr": 226
+        "pr": null,
+        "takeover": true
       },
       "owner": "ChatGPT",
       "progress": {
@@ -2502,6 +2522,26 @@
         "Wait for exact-head PR #224 CI and workflow validation",
         "Fix any failure-queue workflow or policy validation defects with evidence",
         "After qualification, record completion and release the lease; then resume ARCH-MIG-007"
+      ],
+      "takeover_history": [
+        {
+          "takeover_actor": "ChatGPT",
+          "takeover_at": "2027-01-02T07:17:39.702Z",
+          "reason": "Repository owner explicitly directed investigation and repair of outstanding CI failures and Node matrix validation as migration-critical work. Taking over the active CI-repair slice to synchronize generated release metadata and record evidence-backed failure resolutions; unrelated CI enhancements remain deferred.",
+          "previous_lease": {
+            "owner": "ChatGPT",
+            "session_id": "eng-ci-001-idle-failure-repair-20270102",
+            "claimed_at": "2027-01-02T06:33:50Z",
+            "heartbeat_at": "2027-01-02T06:36:47.431Z",
+            "expires_at": "2027-01-02T08:06:47.431Z",
+            "branch": "dev/architecture-audit-quality",
+            "pr": 226
+          },
+          "new_owner": "ChatGPT",
+          "new_session_id": "eng-ci-001-migration-ci-recovery-20270102",
+          "branch": "dev/architecture-audit-quality",
+          "pr": null
+        }
       ]
     },
     {
@@ -3909,6 +3949,43 @@
         "Run focused async tests and the relevant exact-head CI checks; record failures and owners without editing their files"
       ],
       "completion": null
+    },
+    {
+      "id": "ARCH-MIG-018",
+      "title": "Post-migration architecture documentation and inventory refresh",
+      "priority": "P1",
+      "status": "available",
+      "depends_on": [
+        "ARCH-MIG-014"
+      ],
+      "scope": "After production-readiness qualification and completion of the architecture migration, reconcile all human-readable and machine-readable architecture documentation with the migrated source tree, actual dependency graph, public compatibility facades, provider boundaries and verified test evidence.",
+      "file_scope": [
+        "docs/CORE-ARCHITECTURE.md",
+        "docs/ARCHITECTURE-MIGRATION-PLAN.md",
+        "docs/ARCHITECTURE-MODULE-MAP.md",
+        "docs/SOURCE-LAYOUT.md",
+        "docs/SHARED-COMPONENTS.md",
+        "docs/ENVIRONMENT-PROVIDERS.md",
+        "docs/IMPLEMENTATION-INVENTORY.md",
+        "docs/API-IMPLEMENTATION-TRACEABILITY.md",
+        "docs/DOCUMENTATION-ARCHITECTURE.md",
+        "docs/ARCH-MIG-003-005-EXECUTION-LOG.md",
+        "conformance/core-architecture.json",
+        "conformance/architecture-migration-plan.json",
+        "conformance/module-architecture.json",
+        "conformance/module-ownership-inventory.json",
+        "conformance/documentation-registry.json",
+        "conformance/documentation-inventory.json"
+      ],
+      "acceptance": [
+        "All architecture publications describe the final migrated source layout and actual module ownership, with no stale pre-migration path or count claims.",
+        "Machine-readable architecture and documentation registries match source, exports, declarations, dependency graph and generated inventory outputs.",
+        "Public compatibility facades and conditional export behavior are documented from verified implementation and tests.",
+        "Provider/native boundaries, optionality, fallback behavior, provenance and platform qualification claims match evidence.",
+        "Regenerate all supported documentation and inventories and pass documentation integrity, architecture audit, API accuracy and full CI on the exact final migration head.",
+        "Record exact commit, workflow run IDs and artifact references; do not mark complete on partial validation."
+      ],
+      "lease": null
     }
   ],
   "priority_decision": {

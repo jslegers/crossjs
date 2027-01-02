@@ -402,7 +402,9 @@
         "never-weaken-tests-or-suppress-failures",
         "never-claim-unrun-checks-passed",
         "no-github-issues-or-pr-comments-as-canonical-handoffs"
-      ]
+      ],
+      "noIdleGap": true,
+      "continueWithNextSafeWorkWhileBlocked": true
     },
     "executionOrderLoop": {
       "enabled": true,
@@ -467,6 +469,21 @@
           "expires_at": "2027-01-02T08:19:42.076Z"
         }
       }
+    },
+    "noIdleHumanInputGate": {
+      "enabled": true,
+      "rule": "Do not idle or request human input while any safe authorized executable work or evidence-based audit remains.",
+      "humanInputOnlyWhen": "The complete execution-order scan, failure queue, active leases, workflow state, migration/architecture gaps and permissions audit proves no issue can be repaired, no work item can be advanced, and no further autonomous audit or safe improvement remains.",
+      "blockedActionBehavior": "Record the exact human-only blocker and continue with disjoint safe work; a pending approval, secret, permission or consequential decision never suspends unrelated autonomous work.",
+      "mandatoryPersistence": [
+        "work-item-switches-and-skipped-candidates",
+        "blocker-and-owner",
+        "implementation-commit",
+        "exact-head-validation-evidence",
+        "no-work-remains-audit"
+      ],
+      "forbidIdleOrWaitForRoutineReassignment": true,
+      "neverTreatUnrunOrActionRequiredChecksAsPassed": true
     }
   },
   "humanAiIterativeDelivery": {

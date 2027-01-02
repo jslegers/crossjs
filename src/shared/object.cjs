@@ -6,7 +6,8 @@
 function pathOf(p){if(Array.isArray(p))return p;if(typeof p==='number'||typeof p==='symbol')return[p];if(typeof p!=='string'||!p)return[];return p.replace(/\[(?:"([^"]*)"|'([^']*)'|(\d+))\]/g,(_,a,b,c)=>'.'+(a??b??c)).split('.').filter(Boolean);}
 function get(o,p,fallback){let v=o;for(const k of pathOf(p)){if(v==null||!Object.prototype.hasOwnProperty.call(Object(v),k))return fallback;v=v[k];}return v===undefined?fallback:v;}
 function has(o,p){let v=o;for(const k of pathOf(p)){if(v==null||!Object.prototype.hasOwnProperty.call(Object(v),k))return false;v=v[k];}return true;}
-function set(o,p,value){const ks=pathOf(p);if(!ks.length)return value;const root=Array.isArray(o)?o.slice():{...(o||{})};let t=root,s=o;for(let i=0;i<ks.length-1;i++){const c=s==null?undefined:s[ks[i]],copy=Array.isArray(c)?c.slice():{...(c||{})};t[ks[i]]=copy;t=copy;s=c;}t[ks[ks.length-1]]=value;return root;}
+function defineOwn(target,key,value){Object.defineProperty(target,key,{value,writable:true,enumerable:true,configurable:true});}
+function set(o,p,value){const ks=pathOf(p);if(!ks.length)return value;const root=Array.isArray(o)?o.slice():{...(o||{})};let t=root,s=o;for(let i=0;i<ks.length-1;i++){const c=s==null?undefined:s[ks[i]],copy=Array.isArray(c)?c.slice():{...(c||{})};defineOwn(t,ks[i],copy);t=copy;s=c;}defineOwn(t,ks[ks.length-1],value);return root;}
 function pick(o,ks){const r={};for(const k of ks)if(Object.prototype.hasOwnProperty.call(o,k))r[k]=o[k];return r;}
 function omit(o,ks){const s=new Set(ks),r={};for(const k of Object.keys(o||{}))if(!s.has(k))r[k]=o[k];return r;}
 function mapValues(o,fn){const r={};for(const k of Object.keys(o||{}))r[k]=fn(o[k],k,o);return r;}
