@@ -12,12 +12,39 @@ const playwright = require("playwright");
 const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
 const { extractDeclarationExports } = require(resolve(root, "scripts/audit-declaration-runtime-parity.cjs"));
 
+function resolveTarget(value) {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return null;
+  for (const condition of ["default", "import", "require", "node", "browser"]) {
+    if (Object.hasOwn(value, condition)) {
+      const target = resolveTarget(value[condition]);
+      if (target) return target;
+    }
+  }
+  return null;
+}
+
+function resolveTypes(value) {
+  if (!value || typeof value !== "object") return null;
+  if (typeof value.types === "string") return value.types;
+  for (const condition of ["import", "require", "default", "node", "browser"]) {
+    const found = resolveTypes(value[condition]);
+    if (found) return found;
+  }
+  return null;
+}
+
 function browserBranch(value) {
   if (!value || typeof value !== "object") return null;
   if (Object.hasOwn(value, "browser")) {
     const branch = value.browser;
     if (typeof branch === "string") return { target: branch, types: null };
-    if (branch && typeof branch === "object") return { target: branch.import || branch.default || null, types: branch.types || value.types || null };
+    if (branch && typeof branch === "object") {
+      const importBranch = branch.import;
+      const target = resolveTarget(importBranch) || resolveTarget(branch);
+      const types = resolveTypes(importBranch) || resolveTypes(branch) || resolveTypes(value);
+      return target ? { target, types } : null;
+    }
   }
   for (const child of Object.values(value)) {
     const found = browserBranch(child);
