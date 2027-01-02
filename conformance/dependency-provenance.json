@@ -520,13 +520,13 @@
       "bundled": false,
       "rootDependencyDeclared": false,
       "absenceBehavior": "loadHeadlessGL returns null for module-not-found; resolveWebGL then reports WebGL unavailable if no host context exists.",
+      "loadFailureBehavior": "module-not-found errors are soft; other import or native ABI/load errors are rethrown.",
       "licenseClaim": "BSD-2-Clause",
       "licenseEvidenceStatus": "version and license are recorded in the dependency-internalization plan; upstream immutable source revision and full license text are not recorded",
       "version": "8.1.6",
       "upstreamCommit": null,
       "platformQualification": "not-established",
-      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path",
-      "loadFailureBehavior": "module-not-found errors are soft; other import or native ABI/load errors are rethrown."
+      "disposition": "consumer-provided optional native provider; not required by the default CrossJS package path"
     },
     {
       "id": "wasmtime-node-bindings",
@@ -541,13 +541,13 @@
       "bundled": false,
       "rootDependencyDeclared": false,
       "absenceBehavior": "tryLoadWasmtime returns module=null and an explanatory error when neither external binding is available.",
+      "loadFailureBehavior": "import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished.",
       "licenseClaim": null,
       "licenseEvidenceStatus": "not-established",
       "version": null,
       "upstreamCommit": null,
       "platformQualification": "not-established",
-      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path",
-      "loadFailureBehavior": "import errors for both candidates are swallowed; missing-package and ABI/load failures are not distinguished."
+      "disposition": "consumer-provided optional native provider; Wasmtime is not embedded and is not required by the default CrossJS package path"
     }
   ],
   "vendorPackages": [
