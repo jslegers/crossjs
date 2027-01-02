@@ -198,6 +198,10 @@
   "references": [
     "docs/CONTRACT-MIDDLE-LAYER-RECONCILIATION.md",
     "docs/ECOSYSTEM-CONTRACT-ARCHITECTURE-RESEARCH.md",
-    "drafts/ecosystem-contract-refinement/contracts.d.ts"
-  ]
+    "docs/MIDDLE-LAYER-RESOURCE-EXECUTION-RECONCILIATION.md"
+  ],
+  "draftDisposition": {
+    "status": "superseded-by-canonical-proposal",
+    "note": "The exploratory TypeScript sketch is represented as design requirements in the Markdown and JSON proposal; it is not an adopted public declaration or runtime contract."
+  }
 }
