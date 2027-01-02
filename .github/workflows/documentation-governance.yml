@@ -1,5 +1,9 @@
 name: Documentation architecture integrity
 on:
+  push:
+    branches: [dev/architecture-audit-quality]
+    paths-ignore:
+      - conformance/ci/failure-queue.json
   pull_request:
     paths:
       - "package.json"
