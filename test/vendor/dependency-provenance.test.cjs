@@ -104,6 +104,41 @@ test('vendor provenance records retain source revisions and auditable metadata',
     'c06c3fad1c46606b88decb6412ffdb54330a97e0');
 });
 
+
+test('native providers have explicit optionality, capability selection, fallback and provenance evidence', () => {
+  const report = buildReport(root);
+  assert.equal(report.summary.nativeProviderCount, 3);
+  assert.equal(report.summary.nativeProvidersWithStructuredBinaryIntegrity, 2);
+  const webrtc = report.nativeProviders.find(provider => provider.id === 'webrtc-node');
+  const dawn = report.nativeProviders.find(provider => provider.id === 'webgpu-dawn');
+  const canvas = report.nativeProviders.find(provider => provider.id === 'node-canvas');
+  assert.ok(webrtc && dawn && canvas);
+  assert.equal(webrtc.optional, true);
+  assert.equal(webrtc.category, 'impossible-in-js-host-capability');
+  assert.equal(webrtc.version, '1.1.0');
+  assert.equal(webrtc.upstreamCommit, 'ddb7a263b5e480dcc7f86f2aacb2689f0c37c535');
+  assert.equal(webrtc.license, 'MPL-2.0');
+  assert.match(webrtc.abi, /Node-API v8/);
+  assert.equal(webrtc.assets.length, 8);
+  assert.ok(webrtc.assets.every(asset => asset.size > 0 && /^[0-9a-f]{64}$/.test(asset.sha256)));
+  assert.match(webrtc.unavailableBehavior, /returns null/);
+  assert.equal(dawn.optional, true);
+  assert.equal(dawn.category, 'impossible-in-js-host-capability');
+  assert.equal(dawn.version, '0.6.2');
+  assert.equal(dawn.license, 'BSD-3-Clause');
+  assert.equal(dawn.assets.length, 5);
+  assert.ok(dawn.metadataGaps.includes('upstreamCommit'));
+  assert.ok(dawn.metadataGaps.includes('abi'));
+  assert.equal(canvas.optional, true);
+  assert.equal(canvas.category, 'performance-accelerator');
+  assert.equal(canvas.version, '3.2.5');
+  assert.equal(canvas.upstreamCommit, '6a78c3b3b21393cb3c03e9e2350138908a12424b');
+  assert.equal(canvas.license, 'MIT');
+  assert.match(canvas.fallback, /Software Canvas/);
+  assert.ok(canvas.systemLibraries.includes('cairo'));
+  assert.ok(canvas.metadataGaps.length > 0);
+});
+
 test('TypeScript source files are included in literal vendor-loader scans', () => {
   const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'crossjs-provenance-'));
   try {
