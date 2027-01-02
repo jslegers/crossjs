@@ -40,5 +40,11 @@
       "size": 12177408,
       "sha256": "75fff5db8a7541ad7a2d22c468e6f8bc3614b87c3b649c8ce712f7f5148ef338"
     }
-  ]
+  ],
+  "upstreamTag": "v0.6.2",
+  "upstreamCommit": "9e52a4b5eefbc08188fe4b7f9d96d2dd7040e513",
+  "packageLicense": "MIT (node-webgpu package.json metadata)",
+  "binaryLicense": "BSD-3-Clause (Dawn)",
+  "licenseFile": "src/web/webgpu/LICENSE.dawn",
+  "licenseNote": "The upstream node-webgpu v0.6.2 package.json declares MIT but the tagged source tree contains no standalone LICENSE file; the bundled Dawn native component's BSD-3-Clause notice is retained. Dawn's own source revision is not separately pinned."
 }
