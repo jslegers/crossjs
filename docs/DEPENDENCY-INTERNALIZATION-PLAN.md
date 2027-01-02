@@ -255,3 +255,23 @@ Until that dedicated job passes and its output is committed as conformance/packa
 - CommonJS and ESM `crossjs/util/string` subpath imports: passed
 
 The evidence is persisted in `conformance/package-boundary-evidence.json`; `conformance/dependency-provenance.json` now reports `publication.tarballInclusionVerified: true`. The generated provenance snapshot and CLI `--check` pass in the dedicated Node 22 vendor-provenance job. Consumer lifecycle scripts are disabled during installation to model a published tarball install; the normal package `prepack` lifecycle is executed during `npm pack`.
+
+### Structured native-provider runtime requirements and closure status — 2027-01-02
+
+The binary manifests now distinguish artifact integrity from executable runtime qualification. A verified asset size and SHA-256 do not establish that the addon loads on the target OS, architecture, libc, Node release, driver stack or shared-library environment.
+
+**WebRTC Node provider** (binaries/webrtc/manifest.json):
+- Node backend selection requires Node.js 20 or newer (src/web/webrtc.js).
+- Node-API v8 is the configured upstream build target (src/web/webrtc/upstream/CMakeLists.txt), and the release asset names encode napi-v8.
+- Eight platform target records now include OS, architecture, libc where applicable, minimum OS version (explicitly unknown), and qualification status. Asset integrity is verified; runtime execution is not thereby qualified.
+- The upstream libdatachannel source is pinned to commit 724d78c5a4675294880025a10e18363c0fb23957. CMake configures static shared-library builds for libdatachannel dependencies, but also links OpenSSL::Crypto with static OpenSSL disabled by default. The final per-platform runtime closure therefore remains unaudited; the manifest does not infer that every dependency is statically linked.
+
+**Dawn WebGPU Node provider** (binaries/webgpu/manifest.json):
+- Five platform targets now have structured OS/architecture and qualification records. Their asset size and SHA-256 are verified, but minimum OS versions and runtime execution qualification remain unknown.
+- The adapter explicitly treats GPU drivers as a host requirement and does not bundle them (src/web/webgpu.js). Minimum driver versions and per-platform driver/runtime requirements are not yet established.
+- The upstream release manifest does not declare a Node-API/N-API level. The ABI is recorded as unknown rather than inferred from the .node suffix.
+- The final per-platform shared-library closure remains unaudited.
+
+**Node Canvas** remains separately described by vendor/manifest.json#node-canvas.nativeProvider. It records the declared build conditions, observed Linux system-library versions and a Linux x64 glibc qualification result. Minimum runtime library versions, complete linkage closure and the exact Node-API target remain unresolved. Its manifest ownership is retained by the vendor-staging reconciliation work item; this change does not edit that file.
+
+The generated conformance/dependency-provenance.json now carries these structured runtime requirements and keeps the remaining seven metadata gaps visible. No platform is promoted from artifact-integrity-only to runtime-qualified without direct execution evidence.
