@@ -61,3 +61,12 @@ test('Earth implicit source contract exposes availability-driven child traversal
   assert.match(declaration, /propertyTables\?: readonly unknown\[\]/);
   assert.match(declaration, /contentMetadata\?: readonly \(number \| null\)\[\]/);
 });
+
+test('Earth metadata and feature identity contracts have strict TypeScript fixtures', () => {
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-earth-scene-terrain-contracts.cjs'), 'utf8');
+  assert.match(script, /ogc-3d-tiles-metadata-contracts\.d\.ts/);
+  assert.match(script, /ogc-3d-tiles-metadata-contracts\.mts/);
+  const metadata = fs.readFileSync(path.join(__dirname, '../../conformance/earth/ogc-3d-tiles-metadata-contracts.d.ts'), 'utf8');
+  assert.match(metadata, /interface EarthFeatureIdSetDescriptor/);
+  assert.match(metadata, /interface EarthFeatureIdentityResolver/);
+});
