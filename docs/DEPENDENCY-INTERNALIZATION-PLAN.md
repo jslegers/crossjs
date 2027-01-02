@@ -211,3 +211,15 @@ Added a structured `node-canvas` source/provider record to `vendor/manifest.json
 Updated `scripts/dependencies/audit-provenance.cjs` to consume that structured record, surface the build/fallback and qualification state, and validate required provider metadata. Updated `test/vendor/dependency-provenance.test.cjs` with assertions for the upstream commit, build command, optionality, library evidence, empty qualification claims and unresolved metadata gaps. Refreshed `conformance/dependency-provenance.json`; the generated summary now records 25 vendor provenance entries, 3 native providers, 2 providers with structured binary integrity, and 8 explicit native-provider metadata gaps. The remaining gaps are intentional and visible.
 
 A static consistency check of the committed JSON and source declarations confirms that the snapshot's Canvas manifest reference, commit, build command, library list, unqualified platform state and metadata-gap count agree with the source record and generator. This is not execution of the Node test suite. No repository-local test runner was available in this tool session, and no workflow run is visible for the latest PR #207 head `eec04a94dbdad0ebb369ee76274946dc3d580333`. Exact-head tests and CI remain pending; ARCH-MIG-003 is not complete.
+
+
+### 2.9 Native Canvas test exists but is not part of CI — 2027-01-02
+
+The repository already has two complementary Canvas test layers:
+
+- `test/web/canvas.test.mjs` is part of the ordinary web test suite. It checks host-first selection, optional native-loader failure, JavaScript fallback, and feature detection using injected importers.
+- `test/native/canvas-cairo.mjs` (via `npm run test:canvas-native`) builds no addon itself and exercises real Cairo rendering against the software renderer. It requires the native addon to have been built first.
+
+The root package defines `build:canvas` and `test:canvas-native`, but neither `.github/workflows/ci.yml` nor the aggregate `npm test` sequence invokes the native build/conformance test. The dedicated `vendor-provenance` CI job already runs the focused provenance test independently on Ubuntu 24.04, making it a bounded place to qualify the source-built provider without claiming cross-platform support.
+
+**Migration-specific action:** extend that job to install the documented Ubuntu build prerequisites, run `npm run build:canvas`, then run `npm run test:canvas-native`. This yields an observed Linux x64 host build/conformance result only; it must not be generalized into a Windows/macOS/other-architecture support claim. Keep the software fallback test in the normal web suite. Increase the job timeout only as needed for the native toolchain. This is a concrete ARCH-MIG-003 evidence requirement; reusable workflow extraction, general caching and unrelated CI refactoring remain parked.
