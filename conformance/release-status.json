@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/update-release-status.cjs",
+  "version": "0.1.0-0.dev.0",
+  "status": "experimental",
+  "roadmap": "docs/ROADMAP-WORK-REGISTRY.json",
+  "policy": "conformance/release-policy.json",
+  "blockingWorkItems": [
+    "ARCH-ADOPTION-001",
+    "ARCH-MIG-006",
+    "ARCH-MIG-008",
+    "ARCH-MIG-009",
+    "ARCH-MIG-010",
+    "ARCH-MIG-012",
+    "ARCH-MIG-013",
+    "ARCH-MIG-014",
+    "ARCH-MIG-015",
+    "ARCH-MIG-018",
+    "ARCH-MIG-019",
+    "ARCH-MIG-021",
+    "ARCH-MIG-023",
+    "EARTH-002",
+    "EARTH-DISC-001",
+    "EARTH-ECO-001",
+    "EARTH-SCENE-001",
+    "GOV-001",
+    "GPU-MEM-001",
+    "MID-001",
+    "MID-002",
+    "PHYS-001",
+    "PV-BINARY-001",
+    "PV-CRYPTO-001",
+    "PV-PKI-001",
+    "TS-023"
+  ],
+  "counts": {
+    "total": 81,
+    "done": 47,
+    "incomplete": 34,
+    "byStatus": {
+      "available": 24,
+      "claimed": 3,
+      "blocked": 7,
+      "done": 47
+    }
+  },
+  "incompleteByPriority": {
+    "P0": [
+      "GOV-001"
+    ],
+    "P1": [
+      "ARCH-ADOPTION-001",
+      "ARCH-MIG-006",
+      "ARCH-MIG-008",
+      "ARCH-MIG-009",
+      "ARCH-MIG-010",
+      "ARCH-MIG-012",
+      "ARCH-MIG-013",
+      "ARCH-MIG-014",
+      "ARCH-MIG-015",
+      "ARCH-MIG-018",
+      "ARCH-MIG-019",
+      "ARCH-MIG-021",
+      "ARCH-MIG-023",
+      "EARTH-002",
+      "EARTH-DISC-001",
+      "EARTH-ECO-001",
+      "EARTH-SCENE-001",
+      "GPU-MEM-001",
+      "MID-001",
+      "MID-002",
+      "PHYS-001",
+      "PV-BINARY-001",
+      "PV-CRYPTO-001",
+      "PV-PKI-001",
+      "TS-023"
+    ],
+    "P2": [
+      "ARCH-MIG-011",
+      "GPU-ALG-001",
+      "PV-FONT-001",
+      "PV-HARDWARE-001",
+      "PV-PDF-001",
+      "VENDOR-STAGING-RECONCILE-001"
+    ],
+    "P3": [
+      "HYPARAM-RESEARCH-001",
+      "PV-CV-001"
+    ]
+  }
+}
