@@ -31,6 +31,7 @@ test('shared modules have no imports and do not export private implementation he
   assert.deepEqual(Object.keys(sharedBytesCjs).sort(), ['concatUint8Arrays', 'decodeBase64', 'encodeBase64', 'toUint8Array']);
   assert.deepEqual(Object.keys(sharedObjectCjs).sort(), ['get', 'has', 'invert', 'isPlainObject', 'mapEntries', 'mapKeys', 'mapValues', 'matches', 'omit', 'pick', 'prop', 'set', 'shallowClone']);
   assert.equal(Object.hasOwn(sharedObjectCjs, 'pathOf'), false);
+  assert.equal(Object.hasOwn(sharedObjectCjs, 'defineOwn'), false);
 });
 
 test('shared byte primitives preserve view boundaries and round-trip Base64', () => {
