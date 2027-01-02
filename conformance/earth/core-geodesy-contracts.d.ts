@@ -19,17 +19,18 @@ export type EarthCRSKind =
   | 'geographic' | 'geocentric' | 'projected'
   | 'engineering' | 'temporal' | 'compound' | 'unknown';
 
-export interface EarthAxisDefinition {
+export interface EarthAxisBase {
   readonly name: string;
   readonly abbreviation?: string;
-  readonly direction: EarthAxisDirection;
-  readonly kind: EarthAxisKind;
-  readonly unit: EarthUnitId;
   readonly minimum?: number;
   readonly maximum?: number;
-  readonly wraps?: boolean;
-  readonly wrapPeriod?: number;
 }
+export type EarthAxisDefinition =
+  | (EarthAxisBase & { readonly kind: 'angular'; readonly direction: 'north' | 'south' | 'east' | 'west'; readonly unit: 'radian' | 'degree'; readonly wraps?: boolean; readonly wrapPeriod?: number })
+  | (EarthAxisBase & { readonly kind: 'linear'; readonly direction: 'north' | 'south' | 'east' | 'west' | 'up' | 'down' | 'geocentricX' | 'geocentricY' | 'geocentricZ'; readonly unit: 'metre' | 'kilometre' | 'foot' })
+  | (EarthAxisBase & { readonly kind: 'temporal'; readonly direction: 'future' | 'past'; readonly unit: 'second' | 'millisecond' })
+  | (EarthAxisBase & { readonly kind: 'scale'; readonly direction: 'other'; readonly unit: 'unity' })
+  | (EarthAxisBase & { readonly kind: 'other'; readonly direction: 'other'; readonly unit: EarthUnitId });
 
 export interface EarthAreaOfUse {
   readonly west: number;
@@ -40,11 +41,11 @@ export interface EarthAreaOfUse {
   readonly description?: string;
 }
 
-export interface EarthCRSDefinition {
+export interface EarthCRSDefinition<Axes extends readonly EarthAxisDefinition[] = readonly EarthAxisDefinition[], Kind extends EarthCRSKind = EarthCRSKind> {
   readonly id: string;
   readonly name: string;
-  readonly kind: EarthCRSKind;
-  readonly axes: readonly EarthAxisDefinition[];
+  readonly kind: Kind;
+  readonly axes: Axes;
   readonly datumId?: string;
   readonly coordinateEpoch?: number;
   readonly areaOfUse?: EarthAreaOfUse;
@@ -56,14 +57,20 @@ export type EarthOrdinateTuple =
   | readonly [number, number, number]
   | readonly [number, number, number, number];
 
-export interface EarthCoordinateValue {
-  readonly crs: EarthCRSDefinition;
-  /** Ordinates follow crs.axes order exactly. */
-  readonly ordinates: EarthOrdinateTuple;
+export type EarthOrdinateTupleFor<Axes extends readonly EarthAxisDefinition[]> =
+  number extends Axes['length'] ? EarthOrdinateTuple
+    : Axes extends readonly [EarthAxisDefinition, EarthAxisDefinition] ? readonly [number, number]
+      : Axes extends readonly [EarthAxisDefinition, EarthAxisDefinition, EarthAxisDefinition] ? readonly [number, number, number]
+        : Axes extends readonly [EarthAxisDefinition, EarthAxisDefinition, EarthAxisDefinition, EarthAxisDefinition] ? readonly [number, number, number, number]
+          : never;
+export interface EarthCoordinateValue<CRS extends EarthCRSDefinition = EarthCRSDefinition> {
+  readonly crs: CRS;
+  /** Ordinates follow crs.axes order exactly and match its declared tuple dimension when known. */
+  readonly ordinates: EarthOrdinateTupleFor<CRS['axes']>;
 }
 
-export interface EarthGeographicPosition {
-  readonly crs: EarthCRSDefinition;
+export interface EarthGeographicPosition<CRS extends EarthCRSDefinition<readonly EarthAxisDefinition[], 'geographic'> = EarthCRSDefinition<readonly EarthAxisDefinition[], 'geographic'>> {
+  readonly crs: CRS;
   readonly longitude: number;
   readonly latitude: number;
   readonly angularUnit: 'radian' | 'degree';
@@ -103,17 +110,15 @@ export interface EarthEllipsoidParameters {
   readonly linearUnit: EarthEllipsoidDefinition['linearUnit'];
 }
 
+export interface EarthSourceAxisMapping { readonly kind: 'source'; readonly targetAxis: number; readonly sourceAxis: number; }
+export interface EarthConstantAxisMapping { readonly kind: 'constant'; readonly targetAxis: number; readonly value: number; }
+export type EarthTargetAxisMapping = EarthSourceAxisMapping | EarthConstantAxisMapping;
+/** Each target axis maps exactly once; source axes are unique and any dropped axes are explicit. */
 export type EarthDimensionPolicy =
-  | { readonly mode: 'preserve' }
-  | { readonly mode: 'drop'; readonly sourceAxes: readonly number[] }
-  | {
-      readonly mode: 'supply';
-      readonly values: readonly {
-        readonly targetAxis: number;
-        readonly value: number;
-      }[];
-    }
-  | { readonly mode: 'reject-mismatch' };
+  | { readonly mode: 'preserve'; readonly targetAxes: readonly EarthSourceAxisMapping[] }
+  | { readonly mode: 'drop'; readonly targetAxes: readonly EarthSourceAxisMapping[]; readonly droppedSourceAxes: readonly number[] }
+  | { readonly mode: 'supply'; readonly targetAxes: readonly EarthTargetAxisMapping[]; readonly droppedSourceAxes: readonly number[] }
+  | { readonly mode: 'reject-mismatch'; readonly targetAxes: readonly EarthSourceAxisMapping[] };
 
 export interface EarthTransformAccuracy {
   readonly expectedError?: number;
@@ -121,9 +126,9 @@ export interface EarthTransformAccuracy {
   readonly description?: string;
 }
 
-export interface EarthTransformDefinition {
-  readonly source: EarthCRSDefinition;
-  readonly target: EarthCRSDefinition;
+export interface EarthTransformDefinition<Source extends EarthCRSDefinition = EarthCRSDefinition, Target extends EarthCRSDefinition = EarthCRSDefinition> {
+  readonly source: Source;
+  readonly target: Target;
   readonly dimensionPolicy: EarthDimensionPolicy;
   readonly accuracy?: EarthTransformAccuracy;
 }
@@ -132,18 +137,18 @@ export interface EarthTransformOptions {
   readonly signal?: AbortSignal;
 }
 
-export interface EarthCoordinateTransform {
-  readonly definition: EarthTransformDefinition;
+export interface EarthCoordinateTransform<Source extends EarthCRSDefinition = EarthCRSDefinition, Target extends EarthCRSDefinition = EarthCRSDefinition> {
+  readonly definition: EarthTransformDefinition<Source, Target>;
   /** Synchronous scalar transform. Throws a stable Earth geodesy error on failure. */
-  transform(coordinate: EarthCoordinateValue): EarthCoordinateValue;
+  transform(coordinate: EarthCoordinateValue<Source>): EarthCoordinateValue<Target>;
   /**
    * Asynchronous all-or-error batch transform. Input order is preserved and no
    * partial result is returned. Cancellation rejects with EARTH_CANCELLED.
    */
   transformMany(
-    coordinates: readonly EarthCoordinateValue[],
+    coordinates: readonly EarthCoordinateValue<Source>[],
     options?: EarthTransformOptions
-  ): Promise<readonly EarthCoordinateValue[]>;
+  ): Promise<readonly EarthCoordinateValue<Target>[]>;
 }
 
 export type EarthProjectionFailureCode =
@@ -161,23 +166,17 @@ export type EarthProjectionResult<T> =
       readonly message?: string;
     };
 
-export interface EarthProjectionDefinition {
+export interface EarthProjectionDefinition<InverseAvailable extends boolean = boolean> {
   readonly id: string;
   readonly name: string;
   readonly source: EarthCRSDefinition;
   readonly target: EarthCRSDefinition;
   readonly parameters: Readonly<Record<string, number | string | boolean>>;
-  readonly inverseAvailable: boolean;
+  readonly inverseAvailable: InverseAvailable;
 }
-
-export interface EarthProjection {
-  readonly definition: EarthProjectionDefinition;
-  contains(position: EarthGeographicPosition): boolean;
-  forward(position: EarthGeographicPosition): EarthProjectionResult<EarthCartesianPosition>;
-  /** Must equal definition.inverseAvailable. */
-  readonly hasInverse: boolean;
-  inverse(position: EarthCartesianPosition): EarthProjectionResult<EarthGeographicPosition>;
-}
+export type EarthProjection =
+  | { readonly definition: EarthProjectionDefinition<true>; readonly hasInverse: true; contains(position: EarthGeographicPosition): boolean; forward(position: EarthGeographicPosition): EarthProjectionResult<EarthCartesianPosition>; inverse(position: EarthCartesianPosition): EarthProjectionResult<EarthGeographicPosition>; }
+  | { readonly definition: EarthProjectionDefinition<false>; readonly hasInverse: false; contains(position: EarthGeographicPosition): boolean; forward(position: EarthGeographicPosition): EarthProjectionResult<EarthCartesianPosition>; inverse?: never; };
 
 export interface EarthCRSRegistry {
   get(id: string): EarthCRSDefinition | undefined;
