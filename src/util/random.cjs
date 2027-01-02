@@ -2,7 +2,7 @@
 const { secureRandomBytes } = require('./crypto.cjs');
 const { DEFAULT_ALPHABET, customRandom } = require('../shared/random.cjs');
 /**
- * Host-bound secure random identifier helpers.
+ * Standalone random utilities.
  * @publicApi
  * @module util.random
  */
