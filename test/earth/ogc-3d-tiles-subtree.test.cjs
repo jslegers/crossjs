@@ -20,7 +20,7 @@ test('JSON subtree resolves external buffers relative to its own URI and normali
   };
   const bytes = new Uint8Array([0b00000011, 0, 0, 0, 0, 0, 0, 0]);
   const result = await parseOgcSubtree(JSON.stringify(json), {
-    address, subdivisionScheme: 'quadtree', subtreeLevels: 1, contentCount: 1,
+    address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 1,
     baseUrl: 'https://example.test/subtrees/0/0/0.subtree',
     fetch: async url => {
       assert.equal(url, 'https://example.test/subtrees/0/0/availability.bin');
@@ -28,8 +28,8 @@ test('JSON subtree resolves external buffers relative to its own URI and normali
     }
   });
   assert.equal(result.tileAvailability.available, true);
-  assert.equal(result.contentAvailability[0].bitLength, 1);
-  assert.equal(result.childSubtreeAvailability.bitLength, 4);
+  assert.equal(result.contentAvailability[0].bitLength, 5);
+  assert.equal(result.childSubtreeAvailability.bitLength, 16);
   assert.equal(result.tileMetadata, 0);
   assert.deepEqual(result.contentMetadata, [0]);
   assert.equal(result.propertyTables.length, 1);
@@ -70,7 +70,7 @@ test('subtree availability enforces expected content count and bitstream lengths
     buffers: [{ uri: 'a.bin', byteLength: 8 }],
     bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 1 }],
     tileAvailability: { bitstream: 0 }, childSubtreeAvailability: { constant: 1 }
-  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 2, contentCount: 0,
+  }), { address, subdivisionScheme: 'quadtree', subtreeLevels: 3, contentCount: 0,
     fetch: async () => response(new Uint8Array([1, 0, 0, 0, 0, 0, 0, 0])) }),
   error => error.code === 'EARTH_3DTILES_INVALID_AVAILABILITY');
 });
