@@ -263,3 +263,44 @@ The extractor uses Node built-ins only. It must not add a production JavaScript 
 ## ARCH-MIG-007 execution record — 2027-01-02
 
 The first shared-root slice is committed on `dev/architecture-audit-quality` at `07c87151e87f03824a7daddd70023152b7522a00`: generic collections now have a canonical implementation under `src/shared/collections.cjs` and generated ESM under `src/shared/collections.mjs`. The old `src/util/collections.cjs` and `.mjs` paths are compatibility facades. The generator mapping was extended; package exports and public declarations were not changed. Added direct shared/facade identity tests and updated the source-layout and shared-root contract documentation. The source inventory is refreshed to 1,241 tracked `src/` files, 1,003 runtime modules (956 JS/TS, 47 native) and 238 supporting artifacts. Dependency-graph, architecture, API and full exact-head CI evidence is still pending; this tranche is not yet marked complete.
+
+
+## ARCH-MIG-017 — shared array utilities and ECMAScript compatibility boundary audit — 2027-01-02
+
+**Disposition:** Read-only source/consumer audit complete; no runtime, generated, package or public declaration files changed. The follow-on implementation is separately tracked as ARCH-MIG-019 and is gated by ARCH-MIG-006 compatibility-layer work and ARCH-MIG-008 ownership/inventory reconciliation.
+
+### Current source and consumer evidence
+
+The current \`src/util/array.cjs\` is a 468-line, hand-maintained CommonJS module with generated ESM at \`src/util/array.mjs\`. It imports \`ArrayList\` from the legacy \`src/util/collections.cjs\` facade. Its responsibilities are mixed:
+
+- **Generic/layerless helpers:** iterable grouping, zipping, aggregation, selection, movement/toggling, flattening, sorting, statistics, normalization/rescaling, array-like adapters, generic iteration/search, aligned x/y helpers, numeric comparator and the \`Arrays\` convenience class.
+- **ECMAScript compatibility helpers:** \`arrayAt\`, \`arrayToReversed\`, \`arrayToSorted\`, \`arrayToSpliced\`, \`arrayWithIndex\`, classic Array prototype algorithms (\`forEach\`, \`map\`, \`some\`, \`every\`, \`indexOf\`, \`lastIndexOf\`, \`reduce\`, \`reduceRight\`, \`find\`, \`findIndex\`), classic static algorithms (\`from\`, \`of\`, \`isArray\`) and the non-enumerable \`__polyfillMethods\` registry.
+
+The module is provisionally classified as a \`shared\` candidate in \`conformance/module-ownership-inventory.json\`, but the compatibility functions are language-semantic implementations and must not be moved into the layerless shared root. The comment “Shared classic Array prototype methods” means reused by multiple installers/facades; it must not be read as a \`shared\` architecture-layer classification.
+
+\`src/web/array.js\` imports the combined \`src/util/array.mjs\` but re-exports only the ECMAScript compatibility helpers. This creates an unnecessary dependency on the mixed util module. The package exports \`./util/array\` and \`./util/arrays\` both point to the same CJS/ESM util module; \`./web/array\` points to the Web facade. The canonical util aggregate includes the \`array\` module and \`conformance\` export map routes generic and compatibility names through it. These public routes and declarations must remain unchanged.
+
+The ECMAScript layer already has independent modules for \`Array.prototype.at\`, \`toReversed\`, \`toSorted\`, \`toSpliced\`, \`with\`, and classic methods under \`src/es/array-*.cjs/.mjs\`. \`scripts/generate-esm.cjs\` generates ESM for all \`src/es/*.cjs\` modules and uses an explicit export mapping for \`src/util/array.cjs\`. \`test/node/es-array-standalone.test.mjs\` asserts that standalone ES shims do not import the general array utility. Keep that independence invariant.
+
+Relevant existing tests:
+- \`test/util/arrays.test.mjs\` — generic \`Arrays\`, iterable helpers and x/y helpers.
+- \`test/util/array-ml-dojo.test.mjs\` — generic statistics, normalization, array-like adapters and aligned x/y helpers.
+- \`test/util/array-es-implementations.test.mjs\` — non-mutating Array proposal methods, classic Array method semantics, ES installer behavior, and Web/util facade identity.
+- \`test/node/es-array-standalone.test.mjs\` — standalone ES shim isolation and installer behavior.
+
+### Source-backed design finding
+
+The compatibility algorithms are implemented twice: once in \`src/util/array.cjs\` and again in the standalone \`src/es/array-*.cjs\` modules. They are not guaranteed to be identical. One concrete divergence is \`arrayClassicStaticMethods.isArray\` in the util module, which uses \`Object.prototype.toString\`, while \`src/es/array-classic.cjs\` prefers the native \`Array.isArray\` operation and only uses the tag fallback when unavailable. The existing compatibility test does not cover a spoofed \`Symbol.toStringTag\` object. The current test label “shared Array algorithms implement non-mutating proposal methods” also conflates reusable code with the architectural shared layer.
+
+### Recommended staged ownership split
+
+1. Move generic iterable/statistical/array helpers and \`Arrays\` into a canonical \`src/shared/array.cjs\` implementation. It must import \`ArrayList\` directly from \`src/shared/collections.cjs\`, never through the legacy util facade. Generate \`src/shared/array.mjs\` with the repository generator.
+2. Centralize the reusable ECMAScript helper surface behind a compatibility-owned aggregator under \`src/compat/ecmascript/array.cjs\`. Reuse the already-tested standalone \`src/es/array-*.cjs\` implementations rather than creating a third implementation. Generate the ESM companion and preserve the standalone shim modules' no-util-import rule.
+3. Retain \`src/util/array.cjs/.mjs\` as the existing public compatibility/composition facade. It re-exports the generic shared helpers and compatibility helpers without changing \`./util/array\`, \`./util/arrays\`, the aggregate util namespace, declarations or observable behavior. Preserve the CJS default object's non-enumerable \`__polyfillMethods\` property; it must not become a new named ESM export.
+4. Change \`src/web/array.js\` to consume the compatibility-owned array aggregator directly; it should not import the generic util facade for compatibility-only exports.
+5. Update the module ownership inventory and dependency-edge audit after ARCH-MIG-008 releases those files. Classify \`src/shared/array\` as shared, the compatibility aggregator as compat, and the util facade as a deliberate composition/compatibility facade with exact source/target owner-pair edges. Do not use blanket multi-owner exceptions.
+6. Keep package export paths and declaration surfaces unchanged. Update the explicit generator export list and add tests for CJS/ESM identity, util/Web compatibility facade identity, \`__polyfillMethods\`, the \`Array.isArray\` spoofing edge, and the standalone shim no-util-import invariant.
+
+### Implementation gate and acceptance
+
+ARCH-MIG-019 owns the source extraction and tests. It depends on ARCH-MIG-006 (compatibility target directory/ownership coordination), ARCH-MIG-008 (module ownership inventory and dependency-edge reconciliation), and completion of this audit. No source move or generated-file edit is authorized by ARCH-MIG-017. The implementation must preserve all existing public exports, package subpaths, CJS/ESM behavior, Web facade identity and standalone ES shim independence; exact-head API, generated-file, dependency-graph and full CI evidence are required before closing the follow-on item.
