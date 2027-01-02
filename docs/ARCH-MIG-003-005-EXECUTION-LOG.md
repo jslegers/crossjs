@@ -218,3 +218,44 @@ At head 3029f63df3c77de0ba96a92a0dcc01311ccd9d47:
 - The architecture audit artifact 18438568009 is 1,394,313 bytes and SHA-256 f96521a7cfbaa98ecec1d348a10fbb2b31c4952b2c9d7c0b893b47e5769661b5, byte-identical to the earlier raw artifact. All graph counts therefore remain unchanged: 3 shared violations, 16 potential upward edges across split ownership, 81 ambiguous ownership edges, 4 layerless targets, 98 unresolved loaders, 29 published-source package imports, and 9 vendor-only cycles. This is a fresh successful audit of the docs-only head; it does not resolve the graph blockers.
 
 The full CI run 53233546342 was pending at the time of this addendum. API accuracy run 53233546409 was still running browser API parity and test-api jobs. Neither is represented as passing. ARCH-MIG-003 remains open until the package lifecycle, native Canvas conformance, and clean consumer-install evidence is obtained from completed jobs.
+
+
+## ARCH-MIG-005 candidate move ledger — Node async_hooks (prepared, not executed)
+
+Inventory and package-export inspection on the current source head confirms that the two native Node passthrough modules are already provisionally assigned to env, while their browser-specific unavailable counterparts are assigned to compat.
+
+### Canonical source and compatibility mapping
+
+| Current path | Proposed canonical path | Post-move current-path behavior |
+|---|---|---|
+| src/node/async_hooks.cjs | src/env/node/async_hooks.cjs | CommonJS facade requiring the new env provider |
+| src/node/async_hooks.mjs | src/env/node/async_hooks.mjs | ESM facade re-exporting named exports and the default native API |
+| src/node/async_hooks-browser.cjs | unchanged | compat-owned browser unavailable implementation |
+| src/node/async_hooks-browser.mjs | unchanged | compat-owned browser unavailable implementation |
+
+The current CJS provider is a one-line pass-through to node:async_hooks. The current ESM provider exports all native named exports and the native module as default. The new provider files must preserve those exact shapes. A facade must not wrap, proxy or clone the native object.
+
+### Consumers and routing
+
+- package.json has a single explicit public subpath ./node/async_hooks.
+- Node/default require resolves to src/node/async_hooks.cjs; Node/default import resolves to src/node/async_hooks.mjs.
+- The package browser condition separately resolves to async_hooks-browser.cjs / async_hooks-browser.mjs. Those paths must not be redirected into env or changed to simulate async context.
+- test/node/exports.test.mjs imports/requires every concrete public export and is the existing focused export smoke test.
+- The module inventory notes the public subpath as a consumer and the root feature facade's runtime registry composition as a consumer context; it does not assert additional direct production importers.
+- types/node-async_hooks.d.ts and types/node-async_hooks-browser.d.ts remain at their existing paths unless a separate declaration move is approved. package.json export type conditions must remain byte-for-byte unchanged for this extraction.
+
+### Required assertions before and after the move
+
+1. CJS package subpath is strictly identical to require('node:async_hooks') (same exported object).
+2. ESM default export is strictly identical to the native Node module default; named exports match the native module's enumerable named export surface.
+3. Browser CJS/ESM export paths and ERR_FEATURE_UNAVAILABLE_ON_PLATFORM behavior are unchanged.
+4. package.json export conditions, declaration targets, and all public export names are unchanged.
+5. The existing all-exports test passes, plus explicit identity assertions for CJS and ESM.
+6. The supported Node range is unchanged; do not broaden availability claims from the mere passthrough.
+7. Dependency graph shows src/node facade → src/env provider and no env → compat edge.
+
+### Rollback
+
+Perform the paired CJS/ESM extraction as one atomic commit. Keep a single commit containing new env providers and old-path facades. Roll back by reverting that commit; no export-map edits or declaration moves should be mixed into it. If package-export changes become unavoidable, split them into a separately reviewable preparatory commit with before/after export snapshots and a distinct rollback. Do not start until ARCH-MIG-004 accepts the owner/edge/contract ledger and ARCH-MIG-003 has exact-head qualification.
+
+This candidate is the smallest viable env seam identified so far. It remains a plan only; no source files or exports were changed.
