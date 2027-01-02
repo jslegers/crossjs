@@ -26,7 +26,7 @@ These contracts cover capabilities shared by geospatial clients and visualizatio
 
 ## Hierarchical scene tiles
 
-- Tile descriptors carry a stable neutral identity, an explicit CRS-bound spatial volume, non-negative geometric error in metres, optional inherited refinement, child identities and zero or more content descriptors.
+- Tile descriptors carry a stable neutral identity, an explicit CRS-bound spatial volume, non-negative geometric error in metres, resolved refinement (children inherit the parent value when omitted in the source), child identities and zero or more content descriptors.
 - Tile-wide bounds and per-content bounds remain separate. Each content descriptor has its own media type; payload retrieval is addressed by tile and content identity, so multiple resources are not collapsed into one assumed payload.
 - Bounds, spheres and oriented boxes are represented as distinct volume variants. The oriented-box half-axis tuple is row-major 3×3 and its unit is explicit; the sphere radius also declares its unit.
 - Child discovery and content retrieval are asynchronous and accept cancellation. The source contract does not impose a renderer, GPU resource, cache policy or view-dependent selection algorithm.
