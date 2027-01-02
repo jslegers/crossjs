@@ -20,6 +20,8 @@ test('compatibility profiles are explicit, immutable and shared by CJS/ESM', () 
   assert.deepEqual(compatibility.profiles, profiles);
   assert.deepEqual(listCompatibilityProfiles(), Object.values(profiles));
   assert.deepEqual(commonjs.listCompatibilityProfiles(), listCompatibilityProfiles());
+  assert.equal(Object.isFrozen(listCompatibilityProfiles()), true);
+  assert.notStrictEqual(listCompatibilityProfiles(), listCompatibilityProfiles());
 
   for (const profile of Object.values(profiles)) {
     assert.equal(Object.isFrozen(profile), true);
