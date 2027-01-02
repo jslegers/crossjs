@@ -467,3 +467,15 @@ The second extraction's ownership snapshot is pinned to source head `a096473a0bd
 - Full CI run **53241364597** was pending without jobs started at the time of this log entry. The previous CI run on the prior head was cancelled when newer PR commits superseded it.
 
 **Disposition:** ARCH-MIG-005 remains in progress. The two env extractions are committed, but neither is accepted as fully validated until the exact current head passes generated-source, package/tarball, Node tests, browser parity and full CI. The unrelated Earth type error is preserved and escalated in PR #212 rather than silently altered in the env migration. No third env source move is authorized while the P1 API-accuracy gate is red or full CI is pending. The next low-risk candidate identified for later review is the Node `path` native passthrough, but it remains unclaimed/unmoved until this gate closes.
+
+
+### Latest shared-branch verification — concurrent documentation/type blockers
+
+The shared branch advanced after the previous verification note with a concurrent commit registering `DOC-TS-CONTRACT-001`. On head `987cd1637b5afba9a4edeeb082b1a0b3bcc8c3ac`:
+
+- Architecture layer audit run **53241664413** passed.
+- Documentation architecture integrity run **53241664486** failed before publication validation because the new `DOC-TS-CONTRACT-001` record in `conformance/documentation-registry.json` uses unsupported status `machine_source_manual_evidence`, pairs it with `machine_registry` authority (a disallowed combination), and supplies an empty `output_paths` array. The failure was reported in PR #212; the env migration did not modify this record.
+- API accuracy run **53241664437**: `test-api` failed in the strict type-contract stage at `conformance/earth/contracts.mts:46` with the literal CRS id assignability error already recorded above. Chromium and Firefox browser parity passed; WebKit parity was still running at the time of this update.
+- Full CI run **53241664436** remained pending with no jobs started.
+
+These are active shared-branch blockers, not evidence of a defect in the Node OS provider. The branch also contains concurrent TS-022/EARTH-001 and documentation-audit work under other claims. Preserve those changes and their ownership; do not rewrite or revert them as part of ARCH-MIG-005. Until the documentation record is corrected, the Earth type-contract error is resolved by its owner, and full CI passes, ARCH-MIG-005 remains in progress and no further env module is moved.
