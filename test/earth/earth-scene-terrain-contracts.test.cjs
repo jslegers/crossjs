@@ -32,3 +32,17 @@ test('Earth scene tiles preserve hierarchy, content identity, units and explicit
   assert.match(declaration, /kind: 'sphere'/);
   assert.match(declaration, /kind: 'oriented-box'/);
 });
+
+test('Earth tile transform and implicit tiling extensions are separate strict contract inputs', () => {
+  const script = fs.readFileSync(path.join(__dirname, '../../scripts/test-earth-scene-terrain-contracts.cjs'), 'utf8');
+  assert.match(script, /scene-tile-transform-contracts\.d\.ts/);
+  assert.match(script, /implicit-tiling-contracts\.d\.ts/);
+  const transforms = fs.readFileSync(path.join(__dirname, '../../conformance/earth/scene-tile-transform-contracts.d.ts'), 'utf8');
+  assert.match(transforms, /layout: 'column-major'/);
+  assert.match(transforms, /relativeTo: 'tileset' \| 'parent'/);
+  const implicit = fs.readFileSync(path.join(__dirname, '../../conformance/earth/implicit-tiling-contracts.d.ts'), 'utf8');
+  assert.match(implicit, /subdivisionScheme: 'quadtree'/);
+  assert.match(implicit, /subdivisionScheme: 'octree'/);
+  assert.match(implicit, /tileAvailability/);
+  assert.match(implicit, /childSubtreeAvailability/);
+});
