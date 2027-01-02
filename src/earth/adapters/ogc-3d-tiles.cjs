@@ -367,8 +367,11 @@ function createOgc3DTilesAdapter(options = {}) {
       if (!isRecord(tileset) || !isRecord(tileset.root)) {
         fail('EARTH_3DTILES_INVALID_TILESET', 'A tileset must contain a root tile.');
       }
-      if (tileset.root.refine !== 'ADD' && tileset.root.refine !== 'REPLACE') {
+      if (tileset.root.refine === undefined) {
         fail('EARTH_3DTILES_ROOT_REFINEMENT_REQUIRED', 'The root tile must declare ADD or REPLACE refinement.');
+      }
+      if (tileset.root.refine !== 'ADD' && tileset.root.refine !== 'REPLACE') {
+        fail('EARTH_3DTILES_INVALID_REFINEMENT', 'refine must be ADD or REPLACE.', { tileId: 'root', value: tileset.root.refine });
       }
       if (tileset.schema !== undefined && tileset.schemaUri !== undefined) {
         fail('EARTH_3DTILES_METADATA_SCHEMA_CONFLICT', 'Tileset may declare schema or schemaUri, not both.');
