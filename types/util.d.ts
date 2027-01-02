@@ -196,6 +196,22 @@ export declare function numSort(a:number,b:number):number;
 
 export * from './util-crypto.d.ts';
 
+/** Generic object paths accepted by the shared object helpers. */
+export type ObjectPath = string | number | symbol | readonly (string | number | symbol)[];
+export declare function get(object: unknown, path: ObjectPath, fallback?: unknown): unknown;
+export declare function has(object: unknown, path: ObjectPath): boolean;
+export declare function set<TObject, TValue>(object: TObject, path: ObjectPath, value: TValue): TObject | TValue;
+export declare function pick<T extends object, K extends keyof T>(object: T, keys: readonly K[]): Pick<T, K>;
+export declare function omit<T extends object, K extends keyof T>(object: T, keys: readonly K[]): Omit<T, K>;
+export declare function mapValues<T extends Record<string, unknown>, TValue>(object: T, mapper: (value: T[keyof T], key: keyof T, source: T) => TValue): { [K in keyof T]: TValue };
+export declare function mapKeys<T extends Record<string, unknown>, K extends PropertyKey>(object: T, mapper: (value: T[keyof T], key: keyof T, source: T) => K): Record<K, T[keyof T]>;
+export declare function mapEntries<T extends Record<string, unknown>, TValue>(object: T, mapper: (entry: [string, T[keyof T]], index: number) => [string, TValue]): Record<string, TValue>;
+export declare function invert<T extends Record<string, PropertyKey>>(object: T): Record<string, string>;
+export declare function isPlainObject(value: unknown): value is Record<PropertyKey, unknown>;
+export declare function shallowClone<T>(value: T): T;
+export declare function prop(path: ObjectPath): (value: unknown) => unknown;
+export declare function matches(value: unknown, pattern: object): boolean;
+
 /** Convert an ArrayBuffer or view to a byte view without copying. */
 export declare function toUint8Array(value: ArrayBuffer | ArrayBufferView): Uint8Array;
 /** Concatenate byte buffers and views into one newly allocated byte array. */

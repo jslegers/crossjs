@@ -129,3 +129,10 @@ This is a candidate plan, not authorization to skip ARCH-MIG-004 acceptance. Exe
 ## ARCH-MIG-007 first shared-root extraction
 
 The first source slice moves the generic collections implementation (`ArrayList`, `HashMap`, `HashSet`, `Stack`, `TreeMap`, `TreeSet`) to `src/shared/collections.cjs`, with a generated `src/shared/collections.mjs` companion. The old `src/util/collections.cjs` and generated ESM path remain thin compatibility facades; package exports and declarations are unchanged. The shared implementation has no runtime imports and uses only language built-ins. Direct shared imports and old-path identity are covered by `test/shared/collections.test.mjs`, loaded by the existing utility test runner. Exact-head dependency-graph, architecture, API and full CI qualification remains pending.
+
+
+### ARCH-MIG-007 second shared-root slice: bytes and object primitives
+
+The shared root now also owns `src/shared/bytes.cjs` and `src/shared/object.cjs`. Both implementations are import-free and use only ECMAScript built-ins: byte-view normalization/concatenation/Base64, and generic object path/pick/omit/mapping/cloning/matching behavior. Their generated ESM companions are produced by `scripts/generate-esm.cjs`.
+
+The public `crossjs/util/bytes` and `crossjs/util/object` CJS/ESM paths remain compatibility facades, and the utility aggregate, package export conditions and public names are unchanged. The shared helpers remain internal physical ownership boundaries; no `crossjs/shared` package namespace or aggregate is introduced. Direct imports, CJS/ESM identity, view offsets, Base64 round trips, object own-property semantics and immutable updates are covered by `test/shared/bytes-object.test.mjs`.
