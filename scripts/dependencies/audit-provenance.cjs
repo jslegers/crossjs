@@ -188,13 +188,19 @@ function buildNativeProviderInventory(root, vendorPackages) {
       unavailableBehavior: canvasProvider.unavailableBehavior || 'Native addon is optional; software fallback remains available.',
       fallback: canvasProvider.fallback || 'Software Canvas implementation under src/web/canvas.',
       qualificationStatus: canvasProvider.qualificationStatus || 'unqualified',
+      qualificationEvidence: canvasProvider.qualificationEvidence || null,
+      observedSystemLibraryVersions: canvasProvider.observedSystemLibraryVersions || {},
       metadataGaps: [
         ...(!canvasRecord ? ['node-canvas source provenance record is missing'] : []),
         ...(!canvasProvider.declaredBuildConditions ? ['declared build conditions are missing'] : []),
-        ...(!canvasProvider.qualifiedPlatforms?.length ? ['supported platform matrix is not qualified'] : []),
-        ...(!canvasProvider.binaryAssets?.length ? ['no prebuilt binary assets; provider is source-built against host libraries'] : []),
+        ...(!canvasProvider.qualifiedPlatforms?.length ? ['no host platform has been qualified'] : (
+          canvasProvider.qualifiedPlatforms.length < 2
+            ? ['qualification is limited to ' + canvasProvider.qualifiedPlatforms.join(', ') + ' on the recorded CI host; other platforms remain unqualified']
+            : []
+        )),
+        ...(!canvasProvider.qualificationEvidence?.workflowRun ? ['native build and conformance evidence is not linked'] : []),
         'system-library minimum versions and runtime linkage closure are not structured',
-        'exact Node-API/N-API target and native build/runtime qualification evidence remain open'
+        'exact Node-API/N-API target remains undeclared'
       ],
       integrity: 'Source revision and license are retained; native binary is built against host system libraries rather than fetched from a release manifest.'
     }
