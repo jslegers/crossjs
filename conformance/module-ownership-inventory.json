@@ -5,8 +5,8 @@
   "generatedAt": "2027-01-02T00:32:34.278Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "b5204f2b0c5aa424436e1dfbea46afe0112c361a",
-  "sourceTreeSha": "4fbc858df380a5df947fd852048ba548bea101ad",
+  "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+  "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
     "trackedSrcFiles": 1229,
@@ -33805,8 +33805,8 @@
     },
     {
       "path": "src/util/licenses/UPSTREAM.md",
-      "blobSha": "ec72fc0b249b895436281c09f0b173f5e2a0d664",
-      "bytes": 2300,
+      "blobSha": "5d20de92600b2c692082a4ca317aee46b6b43bca",
+      "bytes": 2735,
       "extension": "md",
       "kind": "other",
       "currentRoot": "util",
@@ -34998,8 +34998,8 @@
     },
     {
       "path": "src/web/docs/STRATEGY.md",
-      "blobSha": "ee048d792c741ac96bf6a96925731652fac32f5d",
-      "bytes": 8173,
+      "blobSha": "6507ea5ad15ed00cc6f9c2cb227bacd5477f6728",
+      "bytes": 8674,
       "extension": "md",
       "kind": "other",
       "currentRoot": "web",
@@ -36525,27 +36525,24 @@
   "sourceBaselineRefresh": {
     "previousSourceHead": "12463ad88770f554a336f72fbdff72610a8ce52d",
     "previousSourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
-    "sourceHead": "63d841ba971e90cc1317933d6cb2ccd0c7f12047",
-    "sourceTreeSha": "c274d584437a354c2c64f1902bf7d7f1af5463c7",
+    "sourceHead": "d106b42edf569dcc7730456e7225cc456a924eb9",
+    "sourceTreeSha": "0f994ab2ba74c556d13cfef860a52b7711f0a886",
     "recursivelyReenumerated": true,
-    "trackedSrcFiles": 1227,
+    "trackedSrcFiles": 1229,
     "runtimeModules": 992,
     "jsTsModules": 945,
     "nativeModules": 47,
-    "supportingArtifacts": 235,
+    "supportingArtifacts": 237,
     "addedSupportingArtifacts": [
       "src/web/vendor/@webqit/util/str/after.js",
       "src/web/vendor/@webqit/util/str/before.js"
     ],
     "changedExistingSourceRecords": [
-      "src/web/platform.js",
-      "src/web/streams.js",
-      "src/web/docs/STRATEGY.md",
-      "src/web/indexeddb/README.md",
-      "src/web/vendor/@webqit/util/UPSTREAM.json"
+      "src/util/licenses/UPSTREAM.md",
+      "src/web/docs/STRATEGY.md"
     ],
     "removedSourcePaths": 0,
-    "note": "Exact recursive tracked src/ baseline rechecked at branch head 63d841ba971e90cc1317933d6cb2ccd0c7f12047 / root tree c274d584437a354c2c64f1902bf7d7f1af5463c7. The tree contains 1,227 files: 992 runtime modules and 235 supporting artifacts. Two new @webqit/util 0.8.19 RealDOM closure support modules are included; the util upstream manifest blob was refreshed after adding the str directory."
+    "note": "Exact recursive tracked src/ baseline rechecked at branch head d106b42edf569dcc7730456e7225cc456a924eb9 / root tree 0f994ab2ba74c556d13cfef860a52b7711f0a886. It contains 1,229 files: 992 runtime modules and 237 supporting artifacts. GPU.js 2.24.2 full MIT license and upstream pin are now included; RealDOM utility closure and Web strategy documentation are synchronized."
   },
   "openFindings": [
     {
