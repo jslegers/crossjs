@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T08:13:00.000Z",
+  "updated_at": "2027-01-02T08:13:08.667Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -7834,6 +7834,24 @@
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Superseded queued workflow run during the push-validation migration. Non-cancelling concurrency keeps the active run; GitHub replaces an older pending run when a newer commit arrives. Failure-queue-only commits are now excluded from broad workflows.",
       "resolved_at": "2027-01-02T08:13:00.000Z"
+    },
+    {
+      "id": "CI-FAIL-53270632992",
+      "status": "open",
+      "workflow": "API accuracy",
+      "conclusion": "cancelled",
+      "run_id": 53270632992,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53270632992",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "a9ad12855772152616eb96b5f39bb34fa87deebf",
+      "failed_jobs": [],
+      "job_results": [],
+      "summary": "API accuracy concluded cancelled; repair and validate before dependent work proceeds.",
+      "log_refs": [],
+      "recorded_at": "2027-01-02T08:13:08.667Z",
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
     }
   ]
 }
