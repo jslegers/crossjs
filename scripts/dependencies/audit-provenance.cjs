@@ -281,6 +281,13 @@ function buildReport(root = path.resolve(__dirname, '../..')) {
       'vendor/manifest.json',
       'vendor/package.json',
       'vendor/package-lock.json',
+      'binaries/webrtc/manifest.json',
+      'binaries/webgpu/manifest.json',
+      'src/node/canvas/{binding.gyp,README.md,LICENSE}',
+      'src/web/webrtc.js',
+      'src/web/webgpu.js',
+      'src/web/webgpu/node.mjs',
+      'src/util/webgpu.mjs',
       'src/**/*.{js,mjs,cjs,ts,mts,cts}'
     ],
     evidence: {
