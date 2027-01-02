@@ -8134,8 +8134,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js util/types builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/util-types.cjs",
         "src/node/util-types.mjs",
@@ -8143,7 +8143,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/util/types resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
+      "publicExposure": "Explicit package export ./node/util/types: require -> ./src/node/util-types.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:util/types; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:util/types without copying or vendoring the Node runtime implementation."
     },
     {
       "path": "src/node/util-types.mjs",
@@ -8159,8 +8163,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js util/types builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/util-types.mjs",
         "src/node/util-types.cjs",
@@ -8168,7 +8172,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/util/types resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
+      "publicExposure": "Explicit package export ./node/util/types: import -> ./src/node/util-types.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:util/types; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:util/types without copying or vendoring the Node runtime implementation."
     },
     {
       "path": "src/node/util.cjs",
@@ -8922,8 +8930,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js zlib builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/zlib.cjs",
         "src/node/zlib.mjs",
@@ -8931,7 +8939,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/zlib resolves to this exact CommonJS require target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
+      "publicExposure": "Explicit package export ./node/zlib: require -> ./src/node/zlib.cjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:zlib; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:zlib without copying or vendoring the Node runtime implementation."
     },
     {
       "path": "src/node/zlib.mjs",
@@ -8947,8 +8959,8 @@
       ],
       "targetLayer": "env",
       "responsibility": "Passes through the native Node.js zlib builtin API without reimplementing host semantics.",
-      "confidence": "Medium. Source explicitly delegates to a node: builtin and package exports expose a Node-specific API; runtime availability and behavior are host/Node-version dependent.",
-      "evidenceStatus": "native-builtin-passthrough-reviewed",
+      "confidence": "High for package routing and direct native Node built-in delegation from source and package exports. Actual Node-version API availability remains separate.",
+      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;host-version-parity-separate",
       "sourceEvidence": [
         "src/node/zlib.mjs",
         "src/node/zlib.cjs",
@@ -8956,7 +8968,11 @@
         "test/node/exports.test.mjs"
       ],
       "generatedSourceOutputRelationship": "Hand-maintained CJS/ESM native passthrough pair; no scripts/generate-esm.cjs rule is claimed for this module.",
-      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill."
+      "note": "Provisional env ownership: delegates directly to the host Node runtime. Preserve native error, version and platform semantics; do not model this as a cross-runtime polyfill.",
+      "consumers": "Public package subpath ./node/zlib resolves to this exact ESM import target under the Node/default condition. Browser/worker consumers use the separately reviewed explicit unavailable facade.",
+      "publicExposure": "Explicit package export ./node/zlib: import -> ./src/node/zlib.mjs; browser condition selects the corresponding unavailable facade.",
+      "hostPlatform": "Node-only native built-in passthrough to node:zlib; implementation and platform/version availability are supplied by the Node.js host. Browser/worker consumers have no CrossJS substitute.",
+      "vendorProvenanceLicense": "CrossJS-authored thin package wrapper under repository MIT license; delegates to node:zlib without copying or vendoring the Node runtime implementation."
     },
     {
       "path": "src/util/array.cjs",
@@ -32612,8 +32628,8 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciledRuntimeModules": 713,
-      "remainingRuntimeModules": 280,
+      "fullyReconciledRuntimeModules": 717,
+      "remainingRuntimeModules": 276,
       "newlyReconciledFamily": "20 additional Node native built-in passthrough modules (10 CJS/ESM pairs)",
       "limitations": "Full five-field coverage is required per module. Existing owner assignments and source evidence do not imply consumer, public exposure, host/platform, provenance or generated-output fields are complete."
     }
@@ -32995,8 +33011,8 @@
       "note": "Replaced the legacy `interop` abbreviation in target layer fields with the canonical `interoperability` layer name used by docs/CORE-ARCHITECTURE.md."
     },
     "deepEvidenceFieldCoverage": {
-      "fullyReconciledRuntimeModules": 713,
-      "remainingRuntimeModules": 280,
+      "fullyReconciledRuntimeModules": 717,
+      "remainingRuntimeModules": 276,
       "fields": [
         "consumers",
         "publicExposure",
@@ -33178,6 +33194,15 @@
       ],
       "finding": "Ten additional Node-only native built-in passthrough pairs are reconciled, including inspector, module loader, SQLite, SEA, Web Streams and deprecated aliases; browser/worker surfaces remain separate unavailable facades.",
       "limitations": "This is routing and provenance evidence, not proof of API availability across the full supported Node version matrix."
+    },
+    "nodeApiSixthReview": {
+      "reviewed": 4,
+      "modules": [
+        "util-types",
+        "zlib"
+      ],
+      "finding": "util/types and zlib are native Node built-in passthroughs; their browser/worker counterparts are explicit unavailable facades.",
+      "limitations": "No API parity or Node-version support claim beyond delegation."
     }
   },
   "topDownBottomUpConflicts": [
