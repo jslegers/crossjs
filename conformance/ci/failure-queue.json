@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "crossjs-ci-failure-queue",
   "title": "Open CI / test failures for agent pickup",
-  "updated_at": "2027-01-02T06:38:14.086Z",
+  "updated_at": "2027-01-02T06:38:49.720Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -128,7 +128,7 @@
     },
     {
       "id": "CI-FAIL-53260867957",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53260867957,
@@ -142,11 +142,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:36:15.885Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53260867932",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53260867932,
@@ -160,11 +160,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:36:19.847Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53261009715",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261009715,
@@ -178,11 +178,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:36:41.861Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53261009741",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261009741,
@@ -196,11 +196,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:36:41.992Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53261052443",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "CI",
       "conclusion": "cancelled",
       "run_id": 53261052443,
@@ -214,11 +214,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:37:01.385Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53261052442",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53261052442,
@@ -232,11 +232,11 @@
       "log_refs": [],
       "recorded_at": "2027-01-02T06:37:02.870Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53260619413",
-      "status": "open",
+      "status": "duplicate",
       "workflow": "API accuracy",
       "conclusion": "cancelled",
       "run_id": 53260619413,
@@ -281,7 +281,7 @@
       ],
       "recorded_at": "2027-01-02T06:37:27.858Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here. Classified duplicate/superseded: the run was cancelled after the shared branch advanced; it does not represent a blocking result for the current head."
     },
     {
       "id": "CI-FAIL-53261089669",
@@ -405,6 +405,27 @@
       "recorded_at": "2027-01-02T06:38:14.086Z",
       "lease": null,
       "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+    },
+    {
+      "id": "CI-FAIL-53261089679",
+      "status": "open",
+      "workflow": "Documentation architecture integrity",
+      "conclusion": "failure",
+      "run_id": 53261089679,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jslegers/crossjs/actions/runs/53261089679",
+      "head_branch": "dev/architecture-audit-quality",
+      "head_sha": "7ebc034b5148d970903022518bd202489fc4291e",
+      "failed_jobs": [
+        "verify"
+      ],
+      "log_refs": [
+        "https://github.com/jslegers/crossjs/actions/runs/53261089679/job/164940048395"
+      ],
+      "summary": "Release-status check failed because package.json contained stale generated roadmap counts after ENG-CI-001 was claimed (available 30/claimed 3 versus registry available 29/claimed 4). Generated counts were synchronized in commit 484300bf241f20eee7abef9c7216d12ce7d171c7; resolve only after documentation architecture integrity passes on a newer exact head.",
+      "work_item": "ENG-CI-001",
+      "lease": null,
+      "notes": "Repair is covered by the active ENG-CI-001 work-item lease; no separate queue lease is held. Earlier identical failures: 53261009704 and 53261052434. The later exact-head run must validate the package metadata correction."
     }
   ]
 }
