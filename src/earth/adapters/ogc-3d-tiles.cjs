@@ -60,6 +60,9 @@ function createOgc3DTilesAdapter(options = {}) {
       }
       refinement = tile.refine === 'ADD' ? 'add' : 'replace';
     }
+    if (refinement !== 'add' && refinement !== 'replace') {
+      fail('EARTH_3DTILES_REFINEMENT_CONTEXT_REQUIRED', 'A child without an explicit refine value requires its parent refinement.');
+    }
 
     if (tile.contents !== undefined && tile.content !== undefined) {
       fail('EARTH_3DTILES_CONTENT_FIELDS_CONFLICT', 'content and contents are mutually exclusive.', { tileId });
