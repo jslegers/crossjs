@@ -117,6 +117,7 @@ void [numericTreeMap, comparableTreeSet, objectTreeMap, objectTreeSet, inferredW
 
 const mappedValues = mapValues({ a: 1 }, value => String(value));
 const maybeMappedValue: string | undefined = mappedValues.a;
+// @ts-expect-error mapValues only guarantees enumerable source keys when present
 const definiteMappedValue: string = mappedValues.a;
 const mappedKeys = mapKeys({ a: 1 }, (_value, key) => `key-${String(key)}`);
 const maybeMappedKeyValue: number | undefined = mappedKeys['key-a'];
