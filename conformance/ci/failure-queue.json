@@ -12139,7 +12139,7 @@
     },
     {
       "id": "CI-FAIL-53324513772",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53324513772,
@@ -12163,11 +12163,19 @@
       ],
       "recorded_at": "2027-01-02T16:26:55.165Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\nResolved by exact-head documentation integrity verification after regenerating docs/DOCUMENTATION-ARCHITECTURE.md, conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md from the authoritative registry. Run 53325597150, job 165144149027, validated head b0180b5bed897717a80207ea3a46d8de9c4465f4. The registry/publication/release-metadata checks, repository-wide documentation inventory check, and combined documentation/compatibility/dependency-graph test step all passed. The generated outputs were also independently reconstructed from the exact tracked tree and matched byte-for-byte (276 candidates, 274 owned, 2 excluded, 0 unowned).",
+      "resolved_at": "2027-01-02T16:35:10Z",
+      "resolution_evidence": {
+        "validated_head_sha": "b0180b5bed897717a80207ea3a46d8de9c4465f4",
+        "run_id": 53325597150,
+        "job_id": 165144149027,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53325597150"
+      }
     },
     {
       "id": "CI-FAIL-53324543071",
-      "status": "claimed",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53324543071,
@@ -12190,20 +12198,20 @@
         "https://github.com/jslegers/crossjs/actions/runs/53324543071/job/165140775739"
       ],
       "recorded_at": "2027-01-02T16:27:08.919Z",
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "arch-mig-015-docs-generator-repair-20270102-1630Z",
-        "claimed_at": "2027-01-02T16:30:00Z",
-        "heartbeat_at": "2027-01-02T16:30:00Z",
-        "expires_at": "2027-01-02T18:00:00Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 234
-      },
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\n2027-01-02T16:30Z: Claimed for repair under the no-idle failure-pickup policy. Exact-head run 53324543071/job 165140775739 fails only because docs/DOCUMENTATION-ARCHITECTURE.md is stale relative to conformance/documentation-registry.json. Reproduced the generator's render function from the current registry: both files are 24,053 characters, but the first difference is at byte 667 where the generated registry entry order begins DOC-AGENT-HANDOFF-001 while the Markdown still begins DOC-HIST-001. Earlier same-root incident CI-FAIL-53324513772 is also open. Regenerate docs/DOCUMENTATION-ARCHITECTURE.md from the current registry and validate exact output; then re-run documentation architecture integrity and full CI.\n\n2027-01-02T16:30Z follow-up: The full CI run 53324539517 on pre-regeneration head c0f94f2 confirmed the generated-documentation drift also caused all four Node matrix jobs to fail. Node 24 job 165141093039 identified two stale artifacts: docs/DOCUMENTATION-ARCHITECTURE.md and conformance/documentation-inventory.json (first difference 999; expected 276 candidates / 274 owned / 2 excluded / 0 unowned; current owner ordering still reflected the older registry order). Regenerated the architecture guide in 9bf4aa220addcba5cf9dd4cbd9a314f679136dad and regenerated the inventory JSON/Markdown in 3d6a2e33e26619cce81aa1143641e1e647a35e33 and 8d484163350396f581ba3f3c1d1e1084caa93484. The newer exact-head CI run 53324970254 and documentation integrity run 53324970339 are pending on the branch after these repairs; do not resolve this incident until the affected checks pass."
+      "lease": null,
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\n2027-01-02T16:30Z: Claimed for repair under the no-idle failure-pickup policy. Exact-head run 53324543071/job 165140775739 fails only because docs/DOCUMENTATION-ARCHITECTURE.md is stale relative to conformance/documentation-registry.json. Reproduced the generator's render function from the current registry: both files are 24,053 characters, but the first difference is at byte 667 where the generated registry entry order begins DOC-AGENT-HANDOFF-001 while the Markdown still begins DOC-HIST-001. Earlier same-root incident CI-FAIL-53324513772 is also open. Regenerate docs/DOCUMENTATION-ARCHITECTURE.md from the current registry and validate exact output; then re-run documentation architecture integrity and full CI.\n\n2027-01-02T16:30Z follow-up: The full CI run 53324539517 on pre-regeneration head c0f94f2 confirmed the generated-documentation drift also caused all four Node matrix jobs to fail. Node 24 job 165141093039 identified two stale artifacts: docs/DOCUMENTATION-ARCHITECTURE.md and conformance/documentation-inventory.json (first difference 999; expected 276 candidates / 274 owned / 2 excluded / 0 unowned; current owner ordering still reflected the older registry order). Regenerated the architecture guide in 9bf4aa220addcba5cf9dd4cbd9a314f679136dad and regenerated the inventory JSON/Markdown in 3d6a2e33e26619cce81aa1143641e1e647a35e33 and 8d484163350396f581ba3f3c1d1e1084caa93484. The newer exact-head CI run 53324970254 and documentation integrity run 53324970339 are pending on the branch after these repairs; do not resolve this incident until the affected checks pass.\n\nResolved by exact-head documentation integrity verification after regenerating docs/DOCUMENTATION-ARCHITECTURE.md, conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md from the authoritative registry. Run 53325597150, job 165144149027, validated head b0180b5bed897717a80207ea3a46d8de9c4465f4. The registry/publication/release-metadata checks, repository-wide documentation inventory check, and combined documentation/compatibility/dependency-graph test step all passed. The generated outputs were also independently reconstructed from the exact tracked tree and matched byte-for-byte (276 candidates, 274 owned, 2 excluded, 0 unowned).",
+      "resolved_at": "2027-01-02T16:35:10Z",
+      "resolution_evidence": {
+        "validated_head_sha": "b0180b5bed897717a80207ea3a46d8de9c4465f4",
+        "run_id": 53325597150,
+        "job_id": 165144149027,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53325597150"
+      }
     },
     {
       "id": "CI-FAIL-53324539326",
-      "status": "open",
+      "status": "resolved",
       "workflow": "Documentation architecture integrity",
       "conclusion": "failure",
       "run_id": 53324539326,
@@ -12227,7 +12235,15 @@
       ],
       "recorded_at": "2027-01-02T16:27:21.333Z",
       "lease": null,
-      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here."
+      "notes": "Automatically recorded by the repository-owned CI failure queue workflow. Agent diagnosis, repair and resolution evidence must be added here.\n\nResolved by exact-head documentation integrity verification after regenerating docs/DOCUMENTATION-ARCHITECTURE.md, conformance/documentation-inventory.json and docs/DOCUMENTATION-INVENTORY.md from the authoritative registry. Run 53325597150, job 165144149027, validated head b0180b5bed897717a80207ea3a46d8de9c4465f4. The registry/publication/release-metadata checks, repository-wide documentation inventory check, and combined documentation/compatibility/dependency-graph test step all passed. The generated outputs were also independently reconstructed from the exact tracked tree and matched byte-for-byte (276 candidates, 274 owned, 2 excluded, 0 unowned).",
+      "resolved_at": "2027-01-02T16:35:10Z",
+      "resolution_evidence": {
+        "validated_head_sha": "b0180b5bed897717a80207ea3a46d8de9c4465f4",
+        "run_id": 53325597150,
+        "job_id": 165144149027,
+        "conclusion": "success",
+        "url": "https://github.com/jslegers/crossjs/actions/runs/53325597150"
+      }
     },
     {
       "id": "CI-FAIL-53324732890",
