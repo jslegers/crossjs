@@ -8,8 +8,8 @@
 
 The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46afe0112c361a` (root tree `4fbc858df380a5df947fd852048ba548bea101ad`).
 
-- 1,229 tracked files under `src/`.
-- 993 runtime modules: 944 JS/TS and 47 native source/header files.
+- 1,233 tracked files under `src/`.
+- 995 runtime modules: 948 JS/TS and 47 native source/header files.
 - 238 supporting artifacts.
 - 932 runtime modules have one target layer; 41 have explicit multi-layer ownership; 20 are explicit layerless composition roots.
 - 989 runtime records are reviewed-provisional samples; 3 are explicitly marked split/composition-root cases.
@@ -19,8 +19,8 @@ The canonical inventory is pinned to source commit `b5204f2b0c5aa424436e1dfbea46
 | Target owner | Runtime module memberships | Semantic responsibility | Primary evidence-backed surfaces |
 |---|---:|---|---|
 | `shared` | 241 | Layer-independent generic primitives and private helpers; no host or domain semantics | Generic array/async/function/object/string helpers, selected reusable lifecycle/collection utilities |
-| `env` (L0) | 230 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
-| `compat` (L1) | 241 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
+| `env` (L0) | 232 | Runtime, OS, CPU/GPU, native provider, host binding, capability selection and lifecycle mechanics | Node built-in providers, native Canvas, WebRTC and Dawn/WebGPU loading, Web/Node host capability resolution |
+| `compat` (L1) | 243 | Language and platform API behavior/facades, separated from provider mechanics | ECMAScript compatibility, Node and Web API facades, browser-compatible subsets |
 | `foundation` (L2) | 20 | Domain-neutral contracts and infrastructure | Dtype metadata/promotion, NumericStorage ownership/transfer, primitive types/errors, runtime capability contracts |
 | `domain` (L3) | 37 | Canonical CrossJS data and compute semantics | NDArray, Column, Table, Series, Tensor, numerical and spatial semantics |
 | `interoperability` (L4) | 252 | Translation to/from formats and external protocols; no duplicate domain semantics | Arrow, glTF, protobuf, GPU.js and geospatial format adapters |
