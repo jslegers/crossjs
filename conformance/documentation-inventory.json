@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_from": "conformance/documentation-registry.json",
-  "candidate_count": 266,
-  "owned_count": 264,
+  "candidate_count": 267,
+  "owned_count": 265,
   "excluded_count": 2,
   "unowned_count": 0,
   "records": [
@@ -1235,6 +1235,13 @@
       "path": "docs/ENG-CI-001-DEPENDENCY-COMPLETE-GATE.md",
       "owners": [
         "DOC-REPOSITORY-GOV-001"
+      ],
+      "disposition": "owned"
+    },
+    {
+      "path": "docs/ENVIRONMENT-PROVIDERS.md",
+      "owners": [
+        "DOC-COMPAT-GUIDANCE-001"
       ],
       "disposition": "owned"
     },
