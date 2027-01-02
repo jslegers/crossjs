@@ -55,11 +55,15 @@ Forty modules have multiple target layers because their current files combine fa
 - Compat bootstrap, interoperability WASI/Wasmtime orchestration and env provider resolution: `src/web/platform.js`.
 - Foundation/provider/domain compute registry responsibilities: `src/util/ml/compute.cjs`.
 - Compat API facade plus env provider: `src/web/{fetch,webgpu,webcrypto,webgl,storage,wasm}.js`.
-- Shared deterministic random behavior plus env secure entropy: `src/util/random.cjs` and generated ESM companion.
+- Shared deterministic identifier shaping plus env secure entropy: `src/shared/random.cjs` is canonical for `DEFAULT_ALPHABET` and injected-byte `customRandom`; `src/shared/random.mjs` is generated. The public `src/util/random.cjs`, generated Node ESM facade, and browser facade retain `secureBytes`, `customAlphabet`, and `nanoid` while delegating shaping to shared.
 
 Twenty runtime records are explicitly marked `layerless-composition-root`: the root `src/index.cjs` and public aggregators/dispatchers including `src/util/index.cjs`, its generated ESM variants, `src/util/io/index.cjs`, `src/util/ml/index.cjs`, `src/util/runtime/feature-loaders.mjs`, `src/web/index.cjs`, `src/web/index.mjs`, `src/web/browser-apis.js`, `src/web/cjs/browser-apis.cjs`, `src/util/runtime/compression.{cjs,mjs}`, `src/util/runtime/feature-loader.mjs`, `src/util/runtime/index.{cjs,mjs}`, and the edge Worker smoke entry. They compose modules owned by other layers and do not claim their semantics. `src/web/api-manifest.js` is now correctly classified as a supporting `build-test-metadata` artifact, not a runtime module. Generated ESM wrappers `src/util/gpu.mjs` and `src/util/webgpu.mjs` inherit the semantic layer of their canonical CJS sources (`interoperability` and `env`) through explicit generator/source evidence. They are not unowned implementation modules. Null `targetLayer` fields on multi-layer records are explicit split ownership, not unresolved ownership; all 1,003 runtime records have an owner decision or a reasoned layerless-composition-root disposition.
 
 The root composition file stays layerless and coordinates public installation/composition only. Generated outputs inherit the semantic owner of their source and are not separate implementations. Build/test metadata is supporting orchestration, not a runtime layer.
+
+### 2.2 Random identifier split (ARCH-MIG-021)
+
+The host-neutral rejection-sampling algorithm and default alphabet now live in `src/shared/random.cjs`; `src/shared/random.mjs` is generated from that source. Shared code receives an injected byte provider and performs no entropy acquisition. Node and browser public `./util/random` routes remain compatibility facades: they delegate identifier shaping to shared while `secureBytes` continues to use the host/provider crypto boundary. The browser facade has no Node crypto fallback. Existing package exports and the aggregate util namespace are unchanged. The ownership inventory records the new shared modules and the updated facade/provider split; exact-head generator, runtime and architecture checks remain required before qualification.
 
 ## 3. Dependency contract and exceptions
 
