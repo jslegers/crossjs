@@ -84,6 +84,23 @@ The first draft uses Node.js built-ins and the Git executable only. It does not 
 
 The first draft stores a self-contained bundle of base/head reachable history. This favors recovery correctness and portability over minimal size; measure bundle and repository growth before adoption. It rejects symlink artifacts and repository path traversal. Runtime validation is included so the core capability has no external schema-validator dependency.
 
+## Initial task contract
+
+**Scope:** define the version-1 manifest, package commit objects and selected evidence in a self-contained Git bundle, verify all declared content, and recover objects into an internal non-branch ref in a clean clone. Keep the implementation inside this repository and use only Node.js built-ins plus the Git executable.
+
+**Non-goals for this first draft:** remote push/publish automation, agent identity authentication, automatic merge/cherry-pick, semantic conflict detection, server-side immutable storage enforcement, repository administration, CI artifact storage, and writing to production.
+
+**Acceptance criteria:**
+1. A contributor can create a capsule from an explicit ancestor base and head commit.
+2. The bundle contains advertised base/head refs and complete reachable history sufficient for recovery into an empty clone.
+3. Manifest schema and runtime validation reject malformed identifiers, unsafe paths, unknown fields, missing objects and hash/size mismatches.
+4. Evidence files are copied only from regular non-symlink repository files and are hash-verified.
+5. Recovery imports the exact declared commit sequence into refs/crossjs/handoffs/<id>, without creating a branch, checking out code or changing the working tree.
+6. Tests cover success, tampering, invalid identifiers, invalid ancestry, recovery into a clean repository and absence of temporary/branch refs.
+7. No external runtime dependency is introduced; all changes remain on the existing development branch.
+
+**Risks and deferred coordination:** bundles include base/head reachable history and may duplicate substantial history inside capsule files. Concurrent capsule commits on the one shared branch still need optimistic retry and must be tested with multiple publishers. The active ARCH-MIG-007 ownership scope currently includes package.json and the documentation registry/inventory; do not modify those files concurrently. A package-script alias and roadmap/work-registry entry must be coordinated with their current owner after that scope is released.
+
 ## Validation
 
 ```sh
