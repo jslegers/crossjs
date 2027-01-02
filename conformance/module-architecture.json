@@ -200,8 +200,8 @@
   ],
   "moduleInventory": {
     "path": "conformance/module-ownership-inventory.json",
-    "sourceHead": "cf951b0e3ec746684cd900740cac855481279f45",
-    "sourceTreeSha": "71aea770327419824feb263726af605bd9a24da3",
+    "sourceHead": "d0714e4ac713b3918938ffc9e1475a5eaa999792",
+    "sourceTreeSha": "6ead604f70abc0cea349d32435304bbcf7222133",
     "counts": {
       "trackedSrcFiles": 1225,
       "runtimeModules": 993,
@@ -229,10 +229,10 @@
         "vendorProvenanceLicense",
         "generatedSourceOutputRelationship"
       ],
-      "fullyReconciled": 479,
-      "remaining": 514,
+      "fullyReconciled": 482,
+      "remaining": 511,
       "status": "in-progress",
-      "note": "All 993 runtime modules have provisional owner decisions, but only 479 have all five deeper evidence fields reconciled. The current reviewed families include the RealDOM closure, BigEasy, protobuf.js, I/O/glTF, ECMAScript compatibility, OGC 3D Tiles adapters, all 50 Web CJS-to-ESM bridges and six Fetch/HTTP/WebSocket/XHR helper modules. This is not a conformance or dependency-edge completion claim."
+      "note": "All 993 runtime modules have provisional owner decisions, but only 482 have all five deeper evidence fields reconciled. The current reviewed families include the RealDOM closure, BigEasy, protobuf.js, I/O/glTF, ECMAScript compatibility, OGC 3D Tiles adapters, all 50 Web CJS-to-ESM bridges, six Fetch/HTTP/WebSocket/XHR helpers, and three package/Earth entrypoint modules. This is not a conformance or dependency-edge completion claim."
     }
   }
 }
