@@ -98,8 +98,22 @@
     "behaviorTests": "test/util/async.test.cjs",
     "cjsEsmParity": "test/util/async.test.cjs",
     "exactHeadCiStatus": "pending",
-    "testSha": "5b7fffbf12bfceabfdb261303d6659d31bb93bdb",
-    "testCoverageReview": "Expanded assertions explicitly prove promiseProps own-key semantics, retry's non-preemptive active-call cancellation boundary, and mapLimit's stop-scheduling-but-do-not-cancel-in-flight behavior."
+    "testCoverageReview": "Expanded assertions explicitly prove promiseProps own-key semantics, retry's non-preemptive active-call cancellation boundary, and mapLimit's stop-scheduling-but-do-not-cancel-in-flight behavior.",
+    "testBlobSha": "7100fc11beb942dc26db9a0279f678ce1dd93153",
+    "sourceBlobSha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
+    "esmBlobSha": "bbba5337581cc4a0b005c2634d3fcb4973014788",
+    "localExecution": {
+      "command": "node --test test/util/async.test.cjs",
+      "runtime": "Node.js v22.16.0",
+      "result": {
+        "tests": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "provenance": "Executed in an isolated temporary directory reconstructed from the exact Git blob contents identified above; the test and both implementation entrypoints were verified byte-for-byte with git hash-object before execution.",
+      "limitation": "This is focused local Node 22 evidence, not the repository's full npm test chain or exact-head GitHub Actions CI."
+    }
   },
   "testCoverage": {
     "promiseProps": [
