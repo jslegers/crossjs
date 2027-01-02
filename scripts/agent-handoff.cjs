@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const RECORDS_ROOT = path.join('.agent', 'handoffs', 'records');
-const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/;
+const ID_PATTERN = /^(?!.*\.\.)(?!.*\.$)(?!.*\.lock$)[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/i;
 
 function fail(message) {
   throw new Error(message);
@@ -117,7 +117,7 @@ function validateManifestShape(manifest) {
       errors.push(field + ' is invalid');
     }
   }
-  if (typeof manifest.contributor !== 'string' || !manifest.contributor.trim()) {
+  if (typeof manifest.contributor !== 'string' || !manifest.contributor.trim() || manifest.contributor.length > 256) {
     errors.push('contributor is required');
   }
   if (manifest.repository !== 'CrossJS') errors.push('repository must be CrossJS');
