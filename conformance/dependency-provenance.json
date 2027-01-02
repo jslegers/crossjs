@@ -197,9 +197,112 @@
         }
       ],
       "metadataGaps": [
-        "platform runtime requirements and transitive shared-library closure are not structured in the binary manifest"
+        "platform minimum OS versions and transitive shared-library closure remain unqualified or unaudited"
       ],
-      "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon."
+      "integrity": "Compressed release archive size/SHA-256 verified before extracting the native addon.",
+      "runtimeRequirements": {
+        "node": {
+          "minimumVersion": "20.0.0",
+          "evidence": "src/web/webrtc.js:resolveWebRTC selects the bundled Node backend only on Node.js 20 or newer."
+        },
+        "nativeAbi": {
+          "kind": "Node-API",
+          "version": 8,
+          "evidence": "upstream CMakeLists.txt sets WEBRTC_NODE_NAPI_VERSION to 8 unless explicitly overridden; release asset names also encode napi-v8."
+        },
+        "platforms": [
+          {
+            "target": "darwin-arm64",
+            "os": "darwin",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "darwin-x64",
+            "os": "darwin",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64-glibc",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "glibc",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64-musl",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "musl",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64-glibc",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "glibc",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64-musl",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "musl",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-arm64",
+            "os": "win32",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-x64",
+            "os": "win32",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          }
+        ],
+        "nativeBuildDependencies": [
+          {
+            "name": "libdatachannel",
+            "upstream": "https://github.com/webrtc-node/libdatachannel.git",
+            "commit": "724d78c5a4675294880025a10e18363c0fb23957",
+            "linkage": "static-build-configured",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt sets BUILD_SHARED_LIBS=OFF and BUILD_SHARED_DEPS_LIBS=OFF."
+          },
+          {
+            "name": "OpenSSL::Crypto",
+            "linkage": "linkage-not-established",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt calls find_package(OpenSSL REQUIRED) and links OpenSSL::Crypto; WEBRTC_NODE_STATIC_OPENSSL defaults to OFF."
+          },
+          {
+            "name": "C++ runtime",
+            "linkage": "platform-toolchain-dependent",
+            "evidence": "src/web/webrtc/upstream/CMakeLists.txt configures C++17 and platform-specific linker options."
+          }
+        ],
+        "sharedLibraryClosure": {
+          "status": "not-audited",
+          "method": null,
+          "auditedAt": null,
+          "evidence": [],
+          "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded. Build-time static-link settings do not prove the final runtime shared-library closure."
+        }
+      }
     },
     {
       "id": "webgpu-dawn",
@@ -264,9 +367,79 @@
       "metadataGaps": [
         "abi",
         "node-webgpu MIT package metadata has no standalone upstream LICENSE file; Dawn BSD notice is retained separately",
-        "platform runtime and driver requirements are documented outside the binary manifest"
+        "platform minimum OS/driver versions and shared-library closure remain unqualified or unaudited"
       ],
-      "integrity": "Native binary size/SHA-256 verified before atomic placement."
+      "integrity": "Native binary size/SHA-256 verified before atomic placement.",
+      "runtimeRequirements": {
+        "node": {
+          "minimumVersion": null,
+          "status": "not-established",
+          "evidence": []
+        },
+        "gpuDriver": {
+          "required": true,
+          "bundled": false,
+          "minimumVersion": null,
+          "status": "host-driver-required; per-platform minimums not established",
+          "evidence": [
+            "src/web/webgpu.js:resolveWebGpu error text identifies GPU drivers as a host requirement."
+          ]
+        },
+        "nativeAbi": {
+          "kind": null,
+          "version": null,
+          "status": "not-declared-by-upstream-release-manifest"
+        },
+        "platforms": [
+          {
+            "target": "darwin-universal",
+            "os": "darwin",
+            "architecture": "universal",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-arm64",
+            "os": "linux",
+            "architecture": "arm64",
+            "libc": "not-established",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "linux-x64",
+            "os": "linux",
+            "architecture": "x64",
+            "libc": "not-established",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-arm64",
+            "os": "win32",
+            "architecture": "arm64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          },
+          {
+            "target": "win32-x64",
+            "os": "win32",
+            "architecture": "x64",
+            "libc": "not-applicable",
+            "minimumOsVersion": null,
+            "qualificationStatus": "asset-integrity-verified; runtime-not-qualified"
+          }
+        ],
+        "sharedLibraryClosure": {
+          "status": "not-audited",
+          "method": null,
+          "auditedAt": null,
+          "evidence": [],
+          "notes": "Per-target ldd/otool/dumpbin or equivalent release-binary inspection has not been recorded; GPU driver and platform runtime dependencies are not inferred from the asset filenames."
+        }
+      }
     },
     {
       "id": "node-canvas",
