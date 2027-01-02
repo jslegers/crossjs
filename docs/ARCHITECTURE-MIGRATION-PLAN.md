@@ -336,6 +336,8 @@ The test-first slice was followed by ARCH-MIG-021, which extracted the injected-
 - Reconciled the per-file ownership records for the new shared modules and updated util facade/provider records in `conformance/module-ownership-inventory.json`. The inventory's original source-head baseline is retained; the incremental reconciliation is explicitly recorded pending a full inventory refresh.
 - Updated `docs/ARCHITECTURE-MODULE-MAP.md` and this migration plan. No external dependencies or package exports changed.
 
+**Validation note:** the first exact-head documentation test exposed a browser ESM top-level binding collision because the browser facade imported named shared exports and re-exported identically named bindings. The facade now imports the shared default object and destructures it inside its wrapper; the failure was limited to module parsing and did not indicate a random-algorithm mismatch. A fresh exact-head run is pending.
+
 **Qualification still required:** run the ESM generator in check mode, focused random regression, util/API/type tests, source dependency-graph and layer-boundary audits, and exact-head CI. Do not mark this milestone done until the generated ESM blob matches the generator output, the shared module has no layer/provider imports, the browser path remains free of Node crypto, and all affected exact-head checks pass.
 
 
