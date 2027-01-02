@@ -690,7 +690,7 @@
         {
           "sourceConcept": "Tile hierarchy and lazy child discovery",
           "targetContract": "EarthSceneTileDescriptor.children and EarthSceneTileSource.getChildren",
-          "mapping": "Map explicit tile-tree nodes directly; resolve implicit subdivisions and subtree availability in the adapter until Earth has a dedicated availability contract."
+          "mapping": "Map explicit tile-tree nodes directly. For implicit subdivisions, parse the JSON/binary subtree, resolve referenced buffers, and use tile/content/child-subtree availability to implement asynchronous child discovery."
         },
         {
           "sourceConcept": "Tile geometricError",
@@ -709,35 +709,55 @@
         },
         {
           "sourceConcept": "Content boundingVolume",
-          "targetContract": "EarthSceneTilePayload.bounds",
-          "mapping": "Map per-content bounds separately from the tile-wide enclosing volume."
+          "targetContract": "EarthSceneTileContentDescriptor.bounds",
+          "mapping": "Map per-content bounds separately from the tile-wide enclosing volume and preserve the source transform frame."
         },
         {
           "sourceConcept": "Tile content resources and media types",
           "targetContract": "EarthSceneTileDescriptor.contents[].uri/mediaType and EarthSceneTilePayload",
           "mapping": "Preserve each content resource as a separately identified URI-bearing descriptor. Keep declared media type when present; otherwise resolve the actual media type from the fetched response payload."
+        },
+        {
+          "sourceConcept": "Tile transforms",
+          "targetContract": "EarthSceneTileDescriptor.transform and worldTransform",
+          "mapping": "Retain source column-major matrices and compose each child world transform as parent-world × local; implicit descendants inherit the implicit root world transform. Applying transforms to mapped volumes and decoded geometry remains a consumer boundary."
+        },
+        {
+          "sourceConcept": "Viewer request volumes",
+          "targetContract": "EarthSceneTileDescriptor.viewerRequestVolume and isOgcViewerRequestAllowed",
+          "mapping": "Preserve the mapped request volume separately from tile bounds and evaluate camera containment through an injected CRS-aware predicate; do not assume camera coordinates or transform frame."
+        },
+        {
+          "sourceConcept": "Tileset, tile, content and subtree metadata",
+          "targetContract": "Earth3DTilesMetadataContext, EarthMetadataEntity and EarthSubtreeDescriptor property-table references",
+          "mapping": "Preserve schema/schemaUri, groups, JSON metadata entities and property-table indices without claiming to decode binary property-table values."
+        },
+        {
+          "sourceConcept": "Feature identity",
+          "targetContract": "EarthFeatureIdentity and EarthFeatureReference",
+          "mapping": "Namespace feature identifiers by content identity and feature-ID-set identity; extraction of feature-ID sets remains content-format-specific."
         }
       ],
       "knownGaps": [
         {
           "id": "3DTILES-GAP-001",
           "topic": "Tile transforms",
-          "reason": "Column-major local matrices are retained and a parent-world × local composition primitive is implemented; automatic ancestor-chain propagation through adapter traversal remains incomplete."
+          "reason": "World matrices are now propagated through explicit tile normalization and inherited by implicit descendants. Applying composed transforms to tile/content/viewer volumes and decoded geometry remains incomplete."
         },
         {
           "id": "3DTILES-GAP-002",
           "topic": "Viewer request volumes",
-          "reason": "The current neutral tile contract cannot express a camera-inside-volume request condition."
+          "reason": "Viewer request volumes are preserved and a CRS-aware point-in-volume predicate boundary is implemented; camera-aware request scheduler integration remains outstanding."
         },
         {
           "id": "3DTILES-GAP-003",
           "topic": "Implicit tiling and subtree availability",
-          "reason": "Root scheme/level/template metadata, URI expansion, Morton/level availability indexing and bounded LSB-first bit access are represented; parsing subtree JSON/binary buffer views and integrating availability into complete tile traversal remain incomplete."
+          "reason": "JSON/binary subtree parsing, external buffer resolution, Morton availability indexing, hierarchy validation and availability-driven tile/child/content traversal are implemented. Property-table value decoding remains outstanding."
         },
         {
           "id": "3DTILES-GAP-004",
           "topic": "Feature and batch metadata",
-          "reason": "The current scene tile payload is opaque and does not model 3D Tiles metadata classes, property tables or feature identifiers."
+          "reason": "Tileset/tile/content metadata entities, groups, subtree property-table references and stable content-local feature identity contracts are preserved. Binary property-table decoding and feature-ID extraction from supported content formats remain outstanding."
         },
         {
           "id": "3DTILES-GAP-005",
