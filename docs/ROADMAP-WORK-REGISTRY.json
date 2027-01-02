@@ -3519,7 +3519,8 @@
         "docs/GITHUB-REPOSITORY-ENFORCEMENT.md",
         "scripts/governance/**",
         "test/governance/**",
-        "docs/ROADMAP-WORK-REGISTRY.json"
+        "docs/ROADMAP-WORK-REGISTRY.json",
+        "conformance/governance/issue-219.json"
       ],
       "acceptance": [
         "One canonical machine-readable governance policy defines the production branch, the single shared development branch, promotion conditions, required local checks, ownership and recovery semantics; other files consume or validate it rather than duplicating branch identities and policy values.",
@@ -3537,13 +3538,15 @@
       "lease": null,
       "owner": "Unassigned",
       "progress": {
-        "summary": "Reframed from host-specific main protection to portable repository-native governance. The read-only audit found contradictory ruleset/branch-protection requirements in .github/ai-development-policy.json, docs/DEVELOPMENT-FIRST-PROMOTION-POLICY.md and docs/AGENT-PARALLEL-AND-FAILURE-POLICY.md; branch identity is duplicated across policy/docs/workflow; current workflow embeds GitHub API policy logic; local hooks are optional. Findings are recorded in issue #219 comment 8300626356 and PR #220 comment 8300646079. The canonical portability audit document is still assigned to DOC-RESEARCH-AUDIT-001 and must be corrected by that owner before implementation. No host-specific protection is an acceptance criterion.",
+        "summary": "The complete GitHub issue #219 body and all five issue comments have been archived in conformance/governance/issue-219.json. The repository record is the portable discussion archive; GOV-001 remains blocked and incomplete. The read-only audit findings, corrections, branch/PR observations and reconciliation evidence are preserved there. No host-specific ruleset or branch-protection requirement is accepted.",
         "changed_paths": [
-          "docs/ROADMAP-WORK-REGISTRY.json"
+          "docs/ROADMAP-WORK-REGISTRY.json",
+          "conformance/governance/issue-219.json"
         ],
-        "verification": "PR #218 was merged by human account jslegers at 2027-01-02T06:10:10Z, merge commit 57b8b977a96f430800187683e9b903bf632390af. PR #220 was subsequently merged by human account jslegers at 2027-01-02T06:17:18Z, merge commit d73c810065eb73fda25f8d81e49e99360b885357. At this registry update, main is d73c810065eb73fda25f8d81e49e99360b885357 and shared dev is ed6f4f764ebbc63e892037711f440ba68a418f6b; PR #221 is the sole open development PR. GOV-001 remains blocked pending canonical portability-audit correction by DOC-RESEARCH-AUDIT-001 and the migration-first sequence. No ruleset or branch-protection evidence is required."
+        "verification": "Archived GitHub issue #219 and all 5 comments in machine-readable JSON on the shared development branch. Parsed the committed JSON and verified its issue number, full body and comment count. GitHub issue closure is administrative only; GOV-001 remains blocked in this registry."
       },
-      "dependencies": []
+      "dependencies": [],
+      "updated_at": "2027-01-02T08:02:00Z"
     },
     {
       "id": "VENDOR-STAGING-AUDIT-001",
