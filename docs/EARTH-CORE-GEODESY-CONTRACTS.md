@@ -75,7 +75,7 @@ A transformation is an explicit mapping from a source CRS to a target CRS. Its t
 - preserve input order in batch transforms;
 - support cancellation for asynchronous/batched work where meaningful.
 
-The first synchronous primitive can be a single-coordinate transform. Batch APIs should have a separate bulk representation so allocation and partial-failure behaviour can be specified precisely.
+The first synchronous primitive can be a single-coordinate transform. Batch APIs use all-or-error semantics: preserve input order, return no partial result, and reject on cancellation or any failed coordinate. The target-axis mapping is validated as a complete, duplicate-free map; omitted source axes are explicit and supplied constants are finite.
 
 ## 5. Projection contract
 
@@ -108,6 +108,7 @@ Callers should be able to branch on error codes without parsing messages. Expect
 1. Reject NaN and infinite ordinates.
 2. Reject coordinate/CRS dimensional mismatches.
 3. Preserve axis order exactly; no implicit longitude/latitude swap.
+4. Reject axis kind/unit and direction mismatches at construction and registration.
 4. Distinguish degrees from radians at API boundaries.
 5. Reject invalid ellipsoid parameters; verify derived parameters.
 6. Verify known geodetic/cartesian round trips within documented tolerance.
@@ -115,6 +116,9 @@ Callers should be able to branch on error codes without parsing messages. Expect
 8. Verify height is preserved or handled according to the declared dimensional policy.
 9. Verify batch ordering and failure semantics.
 10. Verify input values are not mutated.
+11. Compile-time fixtures reject incompatible axis units and literal CRS/ordinate dimension mismatches.
+12. Verify target-axis maps cover each target exactly once, never reuse a source axis, and explicitly account for dropped or supplied dimensions.
+13. Verify forward-only projection types do not expose inverse operations.
 
 ## 8. Deliberately unresolved
 
@@ -122,7 +126,6 @@ Callers should be able to branch on error codes without parsing messages. Expect
 - Initial authority registry and supported CRS subset.
 - Exact epoch and dynamic reference-frame semantics.
 - Whether transformation pipelines are immutable reusable plans or simple callable values.
-- Whether partial batch success is permitted; default recommendation is all-or-error for the first API.
 - Exact projection set, chosen from target workflows and acceptance fixtures.
 
 These decisions should be settled through small executable examples and tests. Do not expand the public surface merely to cover hypothetical use cases.
