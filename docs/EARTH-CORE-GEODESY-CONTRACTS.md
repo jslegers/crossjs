@@ -126,6 +126,7 @@ Callers should be able to branch on error codes without parsing messages. Expect
 - Initial authority registry and supported CRS subset.
 - Exact epoch and dynamic reference-frame semantics.
 - Whether transformation pipelines are immutable reusable plans or simple callable values.
+- Whether Earth Geometry contracts should propagate CRS generics so geometry-level CRS and every coordinate CRS are statically linked.
 - Exact projection set, chosen from target workflows and acceptance fixtures.
 
 These decisions should be settled through small executable examples and tests. Do not expand the public surface merely to cover hypothetical use cases.

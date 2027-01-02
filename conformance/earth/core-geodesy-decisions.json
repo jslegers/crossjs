@@ -99,7 +99,8 @@
     "Choose initial CRS authority subset and dynamic epoch behaviour.",
     "Choose initial projections based on concrete workflows and independently authored acceptance fixtures.",
     "Confirm whether the generic coordinate tuple representation remains ergonomic for dynamic CRS registry results.",
-    "Choose whether transformation pipelines are immutable reusable plans or simple callable values."
+    "Choose whether transformation pipelines are immutable reusable plans or simple callable values.",
+    "Propagate CRS identity generics through the separate Earth Geometry contracts so geometry-level CRS and each coordinate CRS are statically linked."
   ],
   "acceptanceTests": [
     "finite ordinate validation",
@@ -123,5 +124,5 @@
     "typescript": "conformance/earth/core-geodesy-contracts.d.ts",
     "decisions": "conformance/earth/core-geodesy-decisions.json"
   },
-  "updatedAt": "2027-01-02T03:24:00Z"
+  "updatedAt": "2027-01-02T03:31:28.182Z"
 }

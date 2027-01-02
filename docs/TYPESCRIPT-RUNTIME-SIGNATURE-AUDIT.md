@@ -34,4 +34,4 @@ The machine-readable companion, `conformance/typescript-contracts/runtime-signat
 
 ## Verification boundary
 
-Positive and negative fixtures are maintained in `conformance/typescript-contracts/util.mts`. The current declaration changes require exact-head `npm run test:types`, API accuracy and CI evidence. The audit remains open until the remaining public utility/root declaration surface in TS-022's scope has been reviewed; this first source-backed slice is not a claim of repository-wide declaration completeness.
+Positive and negative fixtures are maintained in `conformance/typescript-contracts/util.mts`. Exact-head API accuracy run 53242184863 passed, including `npm run test:types`: 128 scoped exports and 146 declaration targets passed; Core/Geodesy and all Earth strict contract suites passed. Full CI run 53242184825 remains pending. The audit remains open until the remaining public utility/root declaration surface in TS-022's scope has been reviewed; this first source-backed slice is not a claim of repository-wide declaration completeness.

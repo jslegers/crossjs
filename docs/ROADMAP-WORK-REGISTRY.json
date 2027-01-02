@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:31:08.228Z",
+  "updated_at": "2027-01-02T03:31:28.182Z",
   "repository": "jslegers/crossjs",
   "integration": {
     "branch": "dev/architecture-audit-quality",
@@ -1100,8 +1100,8 @@
         "owner": "ChatGPT",
         "session_id": "ts-022-runtime-signature-audit-20270102",
         "claimed_at": "2027-01-02T03:14:03.678Z",
-        "heartbeat_at": "2027-01-02T03:21:00.203Z",
-        "expires_at": "2027-01-02T04:51:00.203Z",
+        "heartbeat_at": "2027-01-02T03:31:28.182Z",
+        "expires_at": "2027-01-02T05:01:28.182Z",
         "branch": "dev/architecture-audit-quality",
         "pr": 212
       },
@@ -1135,7 +1135,8 @@
           "F-ARCH-037: TreeSet shares the same defaultCompare runtime contract; added the matching conditional constructor signature and positive/negative fixtures.",
           "F-ARCH-038: when() delegates to Promise.resolve().then(), but the declaration erased callback return types as Promise<unknown>. Added overloads preserving Awaited<T>, fulfillment results and rejection-handler results.",
           "F-ARCH-039: mapLimit() awaits mapper results at runtime; widened mapper thenables to PromiseLike and changed the result to Promise<Awaited<U>[]>.",
-          "The new collection and async signature fixtures are in conformance/typescript-contracts/util.mts; exact-head TypeScript/API/CI verification remains pending."
+          "The new collection and async signature fixtures are in conformance/typescript-contracts/util.mts; exact-head TypeScript/API/CI verification remains pending.",
+          "F-ARCH-040: retry() awaits callback results at runtime, including PromiseLike thenables; changed its declaration to accept PromiseLike and return Promise<Awaited<T>>, with a positive custom-thenable fixture."
         ],
         "changed_paths": [
           "types/index.d.ts",
@@ -1154,13 +1155,19 @@
           "types/util-array.d.ts",
           "types/util-foundation.d.ts",
           "test/util/arrays.test.mjs",
-          "test/util/geodesy.test.mjs"
+          "test/util/geodesy.test.mjs",
+          "conformance/typescript-contracts/runtime-signature-audit.json",
+          "docs/TYPESCRIPT-RUNTIME-SIGNATURE-AUDIT.md",
+          "conformance/documentation-registry.json",
+          "conformance/documentation-inventory.json",
+          "docs/DOCUMENTATION-INVENTORY.md",
+          "docs/DOCUMENTATION-ARCHITECTURE.md"
         ],
-        "verification": "Four runtime-backed signature gaps corrected in declaration-only changes. Source evidence: src/util/collections.cjs defaultCompare() rejects unsupported key types without a comparator; src/util/when.cjs returns the Promise chain and therefore handler results; src/util/async.cjs mapLimit() awaits mapper values. Exact-head tests pending.",
+        "verification": "Exact-head API accuracy run 53242184863 passed on ba52c79ec99718219809de3808a2d804c2bc4790. This includes npm run test:traceability and npm run test:types: TypeScript public contracts PASS (128 scoped exports; 146 declaration targets), Earth TypeScript contract drafts PASS, and all Earth ecosystem/scene/adapter strict compiler and contract suites passed. Documentation architecture integrity run 53242184848 passed; architecture layer audit 53242184934 passed; development lane policy 53242184874 passed. Full CI run 53242184825 remains pending.",
         "remaining": [
-          "Continue source-to-declaration audit for remaining public root and utility signatures not assigned to TS-023/TS-024/TS-025.",
+          "Continue the source-to-declaration audit for remaining public utility/root signatures not assigned to TS-023/TS-024/TS-025.",
           "Add positive/negative fixtures for any additional confirmed gaps.",
-          "Run exact-head TypeScript, API accuracy and CI; record exact passing evidence."
+          "Record exact-head full CI evidence when run 53242184825 completes."
         ],
         "last_claimed_at": "2027-01-02T03:14:03.678Z"
       },
@@ -3032,17 +3039,18 @@
       "id": "EARTH-001",
       "title": "Core and geodesy TypeScript contract refinement",
       "priority": "P1",
-      "status": "claimed",
+      "status": "done",
       "depends_on": [],
       "scope": "Refine the proposed Core and Geodesy contracts for CRS-bound coordinates, axis/unit semantics, dimensional policy, ellipsoid definitions, transformation behaviour, projection domains and stable error codes. Keep all declarations design-only until implementations and conformance tests exist.",
       "file_scope": [
         "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
-        "conformance/earth/core-geodesy-contract-decisions.json",
+        "conformance/earth/core-geodesy-decisions.json",
         "conformance/earth/core-geodesy-contracts.d.ts",
         "docs/EARTH-PORT-ARCHITECTURE.md",
         "docs/ROADMAP-WORK-REGISTRY.json",
         "scripts/test-typescript-contracts.cjs",
-        "test/scripts/typescript-contracts.test.cjs"
+        "test/scripts/typescript-contracts.test.cjs",
+        "conformance/earth/contracts.mts"
       ],
       "acceptance": [
         "TypeScript contracts encode CRS axes, units and dimensions without implicit axis inference.",
@@ -3052,19 +3060,17 @@
         "Human-readable and machine-readable decisions agree.",
         "Focused type checks and contract tests are run where repository tooling permits."
       ],
-      "lease": {
-        "owner": "ChatGPT",
-        "session_id": "earth-001-core-geodesy-20270102",
-        "claimed_at": "2027-01-02T03:14:03.678Z",
-        "heartbeat_at": "2027-01-02T03:21:00.203Z",
-        "expires_at": "2027-01-02T04:51:00.203Z",
-        "branch": "dev/architecture-audit-quality",
-        "pr": 212
+      "lease": null,
+      "completion": {
+        "commit_sha": "ba52c79ec99718219809de3808a2d804c2bc4790",
+        "verified_on": "ba52c79ec99718219809de3808a2d804c2bc4790",
+        "api_accuracy_run": "https://github.com/jslegers/crossjs/actions/runs/53242184863",
+        "ci_run": "pending: https://github.com/jslegers/crossjs/actions/runs/53242184825",
+        "result": "Design-only Core and Geodesy contract refinement complete. Strict TypeScript and focused Earth contract suites passed on the exact head; no runtime behavior or package exports changed. Full CI remains pending."
       },
-      "completion": null,
       "owner": "ChatGPT",
       "progress": {
-        "summary": "Refined the design-only Core and Geodesy contracts: explicit CRS axis metadata, finite/dimension validation expectations, discriminated ellipsoid shape, explicit dimension mapping, stable projection failure codes, inverse availability, and all-or-error batch semantics. Extended the existing strict TypeScript compiler invocation to include the Core/Geodesy and Geometry contract declaration files; added a focused test that guards this compiler coverage. Kept all Earth declarations outside the package export surface.\n\nArchitecture integration is committed on the shared branch (latest related commit 61b62970e47cfd882dd4a0a23c7708b09b65601e). Scene/terrain and ecosystem adapter boundaries are documented; machine-readable component architecture now links focused contracts and profiles, records the outer adapter boundary and OGC 3D Tiles 1.1 mapping/gaps. Added EARTH-SCENE-001 and EARTH-ECO-001 as available follow-on milestones. Roadmap-derived release outputs were refreshed for 65 work items. Strict TypeScript checks are wired into npm run test:types, but no exact-head compiler/CI success is yet observed.\n\n2027-01-02 branch audit: the recorded lease had expired. Lease cleared without discarding progress, evidence or changed paths; item is available for a fresh claim when its dependencies and project priority permit.",
+        "summary": "Completed the design-only Core and Geodesy contract refinement. Axis kind/direction/unit vocabularies are discriminated; literal CRS axis tuples constrain ordinate dimensions; geographic positions require geographic CRS kinds; transform types preserve source/target CRS identity; dimension policies require explicit target-axis mappings and explicit dropped-axis lists; forward-only projections do not expose inverse(); and projection result failures are distinguished from typed transform/contract errors. Human-readable and machine-readable decisions are synchronized. No runtime code or package exports changed.",
         "changed_paths": [
           "docs/EARTH-CORE-GEODESY-CONTRACTS.md",
           "conformance/earth/core-geodesy-contracts.d.ts",
@@ -3082,7 +3088,7 @@
           "index.mjs",
           "conformance/earth/contracts.mts"
         ],
-        "verification": "Design-only declarations, Markdown and JSON decision record updated. Strict positive/negative fixtures cover axis units, literal CRS dimensions, transform source/target identity, axis mapping and projection inverse availability. Exact-head strict TypeScript and contract tests pending.",
+        "verification": "Exact-head API accuracy run 53242184863 passed on ba52c79ec99718219809de3808a2d804c2bc4790, including strict Core/Geodesy TypeScript checks, Earth contract tests, all Earth ecosystem/scene/adapter strict type checks and associated tests. Documentation architecture integrity run 53242184848 passed. Full CI run 53242184825 remains pending; no full-CI pass is claimed.",
         "last_claimed_at": "2027-01-02T03:14:03.678Z",
         "findings": [
           "EARTH-001 refinement: EarthAxisDefinition is now a discriminated union constraining axis kind, direction and unit.",
@@ -3090,12 +3096,13 @@
           "EarthDimensionPolicy now requires explicit target-axis mappings from source axes/constants and explicit dropped-source-axis lists.",
           "EarthTransformDefinition and EarthCoordinateTransform preserve source/target CRS types through scalar and batch operations.",
           "EarthProjection is a discriminated union; forward-only projections do not expose inverse().",
-          "ERROR-001 separates expected projection result failures from invalid-definition, transform and cancellation errors."
+          "ERROR-001 separates expected projection result failures from invalid-definition, transform and cancellation errors.",
+          "Integration boundary: existing Earth Geometry drafts still use the broad EarthCoordinateValue default and do not statically tie geometry-level CRS identity to each coordinate's CRS. The Core/Geodesy generic contract is validated independently; generic propagation is a follow-on geometry refinement."
         ],
         "remaining": [
-          "Run strict TypeScript and focused Earth contract tests on the exact final head.",
-          "Review ergonomics of generic coordinate tuples for dynamic CRS registry results; keep remaining authority/epoch and projection-set questions open.",
-          "Keep all Earth declarations design-only until runtime implementations and conformance tests exist."
+          "The ergonomic coordinate form for dynamic CRS registry results remains an open design question, not a blocker for this draft.",
+          "Generic CRS identity propagation through the separate Earth Geometry contracts remains a follow-on refinement.",
+          "CRS authority/epoch scope and the initial projection set remain open for later workflow-backed decisions."
         ]
       }
     },

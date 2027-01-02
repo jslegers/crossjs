@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "TS-022-runtime-signature-audit",
   "status": "in-progress",
-  "updated_at": "2027-01-02T03:26:18.096Z",
+  "updated_at": "2027-01-02T03:31:28.182Z",
   "scope": {
     "purpose": "Record source-backed declaration/runtime signature comparisons and the observable behavior that justifies each correction.",
     "declaration_surfaces": [
@@ -136,7 +136,11 @@
       "fixture": "conformance/typescript-contracts/util.mts",
       "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
       "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
-      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 70,
+        "end": 98
+      }
     },
     {
       "id": "F-ARCH-037",
@@ -148,7 +152,11 @@
       "fixture": "conformance/typescript-contracts/util.mts",
       "source_blob_sha": "aae65978f11b0815511b7ac57427d844295185b9",
       "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
-      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 70,
+        "end": 98
+      }
     },
     {
       "id": "F-ARCH-038",
@@ -160,7 +168,11 @@
       "fixture": "conformance/typescript-contracts/util.mts",
       "source_blob_sha": "2e999a9c824b7df67a8d0b52332373a143cd4ffb",
       "declaration_blob_sha": "cdf708b52838527be7be666cab0f3348b69bdcb6",
-      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 14,
+        "end": 18
+      }
     },
     {
       "id": "F-ARCH-039",
@@ -172,7 +184,11 @@
       "fixture": "conformance/typescript-contracts/util.mts",
       "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
       "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
-      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 10,
+        "end": 10
+      }
     },
     {
       "id": "F-ARCH-040",
@@ -184,7 +200,11 @@
       "fixture": "conformance/typescript-contracts/util.mts",
       "source_blob_sha": "ba6acb948d918596197e9ba9ec45eb1552c35cc1",
       "declaration_blob_sha": "387d18cca44cd9b84cc82e9f2838134fe692b6e1",
-      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1"
+      "reviewed_head_sha": "b98aa2da7c143d1f538aaa09219910e12162dff1",
+      "source_line_range": {
+        "start": 9,
+        "end": 9
+      }
     }
   ],
   "deferred": [
@@ -207,8 +227,10 @@
   "verification": {
     "source_review": "Source files listed per finding were inspected; no runtime behavior was changed.",
     "type_fixtures": "Positive and negative compile-time fixtures added to conformance/typescript-contracts/util.mts.",
-    "exact_head_ci": "pending",
-    "exact_head_api_accuracy": "pending",
-    "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close."
+    "exact_head_ci": "pending: run 53242184825",
+    "exact_head_api_accuracy": "passed: run 53242184863 on ba52c79ec99718219809de3808a2d804c2bc4790",
+    "notes": "This is a source-backed audit slice, not a claim that every declaration in the repository has been exhaustively reviewed. Remaining public utility/root signatures must be mapped before TS-022 can close.",
+    "type_check": "passed: npm run test:types within test:traceability; 128 scoped exports, 146 declaration targets; Earth Core/Geodesy, ecosystem, scene/terrain and adapter contract strict checks all passed.",
+    "type_check_head_sha": "ba52c79ec99718219809de3808a2d804c2bc4790"
   }
 }
