@@ -12,7 +12,8 @@ on:
 # an older PR run; feature-branch push events are intentionally disabled above.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Let an active PR validation finish; GitHub retains only the newest pending run for this concurrency group.
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
