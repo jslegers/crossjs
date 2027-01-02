@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "title": "Per-file source ownership coverage baseline",
   "status": "provisional-ownership-map-complete; evidence-reconciliation-open",
-  "generatedAt": "2027-01-02T03:20:59.555Z",
+  "generatedAt": "2027-01-02T03:49:06.696Z",
   "repository": "jslegers/crossjs",
   "branch": "dev/architecture-audit-quality",
-  "sourceHead": "a096473a0bdf657eb19e7459c8b341a8f05d3739",
-  "sourceTreeSha": "38d80cd9e972fbcd8c95b0516e9f7ff25afad4bf",
+  "sourceHead": "e11c2982a87a0d795d357105f14cb7bd10926652",
+  "sourceTreeSha": "54355a6fd6ae5bf6a6f48d053eb38a93210d8468",
   "sourceScope": "All tracked blob entries under src/ at sourceHead. Executable JavaScript/TypeScript and native implementation source is included in runtimeModules; declaration-only .d.ts files, documentation, examples, schemas, build inputs, manifests and other assets are retained under supportingArtifacts.",
   "counts": {
-    "trackedSrcFiles": 1233,
-    "runtimeModules": 995,
-    "jsTsModules": 948,
+    "trackedSrcFiles": 1235,
+    "runtimeModules": 997,
+    "jsTsModules": 950,
     "nativeModules": 47,
     "supportingArtifacts": 238
   },
@@ -396,6 +396,83 @@
       "hostPlatform": "Node-only passthrough to the native node:os built-in. Browser/worker consumers use the separate constrained metadata facade with neutral sentinels.",
       "vendorProvenanceLicense": "CrossJS-authored node:os provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
       "reviewedSourceBlobSha": "af8aaedf3d0076349c3e8ca41c14348d601b7758"
+    },
+    {
+      "path": "src/env/node/path.cjs",
+      "blobSha": "7fbcd46a376233ecb88b7d0107cb00a39690d78d",
+      "bytes": 309,
+      "extension": "cjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider that directly returns the native node:path CommonJS API object, including posix and win32.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sampleEvidence": [
+        {
+          "document": "docs/IMPLEMENTATION-INVENTORY.md",
+          "line": 196,
+          "owner": "compat",
+          "summary": "Delegates complete platform-aware Node path semantics, including posix and win32, to the host implementation.",
+          "confidence": "Medium. Path semantics are compatibility behavior, while platform selection/native resolution is environment-dependent."
+        },
+        {
+          "document": "docs/IMPLEMENTATION-INVENTORY.md",
+          "line": 330,
+          "owner": "Split: Node path facade in compat over env; browser POSIX subset in compat",
+          "summary": "Node entrypoint delegates to node:path; browser entrypoint owns a pure-JS POSIX path implementation.",
+          "confidence": "High for the split. Browser path is not win32 or host-platform path semantics; test normalization, resolve and edge cases against the declared POSIX subset."
+        }
+      ],
+      "sourceEvidence": [
+        "src/env/node/path.cjs",
+        "src/node/path.cjs",
+        "package.json",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation. It preserves the host's default path flavor and posix/win32 namespaces. Browser/worker consumers remain on the separate portable POSIX facade.",
+      "consumers": "src/node/path.cjs compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers use the separate CrossJS portable POSIX path implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored node:path provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "7fbcd46a376233ecb88b7d0107cb00a39690d78d"
+    },
+    {
+      "path": "src/env/node/path.mjs",
+      "blobSha": "33d325c062c90c67e7d06bc0892583e55c52b140",
+      "bytes": 144,
+      "extension": "mjs",
+      "kind": "js-ts",
+      "currentRoot": "env/node",
+      "ownershipStatus": "reviewed-provisional-sample",
+      "targetOwnerDecision": "env",
+      "targetLayers": [
+        "env"
+      ],
+      "targetLayer": "env",
+      "responsibility": "Canonical Node host provider re-exporting the native node:path ESM named and default exports.",
+      "confidence": "High",
+      "evidenceStatus": "native-builtin-source-reviewed;public-facade-identity-tests-added-pending",
+      "sourceEvidence": [
+        "src/env/node/path.mjs",
+        "src/node/path.mjs",
+        "package.json",
+        "scripts/generate-esm.cjs",
+        "test/node/exports.test.mjs"
+      ],
+      "generatedSourceOutputRelationship": "Hand-maintained Node native builtin passthrough; no generated source output.",
+      "note": "Node-only provider implementation. It preserves the host's default path flavor and posix/win32 namespaces. Browser/worker consumers remain on the separate portable POSIX facade.",
+      "consumers": "src/node/path.mjs generated compatibility facade.",
+      "publicExposure": "Internal env provider; not a package export target. Reached only through the preserved public compat facade.",
+      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers use the separate CrossJS portable POSIX path implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored node:path provider adapter under repository MIT license. It delegates to the host Node built-in and does not copy/vendor the native implementation.",
+      "reviewedSourceBlobSha": "33d325c062c90c67e7d06bc0892583e55c52b140"
     },
     {
       "path": "src/es/array-at.cjs",
@@ -5562,20 +5639,20 @@
     },
     {
       "path": "src/node/path.cjs",
-      "blobSha": "8ed335c86a8cc623d043ba5ef6335e140dabfa65",
-      "bytes": 395,
+      "blobSha": "57e8a1978b5c1396923856b10fae2b932708396d",
+      "bytes": 406,
       "extension": "cjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Native Node.js platform-aware path adapter exposing host posix and win32 semantics.",
-      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public CommonJS compatibility facade preserving the existing ./node/path subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sampleEvidence": [
         {
           "document": "docs/IMPLEMENTATION-INVENTORY.md",
@@ -5594,46 +5671,48 @@
       ],
       "sourceEvidence": [
         "src/node/path.cjs",
+        "src/env/node/path.cjs",
         "package.json",
-        "test/node/exports.test.mjs",
-        "src/node/path.mjs"
+        "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Canonical CommonJS implementation; scripts/generate-esm.cjs emits the adjacent ESM sibling from this source.",
-      "note": "Provisional env ownership. Preserve the native passthrough or compatibility facade boundary and keep generated ESM parity enforced.",
-      "consumers": "Public package subpath ./node/path resolves to this exact CommonJS require module under the Node/default condition. The package's browser condition selects a separate browser-specific module; the root feature runtime composes the CJS module for registered features where applicable.",
-      "publicExposure": "Explicit package export ./node/path: require -> ./src/node/path.cjs; browser consumers select the separate -browser target.",
-      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware POSIX and win32 semantics. Browser/worker consumers use a separate CrossJS portable POSIX path implementation; no filesystem access occurs here.",
-      "vendorProvenanceLicense": "CrossJS-authored path facade/compatibility implementation under the repository MIT license. The Node entry delegates to the host Node built-in and does not copy/vendor the native implementation."
+      "generatedSourceOutputRelationship": "Hand-maintained compatibility facade forwarding to the env provider; no generated source output.",
+      "note": "Legacy public path retained as a compat facade; native implementation moved to src/env/node/path.cjs.",
+      "consumers": "Package CommonJS consumer entrypoint; delegates to src/env/node/path.cjs.",
+      "publicExposure": "Explicit package export ./node/path: require -> ./src/node/path.cjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers continue to route to the separate portable POSIX path implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored Node path provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "57e8a1978b5c1396923856b10fae2b932708396d"
     },
     {
       "path": "src/node/path.mjs",
-      "blobSha": "9771da5102e4276fea333209d806108947bd8c8e",
-      "bytes": 172,
+      "blobSha": "ac5d1ca1a08be1493c2871b74cfbc5406449e2e2",
+      "bytes": 194,
       "extension": "mjs",
       "kind": "js-ts",
       "currentRoot": "node",
       "ownershipStatus": "reviewed-provisional-sample",
-      "targetOwnerDecision": "env",
+      "targetOwnerDecision": "compat",
       "targetLayers": [
-        "env"
+        "compat"
       ],
-      "targetLayer": "env",
-      "responsibility": "Native Node.js platform-aware path adapter exposing host posix and win32 semantics.",
-      "confidence": "High for package routing and host-vs-compat implementation boundary from exact source and package export mapping. Node API behavioral parity remains separately gated.",
-      "evidenceStatus": "node-package-export-consumer-host-and-provenance-reconciled;behavioral-parity-separate",
+      "targetLayer": "compat",
+      "responsibility": "Public ESM compatibility facade preserving the existing ./node/path subpath and forwarding to the canonical env Node provider.",
+      "confidence": "High",
+      "evidenceStatus": "public-export-and-facade-source-reviewed;provider-identity-tests-added-pending",
       "sourceEvidence": [
-        "src/node/path.cjs",
         "src/node/path.mjs",
+        "src/env/node/path.mjs",
         "scripts/generate-esm.cjs",
         "package.json",
         "test/node/exports.test.mjs"
       ],
-      "generatedSourceOutputRelationship": "Generated ESM sibling from the adjacent CommonJS implementation by scripts/generate-esm.cjs; CJS is canonical.",
-      "note": "Ownership follows the individually reviewed CJS source through the explicit generator mapping.",
-      "consumers": "Public package subpath ./node/path resolves to this exact ESM import module under the Node/default condition. The package's browser condition selects a separate browser-specific module; the root feature runtime composes the CJS module for registered features where applicable.",
-      "publicExposure": "Explicit package export ./node/path: import -> ./src/node/path.mjs; browser consumers select the separate -browser target.",
-      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware POSIX and win32 semantics. Browser/worker consumers use a separate CrossJS portable POSIX path implementation; no filesystem access occurs here.",
-      "vendorProvenanceLicense": "CrossJS-authored path facade/compatibility implementation under the repository MIT license. The Node entry delegates to the host Node built-in and does not copy/vendor the native implementation."
+      "generatedSourceOutputRelationship": "Generated ESM compatibility facade from the adjacent CJS facade by scripts/generate-esm.cjs; the env provider is the canonical native boundary.",
+      "note": "Legacy public path retained as a compat facade; native implementation moved to src/env/node/path.mjs.",
+      "consumers": "Package ESM consumer entrypoint; delegates to src/env/node/path.mjs.",
+      "publicExposure": "Explicit package export ./node/path: import -> ./src/node/path.mjs; browser conditional targets remain stable.",
+      "hostPlatform": "Node-only passthrough to native node:path, preserving platform-aware posix and win32 semantics. Browser/worker consumers continue to route to the separate portable POSIX path implementation.",
+      "vendorProvenanceLicense": "CrossJS-authored Node path provider adapter and compatibility facade under repository MIT license. The provider delegates to the host Node built-in and does not copy/vendor the Node runtime implementation.",
+      "reviewedSourceBlobSha": "ac5d1ca1a08be1493c2871b74cfbc5406449e2e2"
     },
     {
       "path": "src/node/perf_hooks-browser.cjs",
