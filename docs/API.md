@@ -2785,7 +2785,7 @@ File descriptors support a bounded flag set (`r`, `r+`, `w`, `w+`, `a`, `a+`, `w
 
 | Import | CommonJS / ESM target |
 |---|---|
-| `.` | browser > import: `./index.browser.mjs`<br>browser > require: `./index.cjs`<br>types: `./types/index.d.ts`<br>require: `./index.cjs`<br>import: `./index.mjs` |
+| `.` | types > import: `./types/index.d.mts`<br>types > require: `./types/index.d.cts`<br>browser > import: `./index.browser.mjs`<br>browser > require: `./index.cjs`<br>import: `./index.mjs`<br>require: `./index.cjs` |
 | `./browser` | `./browser.mjs` |
 | `./node/path` | browser > types: `./types/node-path-browser.d.ts`<br>browser > import: `./src/node/path-browser.mjs`<br>browser > require: `./src/node/path-browser.cjs`<br>types: `./types/node-path.d.ts`<br>require: `./src/node/path.cjs`<br>import: `./src/node/path.mjs` |
 | `./node/timers` | types: `./types/node-timers.d.ts`<br>require: `./src/node/timers.cjs`<br>import: `./src/node/timers.mjs` |
