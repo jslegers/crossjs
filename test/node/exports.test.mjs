@@ -108,3 +108,18 @@ test('Node util/types facade preserves native CommonJS and ESM identity', async 
   const browserFacade = await import('../../src/node/util-types-browser.mjs');
   assert.throws(() => browserFacade.isDate(new Date()), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
 });
+
+
+test('Node test facade preserves native CommonJS and ESM identity', async () => {
+  const nativeCjs = require('node:test');
+  const facadeCjs = require('../../src/node/test.cjs');
+  assert.equal(facadeCjs, nativeCjs);
+  const nativeEsm = await import('node:test');
+  const facadeEsm = await import('../../src/node/test.mjs');
+  assert.equal(facadeEsm.default, nativeEsm.default);
+  for (const name of Object.keys(nativeEsm)) assert.equal(facadeEsm[name], nativeEsm[name], `node:test export ${name}`);
+  assert.equal(pkg.exports['./node/test'].browser.import, './src/node/test-browser.mjs');
+  assert.equal(pkg.exports['./node/test'].browser.require, './src/node/test-browser.cjs');
+  const browserFacade = await import('../../src/node/test-browser.mjs');
+  assert.throws(() => browserFacade.default(), { code: 'ERR_FEATURE_UNAVAILABLE_ON_PLATFORM' });
+});
